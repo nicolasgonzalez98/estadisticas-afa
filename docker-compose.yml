@@ -1,0 +1,44 @@
+# Estadísticas Selección Argentina — entorno de desarrollo.
+#
+# Acá corre SOLO la base. PHP va nativo (Laragon 8.4, la versión de Hostinger): el proyecto vive
+# en OneDrive y montar vendor/ en Docker sería lento. Mismo camino que Archivo Quemero.
+#
+# MariaDB 11.8 porque es lo que sirve Hostinger (en Archivo Quemero: SELECT VERSION() ->
+# 11.8.8-MariaDB-log). Con MySQL 8 escribiríamos SQL que anda en dev y falla en producción.
+
+# Nombre fijo: sin esto, Compose usa el nombre de la carpeta, y al renombrarla
+# (estadisticas-afa -> estadisticas-seleccion-argentina) el volumen de la base quedaría huérfano.
+name: seleccion
+
+services:
+  db:
+    image: mariadb:11.8
+    container_name: seleccion_db
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: seleccion
+      MARIADB_USER: seleccion
+      MARIADB_PASSWORD: seleccion
+      MARIADB_ROOT_PASSWORD: root
+    command:
+      # utf8mb4_unicode_ci a propósito: el default de MySQL 8 (utf8mb4_0900_ai_ci) no existe en
+      # MariaDB, y nombres con acentos y apodos lo necesitan.
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      # Sólo esta compu (127.0.0.1): con "3308:3306" a secas escucharía en toda la red con
+      # root/root. 3306 es el MySQL de Laragon y 3307 la base de Archivo Quemero.
+      - "127.0.0.1:3308:3306"
+    volumes:
+      # Volumen con nombre: la data no vive en la carpeta del proyecto (OneDrive no la sincroniza).
+      - db_data:/var/lib/mysql
+      # Crea la base de tests. Corre UNA sola vez, cuando el volumen se inicializa desde cero.
+      - ./docker/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db_data:

@@ -1,0 +1,136 @@
+# Dudas abiertas
+
+> Las decisiones que esperan a Nico, como preguntas concretas, y lo que no se pudo afirmar. Cuando
+> Nico contesta, se anota la respuesta **con su frase textual y la fecha**, se marca ✅ y se lleva la
+> decisión al archivo que corresponda (`CLAUDE.md`, `modelo.md`, `plan-de-trabajo.md`).
+>
+> Prioridad: **🔴 antes de la etapa 0** · 🟡 antes de la etapa que se indica · ⚪ puede esperar.
+
+## 1. Nombre y dominio
+
+✅ **Nombre: «Estadísticas Selección Argentina»** (✔ Nico, 2026-11-13: «el nombre del proyecto sera
+estadisticas seleccion argentina»). Deja afuera «AFA», que es una organización real. Igual, el pie
+lleva un aviso visible de sitio no oficial, sin relación con la AFA, y no se usan su escudo ni su
+logo.
+
+Queda abierto:
+- ✅ **La carpeta se renombra** a `estadisticas-seleccion-argentina/` (✔ Nico, 2026-11-13: «si»). ⏳ Falta
+  hacerlo (lo hace Nico, con VS Code cerrado) y después actualizar las rutas de la carpeta madre.
+  Pregunta original: ¿la renombramos antes de crear el repo? Conviene hacerlo antes del chunk 0.1:
+  después cuesta más (rutas, remotos, docs de la carpeta madre). Si la renombrás, hacelo con VS Code
+  cerrado y avisame para actualizar las rutas de la madre.
+- 🟡 ¿Dominio propio (`.com.ar`) o subdominio de `nicolasngonzalez.com`?
+- La base sigue llamándose `seleccion` (corto y neutro, ya sirve).
+
+## 2. 🔴 Alcance exacto
+
+✅ **Todas las categorías** (✔ Nico, 2026-11-13: «Consultaremos torneo de mayores, menores,
+olimpicos, juveniles y mas»). Cambia la propuesta anterior (sólo la mayor): el modelo pasa a tener
+una **categoría por equipo** (ver `modelo.md`, «Categorías»).
+
+Lo que falta precisar:
+- ⏳ **¿Qué es «y más»?** (Nico, 2026-11-13: «esos dejame ver…») ¿Entran la **femenina** (y sus juveniles), **futsal**, **fútbol playa**, la
+  **selección B**, la **disidente** (RSSSF tiene una página; el buscador muestra un partido de 1934
+  con Uruguay) y los **partidos de selección o de práctica**? Cada una es una categoría más; conviene
+  saberlo antes de la primera migración.
+- ✅ **Se arranca por la mayor** (✔ Nico, 2026-11-13: «si»). Propuesta aprobada: la mayor primero (es la que tiene esqueleto completo en RSSSF
+  y la que ya trae Archivo Quemero), y las demás categorías como bloques de la etapa 5.
+- Oficiales y no oficiales, **separados** dentro de cada categoría (como los amistosos en Archivo
+  Quemero). ¿De acuerdo?
+- **Criterio de «oficial»**: RSSSF separa la lista numerada de oficiales de los «not recognized by
+  the FIFA». ¿Tomamos ese criterio (el de Pelayes en RSSSF) y lo citamos, o tenés otro (por ejemplo,
+  el de la propia AFA)? Cada partido guarda en qué criterio se basa (`games.official_basis`).
+- ¿Desde **1902** (primer partido oficial según RSSSF, 20/07/1902) o también lo de **1901** que
+  RSSSF lista entre los no oficiales?
+
+## 3. 🔴 Hostinger: ¿el plan admite un segundo sitio?
+
+⏳ Nico (2026-11-13): «Creo que si, deberia chequear... pero mas tarde!». No bloquea el diseño; sí el
+chunk 0.1 si la respuesta fuera no.
+
+- ¿Tu plan de Hostinger permite otro sitio (o un subdominio con su propia carpeta y su propia base
+  MariaDB)? Hoy ya tiene IUDocs y los fronts estáticos. Si no lo admite, el stack se vuelve a
+  discutir antes de escribir código.
+- Ojo con los **inodes**: un segundo Laravel con su `vendor/` suma decenas de miles de archivos.
+
+## 4. 🔴 Las demás fuentes
+
+Pasadas hasta ahora (2026-11-13): RSSSF, albicelestes.com (sólo cotejo: no tiene licencia) y la guía
+de El Gráfico de 1997 (faltan sus datos, ver `fuentes.md` §4). **Pasame las otras**: libros,
+sitios, archivos de diarios, lo que tengas. Por cada una necesito el título o la URL y, si es un
+libro, autores, año y editorial. Las abro, copio la licencia textual y completo la fila; no relleno
+nada de memoria. Dos baches que ya se ven y que RSSSF no cubre:
+- el **detalle** (formaciones, goles) de los **amistosos oficiales** antes de 1994;
+- **de 2016/2018 a hoy**.
+
+## 5. 🟡 Antes del deploy: ¿le escribimos a los autores de RSSSF?
+
+La licencia de RSSSF permite copiar con crédito al autor, pero el mismo pie dice «All rights
+reserved», y este sitio va a republicar **la compilación entera** como base de páginas y de una API.
+Globopedia también permitía reproducir citando, y reclamó igual.
+
+- ¿Le escribimos antes de publicar a Héctor Darío Pelayes (listas de oficiales y no oficiales),
+  Pablo Ciullini (detalle de no oficiales) y Martín Tabeira (Copa América), contándoles el proyecto y
+  cómo se los acredita? Recomendación: **sí**, antes de la etapa 6. El mail lo mandás vos.
+
+## 6. ⚪ Escudos de clubes
+
+Los rivales se muestran con bandera y el escudo de la AFA no se usa. Para el **club de cada jugador**
+(Racing Club, Porteño…), ¿se muestra sólo el nombre, o querés escudos? Son marcas de cada club; en
+Archivo Quemero se usaban. Recomendación: sólo el nombre, al menos hasta el deploy.
+
+## 7. 🟡 (etapa 1) Países que ya no existen
+
+ISO de dos letras (lo que usa Archivo Quemero) no tiene código para Checoslovaquia, la URSS,
+Yugoslavia o la RDA, que fueron rivales de Argentina. ¿Te parece guardar el país con los códigos
+retirados de ISO 3166-3 (`CSHH`, `SUHH`, `YUCS`, `DDDE`) y mostrar el nombre de la época? Ver
+`modelo.md`, «teams».
+
+## 8. 🟡 (etapa 1) ¿Los jugadores rivales tienen ficha?
+
+Propuesta: las formaciones rivales se guardan **en filas, con el nombre como lo da la fuente y sin
+ficha**. Darles ficha a todos los jugadores de todas las selecciones multiplica las identidades a
+resolver. ¿De acuerdo?
+
+## 9. ✅ Color de acento
+
+✅ **«Azul noche»** (✔ Nico, 2026-11-13: «me gusta mas la 2»): barra marino `#0B2545` con raya
+celeste, acento azul `#174A7E`. Los tokens están en `CLAUDE.md`, «Paleta». Pregunta original:
+
+El Design System de Archivo Quemero tiñe la marca, lo elegido y la barra de arriba con el rojo de
+Huracán (`#e30613`). ¿Lo cambiamos? Si sí, ¿por cuál? Se cambian sólo los tokens; no se rediseña.
+
+## 10. 🟡 (etapa 0) El prefijo de las clases CSS
+
+Todo el Design System usa el prefijo `aq-` (de Archivo Quemero): `.aq-table`, `--aq-red`, etc.
+- **Opción A**: renombrarlo al copiar (con el nombre nuevo). Pro: el código no habla de otro
+  proyecto. Contra: copiar mejoras de un proyecto al otro deja de ser copiar y pegar.
+- **Opción B**: dejar `aq-`. Pro: los dos Design Systems siguen intercambiables. Contra: confunde a
+  quien lea el código.
+- Recomendación: **A**, con un prefijo neutro, una vez que haya nombre (§1).
+
+## 11. ⚪ La API
+
+- ¿Abierta sin clave, sólo con tope por IP (propuesta), o con clave gratuita para saber quién la usa?
+- ¿Qué tope? Propuesta para arrancar: 60 pedidos por minuto por IP. Se mide en la etapa 3.
+
+## 12. ⚪ Repo
+
+- ¿Público o privado en GitHub? Archivo Quemero es privado. Si el proyecto es para el CV, público
+  suma; pero los snapshots de las fuentes **no se versionan** en ningún caso.
+
+---
+
+## Heredadas de Archivo Quemero (se pasan acá en el chunk 1.6)
+
+Las dudas de los partidos de 1916-1923 y de los 4 no oficiales ya están en
+`../archivo-quemero/docs/dudas-abiertas.md` §137, §138 y §139 (iniciales de goleadores que no
+coinciden con la formación, árbitros sin enlazar, Bassadone en 1922, países y canchas). No se
+re-descubren: se traen cuando se carguen esos partidos.
+
+## Sin verificar todavía (no escribir como hechos)
+
+- El aviso de licencia de `arg-intres.html` y de las páginas de la Copa América 1916-1923, textual.
+- El autor, la fecha y el aviso del pie de `arg-unoff-intres-det.html` (se toman de Archivo Quemero
+  hasta releerlos).
+- Hasta dónde llega el índice de oficiales de RSSSF (un resumen dice que hasta el 14/06/2016).
