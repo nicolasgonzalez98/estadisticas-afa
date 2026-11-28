@@ -16,8 +16,9 @@ logo.
 Queda abierto:
 - ✅ **La carpeta se renombra** a `estadisticas-seleccion-argentina/` (✔ Nico, 2026-11-13: «si»). ⏳ Falta
   hacerlo (lo hace Nico, con VS Code cerrado) y después actualizar las rutas de la carpeta madre.
-  ❓ El 2026-11-28 Nico creó el repo como **`estadisticas-afa`**: ¿se mantiene el renombre de la
-  carpeta, o carpeta y repo quedan con el nombre viejo?
+  El 2026-11-28 Nico creó el repo como **`estadisticas-afa`** y confirmó que el renombre de la
+  carpeta sigue en pie (✔ «1- si»). El repo puede quedar con el nombre viejo o renombrarse en
+  GitHub (redirige solo).
   Pregunta original: ¿la renombramos antes de crear el repo? Conviene hacerlo antes del chunk 0.1:
   después cuesta más (rutas, remotos, docs de la carpeta madre). Si la renombrás, hacelo con VS Code
   cerrado y avisame para actualizar las rutas de la madre.
@@ -39,9 +40,15 @@ Lo que falta precisar:
   y la que ya trae Archivo Quemero), y las demás categorías como bloques de la etapa 5.
 - Oficiales y no oficiales, **separados** dentro de cada categoría (como los amistosos en Archivo
   Quemero). ¿De acuerdo?
-- **Criterio de «oficial»**: RSSSF separa la lista numerada de oficiales de los «not recognized by
+- ⏳ **Criterio de «oficial»**: RSSSF separa la lista numerada de oficiales de los «not recognized by
   the FIFA». ¿Tomamos ese criterio (el de Pelayes en RSSSF) y lo citamos, o tenés otro (por ejemplo,
   el de la propia AFA)? Cada partido guarda en qué criterio se basa (`games.official_basis`).
+  Nico (2026-11-28): «no me acuerdo que te pase como oficial y no oficial ya». Se le explicó: de
+  las dos listas de Pelayes que pasó, `arg-intres` («ARGENTINA NATIONAL TEAM ARCHIVE», cuyo pie
+  dice que corresponde a la lista oficial reconocida por la FIFA) da los oficiales, y
+  `arg-unoff-intres` («List of Other Matches 1901-2008»: contra clubes y combinados) los no
+  oficiales. Falta su sí. **No frena las tablas**: `official` y `official_basis` son columnas de
+  datos; el criterio se aplica al cargar.
 - ✅ ¿Desde **1902** o también lo de **1901**? Resuelto el 2026-11-14 por el pedido de Nico («carga
   hasta el año 1904»): entra el 16/05/1901 Argentina 3-2 Albion, **como no oficial**, igual que lo
   lista RSSSF. Los oficiales siguen empezando el 20/07/1902.
@@ -82,14 +89,20 @@ Los rivales se muestran con bandera y el escudo de la AFA no se usa. Para el **c
 (Racing Club, Porteño…), ¿se muestra sólo el nombre, o querés escudos? Son marcas de cada club; en
 Archivo Quemero se usaban. Recomendación: sólo el nombre, al menos hasta el deploy.
 
-## 7. 🟡 (etapa 1) Países que ya no existen
+## 7. ✅ (etapa 1) Países que ya no existen
+
+✅ **Códigos retirados de ISO 3166-3** (✔ Nico, 2026-11-28: «c) si»). `country` es un texto de
+hasta 4 letras: dos para los países de hoy, cuatro para los que ya no existen. Pregunta original:
 
 ISO de dos letras (lo que usa Archivo Quemero) no tiene código para Checoslovaquia, la URSS,
 Yugoslavia o la RDA, que fueron rivales de Argentina. ¿Te parece guardar el país con los códigos
 retirados de ISO 3166-3 (`CSHH`, `SUHH`, `YUCS`, `DDDE`) y mostrar el nombre de la época? Ver
 `modelo.md`, «teams».
 
-## 8. 🟡 (etapa 1) ¿Los jugadores rivales tienen ficha?
+## 8. ✅ (etapa 1) ¿Los jugadores rivales tienen ficha?
+
+✅ **Sin ficha** (✔ Nico, 2026-11-28: «d) si»): filas en `lineup_entries` con `raw_name` y
+`person_id` nulo. Pregunta original:
 
 Propuesta: las formaciones rivales se guardan **en filas, con el nombre como lo da la fuente y sin
 ficha**. Darles ficha a todos los jugadores de todas las selecciones multiplica las identidades a
@@ -124,7 +137,14 @@ nombre solo, en la letra de titular, y un favicon provisorio («SA» en un círc
 raya celeste). Prohibido: el escudo y el logo de la AFA (el sitio no es oficial). ¿Querés un logo?
 Si sí, se bocetan opciones en un artifact.
 
-## 13. 🟡 (etapa 1.1) Local y visitante cuando la fuente no los da
+## 13. ✅ (etapa 1.1) Local y visitante cuando la fuente no los da
+
+✅ **Opción A** (✔ Nico, 2026-11-28: «a) ok»). Al pasarla a columnas quedó **una sola** forma de
+guardar el resultado: `games` tiene `argentina_team_id` / `rival_team_id` y los goles de cada lado
+(`argentina_goals`, `rival_goals`, entretiempo y penales igual), más `home_team_id` **nulo salvo
+que una fuente lo diga** y `neutral_venue` nulo si no se sabe. La ciudad y el país del partido
+van en `games.city` / `games.country`, aunque no se sepa la cancha. Así desaparece el «contra»
+de dos formas de guardar el resultado. Pregunta original:
 
 Apareció al pasar a un mapa los partidos de 1901-1904 (2026-11-14). `modelo.md` decía «local y
 visitante como los ordena la fuente», pero las listas de Pelayes **siempre ponen primero a

@@ -1,6 +1,8 @@
-# Modelo de dominio (v0, propuesta)
+# Modelo de dominio (v1)
 
-> **Propuesta para revisar con Nico antes de la primera migración** (chunk 1.1 del plan). Sale del
+> ✅ **Revisado con Nico el 2026-11-28** (dudas §7, §8 y §13) y migrado en el chunk 1.1. Lo que
+> está acá es lo que hay en `database/migrations/`; si cambia una migración, cambia este archivo.
+> Antes era la propuesta para revisar con Nico antes de la primera migración (chunk 1.1 del plan). Sale del
 > esquema de Archivo Quemero (45 migraciones, probado con ~4.800 partidos) y anota, tabla por tabla,
 > qué cambia al mirar **desde Argentina** y no desde Huracán.
 >
@@ -54,9 +56,10 @@ sus propios torneos), y así no hay que filtrar por categoría en cada consulta.
   casi nunca son rivales. Es una sola tabla porque un club puede ser las dos cosas.
 - ⚠️ **País**: Archivo Quemero usa ISO 3166-1 de dos letras. Alcanza para hoy, **no para la historia**:
   Checoslovaquia, la URSS, Yugoslavia o la RDA no tienen código vigente (el caso real ya apareció:
-  Teplitzer FK, de Teplitz, en 1922 Checoslovaquia y hoy Chequia). Propuesta: `country` como texto
-  corto que admita los códigos retirados de ISO 3166-3 (`CSHH`, `SUHH`…), con el mapa de nombres en
-  castellano. Decisión de Nico: dudas §7.
+  Teplitzer FK, de Teplitz, en 1922 Checoslovaquia y hoy Chequia). ✅ `country` es un texto de hasta 4
+  letras que admite los códigos retirados de ISO 3166-3 (`CSHH`, `SUHH`…), con el mapa de nombres
+  en castellano (✔ Nico, 2026-11-28, dudas §7). Vale para `teams`, `venues`, `games`,
+  `edition_hosts` y `person_nationalities`.
 
 ### `team_aliases`
 `team_id`, `name`, `year_from`, `year_to`. Igual que `club_aliases`. Las fuentes escriben los
@@ -108,13 +111,18 @@ desde los partidos: no se cargan los partidos entre terceros.
 
 ### `games`
 `slug`, `competition_edition_id`, `stage_id`, `round_label`, `played_on`, `date_precision`
-(`dia`/`mes`/`ano`), `kickoff_at`, `home_team_id`, `away_team_id`, `neutral_venue`, `venue_id`,
-`home_goals`, `away_goals`, `home_halftime_goals`, `away_halftime_goals`, `home_penalties`,
-`away_penalties`, `referee_person_id`, `attendance`, `attendance_estimated`, `status`,
-`unscored_outcome`, `home_coach_person_id`, `away_coach_person_id`, **`official`**,
-**`official_basis`**, `notes`.
-- **Local y visitante como los ordena la fuente** (en Archivo Quemero, Uruguay–Argentina 1916 quedó
-  con Uruguay local porque así lo pone RSSSF). No se «corrige» a Argentina primero.
+(`dia`/`mes`/`ano`), `kickoff_at`, **`argentina_team_id`**, **`rival_team_id`**, **`home_team_id`**,
+`neutral_venue`, `venue_id`, **`city`**, **`country`**, `argentina_goals`, `rival_goals`,
+`argentina_halftime_goals`, `rival_halftime_goals`, `argentina_penalties`, `rival_penalties`,
+`referee_person_id`, `attendance`, `attendance_estimated`, `status`, `unscored_outcome`,
+`argentina_coach_person_id`, `rival_coach_person_id`, **`official`**, **`official_basis`**, `notes`.
+- ✅ **Argentina y rival, no local y visitante** (✔ Nico, 2026-11-28, dudas §13). Las listas de
+  RSSSF siempre ponen primero a Argentina y no dicen quién fue local. `home_team_id` es **nulo
+  salvo que una fuente lo diga** (Tabeira, en la Copa América, ordena por local: Uruguay–Argentina
+  1916 tiene a Uruguay de local) y tiene que ser uno de los dos equipos (lo controla el modelo).
+  `neutral_venue` nulo = no se sabe. No se deduce el local por la ciudad.
+- **`city` y `country` en el partido**: las fuentes viejas dan la ciudad y no la cancha
+  («Montevideo»). Sin estas columnas habría que inventar una cancha para guardar el lugar.
 - **`official` por partido**: RSSSF separa los oficiales (lista numerada) de los no oficiales
   («not recognized by the FIFA») y dentro de un mismo año hay de los dos. `official_basis` dice con
   qué criterio y qué fuente (dudas §2).
@@ -133,7 +141,7 @@ desde los partidos: no se cargan los partidos entre terceros.
 - **`source_club_team_id`** (nuevo): el enlace a `teams` cuando se sabe con certeza qué club es.
   Nulo si hay dudas (homónimos como los varios «Huracán» que RSSSF distingue por ciudad).
 - **El rival también va en filas**, con `raw_name` y sin persona (en Archivo Quemero era un texto en
-  una línea). ¿Los jugadores rivales tienen ficha? Dudas §8.
+  una línea). ✅ Los jugadores rivales **no tienen ficha** (✔ Nico, 2026-11-28, dudas §8).
 
 ### `game_events`
 `game_id`, `team_id`, `person_id`, `raw_name`, `related_person_id`, `type` (`gol`, `gol_en_contra`,

@@ -89,7 +89,8 @@ Docker sería lento.
   Laragon, 3307 base de Archivo Quemero.
 - Base de desarrollo: **`seleccion`**; de pruebas: **`seleccion_test`** (nombres neutros a propósito,
   ver dudas §1).
-- Levantar (un comando por línea; PowerShell 5.1 no tiene `&&`), cuando exista el código:
+- Levantar (un comando por línea; PowerShell 5.1 no tiene `&&`). `migrate` hace solo el backup antes
+  de correr migraciones pendientes:
   ```
   docker compose up -d --wait
   php artisan migrate
@@ -205,7 +206,22 @@ Copa América 1916-1923 pasó a la etapa 2.
   vacío, `/estilo` y `DesignSystemTest` (trinquete **sin deuda**: ninguna clase llega a una página
   sin pasar por `/estilo`). Sin logo (dudas §10 bis). Los bloques del CSS que sólo usaban páginas
   de Archivo Quemero siguen ahí: se sacan a medida que se armen las páginas.
-- ⏳ **0.3** (comando de backup y la suite que se niega a correr fuera de `seleccion_test`)
-  quedó para después: **es obligatorio antes del primer import** (etapa 2).
-- Sigue: la etapa 1 (las páginas con la base vacía), empezando por el 1.1 (migraciones del
-  modelo, revisadas con Nico antes).
+- ✅ **0.3** Backup (2026-11-28): `php artisan seleccion:backup` deja un dump fechado en
+  `storage/app/backups/` (no se versiona) y comprueba que terminó entero (`App\Support\Backup`,
+  que los imports van a llamar solos). Además, en local, **`migrate` hace el backup solo** antes de
+  correr migraciones pendientes (si falla, no migra); `migrate:fresh`, `db:wipe`, `refresh` y
+  `reset` están **prohibidos** fuera de `seleccion_test` (`DB::prohibitDestructiveCommands`, en
+  `AppServiceProvider`); y la suite **se niega a arrancar** si no apunta a `seleccion_test`
+  (`tests/TestCase.php`).
+- ✅ **1.1** Las tablas del modelo (2026-11-28), con `docs/modelo.md` revisado con Nico (dudas §7,
+  §8 y §13): 4 migraciones (fuentes, identidad, competencias, partidos; 23 tablas) y sus modelos.
+  Lo distinto de Archivo Quemero: `games` guarda **Argentina y rival** (`argentina_team_id`,
+  `argentina_goals`…) con `home_team_id` nulo salvo que la fuente lo diga, y `city`/`country` del
+  partido aunque no haya cancha; `country` admite códigos de 4 letras (países que ya no existen);
+  la categoría es texto con `App\Enums\Category`; las tablas polimórficas guardan nombres cortos
+  (`Relation::enforceMorphMap`). `App\Models\Game` no deja guardar un local que no sea uno de los
+  dos, un partido sin `official_basis` ni un «resultado sin marcador» con marcador. `ModeloTest`
+  arma un partido completo en `seleccion_test`. La base de desarrollo tiene las tablas, **vacías**.
+- Sigue: el **1.3** (partidos por año y ficha de partido, con su estado vacío), o primero el 1.2
+  si Nico quiere revisar la barra en el celular. Pendiente de Nico: el criterio de «oficial»
+  (dudas §2: tomar el de las listas de Pelayes) y renombrar la carpeta.
