@@ -1,0 +1,3085 @@
+/* ==========================================================================
+   Estadísticas Selección Argentina — Design System
+   ==========================================================================
+   COPIADO DE ARCHIVO QUEMERO (✔ Nico, 2026-11-12: «se copia, no se rediseña»). Cambia sólo lo
+   que era de Huracán: el prefijo (aq- → sa-, dudas §10), la paleta («Azul noche», ✔ Nico
+   2026-11-13) y el nombre. Los comentarios de más abajo cuentan las decisiones originales y
+   todavía nombran a Huracán donde la regla nació allá; los bloques que sólo usaban páginas de
+   Archivo Quemero se van sacando a medida que se arman las páginas de acá.
+   ==========================================================================
+   DIRECCION VISUAL: "hemeroteca" (elegida el 2026-08-21, seccion 13.6 del doc de diseno).
+
+   La idea: esto es un ARCHIVO, no una app. Referencia mental: la pagina de deportes de un
+   diario viejo. De ahi las decisiones:
+     - NO hay tarjetas. La jerarquia se hace con REGLAS horizontales y aire, como en el papel.
+       Menos CSS, mejor lectura en mobile, y se diferencia de todos los sitios de estadisticas
+       (que son todos paneles oscuros).
+     - Serif en titulos, resultado y numeros grandes; sans en los datos densos.
+     - `tabular-nums` en todo lo que sea numero: en un sitio de estadisticas las columnas
+       TIENEN que alinearse, y con numerales proporcionales no alinean.
+     - Acento azul (#174A7E) sobre una banda azul noche con raya celeste, pero el protagonista
+       es el DATO, no la marca. La paleta se eligio midiendo contraste, no por gusto: ver /estilo.
+
+   Sin paso de build a proposito: en Hostinger compartido no hay Node y este CSS se sirve tal
+   cual. Filament trae su propio Tailwind compilado y vive en sus rutas; no chocan.
+
+   Todo estado (hover / focus / disabled / loading / vacio) se define ACA como token, nunca
+   parcheado por pantalla. Si una pantalla necesita algo que no esta en este archivo, se agrega
+   acá y se usa desde todas.
+
+   La version viva de este sistema se ve en /estilo.
+   ========================================================================== */
+
+/* La letra del nombre del sitio, alojada acá y no en Google Fonts (paquete A2 de
+   docs/antes-de-publicar.md, 2026-10-14): así ninguna visita le manda su IP a otro sitio.
+   Playfair Display SC 900, licencia SIL Open Font License 1.1 (public/fonts/OFL.txt).
+   Dos archivos por rango de caracteres, como los sirve Google: el navegador baja sólo el que
+   necesita. */
+@font-face {
+    font-family: "Playfair Display SC"; font-style: normal; font-weight: 900; font-display: swap;
+    src: url("../fonts/playfair-display-sc-900-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Playfair Display SC"; font-style: normal; font-weight: 900; font-display: swap;
+    src: url("../fonts/playfair-display-sc-900-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+    /* ----- Color: paleta «Azul noche» (✔ Nico, 2026-11-13), sobre los grises de Archivo Quemero -----
+       Lo de abajo es el comentario original de Archivo Quemero, que sigue valiendo para los grises:
+       El rojo real del club (#E30613) sobre grises frios y blanco. Se eligio contra una
+       paleta de papel calido despues de comparar las dos en vivo y MEDIR el contraste de
+       las dos (seccion 13.10 del doc de diseno).
+       Dos cosas no vienen de la escala institucional y conviene saberlo:
+         - `--sa-rule-soft` (#e5e7eb): la escala salta de gray-100 a gray-300, y un separador
+           de filas necesita el escalon del medio o es invisible sobre el fondo.
+         - Los colores de estado (ok / warn / doubt): la escala es rojo + gris, y el sistema
+           de confianza necesita tres colores que no sean el acento. */
+    --sa-paper: #f9fafb;        /* gray-50  — fondo general */
+    --sa-paper-2: #ffffff;      /* white    — superficies elevadas */
+    --sa-ink: #111827;          /* gray-900 — texto principal */
+    --sa-ink-2: #374151;        /* gray-700 — texto */
+    --sa-ink-3: #9ca3af;        /* gray-400 */
+    --sa-ink-soft: #6b7280;     /* gray-500 — texto secundario */
+    --sa-accent: #174a7e; /* azul de la Selección: enlaces, foco, marca (9,06:1 sobre blanco) */
+    --sa-accent-ink: #0e3560; /* hover (11,84:1) */
+    --sa-accent-soft: #e6f1fb; /* fondo del acento */
+
+    /* El masthead NO usa --sa-accent: de noche ese token se aclara para servir de color de
+       enlace sobre fondo oscuro, y una banda clara con texto blanco encima da 2,93 de
+       contraste (medido en /estilo). El fondo de la banda es su propio token. */
+    --sa-masthead-bg: #0b2545; /* azul noche (texto blanco 15,39:1) */
+    /* Blanco pleno y no translucido: sobre el rojo 500, el blanco al 85% cae a 3,75 y no
+       llega al minimo AA. El rojo del club tiene menos margen que uno apagado. */
+    --sa-on-masthead: #ffffff;
+    /* La raya celeste debajo de la banda. ⛔ El celeste NUNCA va como color de texto: da 2,41:1
+       sobre blanco. Es relleno o raya, nada más. */
+    --sa-masthead-stripe: #74acdf;
+
+    /* Reglas: la jerarquia se hace con lineas de tres pesos, como en el papel */
+    --sa-rule: #d1d5db;         /* gray-300 — bordes */
+    --sa-rule-strong: #111827;
+    --sa-rule-soft: #e5e7eb;    /* gray-200 */
+
+    /* Estados: por token, no por pantalla */
+    --sa-hover: #f3f4f6;        /* gray-100 */
+    --sa-selected: #e6f1fb; /* lo seleccionado se tiñe del acento */
+
+    /* Confianza del dato (confirmado / probable / dudoso) */
+    --sa-ok: #15803d;
+    --sa-ok-soft: #dcfce7;
+    --sa-warn: #b45309;
+    --sa-warn-soft: #fef3c7;
+    --sa-doubt: #c2410c;
+    --sa-doubt-soft: #ffedd5;
+
+    /* Resultado del partido (victoria / empate / derrota).
+       ⚠️ TOKENS PROPIOS, aunque el verde coincida con --sa-ok: son dos escalas de
+       significado distintas. "Confirmado" y "victoria" no son lo mismo, y el dia que haya que
+       retocar una no tiene por que moverse la otra.
+       La derrota NO usa --sa-accent: ese es el rojo del club, el color de la marca y de los
+       enlaces. Pintar las derrotas con el color de Huracan seria confuso hasta el chiste. Va
+       un rose-800, que se distingue del institucional y aguanta el contraste.
+       Y el color nunca comunica solo: la fila SIEMPRE lleva el marcador escrito al lado. */
+    --sa-win: #15803d;
+    --sa-win-soft: #dcfce7;
+    --sa-draw: #6b7280;
+    --sa-draw-soft: #e5e7eb;
+    --sa-loss: #9f1239;
+    --sa-loss-soft: #ffe4e6;
+
+    /* ⭐ LA DIFERENCIA DE GOL EN CERO NO ES UN EMPATE, y por eso no reusa `--sa-draw`.
+       Un club al que le ganamos 12 y perdimos 8 puede tener diferencia cero: son dos hechos
+       distintos y el gris de empate diría el equivocado. Naranja, pedido por Nico el 2026-09-05
+       («naranja en ocasión de igualdad»), y a favor/en contra sí reusan el verde y el rojo del
+       sistema. ⚠️ El color nunca va solo: la cifra lleva su signo escrito (+9, -14, 0). */
+    --sa-even: #b45309;
+    --sa-copa: #a16207;
+
+    /* Las tarjetas del reglamento (2026-09-30): son colores del fútbol, no del sistema, así que
+       no se redefinen de noche — una amarilla es amarilla en cualquier tema. */
+    --sa-tarjeta-amarilla: #facc15;
+    --sa-tarjeta-roja: #dc2626;
+
+    /* ----- Espaciado (escala de 4px) ----- */
+    --sa-1: 4px;
+    --sa-2: 8px;
+    --sa-3: 12px;
+    --sa-4: 16px;
+    --sa-6: 24px;
+    --sa-8: 32px;
+    --sa-12: 48px;
+    --sa-16: 64px;
+
+    /* ----- Forma: casi nada de redondeo, es papel ----- */
+    --sa-radius: 3px;
+    --sa-radius-pill: 999px;
+    /* La única sombra del sistema: lo que flota encima de la página (el desplegable del menú). */
+    --sa-sombra-flotante: 0 8px 24px rgba(17, 24, 39, .12);
+
+    /* ----- Tipografia ----- */
+    /* Pila del sistema a proposito: cero requests, cero dependencias, y en hosting
+       compartido eso se nota. Las fuentes self-hosted quedaron anotadas como pendiente
+       (docs/dudas-abiertas.md) para elegirlas mirando datos reales, no de catalogo. */
+    --sa-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sa-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --sa-mono: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+    /* ✔ Nico (2026-10-10): la letra del NOMBRE del sitio y nada más (banda, barra y portada).
+       Es la única fuente que se baja (alojada en public/fonts/, una sola variante); si no
+       llega, cae a la serif de siempre. Si se usara en todos los títulos, el nombre dejaría de destacarse. */
+    --sa-titular: "Playfair Display SC", var(--sa-serif);
+
+    /* Ancho de columna de lectura: la prosa no pasa de aca */
+    --sa-measure: 68ch;
+    /* El ancho del sitio: banda, menú y contenido. ✔ Nico (2026-10-06): con 940px el contenido
+       quedaba angosto en una pantalla normal. La prosa sigue limitada por --sa-measure. */
+    --sa-ancho: 1200px;
+}
+
+/* ⭐ EL TEMA OSCURO (✔ Nico, 2026-10-25). Sigue al del sistema salvo que el visitante elija
+   otro con el botón de la barra (`js/tema.js` pone `data-theme` en <html> y lo guarda en el
+   navegador). Por eso los tokens van dos veces: con la preferencia del sistema si no se eligió
+   el claro, y con `data-theme="dark"`. ⚠️ Las dos listas tienen que ser iguales
+   (`TemaTest` lo controla).
+   Los grises son la escala neutra, sin tinte (✔ Nico: «lo más lejano a la paleta de los
+   azules»); hasta el 2026-10-25 eran los grises azulados de Tailwind (#111827, #1f2937).
+   De noche el rojo 500 sobre fondo oscuro no llega al contraste minimo, asi que el acento sube
+   a huracan-400 y el hover a huracan-300. El masthead va al reves: su banda se hunde a
+   huracan-700 para que el blanco encima siga leyendose. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --sa-paper: #171717;
+        --sa-paper-2: #262626;
+        --sa-ink: #fafafa;
+        --sa-ink-2: #d4d4d4;
+        --sa-ink-3: #737373;
+        --sa-ink-soft: #a3a3a3;
+        --sa-accent: #8ec3f0;
+        --sa-accent-ink: #bbdcf7;
+        --sa-accent-soft: #1b3350;
+        --sa-masthead-bg: #0b2545;
+        --sa-on-masthead: #fafafa;
+        --sa-rule: #404040;
+        --sa-rule-strong: #fafafa;
+        --sa-rule-soft: #262626;
+        --sa-hover: #262626;
+        --sa-selected: #1b3350;
+        --sa-sombra-flotante: 0 8px 24px rgba(0, 0, 0, .5);
+        --sa-ok: #4ade80;
+        --sa-ok-soft: #14301f;
+        --sa-warn: #fcd34d;
+        --sa-warn-soft: #2e2410;
+        --sa-doubt: #fdba74;
+        --sa-doubt-soft: #331a0b;
+        /* De noche los tres suben de luminosidad y los fondos se hunden, igual que el resto
+           de la escala: sobre el fondo oscuro un verde 700 no se lee. */
+        --sa-win: #4ade80;
+        --sa-win-soft: #14301f;
+        --sa-draw: #a3a3a3;
+        --sa-draw-soft: #404040;
+        --sa-loss: #fb7185;
+        --sa-loss-soft: #3f0a1a;
+        --sa-even: #fbbf24;
+        --sa-copa: #facc15;
+    }
+}
+:root[data-theme="dark"] {
+    --sa-paper: #171717;
+    --sa-paper-2: #262626;
+    --sa-ink: #fafafa;
+    --sa-ink-2: #d4d4d4;
+    --sa-ink-3: #737373;
+    --sa-ink-soft: #a3a3a3;
+    --sa-accent: #8ec3f0;
+    --sa-accent-ink: #bbdcf7;
+    --sa-accent-soft: #1b3350;
+    --sa-masthead-bg: #0b2545;
+    --sa-on-masthead: #fafafa;
+    --sa-rule: #404040;
+    --sa-rule-strong: #fafafa;
+    --sa-rule-soft: #262626;
+    --sa-hover: #262626;
+    --sa-selected: #1b3350;
+    --sa-sombra-flotante: 0 8px 24px rgba(0, 0, 0, .5);
+    --sa-ok: #4ade80;
+    --sa-ok-soft: #14301f;
+    --sa-warn: #fcd34d;
+    --sa-warn-soft: #2e2410;
+    --sa-doubt: #fdba74;
+    --sa-doubt-soft: #331a0b;
+    /* De noche los tres suben de luminosidad y los fondos se hunden, igual que el resto
+       de la escala: sobre el fondo oscuro un verde 700 no se lee. */
+    --sa-win: #4ade80;
+    --sa-win-soft: #14301f;
+    --sa-draw: #a3a3a3;
+    --sa-draw-soft: #404040;
+    --sa-loss: #fb7185;
+    --sa-loss-soft: #3f0a1a;
+    --sa-even: #fbbf24;
+    --sa-copa: #facc15;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--sa-paper);
+    color: var(--sa-ink);
+    font-family: var(--sa-sans);
+    font-size: 16.5px;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+}
+
+/* Todo numero alineado en columna. No es cosmetico: es el punto de un sitio de datos. */
+.sa-num, .sa-table td, .sa-table th, .sa-minute, .sa-shirt, .sa-meter__count {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Estados globales (tokens, no parches)
+   ========================================================================== */
+
+a {
+    color: var(--sa-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color .12s ease;
+}
+a:hover { color: var(--sa-accent-ink); text-decoration-thickness: 2px; }
+
+:where(a, button, summary, select, input, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--sa-accent);
+    outline-offset: 2px;
+    border-radius: var(--sa-radius);
+}
+
+/* «Saltar al contenido» (WCAG 2.4.1, paquete A3, 2026-10-14): el primer foco de cada página.
+   Fuera de la pantalla hasta que se llega con Tab; ahí aparece arriba a la izquierda, encima
+   de la banda. Lleva a <main id="contenido">, que recibe el foco sin dibujar un marco (es el
+   contenedor de toda la página, no un control). */
+.sa-saltar {
+    position: absolute; top: var(--sa-2); left: var(--sa-4); z-index: 60;
+    padding: var(--sa-2) var(--sa-4);
+    background: var(--sa-paper); color: var(--sa-ink);
+    border: 2px solid var(--sa-ink); border-radius: var(--sa-radius);
+    font-weight: 700; text-decoration: none;
+    transform: translateY(-200%);
+}
+.sa-saltar:focus { transform: none; }
+main.sa-shell:focus, main.sa-shell:focus-visible { outline: none; }
+
+:where(button, input, select, textarea)[disabled],
+[aria-disabled="true"] {
+    opacity: .45;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Carga: el esqueleto tiene la forma del dato que va a llegar, para que la pagina no salte */
+.sa-skeleton {
+    display: block;
+    background: linear-gradient(90deg, var(--sa-rule-soft), var(--sa-hover), var(--sa-rule-soft));
+    background-size: 200% 100%;
+    animation: sa-shimmer 1.4s linear infinite;
+    border-radius: var(--sa-radius);
+    color: transparent;
+    min-height: 1em;
+}
+@keyframes sa-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* ==========================================================================
+   Layout y masthead
+   ========================================================================== */
+
+.sa-masthead {
+    background: var(--sa-masthead-bg);
+    color: #fff;
+}
+/* ⭐ El menú fijo arriba (✔ Nico, 2026-10-07). Con JS, la cabecera es `sticky` con un `top`
+   negativo igual al alto de la banda roja (lo mide `nav.js` en --sa-banda-alto): al bajar, la
+   banda se va con la página y la barra del menú queda pegada arriba. En mobile se queda la
+   banda entera, que es donde vive el botón «Menú». Sin JS no se fija: ahí el menú se ve
+   entero y fijarlo taparía media pantalla. */
+.sa-js-nav .sa-masthead {
+    position: sticky; top: calc(-1 * var(--sa-banda-alto, 0px)); z-index: 40;
+}
+/* Que un salto a un ancla no quede debajo de la barra. */
+html.sa-js-nav { scroll-padding-top: 60px; }
+.sa-masthead__inner {
+    max-width: var(--sa-ancho); margin: 0 auto; padding: var(--sa-4) var(--sa-4);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--sa-3); flex-wrap: wrap;
+}
+/* ✔ Nico (2026-10-10): el nombre en --sa-titular, como la portada. Sobre la banda roja las
+   dos palabras van en blanco: «Quemero» en rojo sobre rojo no se vería. */
+.sa-brand {
+    font-family: var(--sa-titular);
+    font-size: clamp(1.3rem, 3.8vw, 1.8rem);
+    font-weight: 900;
+    line-height: 1;
+    color: #fff;
+    text-decoration: none;
+}
+.sa-brand:hover { color: #fff; text-decoration: underline; text-decoration-thickness: 2px; }
+/* ⭐ La marca (✔ Nico, 2026-10-09): el globo (`<x-logo>`). El globo va en el color del texto y
+   los gajos en --sa-logo-fondo, que pone cada lugar según su fondo. */
+.sa-brand { display: inline-flex; align-items: center; gap: .5em; }
+.sa-logo { width: 1.9em; height: 1.9em; flex: none; }
+.sa-logo__trazo { stroke: var(--sa-logo-fondo, var(--sa-paper)); }
+.sa-brand .sa-logo { --sa-logo-fondo: var(--sa-masthead-bg); }
+.sa-masthead__tag {
+    font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--sa-on-masthead);
+}
+
+/* ⭐ La barra del menú (✔ Nico, 2026-10-06, estilo «B» entre cuatro muestras): la banda roja
+   queda para el nombre, como la cabecera de un diario, y las secciones van en una barra clara
+   debajo, en gris. Así el rojo no compite con el texto del menú, y la sección actual —en
+   rojo con raya— se distingue sin que todo grite.
+   El árbol sale de NavPrincipal (App\Support\NavPrincipal), que resuelve cada ruta igual que el
+   INDICE (Indice::urlDe): una entrada CON página nunca enlaza a algo que no existe. Lo que
+   todavía no tiene página se ve igual, apagado —Nico pidió que aparecieran "por más que no
+   esté"—, nunca escondido. */
+.sa-navbar {
+    background: var(--sa-paper-2);
+    /* La raya celeste entre la banda y el menú (paleta «Azul noche»). Va en la barra y no en la
+       banda, así se queda arriba cuando la banda se va al bajar. */
+    border-top: 3px solid var(--sa-masthead-stripe);
+    border-bottom: 1px solid var(--sa-rule);
+}
+/* ✔ Nico (2026-10-09): el nombre del sitio en la barra, sólo cuando la banda roja ya se fue
+   (`is-pegada`, la pone nav.js). Mismo lenguaje que .sa-brand, chico y en el rojo del club. */
+.sa-nav > .sa-navbar__marca {
+    display: none; align-self: center; margin: 0 var(--sa-3) 0 0; padding: 0 6px; border: 0;
+    font-family: var(--sa-titular); font-size: 1.15rem; font-weight: 900; line-height: 1;
+    white-space: nowrap; color: var(--sa-ink); text-decoration: none;
+}
+/* En la barra clara sí va como la portada: «Archivo» en tinta y «Quemero» en rojo. */
+.sa-navbar__acento { color: var(--sa-accent-ink); }
+.sa-nav > .sa-navbar__marca:hover { color: var(--sa-ink); }
+.sa-navbar__marca .sa-logo { width: 1.7em; height: 1.7em; color: var(--sa-accent); --sa-logo-fondo: var(--sa-paper-2); }
+.sa-masthead.is-pegada .sa-nav > .sa-navbar__marca { display: flex; align-items: center; gap: .45em; animation: sa-aparece .15s ease-out; }
+@keyframes sa-aparece { from { opacity: 0; } to { opacity: 1; } }
+.sa-nav {
+    max-width: var(--sa-ancho); margin: 0 auto; padding: 0 var(--sa-2);
+    display: flex; flex-wrap: wrap; align-items: stretch; gap: 2px;
+    min-height: 46px;
+}
+/* Los links de primer nivel, el título de un grupo y la entrada apagada comparten forma.
+   Combinador directo: los links de ADENTRO de un desplegable son otro estilo. */
+.sa-nav > a,
+.sa-nav__item,
+.sa-nav__grupo-head {
+    display: flex; align-items: center; gap: var(--sa-1);
+    padding: 0 10px; margin-bottom: -1px;
+    color: var(--sa-ink-2); text-decoration: none;
+    font-family: inherit; font-size: .88rem; font-weight: 500;
+    border-bottom: 2px solid transparent;
+}
+.sa-nav > a:hover, .sa-nav__grupo-head:hover { color: var(--sa-ink); }
+.sa-nav > a:focus-visible, .sa-nav__grupo-head:focus-visible {
+    outline: 2px solid var(--sa-accent); outline-offset: -2px;
+}
+/* La página actual se marca con la raya Y con aria-current: nunca sólo por color. */
+.sa-nav > a[aria-current="page"],
+.sa-nav__grupo-head.is-activo {
+    color: var(--sa-accent-ink); border-bottom-color: var(--sa-accent); font-weight: 600;
+}
+/* Una entrada de primer nivel sin página todavía: mismo lugar que un link, sin promesa de clic. */
+.sa-nav__item { color: var(--sa-ink-soft); cursor: default; }
+
+/* Un grupo desplegable (Protagonistas, Historia). ✔ Nico (2026-10-06): se abre con hover o
+   con clic y se cierra al alejar el mouse, al hacer clic afuera o con Escape. Lo maneja
+   `public/js/nav.js` con la clase `is-abierto`; sin JS sigue abriendo con `:hover` y
+   `:focus-within` (las reglas con `html:not(.sa-js-nav)`). El título es un <button>: se
+   enfoca con Tab y anuncia `aria-expanded`. */
+.sa-nav__grupo { position: relative; display: flex; }
+.sa-nav__grupo-head { background: none; border-top: 0; border-left: 0; border-right: 0; cursor: pointer; }
+.sa-nav__grupo.is-abierto > .sa-nav__grupo-head,
+html:not(.sa-js-nav) .sa-nav__grupo:hover > .sa-nav__grupo-head,
+html:not(.sa-js-nav) .sa-nav__grupo:focus-within > .sa-nav__grupo-head {
+    color: var(--sa-ink); background: var(--sa-hover);
+}
+
+/* La flechita, hacia abajo; gira al abrir. Toma el color del texto. */
+.sa-nav__flecha {
+    width: 0; height: 0; flex: none;
+    border-top: 4px solid currentColor;
+    border-left: 4px solid transparent; border-right: 4px solid transparent;
+    transition: transform .15s ease;
+}
+.sa-nav__grupo.is-abierto > .sa-nav__grupo-head .sa-nav__flecha,
+html:not(.sa-js-nav) .sa-nav__grupo:hover > .sa-nav__grupo-head .sa-nav__flecha,
+html:not(.sa-js-nav) .sa-nav__grupo:focus-within > .sa-nav__grupo-head .sa-nav__flecha {
+    transform: rotate(180deg);
+}
+
+/* El panel: una tarjeta que flota sobre la página. ⚠️ Es la única sombra del sitio, y es a
+   propósito: es lo único que tapa contenido, y sin sombra el borde solo se confunde con las
+   reglas de la página de abajo. El hueco hasta el título es un puente invisible (`::before`)
+   que sigue siendo parte del grupo: sin él, el mouse salía del grupo al bajar y se cerraba. */
+.sa-nav__menu {
+    display: none;
+    position: absolute; top: calc(100% + 6px); left: 0; z-index: 30;
+    min-width: 230px;
+    background: var(--sa-paper-2); border: 1px solid var(--sa-rule); border-radius: 8px;
+    box-shadow: var(--sa-sombra-flotante);
+    flex-direction: column; padding: 6px;
+}
+.sa-nav__menu::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -7px; height: 7px;
+}
+.sa-nav__grupo.is-abierto > .sa-nav__menu,
+html:not(.sa-js-nav) .sa-nav__grupo:hover > .sa-nav__menu,
+html:not(.sa-js-nav) .sa-nav__grupo:focus-within > .sa-nav__menu {
+    display: flex;
+}
+.sa-nav__menu a, .sa-nav__menu .is-apagado {
+    padding: var(--sa-2) 10px; border-radius: 5px;
+    color: var(--sa-ink); text-decoration: none; font-size: .88rem;
+}
+.sa-nav__menu a:hover { background: var(--sa-hover); }
+.sa-nav__menu a:focus-visible { outline: 2px solid var(--sa-accent); outline-offset: -2px; }
+/* Lo elegido se tiñe de club, igual que `.sa-paginacion__folio.is-active` y
+   `.sa-toggle__opcion.is-active`: no es un estado nuevo, es el mismo de siempre. */
+.sa-nav__menu a[aria-current="page"] { background: var(--sa-selected); color: var(--sa-accent-ink); font-weight: 600; }
+.sa-nav__menu .is-apagado { color: var(--sa-ink-soft); cursor: default; }
+
+/* El botón «Menú» de mobile: escondido salvo con JS y en pantalla chica. Vive en la banda roja. */
+.sa-nav__toggle {
+    display: none; align-items: center; gap: var(--sa-2);
+    min-height: 44px; padding: 0 var(--sa-3);
+    color: #fff; background: none; cursor: pointer; font-family: inherit;
+    border: 1px solid rgba(255, 255, 255, .5); border-radius: var(--sa-radius);
+    font-size: .74rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+}
+.sa-nav__toggle:hover { background: rgba(255, 255, 255, .12); }
+.sa-nav__toggle:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.sa-nav__toggle .sa-icono { width: 20px; height: 20px; }
+.sa-nav__toggle-cerrar { display: none; }
+.is-menu-abierto .sa-nav__toggle-abrir { display: none; }
+.is-menu-abierto .sa-nav__toggle-cerrar { display: inline; }
+
+/* ⭐ El botón del tema (✔ Nico, 2026-10-25): pasa de claro a oscuro y vuelve; lo maneja
+   `js/tema.js` y sin JS no aparece. Muestra la luna con el tema claro y el sol con el oscuro.
+   Dos lugares: al final de la barra del menú (`--barra`, que queda fija al bajar) y, en el
+   celular, en la banda al lado de «Menú» (`--banda`). */
+.sa-tema {
+    display: none; align-items: center; justify-content: center; flex: none;
+    width: 36px; height: 36px; padding: 0;
+    background: none; border: 1px solid transparent; border-radius: 999px; cursor: pointer;
+    color: var(--sa-ink-2);
+}
+.sa-tema .sa-icono { width: 18px; height: 18px; }
+.sa-tema:hover { color: var(--sa-ink); background: var(--sa-hover); }
+.sa-tema:focus-visible { outline: 2px solid var(--sa-accent); outline-offset: 2px; }
+.sa-js-tema .sa-tema--barra { display: inline-flex; align-self: center; margin-left: auto; }
+.sa-tema--banda { color: #fff; border-color: rgba(255, 255, 255, .5); width: 44px; height: 44px; }
+.sa-tema--banda:hover { color: #fff; background: rgba(255, 255, 255, .12); }
+.sa-tema--banda:focus-visible { outline-color: #fff; }
+.sa-tema .sa-tema__sol { display: none; }
+:root[data-theme="dark"] .sa-tema .sa-tema__sol { display: inline; }
+:root[data-theme="dark"] .sa-tema .sa-tema__luna { display: none; }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .sa-tema .sa-tema__sol { display: inline; }
+    :root:not([data-theme="light"]) .sa-tema .sa-tema__luna { display: none; }
+}
+
+/* ⭐ MOBILE CON JS. La barra se esconde detrás del botón; abierta, es una lista en la que cada
+   grupo es un rótulo chico con sus opciones siempre a la vista (sin acordeón: son pocas, y
+   un toque menos). `nav.js` deshabilita el botón del grupo mientras dura este modo. */
+@media (max-width: 720px) {
+    .sa-js-nav .sa-masthead__inner { align-items: center; padding-top: var(--sa-3); padding-bottom: var(--sa-3); }
+    .sa-js-nav .sa-brand { order: 1; }
+    .sa-js-nav .sa-nav__toggle { display: inline-flex; order: 3; }
+    .sa-js-nav.sa-js-tema .sa-tema--banda { display: inline-flex; order: 2; margin-left: auto; }
+    .sa-js-nav .sa-tema--barra { display: none; }
+    .sa-js-nav .sa-masthead__tag { display: none; }
+    .sa-js-nav .sa-navbar { display: none; }
+    .sa-js-nav .is-menu-abierto .sa-navbar {
+        display: block;
+        /* Fija arriba, la lista abierta no puede pasarse del alto de la pantalla. */
+        max-height: calc(100dvh - var(--sa-banda-alto, 64px)); overflow-y: auto;
+        /* ✔ Nico (2026-10-27): al llegar al final de la lista, el scroll no pasa a la página. */
+        overscroll-behavior: contain;
+    }
+    /* Y mientras el menú está abierto, la página de atrás no se mueve (la clase la pone nav.js). */
+    html.sa-menu-abierto { overflow: hidden; }
+    .sa-js-nav .sa-masthead { top: 0; }
+    html.sa-js-nav { scroll-padding-top: calc(var(--sa-banda-alto, 64px) + 8px); }
+    .sa-js-nav .sa-nav {
+        flex-direction: column; align-items: stretch; gap: 0; padding: var(--sa-2);
+    }
+    .sa-js-nav .sa-nav > a,
+    .sa-js-nav .sa-nav > .sa-nav__item {
+        min-height: 44px; padding: 0 10px; margin: 0; border: 0; border-radius: 6px; font-size: .95rem;
+    }
+    .sa-js-nav .sa-nav > a[aria-current="page"] { background: var(--sa-selected); }
+    .sa-js-nav .sa-nav__grupo { display: block; }
+    .sa-js-nav .sa-nav__grupo-head,
+    .sa-js-nav .sa-nav__grupo-head:disabled {
+        width: 100%; padding: var(--sa-3) 10px var(--sa-1); margin: 0; border: 0;
+        background: none; cursor: default; color: var(--sa-ink-soft); opacity: 1;
+        font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    }
+    .sa-js-nav .sa-nav__grupo-head.is-activo { color: var(--sa-accent-ink); }
+    .sa-js-nav .sa-nav__flecha { display: none; }
+    .sa-js-nav .sa-nav__menu {
+        display: flex; position: static; min-width: 0;
+        border: 0; border-radius: 0; box-shadow: none; padding: 0;
+    }
+    .sa-js-nav .sa-nav__menu::before { display: none; }
+    .sa-js-nav .sa-nav__menu a, .sa-js-nav .sa-nav__menu .is-apagado {
+        min-height: 44px; display: flex; align-items: center; border-radius: 6px; font-size: .95rem;
+    }
+}
+
+/* Sin JS en pantalla chica no hay hover de verdad ni botón: los paneles quedan siempre
+   abiertos, aplanados en el flujo normal de la barra. Es el respaldo, no el caso normal. */
+@media (max-width: 560px) {
+    html:not(.sa-js-nav) .sa-nav__grupo { flex-direction: column; width: 100%; }
+    html:not(.sa-js-nav) .sa-nav__grupo-head { min-height: 40px; }
+    html:not(.sa-js-nav) .sa-nav__menu {
+        display: flex; position: static; border: 0; border-radius: 0; box-shadow: none;
+        padding: 0 0 var(--sa-2) var(--sa-3); min-width: 0;
+    }
+    html:not(.sa-js-nav) .sa-nav__menu::before { display: none; }
+    html:not(.sa-js-nav) .sa-nav__flecha { display: none; }
+}
+
+.sa-shell { max-width: var(--sa-ancho); margin: 0 auto; padding: var(--sa-8) var(--sa-4) var(--sa-16); }
+
+/* La prosa se limita al ancho de lectura; los datos pueden ocupar todo */
+.sa-prose { max-width: var(--sa-measure); }
+
+/* ----- Seccion: sin tarjeta, con regla. El titulo cuelga de una linea fuerte ----- */
+.sa-section { margin: 0 0 var(--sa-12); }
+.sa-section__title {
+    /* ✔ Nico (2026-10-22): el mismo título que el de los recuadros, así las secciones del mismo
+       nivel no parecen de dos jerarquías distintas. */
+    font-family: var(--sa-serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--sa-ink);
+    margin: 0 0 var(--sa-4);
+}
+@media (max-width: 640px) { .sa-section__title { font-size: 1.2rem; } }
+.sa-section__note { color: var(--sa-ink-soft); font-size: .85rem; margin: calc(-1 * var(--sa-2)) 0 var(--sa-4); }
+/* Título con una cifra a la derecha («6 programados»). Sin raya arriba (R1, ✔ Nico 2026-10-22): la única gruesa es la roja de la cabecera. */
+.sa-section__cabeza {
+    display: flex; justify-content: space-between; align-items: baseline; gap: var(--sa-4);
+    margin: 0 0 var(--sa-4);
+}
+.sa-section__cabeza .sa-section__title { margin: 0; }
+.sa-section__cifra { margin: 0; font-size: .82rem; color: var(--sa-ink-soft); }
+.sa-section__cifra strong { font-family: var(--sa-serif); font-size: 1.15rem; color: var(--sa-ink); }
+
+.sa-kicker {
+    font-size: .78rem; text-transform: uppercase; letter-spacing: .12em;
+    color: var(--sa-accent); font-weight: 700; margin: 0 0 var(--sa-2);
+}
+.sa-footnote { color: var(--sa-ink-soft); font-size: .85rem; max-width: var(--sa-measure); }
+
+/* ==========================================================================
+   Cabecera del partido
+   ========================================================================== */
+
+/* ✔ Nico (2026-10-11): la cabecera de los listados toma el aspecto de la de las fichas
+   (`.sa-perfil`): un recuadro con la raya roja arriba, el rótulo, el título grande y la bajada.
+   Antes era un título chico con doble filete abajo, y convivía con la otra. */
+.sa-head {
+    margin: 0 0 var(--sa-6); padding: var(--sa-6);
+    background: var(--sa-paper-2); border: 1px solid var(--sa-rule);
+    border-top: 3px solid var(--sa-accent);
+}
+.sa-head .sa-score__club {
+    margin-top: var(--sa-3);
+    font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.02;
+}
+.sa-head .sa-prose { margin-top: var(--sa-3); max-width: var(--sa-measure); color: var(--sa-ink-2); }
+.sa-head .sa-prose > :first-child { margin-top: 0; }
+.sa-head .sa-prose > :last-child { margin-bottom: 0; }
+@media (max-width: 720px) { .sa-head { padding: var(--sa-6) var(--sa-4); } }
+
+/* El titular grande de cada página. (El nombre viene de cuando era el club del marcador de la
+   ficha de partido; el marcador se mudó a `.sa-ficha` el 2026-09-30 y la clase quedó para los
+   títulos.) */
+.sa-score__club {
+    font-family: var(--sa-serif);
+    font-size: clamp(1.25rem, 5vw, 2rem);
+    font-weight: 700; line-height: 1.15; margin: 0;
+    letter-spacing: -.01em;
+}
+.sa-score__sep { color: var(--sa-ink-3); font-weight: 400; margin: 0 var(--sa-1); }
+
+/* Ficha de datos: lista de definiciones con guia punteada, como en el papel */
+.sa-meta { margin: var(--sa-6) 0 0; padding: 0; display: grid; gap: var(--sa-1); }
+@media (min-width: 640px) { .sa-meta { grid-template-columns: 1fr 1fr; gap: var(--sa-1) var(--sa-8); } }
+.sa-meta > div {
+    display: flex; align-items: baseline; gap: var(--sa-2);
+    font-size: .92rem; padding: var(--sa-1) 0;
+    border-bottom: 1px dotted var(--sa-rule);
+}
+.sa-meta dt {
+    color: var(--sa-ink-soft); font-size: .75rem; letter-spacing: .08em;
+    text-transform: uppercase; flex: 0 0 auto; min-width: 88px;
+}
+.sa-meta dd { margin: 0; flex: 1 1 auto; }
+
+/* ==========================================================================
+   Componente: dato ausente  (<x-dato>)
+   ========================================================================== */
+
+/* La pieza central del archivo: un dato que no existe NO se dibuja como cero ni como
+   guion. Se dice. En italica y en tinta suave, para que se lea distinto del dato real. */
+.sa-empty { color: var(--sa-ink-soft); font-style: italic; }
+
+/* ==========================================================================
+   Componente: badge
+   ========================================================================== */
+
+/* Nunca comunica por color solo: el badge SIEMPRE lleva la palabra. (El de confianza
+   —confirmado/probable/dudoso— se borró el 2026-10-11: ninguna página lo mostraba desde que la
+   ficha de partido dejó las marcas de confianza; el nivel se sigue calculando y guardando.) */
+.sa-badge {
+    display: inline-block; font-size: .7rem; font-weight: 700;
+    letter-spacing: .04em; text-transform: uppercase;
+    padding: 1px var(--sa-2); border-radius: var(--sa-radius-pill);
+    white-space: nowrap; border: 1px solid transparent;
+}
+
+/* Estados del indice del archivo. Reusan el mismo badge y el mismo lenguaje de color:
+   "falta el dato" comparte el naranja de "que falta en este partido" a proposito — es el
+   mismo concepto (un bache reconocido) a otra escala. "En camino" va neutro: no es un
+   bache del archivo, es trabajo pendiente. */
+.sa-badge--disponible { color: var(--sa-ok); background: var(--sa-ok-soft); border-color: var(--sa-ok); }
+.sa-badge--en-camino { color: var(--sa-ink-soft); background: var(--sa-paper-2); border-color: var(--sa-rule); }
+.sa-badge--sin-dato { color: var(--sa-doubt); background: var(--sa-doubt-soft); border-color: var(--sa-doubt); }
+/* El rol de una persona al lado de su nombre: «DT» en el calendario de cumpleaños (2026-10-22).
+   Gris y chica: dice qué fue, no un estado. */
+.sa-badge--rol {
+    color: var(--sa-ink-2); background: var(--sa-paper-2); border-color: var(--sa-rule);
+    font-size: .58rem; padding: 0 var(--sa-1); vertical-align: 1px; margin-left: var(--sa-1);
+}
+
+/* ==========================================================================
+   Componente: completitud  (<x-completitud>)
+   ========================================================================== */
+
+.sa-meter { margin: 0; }
+.sa-meter__head { display: flex; align-items: baseline; gap: var(--sa-2); flex-wrap: wrap; }
+.sa-meter__count { font-family: var(--sa-serif); font-size: 1.35rem; font-weight: 700; color: var(--sa-accent); }
+.sa-meter__label { color: var(--sa-ink-soft); font-size: .85rem; }
+.sa-meter__bar {
+    display: flex; gap: 3px; margin: var(--sa-2) 0 0; padding: 0; list-style: none;
+}
+.sa-meter__cell {
+    flex: 1 1 0; height: 8px; border-radius: 1px;
+    background: var(--sa-rule); border: 1px solid var(--sa-rule);
+}
+.sa-meter__cell.is-done { background: var(--sa-accent); border-color: var(--sa-accent); }
+.sa-meter__legend {
+    display: flex; flex-wrap: wrap; gap: var(--sa-1) var(--sa-3);
+    list-style: none; margin: var(--sa-3) 0 0; padding: 0; font-size: .8rem;
+}
+.sa-meter__legend li { color: var(--sa-ink-3); }
+.sa-meter__legend li.is-done { color: var(--sa-ink-2); }
+.sa-meter__legend li::before { content: "○ "; }
+.sa-meter__legend li.is-done::before { content: "● "; color: var(--sa-accent); }
+
+/* ==========================================================================
+   Componente: fila de partido  (<x-partido-fila>)
+   ========================================================================== */
+
+/* La reutilizacion que importa: la usan temporada, plantel, jugador e historial. */
+.sa-fixtures { list-style: none; margin: 0; padding: 0; }
+
+/* ----- LA FILA DE PARTIDO -----
+   ⭐ Formato nuevo (2026-08-31): torneo y fecha a la izquierda, y los dos equipos con el
+   marcador en el medio. Copiado de lahistoriariver.com/historiales/*, que es donde mejor se ve
+   por que conviene: con los dos nombres escritos el partido se lee sin saber desde donde se lo
+   mira, y las dos columnas de los costados son el lugar de los escudos.
+
+   La grilla de los equipos es `1fr [marcador] 1fr` con el marcador en ancho FIJO: asi la linea
+   del medio queda en el mismo lugar en todas las filas de la lista, que es lo que deja recorrer
+   una temporada de un vistazo. Si el marcador creciera con el contenido, cada fila lo pondria
+   en otro lado. */
+
+.sa-fixture { border-bottom: 1px solid var(--sa-rule-soft); }
+.sa-fixture:last-child { border-bottom: none; }
+
+.sa-fixture__todo {
+    display: grid; gap: var(--sa-2);
+    padding: var(--sa-3) var(--sa-2);
+    text-decoration: none; color: inherit;
+    align-items: center;
+}
+.sa-fixture__todo:hover { background: var(--sa-hover); }
+
+/* La fecha y el torneo. ✔ Nico (2026-10-11): en la letra de las tablas nuevas (`<x-fixture-tabla>`,
+   `<x-historial-tabla>`): la fecha arriba en tinta, el torneo debajo en gris, sin mayusculas ni
+   cursiva. Un torneo largo («Copa Sudamericana 2025 · Octavos de final (ida)») baja de renglon. */
+.sa-fixture__meta { min-width: 0; }
+.sa-fixture__fecha {
+    display: block;
+    font-size: .92rem; font-weight: 600; line-height: 1.25;
+    color: var(--sa-ink); font-variant-numeric: tabular-nums;
+}
+/* En las efemerides el anio es lo unico que distingue una fila de otra: pesa mas. */
+.sa-fixture__fecha.is-anio { font-weight: 700; font-size: 1rem; }
+.sa-fixture__torneo {
+    display: block; margin-top: 2px;
+    font-size: .8rem; line-height: 1.3; color: var(--sa-ink-soft);
+}
+.sa-fixture__todo:hover .sa-fixture__torneo { color: var(--sa-ink-2); }
+/* Cancha neutral, o que hizo el jugador en ese partido. Es informacion de segundo orden y se
+   nota: mas chica, y en el gris que el sistema usa para lo accesorio. */
+.sa-fixture__detalle {
+    display: block; margin-top: 2px;
+    font-size: .76rem; color: var(--sa-ink-soft);
+}
+
+.sa-fixture__equipos {
+    display: grid; align-items: center;
+    grid-template-columns: minmax(0, 1fr) 74px minmax(0, 1fr);
+    gap: var(--sa-2);
+}
+.sa-fixture__equipo { display: grid; align-items: center; gap: var(--sa-2); min-width: 0; }
+.sa-fixture__equipo.is-local { grid-template-columns: minmax(0, 1fr) auto; }
+.sa-fixture__equipo.is-visita { grid-template-columns: auto minmax(0, 1fr); }
+.sa-fixture__nombre {
+    min-width: 0; font-weight: 600; line-height: 1.15;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.sa-fixture__equipo.is-local .sa-fixture__nombre { text-align: right; }
+/* El club del archivo, marcado sin gritar: el nombre en tinta plena y el resto en gris. Es lo
+   que reemplaza al viejo "(V)" — ya no hace falta decir de que lado jugo, se ve. */
+.sa-fixture__nombre { color: var(--sa-ink-2); }
+.sa-fixture__nombre.is-propio { color: var(--sa-ink); font-weight: 700; }
+
+.sa-fixture__marcador { text-align: center; }
+.sa-fixture__cifras {
+    font-family: var(--sa-serif); font-size: 1.5rem; font-weight: 700; line-height: 1;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.sa-fixture__guion { margin: 0 2px; color: var(--sa-ink-3); }
+.sa-fixture__penales {
+    display: block; margin-top: 3px;
+    font-size: .68rem; font-style: italic; color: var(--sa-ink-soft); white-space: nowrap;
+}
+/* "s/d" no puede tener el peso de un marcador: es la ausencia del dato, no el dato. */
+.sa-fixture__marcador .sa-empty { font-size: .8rem; }
+
+/* La hora ocupa el lugar del marcador en un partido que todavia no se jugo. Va en la tipografia
+   de datos y NO en la serif del marcador: un horario no es un resultado, y con el mismo peso la
+   fila de la portada se leeria como si el partido ya hubiera terminado 19 a 0. */
+.sa-fixture__hora {
+    font-size: .84rem; font-weight: 600; line-height: 1.2;
+    font-variant-numeric: tabular-nums; color: var(--sa-ink-soft); white-space: nowrap;
+}
+
+/* El escudo, o su lugar. Cuadrado siempre —tenga o no imagen— para que la linea del marcador
+   no se mueva de una fila a otra. El que falta es la silueta de un escudo, gris y plana (✔ Nico,
+   2026-10-21; antes era un monograma con las iniciales): nadie la confunde con uno de verdad. */
+.sa-escudo {
+    width: 30px; height: 30px; flex: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: var(--sa-radius);
+}
+.sa-escudo.is-vacio { color: var(--sa-rule); }
+.sa-escudo.is-vacio .sa-icono { width: 100%; height: 100%; }
+/* El escudo de verdad. `contain` y no `cover`: un escudo recortado deja de ser ese escudo, y
+   vienen en proporciones distintas (los hay cuadrados, altos y con banderolas). Sin borde ni
+   fondo — el que falta lleva el punteado justamente para distinguirse del que esta. */
+.sa-escudo.is-imagen { object-fit: contain; background: none; border: 0; }
+/* Una selección lleva la bandera de su país en el lugar del escudo: 4:3, con el borde fino de
+   `.sa-bandera` para que el blanco no se pierda contra el fondo. */
+.sa-escudo.is-bandera {
+    height: auto; aspect-ratio: 4 / 3; object-fit: cover;
+    border: 1px solid var(--sa-rule); border-radius: 2px;
+}
+
+/* La banderita de un pais, siempre pegada al nombre (nunca sola: hay banderas parecidas y el
+   sistema no comunica solo con un dibujo). Un borde fino separa el blanco de una bandera del
+   fondo blanco de la pagina; radio chico porque 20x15 no tolera el radio grande del sistema. */
+.sa-bandera {
+    width: 20px; height: 15px; flex: none;
+    display: inline-block; vertical-align: -2px;
+    border-radius: 2px; border: 1px solid var(--sa-rule);
+    object-fit: cover;
+}
+
+/* La lista de nacionalidades de una persona: puede haber mas de una (doble nacional), asi que
+   envuelve en vez de forzarlas en una sola linea. */
+.sa-nacionalidades { display: inline-flex; flex-wrap: wrap; gap: var(--sa-3); }
+.sa-nacionalidades__item { display: inline-flex; align-items: center; gap: .35em; }
+
+/* ⭐ EL SELLO DE LA CANCHA QUE NO ES DE NINGUN CLUB (municipal, provincial, estatal, privada).
+   Ocupa el lugar y el tamaño del escudo, a proposito: en `/estadios` van en la misma columna y
+   dos cajas de distinto alto harian saltar el renglon. Pero NO se disfraza de escudo — el borde
+   es continuo (el del escudo que falta es punteado) y el fondo es el del papel, para que nadie
+   lea el sello como «este club todavia no tiene escudo cargado». Son dos cosas distintas: una
+   cancha sin club dueño es un DATO, un escudo que falta es un hueco. */
+.sa-sello {
+    width: 30px; height: 30px; flex: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: var(--sa-radius);
+    border: 1px solid var(--sa-rule);
+    background: var(--sa-paper-2);
+    color: var(--sa-ink-3);
+}
+/* La publica y la privada difieren solo en el dibujo, no en el color: teñirlas seria darle a la
+   propiedad de una cancha un peso visual que no tiene al lado de un resultado. */
+.sa-sello.is-publica,
+.sa-sello.is-privada { color: var(--sa-ink-2); }
+/* ✔ Nico (2026-10-11): el dibujo crece con la caja (en la cabecera de un estadio la caja es la
+   del escudo grande y el dibujo de 15px quedaba perdido) y va en el gris de los rotulos. */
+.sa-sello svg { width: 55%; height: 55%; }
+
+@media (min-width: 720px) {
+    /* De 720 para arriba, el torneo y la fecha pasan a su columna de la izquierda. Abajo de ese
+       ancho no entran al lado de dos nombres y un marcador, asi que van debajo. */
+    .sa-fixture__todo {
+        grid-template-columns: 200px minmax(0, 1fr);
+        gap: var(--sa-4);
+    }
+    /* Adentro de un recuadro, el margen del recuadro (como las tablas). */
+    .sa-recuadro > .sa-fixtures > .sa-fixture > .sa-fixture__todo { padding-inline: var(--sa-4); }
+    .sa-fixture__equipos { grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr); gap: var(--sa-3); }
+    .sa-fixture__cifras { font-size: 1.7rem; }
+    .sa-escudo { width: 34px; height: 34px; }
+}
+
+@media (max-width: 719px) {
+    /* En mobile la fila se da vuelta: primero el partido —que es lo que se viene a ver— y el
+       torneo debajo, separado por una linea fina, centrado. */
+    .sa-fixture__equipos { order: 1; }
+    .sa-fixture__meta {
+        order: 2; text-align: center;
+        padding-top: var(--sa-2); border-top: 1px solid var(--sa-rule-soft);
+    }
+    /* En mobile, fecha y torneo en una sola linea: «22/10/2025 · Clausura 2025 · 13° fecha». */
+    .sa-fixture__fecha, .sa-fixture__torneo { display: inline; font-size: .8rem; }
+    .sa-fixture__torneo::before { content: " · "; }
+    .sa-fixture__detalle { margin-top: var(--sa-1); }
+    /* El escudo arriba y el nombre debajo, centrados: al lado no entran dos nombres largos.
+       ✔ Nico (2026-10-11): los dos lados con el escudo arriba, así los escudos quedan a la misma
+       altura aunque un nombre ocupe dos líneas, y el nombre largo («Gimnasia y Esgrima (LP)»,
+       «San Lorenzo de Almagro») se parte en dos líneas en vez de salirse de su columna. */
+    .sa-fixture__equipo,
+    .sa-fixture__equipo.is-local,
+    .sa-fixture__equipo.is-visita {
+        grid-template-columns: minmax(0, 1fr); justify-items: center; align-self: start; gap: var(--sa-1);
+    }
+    .sa-fixture__equipo .sa-escudo { order: -1; }
+    /* Sin escudo (inicios, amistosos: `:siluetas="false"`), el nombre va centrado en el alto de
+       la fila y no pegado arriba (✔ Nico, 2026-10-23). */
+    .sa-fixture__equipo:not(:has(> .sa-escudo)) { align-self: center; }
+    .sa-fixture__equipo.is-local .sa-fixture__nombre,
+    .sa-fixture__nombre {
+        width: 100%; text-align: center; font-size: .84rem;
+        white-space: normal; overflow-wrap: break-word; text-wrap: balance;
+    }
+}
+
+/* ==========================================================================
+   Cronologia
+   ========================================================================== */
+
+.sa-timeline { list-style: none; margin: 0; padding: 0; }
+.sa-timeline li {
+    display: grid; grid-template-columns: 62px 22px 1fr;
+    gap: var(--sa-2); align-items: baseline;
+    padding: var(--sa-2) var(--sa-2);
+    margin: 0 calc(-1 * var(--sa-2));
+    border-bottom: 1px solid var(--sa-rule-soft);
+    transition: background-color .1s ease;
+}
+.sa-timeline li:hover { background: var(--sa-hover); }
+.sa-minute { font-family: var(--sa-mono); font-size: .82rem; color: var(--sa-ink-2); }
+.sa-minute.is-unknown { color: var(--sa-ink-soft); font-style: italic; }
+
+/* ==========================================================================
+   Íconos (Tabler, en línea — ver resources/svg/tabler/LEEME.md)
+   ========================================================================== */
+
+.sa-icono { width: 1em; height: 1em; flex: none; vertical-align: -.125em; }
+
+/* El contorno de una provincia (resources/svg/provincias/LEEME.md). Relleno y no en linea: a
+   18px se reconoce mejor (✔ Nico, 2026-10-13). En gris al lado del nombre, como la bandera de
+   un pais; en un titulo hereda la tinta del titulo. */
+.sa-provincia { fill: currentColor; width: 1.15em; height: 1.15em; vertical-align: -.2em; }
+.sa-enlaces__nombre .sa-provincia { color: var(--sa-ink-2); }
+.sa-score__club .sa-provincia { width: .9em; height: .9em; vertical-align: -.08em; }
+
+/* El ícono de un hecho de la cronología. Tamaño fijo para que la columna no baile. */
+.sa-icono-evento {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; font-size: 18px; color: var(--sa-ink-2); position: relative;
+}
+.sa-icono-evento.is-gol-en-contra { color: var(--sa-loss); }
+.sa-icono-evento.is-penal-errado { color: var(--sa-ink-3); }
+.sa-icono-evento.is-cambio { color: var(--sa-ink-soft); }
+.sa-icono-evento.is-lesion { color: var(--sa-loss); }
+/* Las tarjetas: rellenas de su color, con un filo para que la amarilla no se pierda en blanco. */
+.sa-icono-evento.is-amarilla .sa-icono,
+.sa-icono-evento.is-segunda-amarilla .is-primera { color: var(--sa-tarjeta-amarilla); stroke: rgb(0 0 0 / .25); stroke-width: 1; }
+.sa-icono-evento.is-roja .sa-icono,
+.sa-icono-evento.is-segunda-amarilla .is-segunda { color: var(--sa-tarjeta-roja); }
+/* La segunda amarilla: las dos tarjetas, la roja montada sobre la amarilla. */
+.sa-icono-evento.is-segunda-amarilla .sa-icono { position: absolute; width: 15px; height: 15px; }
+.sa-icono-evento.is-segunda-amarilla .is-primera { transform: translate(-3px, -1px) rotate(-8deg); }
+.sa-icono-evento.is-segunda-amarilla .is-segunda { transform: translate(3px, 1px) rotate(8deg); }
+
+/* Un cambio: quiénes salieron y quiénes entraron en ese minuto. ✔ Nico (2026-09-30): no
+   importa quién por quién, sino quiénes; y que no pese más que un gol («muy invasivo»). Una
+   línea chica en gris, flecha roja para los que salen y verde para los que entran. */
+.sa-cambio {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sa-4);
+    font-size: .85rem; color: var(--sa-ink-soft);
+}
+.sa-cambio__lado { display: inline-flex; align-items: baseline; gap: 3px; }
+.sa-cambio__lado .sa-icono { align-self: center; }
+.sa-cambio__lado.is-sale .sa-icono { color: var(--sa-loss); }
+.sa-cambio__lado.is-entra .sa-icono { color: var(--sa-win); }
+
+/* Texto que se lee con lector de pantalla y no se ve (el rótulo de un ícono que ya se entiende). */
+.sa-oculto {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.sa-event__meta { color: var(--sa-ink-soft); font-size: .82rem; }
+
+/* ==========================================================================
+   Formaciones
+   ========================================================================== */
+
+/* ----- Los dos equipos en una caja (cronología, formaciones y tanda de penales) -----
+   ✔ Nico (2026-10-10): las tres secciones de la ficha del partido con el mismo marco, cabecera con
+   escudo y una columna por equipo. En mobile las columnas se apilan; --fijo las mantiene lado
+   a lado (la tanda, que se lee ronda por ronda). */
+.sa-duelo {
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    border: 1px solid var(--sa-rule);
+    background: var(--sa-paper);
+}
+.sa-duelo__col + .sa-duelo__col { border-top: 1px solid var(--sa-rule-strong); }
+@media (min-width: 720px) {
+    .sa-duelo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .sa-duelo__col + .sa-duelo__col { border-top: 0; border-left: 1px solid var(--sa-rule-soft); }
+}
+.sa-duelo--fijo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.sa-duelo__equipo {
+    display: flex; align-items: center; gap: var(--sa-2); margin: 0;
+    padding: var(--sa-3); background: var(--sa-paper-2);
+    border-bottom: 1px solid var(--sa-rule-soft);
+    font-family: var(--sa-serif); font-size: 1.05rem; font-weight: 700;
+}
+.sa-duelo__vacio { margin: 0; padding: var(--sa-3); color: var(--sa-ink-soft); font-size: .88rem; }
+/* Adentro de la caja, las filas van al ras de los bordes y con el mismo margen interno. */
+.sa-duelo .sa-timeline li,
+.sa-duelo .sa-players li { margin: 0; padding-left: var(--sa-3); padding-right: var(--sa-3); }
+.sa-duelo .sa-timeline li:last-child,
+.sa-duelo .sa-players:last-child li:last-child { border-bottom: 0; }
+/* El gol se distingue de un vistazo entre tarjetas y cambios. */
+.sa-timeline li.is-gol { box-shadow: inset 3px 0 0 var(--sa-ink); }
+.sa-duelo .sa-rotulo { margin: var(--sa-4) var(--sa-3) var(--sa-1); }
+.sa-duelo .sa-dt {
+    margin: 0; padding: var(--sa-2) var(--sa-3);
+    background: var(--sa-paper-2); border-bottom: 1px solid var(--sa-rule-soft);
+}
+
+/* El DT: variante del rotulo, por clase. Antes esto eran estilos inline. */
+.sa-dt { margin: var(--sa-2) 0 0; font-size: .92rem; }
+.sa-dt__label {
+    font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--sa-ink-soft);
+}
+
+.sa-rotulo {
+    font-size: .72rem; text-transform: uppercase; letter-spacing: .1em;
+    color: var(--sa-ink-soft); margin: var(--sa-6) 0 var(--sa-1);
+    font-weight: 700;
+}
+.sa-players { list-style: none; margin: 0; padding: 0; }
+.sa-players li {
+    display: flex; align-items: baseline; gap: var(--sa-2);
+    padding: var(--sa-1) var(--sa-2);
+    margin: 0 calc(-1 * var(--sa-2));
+    border-bottom: 1px solid var(--sa-rule-soft);
+    font-size: .92rem;
+    transition: background-color .1s ease;
+}
+.sa-players li:hover { background: var(--sa-hover); }
+.sa-shirt {
+    font-family: var(--sa-mono); font-size: .78rem; color: var(--sa-ink-soft);
+    min-width: 22px; text-align: right; flex: 0 0 auto;
+}
+.sa-player__name { flex: 1 1 auto; }
+.sa-player__note { color: var(--sa-ink-soft); font-size: .8rem; }
+/* El gol o la tarjeta del jugador en ese partido, chico, pegado al nombre. */
+.sa-player__hecho { display: inline-flex; vertical-align: -3px; margin-left: 2px; }
+.sa-player__hecho .sa-icono-evento { width: 16px; height: 16px; font-size: 14px; }
+/* El escudo de Huracán después del nombre: en la Selección, quien jugaba en el club. */
+/* El escudo es angosto y deja aire alrededor: va grande con margen negativo, para no agrandar la fila. */
+.sa-player__club { display: inline-flex; vertical-align: middle; margin: -8px 0 -8px 2px; }
+.sa-player__club .sa-escudo { width: 32px; height: 32px; }
+/* La fila entera del jugador de Huracán, teñida de club como todo lo elegido. */
+.sa-players li.is-huracan { background: var(--sa-selected); box-shadow: inset 3px 0 0 var(--sa-accent); }
+.sa-player__hecho .sa-icono-evento.is-segunda-amarilla .sa-icono { width: 12px; height: 12px; }
+/* Entró / salió: la misma flecha que en la cronología, verde la entrada y roja la salida. */
+.sa-player__mov {
+    display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; align-self: center;
+    font-family: var(--sa-mono); font-size: .76rem; color: var(--sa-ink-soft);
+}
+.sa-player__mov.is-entra .sa-icono { color: var(--sa-win); }
+.sa-player__mov.is-sale .sa-icono { color: var(--sa-loss); }
+.sa-cap {
+    font-size: .62rem; font-weight: 700; color: var(--sa-accent);
+    border: 1px solid currentColor; border-radius: 2px; padding: 0 3px;
+    vertical-align: .12em; text-decoration: none;
+}
+
+/* ==========================================================================
+   Componente: tabla densa  (<x-tabla>)
+   ========================================================================== */
+
+/* La tabla scrollea DENTRO de su contenedor. El body de la pagina nunca scrollea al costado. */
+.sa-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.sa-table { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 520px; }
+.sa-table caption { text-align: left; color: var(--sa-ink-soft); font-size: .82rem; padding-bottom: var(--sa-2); }
+/* ✔ Nico (2026-10-11): el encabezado de las tablas nuevas pasó a la BASE, así toda tabla del sitio
+   sale igual: una franja gris (`--sa-paper`, que adentro de un recuadro blanco se lee como banda)
+   con los rótulos sin mayúsculas. Antes era sticky con `top: 0`, y con el menú fijo quedaba tapado. */
+.sa-table th {
+    text-align: left; font-size: .78rem; font-weight: 600; letter-spacing: .02em;
+    color: var(--sa-ink-2); background: var(--sa-paper);
+    border-top: 1px solid var(--sa-rule); border-bottom: 1px solid var(--sa-rule);
+    padding: var(--sa-2) var(--sa-3);
+}
+/* ⚠️ El `<th scope="row">` de cada fila NO es un encabezado de columna: va como el texto de la fila,
+   en negrita. Antes heredaba las mayúsculas y la raya gruesa del encabezado (ficha del rival). */
+.sa-table tbody th {
+    font-size: inherit; letter-spacing: normal; font-weight: 600; color: var(--sa-ink);
+    background: none; border-top: 0; border-bottom: 1px solid var(--sa-rule-soft);
+    padding: var(--sa-3);
+}
+.sa-table td { padding: var(--sa-3); border-bottom: 1px solid var(--sa-rule-soft); vertical-align: middle; }
+/* Adentro de un `<x-recuadro>`: el margen del recuadro en la primera y la última columna, y sin la
+   raya de la última fila (la pone el borde del recuadro). */
+.sa-recuadro .sa-table tr > :first-child { padding-left: var(--sa-4); }
+.sa-recuadro .sa-table tr > :last-child { padding-right: var(--sa-4); }
+.sa-recuadro .sa-table tbody tr:last-child > * { border-bottom: 0; }
+.sa-table tbody tr { transition: background-color .1s ease; }
+.sa-table tbody tr:hover { background: var(--sa-hover); }
+.sa-table .is-num { text-align: right; }
+
+/* ⭐ LA DIFERENCIA DE GOL, teñida por su signo. Va acá y no en `.sa-registro` porque el
+   historial es una tabla de verdad: siete cifras por fila no entran en una rejilla de dos.
+   ⚠️ El color NUNCA va solo — la cifra lleva su signo escrito (+9, -14, 0), así que la tabla
+   se lee igual en escala de grises y para quien no distingue rojo de verde. */
+.sa-dif { font-weight: 600; }
+.sa-dif.is-favor { color: var(--sa-win); }
+.sa-dif.is-contra { color: var(--sa-loss); }
+.sa-dif.is-igual { color: var(--sa-even); }
+/* ----- La tabla del fixture (`<x-fixture-tabla>`, /fixture) -----
+   Un renglón por partido de la temporada, como lahistoriariver.com/fixture: lo principal (fecha,
+   resultado, rival) en tinta plena y lo secundario (competencia, estadio) en gris. */
+.sa-fixture-tabla .sa-table { min-width: 720px; font-size: .92rem; table-layout: fixed; }
+.sa-fixture-tabla .sa-table th { padding: var(--sa-2); }
+.sa-fixture-tabla .sa-table td { padding: var(--sa-3) var(--sa-2); vertical-align: middle; white-space: nowrap; }
+/* Adentro de `<x-recuadro>` (✔ Nico, 2026-10-11): encabezado gris como /historiales y el margen del
+   recuadro en la primera y la última columna. Las tres primeras columnas tienen ancho FIJO, el
+   mismo en «Próximos» y «Disputados», así que el rival cae en el mismo lugar en las dos tablas. */
+.sa-fixture-tabla abbr { text-decoration: none; }
+.sa-fixture-tabla__col-fecha { width: 110px; }
+.sa-fixture-tabla__col-cond { width: 64px; }
+.sa-fixture-tabla__col-res { width: 112px; }
+.sa-fixture-tabla__col-rival { width: 28%; }
+/* El primer próximo partido, que es el que se viene a buscar: raya roja y fecha en negrita. */
+.sa-fixture-tabla .sa-table tbody tr.is-proximo td { background: var(--sa-selected); }
+.sa-fixture-tabla .sa-table tbody tr.is-proximo td:first-child { box-shadow: inset 3px 0 0 var(--sa-accent); }
+.sa-fixture-tabla tr.is-proximo .sa-fixture-tabla__fecha a { font-weight: 700; color: var(--sa-ink); }
+.sa-fixture-tabla .is-centro { text-align: center; }
+.sa-fixture-tabla__fecha { color: var(--sa-ink-2); }
+.sa-fixture-tabla .sa-table td.sa-fixture-tabla__hora { font-size: .85rem; color: var(--sa-ink-2); white-space: normal; }
+.sa-fixture-tabla__cond { text-decoration: none; font-weight: 600; color: var(--sa-ink); cursor: help; }
+.sa-fixture-tabla__marcador {
+    font-family: var(--sa-serif); font-size: 1.35rem; line-height: 1;
+    color: var(--sa-ink); text-decoration: none; font-variant-numeric: tabular-nums;
+}
+.sa-fixture-tabla__marcador:hover, .sa-fixture-tabla__marcador:focus-visible { text-decoration: underline; }
+.sa-fixture-tabla__marcador.is-victoria { color: var(--sa-win); }
+.sa-fixture-tabla__marcador.is-derrota { color: var(--sa-loss); }
+.sa-fixture-tabla__penales { display: block; font-size: .75rem; color: var(--sa-ink-soft); }
+.sa-fixture-tabla__rival { display: inline-flex; align-items: center; gap: var(--sa-2); font-weight: 600; }
+/* Rival, competencia y estadio pueden partirse en dos renglones: si no, los nombres largos
+   («Estadio Monumental Presidente José Fierro») empujan la tabla más allá del ancho de la página. */
+.sa-fixture-tabla .sa-table td.sa-fixture-tabla__secundario {
+    color: var(--sa-ink-soft); white-space: normal; line-height: 1.35;
+}
+.sa-fixture-tabla .sa-table td.sa-fixture-tabla__celda-rival { white-space: normal; }
+.sa-fixture-tabla__comp-movil { display: none; }
+
+/* ⭐ MOBILE (✔ Nico, 2026-10-06): la tabla sigue siendo tabla y entra en el ancho, sin scroll
+   horizontal. Quedan Fecha, Cond., Resultado y Rival; la competencia baja en gris debajo del
+   rival. Estadio y «Ver historial» se esconden: están en la ficha del partido. */
+@media (max-width: 640px) {
+    .sa-fixture-tabla .sa-table { min-width: 0; }
+    .sa-fixture-tabla .sa-table th, .sa-fixture-tabla .sa-table td { padding: var(--sa-3) var(--sa-1); }
+    .sa-fixture-tabla .sa-table th:first-child, .sa-fixture-tabla .sa-table td:first-child { padding-left: var(--sa-3); }
+    .sa-fixture-tabla .sa-table th:last-child, .sa-fixture-tabla .sa-table td:last-child { padding-right: var(--sa-3); }
+    .sa-fixture-tabla__col-fecha { width: 22%; }
+    .sa-fixture-tabla__col-cond { width: 14%; }
+    .sa-fixture-tabla__col-res { width: 26%; }
+    .sa-fixture-tabla__col-rival { width: auto; }
+    .sa-fixture-tabla .sa-table .sa-fixture-tabla__secundario,
+    .sa-fixture-tabla .sa-table .is-num { display: none; }
+    .sa-fixture-tabla__rival { min-width: 0; overflow-wrap: anywhere; }
+    .sa-fixture-tabla__comp-movil {
+        display: block; margin-top: var(--sa-1); padding-left: calc(30px + var(--sa-2));
+        font-size: .78rem; color: var(--sa-ink-soft); line-height: 1.3;
+    }
+}
+
+/* Primera columna fija: en mobile es lo unico que te dice de que fila estas leyendo */
+.sa-table--sticky th:first-child, .sa-table--sticky td:first-child {
+    position: sticky; left: 0; background: var(--sa-paper);
+}
+
+/* ----- El recuadro de un registro (`<x-recuadro>`) -----
+   ✔ Nico (2026-10-06), con lahistoriariver.com como referencia: el listado en un cuadro con su
+   título y su cifra. Fondo elevado y regla fuerte arriba, como `.sa-ledger--recuadro`. Lo usan
+   /historiales y /jugadores. */
+.sa-recuadro {
+    background: var(--sa-paper-2);
+    border: 1px solid var(--sa-rule);
+    margin: 0 0 var(--sa-6);
+}
+.sa-recuadro__cabeza {
+    display: flex; align-items: baseline; justify-content: space-between; gap: var(--sa-3);
+    flex-wrap: wrap; padding: var(--sa-4) var(--sa-4) var(--sa-3);
+}
+.sa-recuadro__titulo { margin: 0; font-family: var(--sa-serif); font-size: 1.4rem; font-weight: 700; }
+.sa-recuadro__cifra { margin: 0; font-family: var(--sa-serif); font-style: italic; font-size: .88rem; color: var(--sa-ink-soft); }
+.sa-recuadro__bajada {
+    margin-top: calc(-1 * var(--sa-2));
+    padding: 0 var(--sa-4) var(--sa-3); font-size: .82rem; line-height: 1.5; color: var(--sa-ink-soft);
+}
+.sa-recuadro__margen { padding: var(--sa-4); }
+/* Un desplegable debajo de un recuadro (las canchas sin club de /estadios/pais/*): separado. */
+.sa-recuadro + .sa-desplegable { margin-top: var(--sa-4); }
+
+/* ----- Las páginas de /estadios (✔ Nico, 2026-10-09) -----
+   El renglón de cifras debajo del título («3 estadios · 172 partidos») y el título de un club
+   con su escudo adelante. */
+.sa-estadios__cifras { margin: var(--sa-2) 0 0; color: var(--sa-ink-soft); }
+.sa-estadios__cifras strong { color: var(--sa-ink); font-variant-numeric: tabular-nums; }
+.sa-estadios__titulo { display: flex; align-items: center; gap: var(--sa-3); }
+.sa-estadios__titulo .sa-escudo { width: 44px; height: 44px; }
+.sa-recuadro__margen .sa-paginacion { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* El registro de jugadores adentro del recuadro (/jugadores, como la referencia): encabezado
+   gris, número de orden en dos cifras, Partidos en negrita. Acotado al recuadro: los otros
+   registros (/arbitros, /estadios…) siguen como estaban hasta que se rediseñen. */
+.sa-recuadro .sa-registro__head {
+    background: var(--sa-paper); border-top: 1px solid var(--sa-rule);
+    padding-top: var(--sa-2); padding-bottom: var(--sa-2);
+}
+.sa-recuadro .sa-registro__head,
+.sa-recuadro .sa-registro__fila { padding-left: var(--sa-4); padding-right: var(--sa-4); align-items: center; }
+.sa-recuadro .sa-registro__puesto { font-family: var(--sa-sans); font-weight: 600; color: var(--sa-ink-soft); }
+.sa-recuadro .sa-registro__cifra { font-family: var(--sa-sans); font-weight: 700; }
+.sa-recuadro .sa-registro__cifra.is-secundaria { font-weight: 500; }
+.sa-recuadro .sa-registro__head .sa-registro__cifra { font-weight: 700; }
+.sa-recuadro .sa-registro__fila:last-child { border-bottom: 0; }
+
+/* ----- Un acceso destacado a otra sección (`.sa-acceso`) -----
+   ✔ Nico (2026-10-06), como el «Jugadores extranjeros» de lahistoriariver.com/jugadores: una
+   tarjeta clara con título, una línea que dice qué hay adentro y la flecha roja a la derecha.
+   Toda la tarjeta es el enlace. */
+.sa-acceso {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--sa-4);
+    padding: var(--sa-4); margin: 0 0 var(--sa-8);
+    background: var(--sa-paper-2); border: 1px solid var(--sa-rule);
+    color: inherit; text-decoration: none;
+    transition: border-color .15s ease;
+}
+.sa-acceso:hover { border-color: var(--sa-ink-3); }
+.sa-acceso:focus-visible { outline: 2px solid var(--sa-accent); outline-offset: 2px; }
+.sa-acceso__titulo { display: block; font-family: var(--sa-serif); font-size: 1.1rem; font-weight: 700; color: var(--sa-ink); }
+.sa-acceso__bajada { display: block; margin-top: 2px; font-size: .85rem; color: var(--sa-ink-soft); }
+.sa-acceso__flecha { flex: none; font-size: 1.4rem; color: var(--sa-accent); transition: transform .15s ease; }
+.sa-acceso:hover .sa-acceso__flecha { transform: translateX(3px); }
+
+/* ----- Una lista de enlaces en recuadro (`.sa-enlaces`) -----
+   ✔ Nico (2026-10-06), como lahistoriariver.com/competencias: un renglón por destino, el nombre
+   a la izquierda, un detalle gris a la derecha y el chevron rojo. Todo el renglón es el enlace. */
+.sa-enlaces {
+    list-style: none; margin: 0; padding: 0;
+    background: var(--sa-paper-2); border: 1px solid var(--sa-rule);
+}
+.sa-enlaces li + li { border-top: 1px solid var(--sa-rule-soft); }
+.sa-enlaces a {
+    display: flex; align-items: center; gap: var(--sa-3);
+    min-height: 48px; padding: var(--sa-2) var(--sa-4);
+    color: var(--sa-ink); text-decoration: none;
+}
+.sa-enlaces a:hover { background: var(--sa-hover); }
+.sa-enlaces a:focus-visible { outline: 2px solid var(--sa-accent); outline-offset: -2px; }
+.sa-enlaces__nombre { font-weight: 600; display: inline-flex; align-items: center; gap: var(--sa-2); flex-wrap: wrap; }
+.sa-enlaces__detalle { margin-left: auto; min-width: 0; font-size: .82rem; color: var(--sa-ink-soft); text-align: right; overflow-wrap: anywhere; }
+/* Un renglón sin destino (no hay ficha adónde ir): se ve igual, pero no se ilumina. */
+.sa-enlaces a[aria-disabled="true"] { cursor: default; }
+.sa-enlaces a[aria-disabled="true"]:hover { background: transparent; }
+/* ✔ Nico (2026-10-11): una segunda acción del renglón (en /colabora, «Tengo el escudo de…»; en
+   /dudas, los partidos donde está la duda), en una línea chica debajo. Va afuera del enlace del
+   renglón: dos enlaces no pueden ir uno adentro del otro. */
+.sa-enlaces__accion { margin: calc(-1 * var(--sa-1)) 0 0; padding: 0 var(--sa-4) var(--sa-3); font-size: .82rem; color: var(--sa-ink-soft); line-height: 1.6; }
+/* ⚠️ Los enlaces de la acción NO son renglones: se les saca lo que `.sa-enlaces a` les pone. */
+.sa-enlaces .sa-enlaces__accion a {
+    display: inline; min-height: 0; padding: 0; background: none;
+    color: var(--sa-ink-2); text-decoration: underline; text-decoration-color: var(--sa-rule);
+}
+.sa-enlaces .sa-enlaces__accion a:hover,
+.sa-enlaces .sa-enlaces__accion a:focus-visible { color: var(--sa-accent); text-decoration-color: currentColor; }
+.sa-enlaces__chevron {
+    flex: none; width: 7px; height: 7px; margin-left: var(--sa-1);
+    border-top: 2px solid var(--sa-accent); border-right: 2px solid var(--sa-accent);
+    transform: rotate(45deg);
+}
+
+/* ----- Un desplegable en recuadro (`.sa-desplegable`) -----
+   Un <details> nativo (sin JS): título serif, la cifra a la derecha y el chevron rojo que gira.
+   Adentro va una `.sa-enlaces` sin borde propio (el recuadro ya lo pone). */
+.sa-desplegable { background: var(--sa-paper-2); border: 1px solid var(--sa-rule); }
+.sa-desplegable + .sa-desplegable { border-top: 0; }
+.sa-desplegable__head {
+    display: flex; align-items: center; gap: var(--sa-3);
+    padding: var(--sa-3) var(--sa-4); cursor: pointer; list-style: none;
+}
+.sa-desplegable__head::-webkit-details-marker { display: none; }
+.sa-desplegable__head::marker { content: ''; }
+.sa-desplegable__head:hover { background: var(--sa-hover); }
+.sa-desplegable__head:focus-visible { outline: 2px solid var(--sa-accent); outline-offset: -2px; }
+.sa-desplegable__chevron {
+    flex: none; width: 7px; height: 7px; margin: 0 var(--sa-1) 3px;
+    border-right: 2px solid var(--sa-accent); border-bottom: 2px solid var(--sa-accent);
+    transform: rotate(45deg); transition: transform .15s ease;
+}
+.sa-desplegable[open] > .sa-desplegable__head .sa-desplegable__chevron { transform: rotate(225deg); margin-bottom: -3px; }
+.sa-desplegable__titulo { margin: 0; font-family: var(--sa-serif); font-size: 1.15rem; font-weight: 700; }
+.sa-desplegable__cifra { margin-left: auto; font-size: .85rem; color: var(--sa-ink-soft); white-space: nowrap; }
+.sa-desplegable__cifra strong { color: var(--sa-ink); }
+.sa-desplegable .sa-enlaces { border: 0; border-top: 1px solid var(--sa-rule-soft); }
+.sa-desplegable .sa-enlaces a { padding-left: calc(var(--sa-4) + 22px); }
+
+@media (max-width: 560px) {
+    /* ✔ (2026-10-11) En el celu el detalle baja debajo del nombre: al lado, los dos se apretaban
+       (en /colabora y /dudas el detalle es largo). El chevron queda arriba a la derecha. */
+    .sa-enlaces a { flex-wrap: wrap; row-gap: 2px; }
+    .sa-enlaces__nombre { flex: 1 1 0; min-width: 0; }
+    .sa-enlaces__chevron { order: 2; }
+    .sa-enlaces__detalle { order: 3; flex-basis: 100%; margin-left: 0; text-align: left; }
+    .sa-enlaces__detalle { font-size: .78rem; }
+    .sa-desplegable .sa-enlaces a { padding-left: var(--sa-4); }
+}
+
+/* ----- El registro de historiales (`<x-historial-tabla>`, /historiales) -----
+   La tabla adentro de `<x-recuadro>`: el escudo de cada rival, las cifras centradas y PJ en rojo. */
+.sa-historial__tabla .sa-table { min-width: 0; font-size: .95rem; }
+.sa-historial__tabla .sa-table th,
+.sa-historial__tabla .sa-table td { padding: var(--sa-3) var(--sa-2); vertical-align: middle; }
+.sa-historial__tabla .is-centro { text-align: center; }
+.sa-historial__tabla abbr { text-decoration: none; }
+.sa-historial__tabla .sa-table .sa-historial__col-rival { width: 40%; padding-left: var(--sa-4); }
+/* ✔ Nico (2026-10-23): con una sola cifra, el nombre toma el ancho y la cifra va al borde. */
+.sa-historial__tabla--lista .sa-table .sa-historial__col-rival { width: 100%; padding-left: var(--sa-2); }
+.sa-historial__tabla--lista .sa-table th:first-child,
+.sa-historial__tabla--lista .sa-table td:first-child { width: 3.5rem; color: var(--sa-ink-soft); font-size: .8rem; }
+.sa-historial__tabla--lista .sa-table th:last-child,
+.sa-historial__tabla--lista .sa-table td:last-child { white-space: nowrap; text-align: right; padding-right: var(--sa-4); }
+/* Toda la fila lleva al historial: el enlace del nombre se estira sobre el renglón. */
+.sa-historial__tabla tbody tr { position: relative; }
+.sa-historial__rival {
+    display: flex; align-items: center; gap: var(--sa-3); min-width: 0;
+    color: inherit; text-decoration: none;
+}
+.sa-historial__rival::after { content: ""; position: absolute; inset: 0; }
+.sa-historial__rival:hover .sa-historial__nombre { text-decoration: underline; text-decoration-color: var(--sa-accent); }
+.sa-historial__rival:focus-visible { outline: none; }
+.sa-historial__tabla tbody tr:focus-within { outline: 2px solid var(--sa-accent); outline-offset: -2px; }
+.sa-historial__rival .sa-escudo { width: 26px; height: 26px; }
+.sa-historial__nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* ✔ 2026-10-22: las tablas del desglose de un rival, una debajo de otra, con las columnas alineadas. */
+.sa-desglose table { table-layout: fixed; }
+.sa-desglose th:first-child { width: 34%; }
+/* ✔ Nico (2026-10-23, revisión UX): las cifras en tinta y negrita; el rojo marca, no cuenta. */
+.sa-historial__pj { color: var(--sa-ink); font-weight: 700; }
+/* Los encabezados que ordenan: el activo, en rojo con su flecha. */
+.sa-historial__orden { color: inherit; text-decoration: none; white-space: nowrap; }
+.sa-historial__orden:hover { color: var(--sa-ink); }
+.sa-historial__orden.is-activo { color: var(--sa-accent-ink); font-weight: 700; }
+.sa-historial__orden span { font-size: .85em; }
+
+/* Lo que en mobile va debajo del nombre (las banderas en /jugadores/extranjeros, ✔ Nico
+   2026-10-08): escondido en pantalla ancha, donde ya tiene su columna. */
+.sa-historial__sub { display: none; }
+
+/* ----- /records: el índice de rankings al costado (✔ Nico 2026-10-10) -----
+   ✔ Nico (2026-10-11): en pantalla ancha, el índice al costado (Jugadores / Equipo); debajo de
+   900px el índice se esconde y aparece el selector de ranking (`.sa-records__solo-movil`). */
+.sa-records__marco { display: grid; gap: var(--sa-6); margin-top: var(--sa-6); }
+@media (min-width: 900px) { .sa-records__marco { grid-template-columns: 240px minmax(0, 1fr); align-items: start; } }
+.sa-records__contenido { min-width: 0; }
+.sa-records__indice {
+    position: sticky; top: 72px;
+    background: var(--sa-paper-2); border: 1px solid var(--sa-rule);
+    padding: var(--sa-2) 0;
+}
+.sa-records__grupo {
+    margin: var(--sa-3) var(--sa-4) var(--sa-1);
+    font-size: .78rem; font-weight: 700; color: var(--sa-ink-2);
+}
+.sa-records__indice ul { list-style: none; margin: 0; padding: 0; }
+.sa-records__indice a {
+    display: block; padding: 6px var(--sa-4); border-left: 3px solid transparent;
+    font-size: .9rem; color: var(--sa-ink-2); text-decoration: none;
+}
+.sa-records__indice a:hover { background: var(--sa-hover); color: var(--sa-ink); }
+.sa-records__indice a.is-activo { background: var(--sa-selected); color: var(--sa-accent-ink); border-left-color: var(--sa-accent); font-weight: 700; }
+.sa-records__indice a:focus-visible { outline: 2px solid var(--sa-accent); outline-offset: -2px; }
+@media (min-width: 900px) { .sa-records__solo-movil { display: none !important; } }
+@media (max-width: 899px) { .sa-records__indice { display: none; } }
+.sa-records__estadio { padding: var(--sa-3) var(--sa-4); margin-bottom: var(--sa-4); }
+.sa-records__estadio .sa-form { margin: 0; }
+.sa-records__estadio .sa-form .sa-campo { flex: 1 1 260px; }
+.sa-records__ficha { margin-left: auto; white-space: nowrap; }
+@media (max-width: 640px) { .sa-records__estadio .sa-form .sa-campo { flex-basis: 100%; } .sa-records__ficha { margin-left: 0; } }
+
+/* Una línea gris debajo del nombre, siempre visible (/records: «1998 – 2013», «45 partidos dirigidos»). */
+/* La cifra de un récord que es una duración («21 años»): en una sola línea; lo que sigue al «y»
+   va debajo con `.sa-records__sub`. */
+.sa-records__cifra { white-space: nowrap; }
+.sa-records__sub { display: block; margin-top: 2px; font-size: .8rem; font-weight: 400; color: var(--sa-ink-soft); white-space: normal; }
+
+/* MOBILE: quedan Rival, PJ y Dif. V-D, sin scroll al costado; el nombre largo se corta con «…». */
+@media (max-width: 640px) {
+    .sa-historial__det { display: none; }
+    .sa-historial__sub { display: flex; margin-top: 2px; font-size: .8rem; font-weight: 400; color: var(--sa-ink-soft); }
+    .sa-historial__tabla .sa-table td, .sa-historial__tabla .sa-table th { padding-left: var(--sa-2); padding-right: var(--sa-2); }
+    .sa-historial__tabla .sa-table .sa-historial__col-rival { width: 100%; max-width: 0; padding-left: var(--sa-3); }
+    .sa-recuadro__cabeza, .sa-recuadro__bajada { padding-left: var(--sa-3); padding-right: var(--sa-3); }
+    .sa-recuadro .sa-table tr > :first-child { padding-left: var(--sa-3); }
+    .sa-recuadro .sa-table tr > :last-child { padding-right: var(--sa-3); }
+    .sa-recuadro__titulo { font-size: 1.2rem; }
+    .sa-recuadro .sa-registro__head, .sa-recuadro .sa-registro__fila { padding-left: var(--sa-3); padding-right: var(--sa-3); }
+}
+
+/* ==========================================================================
+   Componente: altas o bajas de un año  (<x-traspasos-registro>, 2026-10-21)
+   Jugador · Club · Detalle, como lahistoriariver.com/traspasos: el jugador con la fecha en gris
+   debajo, el otro club con su escudo y el detalle del pase en cursiva gris. En mobile el club baja
+   debajo del nombre y el detalle queda a la derecha. Sin montos (✔ Nico).
+   ========================================================================== */
+
+.sa-traspasos .sa-table { min-width: 0; font-size: .95rem; table-layout: fixed; }
+.sa-traspasos .sa-table td { vertical-align: top; }
+.sa-traspasos__nombre { font-weight: 600; }
+.sa-traspasos__nota { display: block; margin-top: 2px; font-size: .82rem; color: var(--sa-ink-soft); }
+.sa-traspasos__club { display: flex; align-items: center; gap: var(--sa-2); min-width: 0; }
+.sa-traspasos__club .sa-escudo { width: 22px; height: 22px; flex: none; }
+.sa-traspasos__sub { display: none; }
+
+/* ⚠️ En mobile, ancho automático: con `table-layout: fixed` la columna escondida seguía
+   reservando su lugar y el nombre quedaba apretado. */
+@media (max-width: 640px) {
+    .sa-traspasos .sa-table { table-layout: auto; }
+    .sa-traspasos__det { display: none; }
+    .sa-traspasos__sub { display: block; margin-top: 2px; font-size: .82rem; color: var(--sa-ink-2); }
+}
+
+.sa-traspasos--registro .sa-table th.sa-traspasos__col-jugador { width: 45%; }
+.sa-traspasos--registro .sa-table th.sa-traspasos__col-detalle { width: 22%; }
+.sa-traspasos__detalle { font-style: italic; color: var(--sa-ink-2); }
+@media (max-width: 640px) {
+    .sa-traspasos--registro .sa-table th.sa-traspasos__col-jugador { width: auto; }
+    .sa-traspasos--registro .sa-table th.sa-traspasos__col-detalle { width: 38%; }
+}
+
+/* ----- Los traspasos con un rival (<x-traspasos-rival>, ✔ Nico 2026-10-22) -----
+   Año · Jugador · Detalle, de a dos recuadros lado a lado (`.sa-par`) en la ficha del rival.
+   Los primeros 8 se ven; el resto, en «Ver los N». Los anchos van también en las celdas: la
+   tabla del desplegable no tiene encabezado y tiene que quedar alineada con la de arriba. */
+.sa-par > .sa-recuadro { min-width: 0; }
+.sa-traspasos--rival .sa-table .sa-traspasos__col-anio,
+.sa-traspasos--rival .sa-table .sa-traspasos__anio { width: 4.5em; }
+.sa-traspasos--rival .sa-table .sa-traspasos__col-detalle,
+.sa-traspasos--rival .sa-table .sa-traspasos__detalle { width: 42%; }
+.sa-traspasos__anio { font-variant-numeric: tabular-nums; color: var(--sa-ink-2); }
+.sa-traspasos__mas > summary {
+    padding: var(--sa-3) var(--sa-4); cursor: pointer; list-style: none;
+    border-top: 1px solid var(--sa-rule); background: var(--sa-paper);
+    font-size: .9rem; color: var(--sa-ink-2);
+}
+.sa-traspasos__mas > summary::-webkit-details-marker { display: none; }
+.sa-traspasos__mas > summary::after { content: ' ▾'; color: var(--sa-accent); }
+.sa-traspasos__mas[open] > summary::after { content: ' ▴'; }
+.sa-traspasos__mas > summary:hover { color: var(--sa-accent); }
+.sa-traspasos__mas > summary:focus-visible { outline: 2px solid var(--sa-accent); outline-offset: -2px; }
+.sa-traspasos__mas[open] > summary { border-bottom: 1px solid var(--sa-rule-soft); }
+@media (max-width: 640px) {
+    .sa-traspasos--rival .sa-table { table-layout: fixed; }
+    .sa-traspasos--rival .sa-table .sa-traspasos__col-detalle,
+    .sa-traspasos--rival .sa-table .sa-traspasos__detalle { width: 40%; }
+    .sa-recuadro .sa-traspasos__mas > summary { padding-left: var(--sa-3); }
+}
+
+/* ==========================================================================
+   Componente: estado vacio  (<x-vacio>)
+   ========================================================================== */
+
+.sa-vacio {
+    border: 1px dashed var(--sa-rule);
+    background: var(--sa-paper-2);
+    padding: var(--sa-6);
+    text-align: center;
+}
+.sa-vacio__title { font-family: var(--sa-serif); font-size: 1.05rem; font-weight: 700; margin: 0 0 var(--sa-2); }
+.sa-vacio__body { color: var(--sa-ink-2); font-size: .92rem; margin: 0 auto; max-width: 52ch; }
+
+
+/* ==========================================================================
+   Componente: fuente  (<x-fuente>)
+   ========================================================================== */
+
+/* ✔ Nico (2026-09-30): una lista de vínculos, nada más. */
+/* ✔ Nico (2026-10-10): las fuentes como etiquetas en una fila, no una lista suelta. */
+.sa-sources { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sa-2); }
+.sa-source {
+    font-size: .88rem; overflow-wrap: anywhere;
+    padding: 6px var(--sa-3); border: 1px solid var(--sa-rule-soft); border-radius: var(--sa-radius);
+    background: var(--sa-paper-2);
+}
+.sa-source a { display: inline-flex; align-items: center; gap: 4px; }
+.sa-source a .sa-icono { font-size: .85em; color: var(--sa-ink-soft); }
+.sa-source__title { font-weight: 600; }
+.sa-source__note { font-size: .85rem; color: var(--sa-ink-soft); }
+
+/* ==========================================================================
+   /estilo — la pagina del Design System
+   ========================================================================== */
+
+.sa-spec { border-top: 1px solid var(--sa-rule); padding-top: var(--sa-4); margin-top: var(--sa-6); }
+.sa-spec__label { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--sa-ink-soft); margin: 0 0 var(--sa-2); font-weight: 700; }
+.sa-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: var(--sa-3); list-style: none; padding: 0; margin: 0; }
+.sa-swatch__chip { height: 44px; border: 1px solid var(--sa-rule); border-radius: var(--sa-radius); }
+.sa-swatch__name { font-family: var(--sa-mono); font-size: .72rem; color: var(--sa-ink-2); margin: var(--sa-1) 0 0; }
+.sa-demo { display: flex; flex-wrap: wrap; gap: var(--sa-3); align-items: center; }
+
+/* Muestras de color para /estilo. Van como clases y no como estilos inline a proposito:
+   la regla del proyecto es que ningun color se escribe suelto en una vista. */
+.sa-swatch--paper { background: var(--sa-paper); }
+.sa-swatch--paper-2 { background: var(--sa-paper-2); }
+.sa-swatch--ink { background: var(--sa-ink); }
+.sa-swatch--ink-2 { background: var(--sa-ink-2); }
+.sa-swatch--ink-soft { background: var(--sa-ink-soft); }
+.sa-swatch--accent { background: var(--sa-accent); }
+.sa-swatch--accent-ink { background: var(--sa-accent-ink); }
+.sa-swatch--accent-soft { background: var(--sa-accent-soft); }
+.sa-swatch--rule { background: var(--sa-rule); }
+.sa-swatch--rule-soft { background: var(--sa-rule-soft); }
+.sa-swatch--hover { background: var(--sa-hover); }
+.sa-swatch--ok { background: var(--sa-ok); }
+.sa-swatch--warn { background: var(--sa-warn); }
+.sa-swatch--doubt { background: var(--sa-doubt); }
+.sa-swatch--selected { background: var(--sa-selected); }
+.sa-swatch--masthead-bg { background: var(--sa-masthead-bg); }
+.sa-swatch--masthead-stripe { background: var(--sa-masthead-stripe); }
+
+/* ==========================================================================
+   Componente: indice del archivo  (<x-indice>)
+   ========================================================================== */
+
+/* ⭐ El índice en dos columnas (✔ Nico 2026-10-10, como el de lahistoriariver.com), al pie de la
+   portada: una sección por línea, separadas por una raya fina. Sin números ni secciones
+   «Próximamente» (R3 de la revisión UX, ✔ Nico 2026-10-22). */
+.sa-indice__grupo { margin: 0 0 var(--sa-6); }
+.sa-indice__grupo:last-child { margin-bottom: 0; }
+.sa-indice__titulo {
+    margin: 0 0 var(--sa-1);
+    font-family: var(--sa-serif); font-style: italic; font-size: 1.02rem; color: var(--sa-ink-2);
+}
+.sa-indice { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 var(--sa-8); }
+@media (min-width: 720px) { .sa-indice { grid-template-columns: 1fr 1fr; } }
+.sa-indice__item { border-bottom: 1px solid var(--sa-rule-soft); }
+.sa-indice__enlace {
+    display: flex; align-items: center;
+    min-height: 44px; padding: var(--sa-2) 0;
+    color: var(--sa-ink); text-decoration: none;
+}
+.sa-indice__title {
+    font-size: .86rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+}
+a.sa-indice__enlace:hover .sa-indice__title { color: var(--sa-accent-ink); }
+a.sa-indice__enlace:focus-visible { outline: 2px solid var(--sa-accent); outline-offset: 2px; }
+
+/* ⭐ LA PORTADA (✔ Nico 2026-10-10, «tapa de diario con serif de titular, Quemero en rojo»,
+   elegida entre tres muestras): la cabecera de un diario. Doble filete arriba y abajo, la línea
+   de fecha con el año de fundación y el lugar, el nombre en --sa-titular con «Quemero» en rojo
+   y las cifras como un sumario en columnas (cada una lleva a su página). Sin lema (✔ Nico,
+   2026-10-21). Todo con tokens, así que de noche se invierte solo. */
+.sa-portada { margin: var(--sa-6) 0 var(--sa-8); border-top: 6px double var(--sa-rule-strong); border-bottom: 6px double var(--sa-rule-strong); }
+.sa-portada__linea {
+    display: flex; justify-content: space-between; gap: var(--sa-1) var(--sa-3); flex-wrap: wrap;
+    margin: 0; padding: var(--sa-2) 0; border-bottom: 1px solid var(--sa-rule-strong);
+    font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--sa-ink-2);
+}
+@media (max-width: 639px) { .sa-portada__lugar { display: none; } }
+.sa-portada__cabecera { display: flex; align-items: center; justify-content: center; gap: .3em; padding: var(--sa-6) var(--sa-2) var(--sa-4); }
+.sa-portada__nombre {
+    margin: 0; text-align: center;
+    font-family: var(--sa-titular); font-size: clamp(2.2rem, 8vw, 5.4rem); font-weight: 900; line-height: 1;
+    letter-spacing: -.01em; color: var(--sa-ink);
+}
+.sa-portada__acento { color: var(--sa-accent-ink); }
+.sa-portada__cabecera .sa-logo { width: clamp(2rem, 6vw, 4.2rem); height: auto; color: var(--sa-accent); --sa-logo-fondo: var(--sa-paper); }
+.sa-portada__cifras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--sa-rule-strong); }
+@media (min-width: 720px) { .sa-portada__cifras { grid-template-columns: repeat(4, 1fr); } }
+.sa-portada__cifras li + li { border-left: 1px solid var(--sa-rule-strong); }
+@media (max-width: 719px) { .sa-portada__cifras li:nth-child(3) { border-left: 0; } .sa-portada__cifras li:nth-child(n+3) { border-top: 1px solid var(--sa-rule); } }
+.sa-portada__cifras a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: var(--sa-4) var(--sa-2); color: var(--sa-ink); text-decoration: none; }
+.sa-portada__cifras a:hover { background: var(--sa-paper-2); color: var(--sa-ink); }
+.sa-portada__cifras a:focus-visible { outline: 2px solid var(--sa-accent); outline-offset: -2px; }
+.sa-portada__cifra { font-family: var(--sa-serif); font-size: 2.2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.sa-portada__cifras li:first-child .sa-portada__cifra { color: var(--sa-accent-ink); }
+.sa-portada__rotulo { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--sa-ink-soft); }
+
+/* La fila de partido en media columna (la portada): el torneo y la fecha en una línea arriba, y
+   el partido debajo. A lo ancho no entran al lado de dos nombres y un marcador. */
+.sa-fixtures--compacto .sa-fixture__todo { grid-template-columns: minmax(0, 1fr); gap: var(--sa-2); padding: var(--sa-3) var(--sa-4); }
+.sa-fixtures--compacto .sa-fixture__meta {
+    order: 0; display: flex; flex-direction: row-reverse; justify-content: space-between;
+    flex-wrap: wrap; gap: var(--sa-1) var(--sa-3);
+    padding-top: 0; border-top: 0; text-align: left;
+}
+.sa-fixtures--compacto .sa-fixture__fecha,
+.sa-fixtures--compacto .sa-fixture__torneo { display: block; margin-top: 0; font-size: .8rem; }
+.sa-fixtures--compacto .sa-fixture__fecha { white-space: nowrap; }
+.sa-fixtures--compacto .sa-fixture__torneo { flex: 1 1 0; min-width: 0; }
+.sa-fixtures--compacto .sa-fixture__torneo::before { content: none; }
+.sa-fixtures--compacto .sa-fixture__detalle { flex-basis: 100%; }
+.sa-fixtures--compacto .sa-fixture__equipos { order: 1; }
+/* Una lista de enlaces dentro de un recuadro: el recuadro ya tiene borde y fondo, no se duplican. */
+.sa-recuadro .sa-enlaces { border: 0; border-top: 1px solid var(--sa-rule-soft); background: transparent; }
+
+/* ==========================================================================
+   Portada: un dia como hoy
+   ========================================================================== */
+
+/* ✔ Nico (2026-09-30): el título es el rótulo chico y la fecha, lo grande. El recuento va en
+   la otra punta de la línea de la fecha; en pantallas angostas baja abajo. */
+.sa-hoy__titulo {
+    font-family: var(--sa-serif); font-size: 1.1rem; font-weight: 700;
+    margin: 0 0 var(--sa-1); color: var(--sa-ink-2);
+}
+.sa-hoy__linea {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: var(--sa-2) var(--sa-4); flex-wrap: wrap;
+}
+.sa-hoy__fecha {
+    font-family: var(--sa-serif); font-size: clamp(2rem, 6vw, 2.75rem); font-weight: 700;
+    line-height: 1.1; margin: 0;
+}
+.sa-hoy__conteo { color: var(--sa-ink-soft); font-size: .9rem; margin: 0; margin-left: auto; }
+
+/* Paseo por el calendario: dia anterior / dia siguiente. Sin esto cada dia del año es un
+   callejon. Se separa del contenido con una regla, como el pie de una pagina de diario. */
+.sa-dias {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--sa-3); flex-wrap: wrap;
+    border-top: 1px solid var(--sa-rule);
+    padding-top: var(--sa-4); margin: var(--sa-8) 0 var(--sa-6);
+    font-size: .9rem;
+}
+/* ⭐ EL PASO ANTERIOR / SIGUIENTE (✔ Nico, 2026-10-11: «algo más sobrio»). Texto en tinta, la
+   flecha en gris y el subrayado recién al pasar el mouse, como `.sa-enlace-sobrio`. Es UNA regla
+   para todo el sitio: las ediciones, los períodos de /partidos, las efemérides y los meses. */
+.sa-dias__paso,
+.sa-periodo__nav a {
+    display: inline-flex; align-items: baseline; gap: 6px; padding: var(--sa-1) 0;
+    color: var(--sa-ink-2); font-size: .88rem; font-weight: 600; text-decoration: none;
+    font-variant-numeric: tabular-nums;
+    transition: color .12s ease;
+}
+.sa-dias__paso > [aria-hidden="true"],
+.sa-periodo__nav a > [aria-hidden="true"] { color: var(--sa-ink-3); font-weight: 400; transition: color .12s ease; }
+.sa-dias__paso:hover,
+.sa-periodo__nav a:hover {
+    color: var(--sa-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.sa-dias__paso:hover > [aria-hidden="true"],
+.sa-periodo__nav a:hover > [aria-hidden="true"] { color: var(--sa-accent); }
+.sa-dias__paso:focus-visible,
+.sa-periodo__nav a:focus-visible { outline: 2px solid var(--sa-accent); outline-offset: 2px; }
+/* En mobile las flechas quedan una arriba de la otra: la de "siguiente" se alinea a la
+   derecha igual, para que el par se lea como un par y no como una lista. */
+.sa-dias__paso.is-next { margin-left: auto; text-align: right; }
+.sa-dias__hoy { color: var(--sa-ink-soft); font-size: .82rem; }
+/* El mismo paseo, arriba del contenido: la regla va debajo, separándolo de lo que sigue. */
+.sa-dias--arriba {
+    border-top: 0; border-bottom: 1px solid var(--sa-rule);
+    padding: 0 0 var(--sa-4); margin: var(--sa-4) 0 var(--sa-6);
+}
+
+/* ⭐ UN MES COMO CALENDARIO (`<x-calendario-mes>`, los cumpleaños). Siete columnas de lunes a
+   domingo; la grilla se dibuja con el gap de 1px sobre el color de la regla, así las líneas
+   salen parejas sin bordes dobles. ✔ Nico (2026-10-08), pulido con
+   lahistoriariver.com/jugadores/cumpleanos: la fecha «08/10» grande y en rojo, el nombre en
+   negrita y el año debajo, y el día de hoy con raya roja arriba. */
+.sa-calendario {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 1px; background: var(--sa-rule-soft); border: 1px solid var(--sa-rule-soft);
+    margin: 0 0 var(--sa-4);
+}
+.sa-calendario__dow {
+    background: var(--sa-paper); color: var(--sa-ink-soft);
+    font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    text-align: center; padding: var(--sa-2) var(--sa-1);
+}
+.sa-calendario__relleno { background: var(--sa-paper); }
+.sa-calendario__dia {
+    background: var(--sa-paper-2); min-width: 0; min-height: 9rem;
+    padding: var(--sa-3) var(--sa-3) var(--sa-4); display: flex; flex-direction: column; gap: var(--sa-3);
+    border-top: 3px solid transparent;
+}
+/* Hoy se tiñe de club, como todo lo elegido del sitio (`--sa-selected` + `--sa-accent-ink`). */
+.sa-calendario__dia.is-hoy { background: var(--sa-selected); border-top-color: var(--sa-accent); }
+.sa-calendario__num {
+    display: flex; align-items: baseline; gap: var(--sa-2); margin: 0;
+    font-family: var(--sa-sans); font-size: 1.15rem; font-weight: 700; line-height: 1;
+    color: var(--sa-ink); font-variant-numeric: tabular-nums; letter-spacing: .02em;
+}
+.sa-calendario__dia.is-vacio .sa-calendario__num { color: var(--sa-ink-soft); }
+/* El rojo sólo para hoy (revisión UX, ✔ Nico 2026-10-23). */
+.sa-calendario__dia.is-hoy .sa-calendario__num { color: var(--sa-accent-ink); }
+.sa-calendario__mes { display: none; }
+.sa-calendario__hoy {
+    font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--sa-accent-ink);
+}
+.sa-calendario__lista {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-direction: column; gap: var(--sa-3);
+}
+.sa-calendario__lista li { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.sa-calendario__nombre {
+    color: var(--sa-ink); text-decoration: none; font-size: .82rem; font-weight: 600;
+    line-height: 1.25; overflow-wrap: anywhere;
+}
+.sa-calendario__nombre:hover { color: var(--sa-accent-ink); text-decoration: underline; }
+.sa-calendario__nombre:focus-visible { outline: 2px solid var(--sa-accent); outline-offset: 2px; }
+.sa-calendario__anio {
+    font-family: var(--sa-serif); font-size: .74rem; color: var(--sa-ink-soft);
+    font-variant-numeric: tabular-nums;
+}
+
+/* La cabecera del mes: el nombre a la izquierda, anterior · selector · siguiente a la derecha,
+   y una regla gruesa debajo. */
+.sa-calmes {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: var(--sa-3) var(--sa-4); margin: var(--sa-6) 0 0; padding-bottom: var(--sa-3);
+    border-bottom: 1px solid var(--sa-rule);
+}
+.sa-calmes__kicker {
+    margin: 0; font-family: var(--sa-serif); font-size: .78rem; font-weight: 700;
+    letter-spacing: .06em; text-transform: uppercase; color: var(--sa-ink-soft);
+}
+.sa-calmes__titulo { margin: var(--sa-1) 0 0; font-family: var(--sa-serif); font-size: 2rem; line-height: 1.1; }
+.sa-form.sa-calmes__form { flex-wrap: nowrap; align-items: center; gap: var(--sa-2); margin: 0; }
+.sa-calmes__form .sa-campo { flex: 0 0 200px; }
+.sa-calmes__paso {
+    display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+    width: 40px; height: 40px; border: 1px solid var(--sa-rule); background: var(--sa-paper-2);
+    border-radius: var(--sa-radius); color: var(--sa-ink);
+}
+/* El selector del mes: misma altura y tipografía que las flechas que lo flanquean. */
+.sa-calmes__form .sa-select { height: 40px; font-weight: 600; cursor: pointer; }
+.sa-calmes__paso .sa-icono { width: 18px; height: 18px; }
+.sa-calmes__paso:hover { border-color: var(--sa-ink-3); background: var(--sa-hover); }
+.sa-calmes__paso:focus-visible { outline: 2px solid var(--sa-accent); outline-offset: 2px; }
+.sa-calmes__cuenta {
+    margin: 0 0 var(--sa-4); padding: var(--sa-2) 0; border-bottom: 1px solid var(--sa-rule-soft);
+    font-size: .88rem; color: var(--sa-ink-soft);
+}
+.sa-calmes__cuenta strong { font-size: 1.15rem; color: var(--sa-ink); font-variant-numeric: tabular-nums; }
+
+/* En angosto la grilla no entra: queda la lista de los días CON cumpleaños, y la fecha pasa a
+   «8 de octubre» para leerse sola. */
+@media (max-width: 720px) {
+    .sa-calendario { display: block; background: none; border: 0; }
+    .sa-calendario__dow,
+    .sa-calendario__relleno,
+    .sa-calendario__dia.is-vacio { display: none; }
+    .sa-calendario__dia { min-height: 0; padding: var(--sa-3) 0; border-top: 0; border-bottom: 1px solid var(--sa-rule-soft); background: none; }
+    .sa-calendario__dia.is-hoy { padding: var(--sa-3) var(--sa-2); border-top: 3px solid var(--sa-accent); }
+    .sa-calendario__fecha { display: none; }
+    .sa-calendario__mes { display: inline; }
+    .sa-calendario__nombre { font-size: .92rem; }
+    .sa-calmes { align-items: stretch; }
+    .sa-calmes__form { width: 100%; }
+    .sa-calmes__form .sa-campo { flex: 1 1 auto; }
+}
+
+/* ==========================================================================
+   /estilo — medicion de contraste
+   ========================================================================== */
+
+.sa-badge--pasa { color: var(--sa-ok); background: var(--sa-ok-soft); border-color: var(--sa-ok); }
+.sa-badge--falla { color: var(--sa-accent); background: var(--sa-accent-soft); border-color: var(--sa-accent); }
+.sa-contraste__par { display: inline-flex; align-items: center; gap: var(--sa-2); }
+.sa-contraste__muestra {
+    display: inline-block; min-width: 2.2rem; text-align: center;
+    padding: 0 var(--sa-1); border: 1px solid var(--sa-rule); border-radius: var(--sa-radius);
+    font-weight: 700;
+}
+
+/* Los pares medidos. Los colores salen de los MISMOS tokens que usa el sitio, asi que la
+   muestra cambia sola al cambiar de paleta y no hay un solo hex escrito dos veces. */
+.sa-cpar--texto { color: var(--sa-ink); background: var(--sa-paper); }
+.sa-cpar--secundario { color: var(--sa-ink-soft); background: var(--sa-paper); }
+.sa-cpar--enlace { color: var(--sa-accent); background: var(--sa-paper); }
+.sa-cpar--marca { color: #fff; background: var(--sa-masthead-bg); }
+.sa-cpar--bajada { color: var(--sa-on-masthead); background: var(--sa-masthead-bg); }
+.sa-cpar--elegido { color: var(--sa-ink); background: var(--sa-selected); }
+.sa-cpar--ok { color: var(--sa-ok); background: var(--sa-ok-soft); }
+.sa-cpar--doubt { color: var(--sa-doubt); background: var(--sa-doubt-soft); }
+
+/* ==========================================================================
+   Controles de formulario  (<x-selector-fecha> y lo que venga)
+   ==========================================================================
+   Son los PRIMEROS del sitio: hasta el selector de fecha no habia ni un input. Se definen
+   como tokens del sistema y no dentro de una pantalla, para que el proximo formulario
+   —el buscador, o el backoffice si algun dia sale de Filament— no invente los suyos.
+   Se ven en /estilo, en todos sus estados. */
+
+.sa-form {
+    display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sa-3);
+    margin: var(--sa-4) 0 0;
+}
+.sa-campo { display: flex; flex-direction: column; gap: var(--sa-1); }
+
+/* Mismo lenguaje que .sa-rotulo: los rotulos del sitio se ven todos igual. */
+.sa-label {
+    font-size: .72rem; text-transform: uppercase; letter-spacing: .1em;
+    color: var(--sa-ink-soft); font-weight: 700;
+}
+
+/* ⚠️ La caja la comparten el select y el input de texto. Antes las reglas vivian SOLO en
+   `.sa-select` y `.sa-input` agregaba nada mas que el ancho: un buscador marcado `sa-input` a
+   secas salia con el estilo crudo del navegador, distinto de todos los demas del sitio (paso
+   en /jugadores, lo vio Nico). Un modificador que sin su base se ve roto es una trampa: ahora
+   cada uno se sostiene solo. */
+.sa-select,
+.sa-input {
+    font: inherit; font-size: .95rem;
+    color: var(--sa-ink); background: var(--sa-paper-2);
+    border: 1px solid var(--sa-rule); border-radius: var(--sa-radius);
+    padding: var(--sa-2) var(--sa-3);
+    min-height: 40px;  /* blanco de toque comodo en mobile */
+    transition: border-color .12s ease;
+}
+.sa-select:hover,
+.sa-input:hover { border-color: var(--sa-ink-soft); }
+
+.sa-boton {
+    font: inherit;
+    font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    color: #fff; background: var(--sa-masthead-bg);
+    border: 1px solid var(--sa-masthead-bg); border-radius: var(--sa-radius);
+    padding: var(--sa-2) var(--sa-6);
+    min-height: 40px;
+    cursor: pointer;
+    transition: background-color .12s ease, border-color .12s ease;
+}
+.sa-boton:hover { background: var(--sa-accent-ink); border-color: var(--sa-accent-ink); }
+
+/* Error de formulario: mismo lenguaje visual que "que falta en este partido" — barra a la
+   izquierda y color de duda. Y siempre lleva TEXTO: nunca comunica solo por color. */
+.sa-error {
+    width: 100%;
+    border-left: 3px solid var(--sa-doubt); background: var(--sa-doubt-soft);
+    color: var(--sa-ink); font-size: .9rem;
+    padding: var(--sa-2) var(--sa-4); margin: 0;
+}
+
+/* ==========================================================================
+   Ficha de partido — el marcador como bloque, no como titular suelto
+   ==========================================================================
+   ⭐ Problema que resuelve: los goleadores vivian tres secciones mas abajo. Para saber quien
+   hizo los goles habia que dejar de mirar el resultado. Ahora van pegados al marcador, del
+   lado de su equipo, que es como los publica cualquier ficha de partido en papel. */
+
+/* (El marcador, la fecha y los goleadores de la ficha se mudaron a `.sa-ficha` el 2026-09-30.)
+   ⭐ Una linea por autor, con todos sus minutos (2026-08-31). El nombre manda y los minutos
+   quedan en gris: en un 4-0, lo que se lee primero es QUIEN, y despues cuando. */
+.sa-goleadores__nombre { font-weight: 600; }
+.sa-goleadores__minutos { color: var(--sa-ink-soft); white-space: nowrap; }
+.sa-goleadores__minutos .sa-minute { font-size: .84rem; }
+
+/* El contenedor de los acordeones de una ficha (jugador, arbitro, estadio). */
+.sa-anios {
+    margin-top: var(--sa-3);
+    background: var(--sa-paper-2);
+    border: 1px solid var(--sa-rule);
+}
+/* Adentro de un `<x-recuadro>` (debajo de la barra de filtros) el marco ya lo pone el recuadro. */
+.sa-recuadro > .sa-anios { margin: 0; border: 0; }
+
+/* `pen` y `e/c` no son adornos: cambian lo que significa el gol. Van marcados, no escondidos. */
+.sa-marca {
+    font-family: var(--sa-mono); font-size: .68rem;
+    text-transform: uppercase; letter-spacing: .06em;
+    color: var(--sa-ink-soft);
+    border: 1px solid var(--sa-rule); border-radius: 2px;
+    padding: 0 3px; text-decoration: none;
+}
+
+/* Estado distinto de "jugado": cuando aparece, tiene que pesar. */
+.sa-meta--alerta dt, .sa-meta--alerta dd { color: var(--sa-accent); font-weight: 600; }
+
+/* ==========================================================================
+   Ficha de partido: el cuadro (✔ Nico, 2026-09-30, estructura de la ficha de
+   lahistoriariver.com — sólo diseño). Arriba el torneo, el cruce y la fecha; adentro del
+   cuadro el marcador con los escudos, los goleadores y los datos del partido.
+   ========================================================================== */
+
+.sa-ficha-intro {
+    display: grid; gap: var(--sa-3) var(--sa-6); align-items: end;
+    border-bottom: 3px double var(--sa-rule-strong);
+    padding-bottom: var(--sa-4); margin-bottom: var(--sa-6);
+}
+@media (min-width: 720px) { .sa-ficha-intro { grid-template-columns: 1fr auto; } }
+.sa-ficha-intro__titulo {
+    font-family: var(--sa-serif); font-weight: 700; margin: 0;
+    font-size: clamp(1.6rem, 5vw, 2.6rem); line-height: 1.05; letter-spacing: -.02em;
+}
+.sa-ficha-intro__titulo span { font-size: .55em; font-weight: 400; font-style: italic; color: var(--sa-ink-soft); }
+.sa-ficha-intro__fecha {
+    margin: 0; color: var(--sa-ink-soft); font-style: italic; font-variant-numeric: tabular-nums;
+}
+@media (min-width: 720px) { .sa-ficha-intro__fecha { text-align: right; } }
+
+.sa-ficha {
+    background: var(--sa-paper-2); border: 1px solid var(--sa-rule-soft);
+    border-radius: var(--sa-radius);
+    margin-bottom: var(--sa-8);
+}
+
+/* El marcador: dos equipos en espejo y el resultado en una columna propia, en el medio. */
+.sa-ficha__marcador {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(7.5rem, .7fr) minmax(0, 1fr);
+    border-bottom: 1px solid var(--sa-rule-soft);
+}
+.sa-ficha__equipo {
+    display: grid; justify-items: center; align-content: center; gap: var(--sa-2);
+    text-align: center; padding: var(--sa-6) var(--sa-3); min-width: 0;
+}
+.sa-ficha__equipo .sa-escudo { width: 72px; height: 72px; }
+.sa-ficha__nombre {
+    margin: 0; font-family: var(--sa-serif); font-weight: 700; line-height: 1.1;
+    font-size: clamp(1rem, 2vw, 1.35rem); overflow-wrap: anywhere;
+}
+.sa-ficha__resultado {
+    display: grid; justify-items: center; align-content: center; gap: var(--sa-1);
+    padding: var(--sa-4) var(--sa-2); text-align: center;
+    background: var(--sa-paper); border-inline: 1px solid var(--sa-rule-soft);
+}
+.sa-ficha__goles {
+    margin: 0; font-family: var(--sa-serif); font-weight: 700; line-height: 1;
+    font-size: clamp(2.6rem, 8vw, 4.2rem); color: var(--sa-accent);
+    white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.sa-ficha__sep { color: var(--sa-ink-3); font-weight: 400; margin: 0 .08em; }
+.sa-ficha__sin-resultado { margin: 0; font-style: italic; color: var(--sa-ink-soft); }
+.sa-ficha__desempate { margin: 0; font-size: .85rem; font-style: italic; color: var(--sa-ink-soft); }
+
+/* Los goleadores, cada uno debajo de su equipo. */
+.sa-ficha__goleadores {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--sa-rule-soft);
+}
+.sa-ficha__goleadores-lado { list-style: none; margin: 0; padding: var(--sa-3) var(--sa-4); display: grid; gap: var(--sa-1); align-content: start; }
+.sa-ficha__goleadores-lado + .sa-ficha__goleadores-lado { border-left: 1px solid var(--sa-rule-soft); }
+.sa-ficha__goleadores-lado li { display: flex; align-items: flex-start; gap: var(--sa-2); font-size: .92rem; }
+.sa-ficha__goleadores-lado .sa-icono-evento { width: 18px; height: 18px; font-size: 15px; margin-top: 1px; }
+
+/* Los datos del partido, en una grilla de dos columnas de celdas con filete. */
+.sa-ficha__datos { margin: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.sa-ficha__datos > div { padding: var(--sa-3) var(--sa-4); border-bottom: 1px solid var(--sa-rule-soft); min-width: 0; }
+.sa-ficha__datos > div:nth-child(odd) { border-right: 1px solid var(--sa-rule-soft); }
+/* Una celda que queda sola en la última fila ocupa el ancho entero: sin un hueco vacío al lado. */
+.sa-ficha__datos > div.is-ancho,
+.sa-ficha__datos > div:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; }
+.sa-ficha__datos > div:last-child { border-bottom: 0; }
+.sa-ficha__datos > div:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
+.sa-ficha__datos dt {
+    color: var(--sa-ink-soft); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
+}
+.sa-ficha__datos dd { margin: var(--sa-1) 0 0; font-size: .95rem; }
+.sa-ficha__datos .is-alerta dt, .sa-ficha__datos .is-alerta dd { color: var(--sa-accent); font-weight: 600; }
+.sa-ficha__datos .is-sin-dato dd { color: var(--sa-ink-soft); font-style: italic; }
+
+@media (max-width: 559px) {
+    .sa-ficha__equipo { padding: var(--sa-4) var(--sa-1); }
+    .sa-ficha__equipo .sa-escudo { width: 52px; height: 52px; }
+    .sa-ficha__nombre { font-size: .9rem; }
+    .sa-ficha__marcador { grid-template-columns: minmax(0, 1fr) minmax(6rem, .8fr) minmax(0, 1fr); }
+    .sa-ficha__goleadores-lado { padding: var(--sa-3) var(--sa-2); }
+    .sa-ficha__goleadores-lado li { font-size: .85rem; }
+    .sa-ficha__datos > div { padding: var(--sa-3); }
+}
+
+
+/* El once titular pesa mas que el banco. Antes los tres grupos se leian igual. */
+.sa-players.is-titular li { font-size: .95rem; }
+.sa-players.is-titular .sa-player__name { font-weight: 500; }
+
+/* El DT cierra el once, y por eso va pegado a el y con una regla arriba. */
+.sa-dt {
+    margin: 0; padding: var(--sa-2) var(--sa-2) 0;
+    display: flex; align-items: baseline; gap: var(--sa-2);
+    font-size: .92rem;
+}
+.sa-dt__label {
+    font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--sa-ink-soft); font-weight: 700;
+}
+
+/* ----- Tanda de penales -----
+   El marcador de la tanda va con el partido (`.sa-fixture__penales`); acá el DETALLE: dos columnas
+   (local | visitante) y una fila por ronda. El número chico de cada pateo es el orden REAL de la
+   tanda, que es el dato (quién picaba cuando ya no podía fallar): no se pierde por separar columnas. */
+.sa-tanda { margin: var(--sa-4) 0 var(--sa-8); padding-top: var(--sa-3); border-top: 1px solid var(--sa-rule-soft); }
+.sa-tanda__titulo {
+    font-family: var(--sa-serif); font-size: 1rem; font-weight: 700;
+    margin: 0 0 var(--sa-3);
+}
+.sa-tanda__marcador { margin: 0 0 var(--sa-3); font-size: .92rem; color: var(--sa-ink-2); }
+.sa-tanda__equipo.is-local { border-right: 1px solid var(--sa-rule-soft); }
+.sa-tanda__puntos { display: flex; gap: 4px; margin-left: auto; }
+.sa-tanda__punto { width: 10px; height: 10px; border-radius: 50%; background: var(--sa-win); }
+.sa-tanda__punto.is-errado { background: var(--sa-loss); }
+.sa-tanda__goles { font-family: var(--sa-serif); font-size: 1.6rem; font-weight: 700; line-height: 1; min-width: 1ch; text-align: right; }
+.sa-tanda__rondas { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; list-style: none; margin: 0; padding: 0; }
+.sa-tanda__ronda { display: contents; }
+.sa-tanda__pateo {
+    display: flex; align-items: center; gap: var(--sa-2); min-height: 44px;
+    padding: 6px var(--sa-3); font-size: .88rem;
+    border-bottom: 1px solid var(--sa-rule-soft);
+}
+.sa-tanda__pateo.is-local { border-right: 1px solid var(--sa-rule-soft); }
+.sa-tanda__pateo.is-errado { background: var(--sa-loss-soft); }
+.sa-tanda__ronda:last-child .sa-tanda__pateo { border-bottom: 0; }
+.sa-tanda__orden { font-family: var(--sa-mono); font-size: .75rem; color: var(--sa-ink-3); min-width: 1.4ch; }
+.sa-tanda__nombre { font-weight: 600; }
+.sa-tanda__resultado { color: var(--sa-ink-soft); font-size: .8rem; margin-left: auto; }
+/* El color nunca informa solo: "convirtió"/"erró" ya está escrito al lado. */
+.sa-tanda__pateo .sa-icono-evento { width: 18px; height: 18px; font-size: 15px; flex: none; }
+.sa-tanda__pateo.is-convertido .sa-icono-evento { color: var(--sa-win); }
+.sa-tanda__pateo.is-errado .sa-icono-evento { color: var(--sa-loss); }
+.sa-tanda__nota { color: var(--sa-ink-soft); font-size: .88rem; font-style: italic; margin: 0; }
+@media (max-width: 640px) {
+    .sa-tanda__pateo { flex-wrap: wrap; row-gap: 0; padding: 6px var(--sa-2); }
+    .sa-tanda__resultado { margin-left: 0; flex-basis: 100%; padding-left: calc(1.4ch + 18px + var(--sa-2) * 2); }
+    .sa-tanda__puntos { display: none; }
+    .sa-tanda .sa-duelo__equipo { font-size: .9rem; }
+}
+
+/* ==========================================================================
+   Listado de partidos — de volcado a consulta
+   ==========================================================================
+   ⭐ Problema que resuelve: `/partidos` listaba TODO en una pagina y no respondia ninguna
+   pregunta. Ahora tiene filtros, balance de lo filtrado y paginacion. Lo visual acompaña:
+   la fila dice de un vistazo como salio, y las temporadas se separan con una regla en vez
+   de con un titulo suelto. */
+
+/* ----- El resultado, visible sin leer el numero -----
+   Una barra de 3px a la izquierda, del mismo lenguaje que .sa-error. Con cincuenta filas en
+   pantalla, esa columna de color deja escanear una racha sin leer marcador por marcador.
+   ⚠️ El color NUNCA va solo: el marcador esta escrito en la misma fila. Y "sin resultado"
+   se queda SIN barra a proposito — no saber no es empatar. */
+.sa-fixture { border-left: 3px solid transparent; }
+.sa-fixture.is-victoria { border-left-color: var(--sa-win); }
+.sa-fixture.is-empate { border-left-color: var(--sa-draw); }
+.sa-fixture.is-derrota { border-left-color: var(--sa-loss); }
+/* ✔ Nico (2026-10-11): en /penales la barra dice cómo salió la definición, no el partido. */
+.sa-fixture.is-veredicto-v { border-left-color: var(--sa-win); }
+.sa-fixture.is-veredicto-d { border-left-color: var(--sa-loss); }
+.sa-fixture__detalle .sa-vd { margin-right: var(--sa-1); }
+/* El marcador tambien se tine, pero SOLO cuando hubo victoria o derrota: un empate en color de
+   empate y un "sin resultado" sin color dicen dos cosas distintas, y hay que poder distinguirlas. */
+.sa-fixture.is-victoria .sa-fixture__cifras { color: var(--sa-win); }
+.sa-fixture.is-derrota .sa-fixture__cifras { color: var(--sa-loss); }
+
+/* ----- El corte de temporada dentro de la lista -----
+   Es un <li> y no un <h3> afuera: partir el <ul> en varios haria que un lector de pantalla
+   anuncie media docena de listas de dos items en vez de una de cincuenta. */
+.sa-fixtures__grupo {
+    display: flex; align-items: center; gap: var(--sa-3);
+    padding: var(--sa-6) var(--sa-2) var(--sa-1);
+    border-bottom: none;
+}
+.sa-fixtures__grupo:first-child { padding-top: var(--sa-2); }
+.sa-fixtures__anio {
+    font-family: var(--sa-serif); font-size: 1.15rem; font-weight: 700;
+    font-variant-numeric: tabular-nums; color: var(--sa-ink);
+}
+.sa-fixtures__regla { flex: 1 1 auto; height: 1px; background: var(--sa-rule); }
+/* ----- El acordeon de un año (ficha de jugador) -----
+   `<details>/<summary>` nativo, sin una linea de JS: el navegador ya sabe abrir, cerrar,
+   enfocar y anunciar el estado. Lo unico que hace el CSS es sacar el triangulito del sistema
+   —que no habla el idioma de la hemeroteca— y poner una flecha propia que gira. */
+.sa-anio { border-bottom: 1px solid var(--sa-rule-soft); }
+.sa-anio:last-of-type { border-bottom: none; }
+/* ⭐ (✔ Nico, 2026-10-09) El renglón de cada año es el de `/partidos` (`.sa-ledger`): año grande,
+   regla, cuántos partidos y el balance. Mismo grid, mismas piezas; sólo cambia que se abre. */
+.sa-anio__head {
+    display: grid; align-items: baseline;
+    grid-template-columns: auto auto 1fr auto auto; gap: 0 var(--sa-3);
+    padding: var(--sa-4);
+    cursor: pointer; list-style: none;
+    transition: background-color .1s ease;
+}
+/* El marcador por defecto, en sus dos dialectos (WebKit y el resto). */
+.sa-anio__head::-webkit-details-marker { display: none; }
+.sa-anio__head::marker { content: ''; }
+.sa-anio__head:hover { background: var(--sa-hover); }
+.sa-anio__head:hover .sa-ledger__periodo { color: var(--sa-accent); }
+.sa-anio__head:focus-visible { outline: 2px solid var(--sa-accent); outline-offset: -2px; }
+.sa-anio__flecha {
+    width: 0; height: 0; align-self: center;
+    border-left: 6px solid var(--sa-accent);
+    border-top: 5px solid transparent; border-bottom: 5px solid transparent;
+    opacity: .5; transition: transform .15s ease, opacity .1s ease;
+}
+.sa-anio__head:hover .sa-anio__flecha, .sa-anio[open] > .sa-anio__head .sa-anio__flecha { opacity: 1; }
+.sa-anio[open] > .sa-anio__head .sa-anio__flecha { transform: rotate(90deg); }
+.sa-anio[open] > .sa-anio__head { border-bottom: 1px solid var(--sa-rule-soft); }
+.sa-anio > .sa-fixtures { padding: var(--sa-2) var(--sa-4) var(--sa-3); }
+/* El año que trae sus partidos recién al abrirlo (ficha del Ducó): el enlace que los pide. */
+.sa-anio__cargar { margin: 0; padding: var(--sa-3) var(--sa-4); font-size: .9rem; color: var(--sa-ink-2); }
+.sa-anio[aria-busy="true"] .sa-anio__cargar { color: var(--sa-ink-soft); }
+
+@media (max-width: 700px) {
+    /* Como `/partidos` en mobile: la regla se va y el balance baja, alineado bajo el año. */
+    .sa-anio__head { grid-template-columns: auto 1fr auto; row-gap: var(--sa-1); padding: var(--sa-3); }
+    .sa-anio__head .sa-ledger__periodo { font-size: 1.2rem; }
+    .sa-anio__head .sa-ledger__balance { grid-column: 2 / -1; }
+    .sa-anio > .sa-fixtures { padding: var(--sa-1) var(--sa-2) var(--sa-2); }
+}
+
+/* Cuantos partidos hay en ese año. Va del lado de afuera de la regla, como el numero de una
+   pagina: el año abre el grupo y el conteo lo cierra, sin competir con el. */
+.sa-fixtures__n {
+    font-size: .72rem; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--sa-ink-soft); font-weight: 700; font-variant-numeric: tabular-nums;
+}
+
+/* ----- La barra de filtros -----
+   Reusa .sa-form / .sa-campo / .sa-select tal cual; lo unico propio es que seis campos no
+   entran en una fila, asi que pasan a grilla y cada uno crece hasta 200px. */
+.sa-form--filtros { align-items: end; }
+.sa-form--filtros .sa-campo { flex: 1 1 170px; min-width: 0; }
+.sa-form--filtros .sa-select { width: 100%; }
+/* Un solo campo no se estira a todo el ancho: un desplegable de 900px para dos opciones se lee
+   como un bloque, no como un control. Y deja aire antes de la lista que ordena. */
+.sa-form--corto { margin-bottom: var(--sa-4); }
+.sa-form--corto .sa-campo { flex: 0 1 280px; }
+
+/* ----- Las rachas de un historial (`/historial/{slug}`) -----
+   ✔ Nico (2026-10-11), como lahistoriariver.com/historiales/{rival}: ocho datos sueltos en una
+   grilla con la misma caja que las fichas de cifras (líneas finas entre celdas). */
+.sa-rachas {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px; margin: 0; padding: 0;
+    background: var(--sa-rule-soft); border: 1px solid var(--sa-rule-soft);
+}
+.sa-rachas__celda { display: flex; flex-direction: column; gap: 2px; padding: var(--sa-3) var(--sa-4); background: var(--sa-paper-2); min-width: 0; }
+.sa-rachas__celda dt { font-size: .75rem; color: var(--sa-ink-soft); }
+.sa-rachas dd { margin: 0; }
+.sa-rachas__valor { font-weight: 600; color: var(--sa-ink); line-height: 1.3; overflow-wrap: anywhere; }
+.sa-rachas__detalle { font-size: .8rem; color: var(--sa-ink-soft); font-variant-numeric: tabular-nums; }
+@media (max-width: 720px) { .sa-rachas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 400px) { .sa-rachas__celda { padding: var(--sa-3); } }
+
+/* La barra suelta (afuera de un recuadro) deja aire con lo que sigue. */
+.sa-form--barra + .sa-anios { margin-top: var(--sa-4); }
+
+/* ----- La barra de filtros de partidos (`<x-filtros-partidos>`) -----
+   ✔ Nico (2026-10-11): una franja gris, como la cabecera de las tablas nuevas, con los rotulos
+   sin mayusculas y los desplegables mas bajos, para que pese menos que la lista. Adentro de un
+   `<x-recuadro>` va de borde a borde; afuera, es una caja propia. En mobile, dos columnas. */
+.sa-form--barra {
+    gap: var(--sa-3);
+    padding: var(--sa-3) var(--sa-4);
+    background: var(--sa-paper-2);
+    border: 1px solid var(--sa-rule); border-radius: var(--sa-radius);
+}
+.sa-recuadro > .sa-form--barra {
+    margin: 0; border-radius: 0; border-width: 1px 0;
+    border-top-color: var(--sa-rule-soft);
+}
+.sa-form--barra .sa-label {
+    text-transform: none; letter-spacing: 0;
+    font-size: .78rem; font-weight: 600; color: var(--sa-ink-2);
+}
+.sa-form--barra .sa-select { min-height: 36px; padding: 6px 10px; font-size: .88rem; background: var(--sa-paper); }
+/* Hasta siete campos en una fila (la ficha del jugador); el orden («Del más nuevo al más viejo»)
+   es el texto más largo y lleva un poco más. */
+.sa-form--barra .sa-campo { flex: 1 1 130px; }
+.sa-form--barra .sa-campo:last-of-type { flex: 1.3 1 185px; }
+@media (max-width: 719px) {
+    .sa-form--barra {
+        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--sa-2) var(--sa-3); padding: var(--sa-3);
+    }
+    /* Orden ocupa el ancho sólo cuando le toca quedar solo en su renglón (cantidad impar). */
+    .sa-form--barra .sa-campo:last-of-type:nth-of-type(odd),
+    .sa-form--barra .sa-boton { grid-column: 1 / -1; }
+}
+
+/* Boton secundario: misma forma, sin el peso del rojo. "Limpiar" no compite con "Filtrar". */
+.sa-boton.is-suave {
+    color: var(--sa-ink-2); background: transparent;
+    border-color: var(--sa-rule);
+    display: inline-flex; align-items: center;
+    text-decoration: none;
+}
+.sa-boton.is-suave:hover {
+    background: var(--sa-hover); border-color: var(--sa-ink-soft); color: var(--sa-ink);
+}
+
+/* ----- El balance, en fichas -----
+   Va ARRIBA de la lista: con un filtro puesto, "como nos fue" es la respuesta y la lista es el
+   respaldo.
+   ⭐ Fichas y no una tabla de una sola fila: una tabla obliga a leer encabezado y celda en dos
+   movimientos, y en mobile scrollea al costado. Siete cifras sueltas se escanean de un vistazo,
+   y el numero grande en serif es el mismo lenguaje que el marcador de la ficha de partido. */
+.sa-stats {
+    /* Flex y no grilla (2026-10-22): en la grilla, una última fila incompleta dejaba casillas
+       vacías con el gris del fondo. Con flex, las fichas de la última fila se estiran. */
+    display: flex; flex-wrap: wrap; gap: 1px; margin: 0 0 var(--sa-4); padding: 0;
+    background: var(--sa-rule-soft);
+    border: 1px solid var(--sa-rule-soft);
+}
+.sa-stat {
+    flex: 1 1 120px; min-width: 0;
+    /* column-reverse: el marcado lleva <dt> antes de <dd> como pide el HTML, y la cifra se
+       muestra arriba. Darlo vuelta en el marcado se veria igual y seria una lista de
+       definiciones al reves. */
+    /* ✔ Nico (2026-10-11): la ficha base sale como las nuevas (`--grandes`/`--chicas`): centrada,
+       con el rótulo sin mayúsculas debajo de la cifra. */
+    display: flex; flex-direction: column-reverse; justify-content: center; align-items: center;
+    gap: var(--sa-1); text-align: center;
+    background: var(--sa-paper-2);
+    padding: var(--sa-4) var(--sa-3);
+}
+.sa-stat dt { font-size: .82rem; font-weight: 400; color: var(--sa-ink-soft); }
+.sa-stat dd {
+    margin: 0;
+    font-family: var(--sa-serif); font-size: 2rem; line-height: 1;
+    font-variant-numeric: tabular-nums; color: var(--sa-ink);
+}
+/* El total va en tinta y negrita (revisión UX, ✔ Nico 2026-10-23: el rojo marca, no cuenta); las del balance, su color de resultado. */
+.sa-stat.is-destacado dd { color: var(--sa-ink); font-weight: 700; }
+.sa-stat.is-g dd { color: var(--sa-win); }
+.sa-stat.is-e dd { color: var(--sa-draw); }
+.sa-stat.is-p dd { color: var(--sa-loss); }
+/* Un detalle debajo del rotulo («Carlos Nobile» bajo «Mas partidos», ✔ Nico 2026-10-07).
+   `order: -1` lo deja al final porque la ficha va en column-reverse. */
+.sa-stat .sa-stat__detalle {
+    order: -1; margin: 0; font-family: var(--sa-sans); font-size: .85rem; line-height: 1.3;
+    color: var(--sa-ink-soft);
+}
+.sa-stat__detalle a { color: inherit; }
+/* Lo que NO sabemos tambien es una ficha: en este archivo es la que mas importa. */
+.sa-stat.is-falta { background: var(--sa-doubt-soft); }
+.sa-stat.is-falta dd { color: var(--sa-doubt); }
+
+/* ----- La ficha de un jugador (✔ Nico, 2026-10-08, como lahistoriariver.com/jugadores/{slug}) -----
+   La cabecera es un recuadro con la raya roja arriba: el nombre en grande a la izquierda y la
+   ficha personal en una columna aparte. En mobile la ficha baja debajo del nombre. */
+.sa-perfil {
+    display: grid; grid-template-columns: minmax(0, 1fr) 300px;
+    margin: 0 0 var(--sa-4);
+    background: var(--sa-paper-2); border: 1px solid var(--sa-rule);
+    border-top: 3px solid var(--sa-accent);
+}
+.sa-perfil__principal { padding: var(--sa-6) var(--sa-6) var(--sa-6); border-right: 1px solid var(--sa-rule-soft); }
+/* Sin ficha al costado (/formaciones), la cabecera ocupa todo el ancho: si no, queda una columna vacía. */
+.sa-perfil:not(:has(> .sa-perfil__ficha)) { grid-template-columns: minmax(0, 1fr); }
+.sa-perfil:not(:has(> .sa-perfil__ficha)) > .sa-perfil__principal { border-right: 0; }
+.sa-perfil__nombre {
+    margin: var(--sa-3) 0 0; font-family: var(--sa-serif); font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.02; color: var(--sa-ink);
+}
+/* Una línea que explica la página, debajo del nombre (/titulos, /penales, /colabora…). */
+.sa-perfil__bajada { margin: var(--sa-3) 0 0; max-width: var(--sa-measure); color: var(--sa-ink-2); line-height: 1.5; }
+.sa-perfil__ficha { padding: var(--sa-6) var(--sa-6); background: var(--sa-paper); }
+/* ✔ Nico (2026-10-10): la foto del jugador al lado del nombre. Recortada desde arriba, que es
+   donde está la cara en casi todas las fotos de plantel. */
+.sa-perfil__identidad { display: flex; align-items: center; gap: var(--sa-6); margin-top: var(--sa-3); }
+.sa-perfil__identidad .sa-perfil__nombre { margin: 0; }
+.sa-perfil__foto {
+    flex: none; width: 132px; height: 165px; object-fit: cover; object-position: top;
+    background: var(--sa-paper); border: 1px solid var(--sa-rule);
+}
+@media (max-width: 640px) { .sa-perfil__identidad { gap: var(--sa-4); } .sa-perfil__foto { width: 88px; height: 110px; } }
+.sa-perfil__rotulo {
+    margin: 0 0 var(--sa-3); font-size: .7rem; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--sa-ink-soft);
+}
+.sa-perfil__datos { margin: 0; border-top: 1px solid var(--sa-rule-soft); }
+.sa-perfil__datos > div { padding: var(--sa-3) 0; border-bottom: 1px solid var(--sa-rule-soft); }
+.sa-perfil__datos dt { font-size: .78rem; font-weight: 700; color: var(--sa-ink-soft); }
+.sa-perfil__datos dd { margin: var(--sa-1) 0 0; font-family: var(--sa-serif); font-size: 1.05rem; color: var(--sa-ink); }
+/* Variante compacta (✔ Nico, 2026-10-11, ficha de competencia): rótulo y valor en el mismo renglón,
+   como la cabecera de lahistoriariver.com/competencias/{slug}. */
+.sa-perfil__datos--compactos > div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sa-4); padding: var(--sa-2) 0; }
+.sa-perfil__datos--compactos dd { margin: 0; text-align: right; font-size: .98rem; }
+.sa-perfil__vacio, .sa-perfil__nota { margin: var(--sa-3) 0 0; font-size: .85rem; line-height: 1.45; color: var(--sa-ink-soft); }
+.sa-perfil__vacio strong { color: var(--sa-ink); }
+
+/* Las pestañas: saltos a cada parte de la página (son anclas, no cambian contenido). */
+/* ✔ Nico (2026-10-22, revisión UX): texto con subrayado al pasar, como el menú, y no botones con
+   borde, que parecían acciones principales. */
+.sa-pestanas {
+    display: flex; flex-wrap: wrap; gap: 0 var(--sa-6); margin: 0 0 var(--sa-6);
+    border-bottom: 1px solid var(--sa-rule-soft);
+}
+.sa-pestanas a {
+    display: inline-flex; align-items: center; min-height: 40px;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    font-size: .9rem; font-weight: 600; color: var(--sa-ink-2); text-decoration: none;
+}
+.sa-pestanas a:hover { color: var(--sa-accent-ink); border-bottom-color: var(--sa-accent); }
+.sa-pestanas a:focus-visible { outline: 2px solid var(--sa-accent); outline-offset: 2px; }
+
+/* Presencias y goles en grande, y las tres de participación al lado, en la misma fila. */
+/* R2 (✔ Nico 2026-10-22): un solo bloque de cifras, sin cajas adentro de cajas. Las cifras grandes,
+   la participación y el balance V/E/D van en el mismo recuadro, separados por rayas finas. */
+.sa-trayectoria {
+    display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0; margin: 0 0 var(--sa-4);
+    background: var(--sa-paper-2); border: 1px solid var(--sa-rule);
+}
+.sa-trayectoria .sa-stats { margin: 0; height: 100%; border: 0; }
+.sa-trayectoria > div { border-left: 1px solid var(--sa-rule-soft); }
+/* Dos cifras en la ficha del jugador, tres en la del entrenador: tantas columnas como cifras. */
+.sa-stats--grandes {
+    display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+    gap: 0; background: var(--sa-paper-2); border-color: var(--sa-rule);
+}
+.sa-stats--grandes .sa-stat { padding: var(--sa-6) var(--sa-3); background: transparent; }
+.sa-stats--grandes .sa-stat dd { font-size: 3.4rem; }
+.sa-stats--grandes .sa-stat dt { font-size: .85rem; }
+.sa-stats--chicas { gap: 0; background: transparent; border: 0; }
+.sa-stats--chicas .sa-stat { flex-basis: 80px; padding: var(--sa-3); background: transparent; }
+.sa-stats--chicas .sa-stat dd { font-size: 1.6rem; }
+
+/* El balance: la regla V/E/D arriba de las tres cifras, pegado al bloque de cifras (R2). */
+.sa-resultados { padding: var(--sa-4); background: var(--sa-paper-2); border: 1px solid var(--sa-rule); }
+/* Pegado al bloque de cifras de arriba: una sola caja, con una raya fina en el medio. */
+.sa-stats--grandes:has(+ .sa-resultados), .sa-trayectoria:has(+ .sa-resultados) { margin-bottom: 0; border-bottom: 0; }
+.sa-stats--grandes + .sa-resultados, .sa-trayectoria + .sa-resultados { border-top: 1px solid var(--sa-rule-soft); }
+/* La nota de los puntos posibles, a la derecha (el título queda sólo para lector de pantalla). */
+.sa-resultados__cabeza { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sa-1) var(--sa-3); }
+.sa-resultados__nota { margin: 0 0 var(--sa-3) auto; font-size: .8rem; font-style: italic; color: var(--sa-ink-soft); }
+.sa-resultados .sa-stats { margin: 0; }
+
+/* ----- La ficha de una competencia (/competencia/{slug}) -----
+   ✔ Nico (2026-10-11), como lahistoriariver.com/competencias/{slug}: cabecera `.sa-perfil`, el
+   resumen con cifras grandes (los hitos —primer y último partido, último título— van al costado
+   de la cabecera), y las ediciones en el mismo recuadro que los años de las fichas, cada una enlazada a su ficha. */
+ul.sa-competencia__ediciones { list-style: none; padding: 0; }
+.sa-competencia__ediciones .sa-anio__head { color: inherit; text-decoration: none; }
+.sa-competencia__flecha { align-self: center; color: var(--sa-accent); font-size: 1.3rem; line-height: 1; opacity: .6; }
+.sa-competencia__ediciones .sa-anio__head:hover .sa-competencia__flecha { opacity: 1; }
+.sa-competencia__campeon { display: inline-flex; vertical-align: middle; margin-left: var(--sa-1); }
+
+/* Los títulos: el desplegable de /competencias, con estrella (liga) o copa (copa). */
+.sa-titulos { margin: 0 0 var(--sa-4); }
+.sa-titulos .sa-desplegable__titulo { display: inline-flex; align-items: center; gap: var(--sa-2); }
+.sa-titulos .sa-enlaces a { padding-left: var(--sa-4); }
+.sa-titulos .sa-enlaces__chevron { margin-left: auto; }
+.sa-titulos__ocultar, .sa-titulos[open] .sa-titulos__ver { display: none; }
+.sa-titulos[open] .sa-titulos__ocultar { display: inline; }
+.sa-titulos__estrella { width: 16px; height: 16px; color: var(--sa-accent); }
+.sa-titulos__copa { width: 16px; height: 16px; color: var(--sa-copa); }
+.sa-titulos__nota {
+    margin: 0; padding: var(--sa-3) var(--sa-4); border-top: 1px solid var(--sa-rule-soft);
+    font-size: .8rem; font-style: italic; color: var(--sa-ink-soft);
+}
+
+@media (max-width: 720px) {
+    .sa-perfil { grid-template-columns: 1fr; }
+    .sa-perfil__principal { padding: var(--sa-6) var(--sa-4); border-right: 0; border-bottom: 1px solid var(--sa-rule-soft); }
+    .sa-perfil__ficha { padding: var(--sa-4); }
+    .sa-trayectoria { grid-template-columns: 1fr; }
+    .sa-trayectoria > div { border-left: 0; border-top: 1px solid var(--sa-rule-soft); }
+    .sa-stats--grandes .sa-stat dd { font-size: 2.6rem; }
+    /* Con tres cifras («54,07%») no entran a 2.6rem en un teléfono. */
+    .sa-stats--grandes:has(> .sa-stat:nth-child(3)) .sa-stat { padding: var(--sa-4) var(--sa-1); }
+    .sa-stats--grandes:has(> .sa-stat:nth-child(3)) .sa-stat dd { font-size: 1.7rem; }
+    /* Con cuatro cifras (la ficha de un rival), dos por fila. */
+    .sa-stats--grandes:has(> .sa-stat:nth-child(4)) { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sa-stats--grandes:has(> .sa-stat:nth-child(4)) .sa-stat dd { font-size: 2.2rem; }
+}
+
+.sa-balance__vacio { margin: 0; color: var(--sa-ink-soft); }
+.sa-balance__sep { color: var(--sa-ink-3); }
+.sa-balance__g { color: var(--sa-win); font-weight: 600; }
+.sa-balance__e { color: var(--sa-draw); font-weight: 600; }
+.sa-balance__p { color: var(--sa-loss); font-weight: 600; }
+
+/* ----- V / D: el resultado de un cruce, en una letra -----
+   Pedido de Nico el 2026-09-04, en reemplazo de «paso» / «quedo afuera». En una lista de 29
+   series lo que se escanea es LA COLUMNA, no la frase: con ancho fijo las letras quedan en eje y
+   el ojo baja de tirada, cosa que «quedo afuera» —doce caracteres— no deja hacer.
+   ⚠️ Solo hay letra para los dos casos que el archivo puede AFIRMAR. «No se puede afirmar quien
+   paso» y «falta un partido de la serie» siguen en texto: una tercera letra gris fingiria que hay
+   un veredicto donde justamente no lo hay, que es lo unico que esta pagina no puede hacer.
+   ⚠️ La letra sola no se entiende sin ver el color, asi que en la vista va con aria-label. */
+.sa-vd {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 1.5rem; padding: 1px var(--sa-1);
+    font-size: .8125rem; font-weight: 700; line-height: 1.5;
+    letter-spacing: .02em;
+}
+.sa-vd--v { color: var(--sa-win); background: var(--sa-win-soft); }
+.sa-vd--d { color: var(--sa-loss); background: var(--sa-loss-soft); }
+
+/* ----- El mano a mano contra cada rival -----
+   Elegido por Nico el 2026-09-05 entre tres formas. La serie historica se lee como un marcador
+   —«Huracan 2 - 1 Platense»— porque es la pregunta que contesta esa pagina: como nos fue contra
+   ellos. Una tabla de seis columnas contesta lo mismo obligando a leer encabezado y celda en dos
+   movimientos, y en mobile scrollea al costado.
+   ⚠️ No reusa `.sa-registro` (el listado de jugadores/arbitros/estadios) porque aquel es una
+   grilla de columnas fijas de una linea, y aca cada fila tiene dos renglones y una barra. */
+.sa-mano { list-style: none; margin: 0; padding: 0; }
+.sa-mano > li { border-bottom: 1px solid var(--sa-rule-soft); }
+.sa-mano > li:last-child { border-bottom: none; }
+.sa-mano a {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center;
+    gap: 0 var(--sa-3);
+    padding: var(--sa-3) var(--sa-2);
+    margin: 0 calc(-1 * var(--sa-2));
+    text-decoration: none; color: inherit;
+    transition: background-color .1s ease;
+}
+.sa-mano a:hover { background: var(--sa-hover); }
+.sa-mano a:hover .sa-mano__rival { color: var(--sa-accent); }
+.sa-mano a:hover .sa-mano__flecha { opacity: 1; }
+
+.sa-mano__flecha { color: var(--sa-accent); opacity: .35; transition: opacity .1s ease; }
+.sa-mano__rival {
+    font-family: var(--sa-serif); font-size: 1.25rem; font-weight: 700; line-height: 1.2;
+    color: var(--sa-ink); min-width: 0;
+}
+.sa-mano__sub {
+    display: block; font-family: var(--sa-sans); font-size: .8rem; font-weight: 400;
+    color: var(--sa-ink-soft);
+}
+
+.sa-mano__cuenta { min-width: 9rem; }
+/* El marcador de la serie historica: los dos numeros con el mismo peso, el ganador teñido. */
+.sa-mano__marcador {
+    display: flex; align-items: baseline; justify-content: flex-end; gap: var(--sa-1);
+    font-size: .82rem; color: var(--sa-ink-soft); white-space: nowrap;
+}
+.sa-mano__n {
+    font-family: var(--sa-serif); font-size: 1.3rem; font-weight: 700;
+    font-variant-numeric: tabular-nums; color: var(--sa-ink);
+}
+.sa-mano__n.is-g { color: var(--sa-win); }
+.sa-mano__n.is-p { color: var(--sa-loss); }
+.sa-mano__cuenta .sa-balance__bar { margin: var(--sa-1) 0 0; }
+
+@media (max-width: 560px) {
+    /* La cuenta pasa abajo del nombre: en 320px los dos al lado parten el nombre del rival. */
+    .sa-mano a { grid-template-columns: auto 1fr; row-gap: var(--sa-2); }
+    .sa-mano__cuenta { grid-column: 2 / -1; min-width: 0; }
+    .sa-mano__marcador { justify-content: flex-start; }
+}
+
+/* ----- La serie, en tarjeta -----
+   ✔ Nico (2026-09-30): «es solo texto escrito… hacé un rectangulo», inspirado en
+   lahistoriariver.com/eliminacion-directa/todos (solo diseño). Revisa la decision del 2026-09-05
+   («un bloque separado por regla, no una tarjeta»): la caja es la MISMA de las fichas de cifras
+   y del resumen de titulos —borde fino, fondo de superficie, sin sombra—, asi que no estrena un
+   lenguaje. Una barra de color al costado dice si la serie se gano o se perdio, como en la fila
+   de partido. */
+.sa-cruce {
+    margin: 0 0 var(--sa-4); padding: var(--sa-4) var(--sa-6);
+    background: var(--sa-paper-2); border: 1px solid var(--sa-rule-soft);
+    border-left: 3px solid var(--sa-rule); border-radius: var(--sa-radius);
+}
+.sa-cruce:last-child { margin-bottom: 0; }
+.sa-cruce.is-ganada { border-left-color: var(--sa-win); }
+.sa-cruce.is-perdida { border-left-color: var(--sa-loss); }
+
+.sa-cruce__cabeza { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sa-3); }
+/* El global y la V/D, juntos arriba a la derecha (✔ Nico, 2026-10-11). */
+.sa-cruce__marca { display: inline-flex; align-items: center; gap: var(--sa-3); flex: none; }
+.sa-cruce__global { font-size: .8rem; color: var(--sa-ink-soft); white-space: nowrap; }
+.sa-cruce__global strong {
+    font-family: var(--sa-serif); font-size: 1.35rem; color: var(--sa-ink);
+    font-variant-numeric: tabular-nums; margin-right: 2px;
+}
+.sa-cruce.is-ganada .sa-cruce__global strong { color: var(--sa-win); }
+.sa-cruce.is-perdida .sa-cruce__global strong { color: var(--sa-loss); }
+/* Cómo siguió la campaña: una línea chica antes del pie. */
+.sa-cruce__camino {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sa-1) var(--sa-4);
+    margin: 0 0 var(--sa-3); font-size: .84rem; color: var(--sa-ink-soft);
+}
+.sa-cruce__head {
+    display: flex; align-items: baseline; gap: var(--sa-2); flex-wrap: wrap;
+    margin: 0 0 var(--sa-1); font-size: .9rem;
+}
+/* La instancia va en versalita: es la etiqueta de la serie, no su titulo. */
+.sa-cruce__instancia {
+    font-size: .68rem; text-transform: uppercase; letter-spacing: .09em; font-weight: 700;
+    color: var(--sa-ink-soft);
+}
+.sa-cruce__vs {
+    margin: 0 0 var(--sa-1);
+    font-family: var(--sa-serif); font-size: 1.2rem; font-weight: 700; line-height: 1.25;
+}
+.sa-cruce__cuantos {
+    font-family: var(--sa-sans); font-size: .8rem; font-weight: 400; color: var(--sa-ink-soft);
+    margin-left: var(--sa-1);
+}
+
+.sa-cruce__partidos { list-style: none; margin: 0 0 var(--sa-2); padding: 0; }
+.sa-cruce__partidos > li + li { border-top: 1px solid var(--sa-rule-soft); }
+/* Un partido: la fecha arriba, y abajo los dos equipos en espejo con el marcador en una columna
+   de ancho fijo, para que la linea del medio quede en el mismo lugar en todos. */
+.sa-cruce__partido {
+    display: grid; grid-template-columns: 1fr 5.5rem 1fr; align-items: center;
+    gap: var(--sa-1) var(--sa-3);
+    padding: var(--sa-2); margin: 0 calc(-1 * var(--sa-2));
+    text-decoration: none; color: inherit; border-radius: var(--sa-radius);
+    transition: background-color .1s ease;
+}
+.sa-cruce__partido:hover { background: var(--sa-hover); }
+.sa-cruce__fecha {
+    grid-column: 1 / -1; justify-self: center;
+    color: var(--sa-ink-soft); font-size: .78rem; font-variant-numeric: tabular-nums;
+}
+.sa-cruce__equipo { display: flex; align-items: center; gap: var(--sa-2); min-width: 0; color: var(--sa-ink-2); }
+.sa-cruce__equipo.is-local { justify-content: flex-end; text-align: right; }
+.sa-cruce__nombre { min-width: 0; line-height: 1.25; }
+/* ⭐ El que gano el partido, en tinta plena; el que perdio, apagado. Un empate no destaca a nadie. */
+.sa-cruce__equipo.is-gano { color: var(--sa-ink); font-weight: 700; }
+.sa-cruce__equipo.is-perdio { color: var(--sa-ink-3); }
+.sa-cruce__equipo.is-perdio .sa-escudo { opacity: .45; }
+.sa-cruce__resultado { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+.sa-cruce__resultado strong {
+    font-family: var(--sa-serif); font-size: 1.35rem; font-variant-numeric: tabular-nums;
+}
+.sa-cruce__resultado small { font-size: .72rem; color: var(--sa-ink-soft); font-style: italic; margin-top: 2px; }
+.sa-cruce__partido:hover .sa-cruce__resultado strong { color: var(--sa-accent); }
+
+/* ✔ Nico (2026-10-06): el veredicto va en una franja teñida al pie de la tarjeta, como la
+   referencia: verde suave si paso, rojo suave si quedo afuera, gris si no se puede afirmar. */
+.sa-cruce__veredicto {
+    display: flex; align-items: baseline; gap: var(--sa-2); flex-wrap: wrap;
+    margin: 0 calc(-1 * var(--sa-6)) calc(-1 * var(--sa-4));
+    padding: var(--sa-2) var(--sa-6);
+    background: var(--sa-hover); border-top: 1px solid var(--sa-rule-soft);
+    border-radius: 0 0 var(--sa-radius) 0; font-size: .88rem;
+}
+.sa-cruce.is-ganada .sa-cruce__veredicto { background: var(--sa-win-soft); }
+.sa-cruce.is-perdida .sa-cruce__veredicto { background: var(--sa-loss-soft); }
+.sa-cruce__dicho { font-weight: 700; }
+.sa-cruce.is-ganada .sa-cruce__dicho { color: var(--sa-win); }
+.sa-cruce.is-perdida .sa-cruce__dicho { color: var(--sa-loss); }
+
+@media (max-width: 560px) {
+    .sa-cruce { padding: var(--sa-3); }
+    .sa-cruce__veredicto { margin: 0 calc(-1 * var(--sa-3)) calc(-1 * var(--sa-3)); padding: var(--sa-3); }
+    .sa-cruce__partido { grid-template-columns: 1fr 4.25rem 1fr; gap: var(--sa-1) var(--sa-2); }
+    .sa-cruce__equipo { font-size: .88rem; }
+    /* En pantalla chica el escudo va arriba del nombre: al lado, parte los nombres largos. */
+    .sa-cruce__equipo.is-local { flex-direction: column-reverse; align-items: flex-end; }
+    .sa-cruce__equipo.is-visita { flex-direction: column; align-items: flex-start; }
+    .sa-cruce__vs { font-size: 1.05rem; }
+}
+
+/* La proporcion G/E/P. Sin redondeo y sin separacion: es una regla de papel, no un widget.
+   Son 100 celdas y no tres anchos en porcentaje porque en este sitio no hay estilos inline
+   (hay un test que lo verifica) — y de paso queda hablando el mismo idioma que .sa-meter. */
+.sa-balance__bar {
+    display: flex; height: 6px; margin: 0 0 var(--sa-4); padding: 0;
+    list-style: none; background: var(--sa-rule-soft); overflow: hidden;
+}
+.sa-balance__cell { flex: 1 1 0; height: 100%; }
+/* ✔ Nico (2026-10-11): en `<x-balance>` (efemérides) la regla va pegada al pie de las fichas,
+   como su borde de abajo, y no suelta debajo con aire en el medio. */
+.sa-balance > .sa-stats { margin-bottom: 0; }
+.sa-balance > .sa-balance__bar { margin-bottom: var(--sa-4); }
+.sa-balance__cell.is-g { background: var(--sa-win); }
+.sa-balance__cell.is-e { background: var(--sa-draw); }
+.sa-balance__cell.is-p { background: var(--sa-loss); }
+
+/* ----- Goleadores -----
+   Mismo renglon de indice que el ledger: puesto, nombre, regla que estira, cifra. En un archivo
+   todas las listas rankeadas se leen igual. */
+/* ✔ Nico (2026-10-11): en un cuadro, como los recuadros de los registros, con la foto del
+   jugador (o sus iniciales) y el primero destacado. */
+.sa-goleadores-tabla {
+    list-style: none; margin: 0 0 var(--sa-3); padding: 0;
+    background: var(--sa-paper-2);
+    border: 1px solid var(--sa-rule);
+}
+/* Flex y no grilla: la misma fila sirve con foto (goleadores) y sin ella (rankings de /penales). */
+.sa-goleadores-tabla li {
+    display: flex; gap: var(--sa-3); align-items: center; min-height: 64px;
+    padding: var(--sa-3) var(--sa-4);
+    border-bottom: 1px solid var(--sa-rule-soft);
+}
+.sa-goleadores-tabla li:last-child { border-bottom: 0; }
+.sa-goltabla__puesto {
+    flex: none; width: 1.6rem; font-family: var(--sa-mono); font-size: .82rem; color: var(--sa-ink-soft);
+}
+.sa-goltabla__foto {
+    flex: none;
+    width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: top;
+    background: var(--sa-paper); border: 1px solid var(--sa-rule);
+}
+/* Sin foto: la silueta de una persona en línea fina (✔ Nico, 2026-10-21; antes las iniciales).
+   La línea queda de 1,5 px aunque el ícono se agrande. */
+.sa-goltabla__foto.is-vacio { display: grid; place-items: center; color: var(--sa-ink-3); }
+.sa-goltabla__foto.is-vacio .sa-icono { width: 78%; height: 78%; stroke-width: 1.5px; }
+.sa-goltabla__foto.is-vacio .sa-icono path { vector-effect: non-scaling-stroke; }
+.sa-goltabla__nombre { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* La regla punteada del renglón de índice ya no hace falta: el nombre estira hasta la cifra. */
+.sa-goleadores-tabla .sa-goltabla__regla { display: none; }
+
+/* ----- Enlace sobrio -----
+   ⭐ Un nombre que se puede clickear pero NO grita (pedido de Nico, 2026-08-30: «que sea mas
+   sobrio, pero al hacer hover el detalle de que se puede ingresar»).
+
+   El problema: en una lista de cinco goleadores, cinco nombres en rojo y subrayados convierten
+   la tabla en un menu de links y el ojo deja de leer la estadistica. Pero un nombre sin ninguna
+   marca tampoco sirve: nadie descubre que hay una ficha detras.
+
+   La solucion es la del subrayado diferido — en reposo es texto; al pasar el mouse aparece el
+   subrayado y el acento. `text-underline-offset` lo despega de las tildes, que en castellano
+   importa. ⚠️ El `:focus-visible` NO espera al hover: quien navega con teclado tiene que ver
+   donde esta parado sin tener que adivinarlo. */
+.sa-enlace-sobrio {
+    color: inherit; text-decoration: none;
+    text-decoration-color: transparent;
+    transition: color .12s ease, text-decoration-color .12s ease;
+}
+.sa-enlace-sobrio:hover {
+    color: var(--sa-accent);
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.sa-enlace-sobrio:focus-visible {
+    color: var(--sa-accent);
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.sa-goltabla__goles { white-space: nowrap; color: var(--sa-ink-soft); font-size: .85rem; text-align: right; }
+.sa-goltabla__goles strong {
+    font-family: var(--sa-serif); font-size: 1.4rem; color: var(--sa-ink);
+    font-variant-numeric: tabular-nums; margin-right: 2px;
+}
+/* Una cobertura que no cierra NO se dice en gris de nota al pie: es una advertencia. */
+.sa-footnote.is-alerta {
+    border-left: 3px solid var(--sa-doubt);
+    padding-left: var(--sa-3);
+    color: var(--sa-ink-2);
+}
+
+/* ----- Encabezado de un periodo, con sus flechas ----- */
+.sa-periodo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sa-3); }
+.sa-periodo__nav { display: flex; flex-wrap: wrap; gap: var(--sa-4); margin-top: var(--sa-2); }
+
+/* ----- Paginacion -----
+   ✔ Nico (2026-10-11): la posición a la izquierda («Mostrando 1–50 de 174 rivales») y los
+   controles juntos a la derecha, del alto de los desplegables de los filtros (36px). */
+.sa-paginacion {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: var(--sa-2) var(--sa-4);
+    margin-top: var(--sa-6); padding-top: var(--sa-4);
+    border-top: 1px solid var(--sa-rule);
+    font-size: .88rem;
+}
+.sa-paginacion__pos { margin: 0; color: var(--sa-ink-soft); font-variant-numeric: tabular-nums; }
+.sa-paginacion__pos strong { color: var(--sa-ink); font-weight: 600; }
+.sa-paginacion__total { color: var(--sa-ink-3); }
+.sa-paginacion__controles { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sa-1); }
+.sa-paginacion__link {
+    display: inline-flex; align-items: center; gap: var(--sa-1);
+    min-height: 36px; padding: 0 var(--sa-3);
+    border: 1px solid var(--sa-rule); border-radius: var(--sa-radius);
+    background: var(--sa-paper-2); color: var(--sa-ink-2);
+    text-decoration: none; font-weight: 600;
+}
+.sa-paginacion__link .sa-icono { width: 16px; height: 16px; }
+.sa-paginacion__link:hover { background: var(--sa-hover); border-color: var(--sa-ink-soft); color: var(--sa-ink); }
+/* Deshabilitado y no escondido: que el boton siga estando dice donde termina la lista. */
+.sa-paginacion__link.is-off { color: var(--sa-ink-3); border-color: var(--sa-rule-soft); background: transparent; }
+/* Los folios numerados (`:folios="true"`): en una lista de 10 paginas saltar a la 7 tiene
+   sentido, en una de 100 no. */
+.sa-paginacion__folios { display: flex; flex-wrap: wrap; gap: var(--sa-1); }
+.sa-paginacion__folio {
+    min-width: 36px; min-height: 36px;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0 var(--sa-2);
+    border: 1px solid var(--sa-rule-soft); border-radius: var(--sa-radius);
+    background: var(--sa-paper-2);
+    text-decoration: none; font-variant-numeric: tabular-nums;
+    color: var(--sa-ink-2);
+}
+.sa-paginacion__folio:hover { background: var(--sa-hover); border-color: var(--sa-ink-soft); }
+.sa-paginacion__folio.is-active {
+    /* Lo elegido se tine de club, igual que `.sa-toggle__opcion.is-active` y que la fila del
+       dia en las efemerides. */
+    background: var(--sa-selected); border-color: var(--sa-accent);
+    color: var(--sa-accent-ink); font-weight: 700;
+}
+.sa-paginacion__link:focus-visible,
+.sa-paginacion__folio:focus-visible { outline: 2px solid var(--sa-accent); outline-offset: 2px; }
+.sa-paginacion__salto { color: var(--sa-ink-3); padding: 0 var(--sa-1); align-self: center; }
+
+/* Adentro de un recuadro, la paginacion es su pie: una franja gris como la cabecera de las tablas. */
+.sa-recuadro__margen:has(> .sa-paginacion) {
+    background: var(--sa-paper); border-top: 1px solid var(--sa-rule);
+    padding: var(--sa-3) var(--sa-4);
+}
+
+@media (max-width: 560px) {
+    /* En mobile: la posicion arriba y los controles debajo, centrados; las flechas sin texto. */
+    .sa-paginacion { justify-content: center; text-align: center; }
+    .sa-paginacion__pos { width: 100%; }
+    .sa-paginacion__controles { justify-content: center; }
+    .sa-paginacion__texto { display: none; }
+    /* Anterior, siete folios y siguiente en UNA fila: a 390px no entran de 36px. */
+    .sa-paginacion__controles, .sa-paginacion__folios { flex-wrap: nowrap; gap: 3px; }
+    .sa-paginacion__link, .sa-paginacion__folio { min-width: 32px; min-height: 34px; padding: 0 var(--sa-1); justify-content: center; }
+    .sa-paginacion__salto { padding: 0; }
+    .sa-recuadro__margen:has(> .sa-paginacion) { padding: var(--sa-3); }
+}
+
+/* ==========================================================================
+   El registro de jugadores  (/jugadores)
+   ==========================================================================
+   Misma familia que `.sa-ledger` y `.sa-goleadores-tabla`: renglon de hemeroteca con el numero
+   de orden al principio y las cifras alineadas al final. NO es una <table>: son tres datos por
+   fila y una tabla real obligaria a scrollear al costado en mobile, que es donde peor se lee
+   una lista de 500 nombres. */
+
+.sa-registro { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+.sa-registro__head,
+.sa-registro__fila {
+    display: grid; align-items: baseline;
+    grid-template-columns: 3.2rem 1fr 5rem 4rem;
+    gap: var(--sa-2);
+    padding: var(--sa-3) var(--sa-2);
+    border-bottom: 1px solid var(--sa-rule-soft);
+}
+.sa-registro__head {
+    border-bottom: 1px solid var(--sa-rule);
+    font-size: .68rem; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--sa-ink-soft); font-weight: 700;
+}
+.sa-registro__fila:hover { background: var(--sa-hover); }
+.sa-registro__puesto {
+    font-family: var(--sa-serif); font-variant-numeric: tabular-nums;
+    color: var(--sa-ink-3); font-size: .9rem;
+}
+.sa-registro__nombre { font-weight: 600; min-width: 0; }
+.sa-registro__cifra {
+    text-align: right; font-variant-numeric: tabular-nums;
+    font-family: var(--sa-serif); font-size: 1.05rem;
+}
+.sa-registro__head .sa-registro__cifra { font-family: inherit; font-size: inherit; }
+/* Los goles en gris salvo que existan: un cero no merece el mismo peso que un 46. */
+/* ⭐ LA CIFRA SECUNDARIA DE UNA FILA DEL REGISTRO. Se llamaba `is-goles` y ese nombre describía
+   el CONTENIDO en vez del ROL: en `/jugadores` la cifra principal es Partidos y los goles van
+   tenues, pero en `/goleadores` es al revés y la misma clase habría atenuado justo la columna
+   que la página viene a mostrar. Con el nombre por rol, cada página elige cuál de las dos baja
+   de tono. (Renombrada el 2026-09-05.) */
+.sa-registro__cifra.is-secundaria { color: var(--sa-ink-soft); }
+
+/* ⭐ UNA SOLA CIFRA: el registro de arbitros y el de estadios.
+   Es un MODIFICADOR de la misma fila, no otro componente. La referencia hace lo mismo
+   (`referees-archive-grid` sobre `players-archive-row`): lo que cambia entre «jugador,
+   partidos, goles» y «arbitro, partidos dirigidos» es una columna, y dos listas casi
+   iguales se habrian separado a la primera correccion. */
+.sa-registro--una-cifra .sa-registro__head,
+.sa-registro--una-cifra .sa-registro__fila { grid-template-columns: 3.2rem 1fr 8rem; }
+
+/* ⭐ Con escudo: el registro de estadios suma una columna fija adelante del nombre. La cancha
+   se reconoce por el club antes que por el nombre propio, asi que el escudo va ANTES. */
+.sa-registro--con-escudo .sa-registro__head,
+.sa-registro--con-escudo .sa-registro__fila { grid-template-columns: 3.2rem 2rem 1fr 8rem; }
+.sa-registro__escudo { align-self: center; }
+.sa-sello.sa-registro__escudo { align-self: center; }
+/* Sin institucion cargada el lugar queda VACIO, no con un monograma: un monograma diria que
+   sabemos de que club es y no lo sabemos escribir. */
+.sa-registro__escudo.is-hueco { display: block; }
+
+/* La ciudad de una cancha, debajo del nombre: distingue dos canchas parecidas sin competir
+   con el nombre por la atencion. */
+.sa-registro__detalle {
+    display: block; margin-top: 2px;
+    font-size: .78rem; color: var(--sa-ink-soft);
+}
+/* Rotulos que cambian de largo segun el ancho, sin JS y sin duplicar la fila. */
+.sa-solo-angosto { display: none; }
+
+@media (max-width: 560px) {
+    /* En mobile el rotulo largo no entra: la columna se angosta y el encabezado se acorta con
+       el mismo truco que usa la referencia (`Part.`). */
+    .sa-registro__head,
+    .sa-registro__fila { grid-template-columns: 2.4rem 1fr 3.2rem 3rem; }
+    .sa-registro--una-cifra .sa-registro__head,
+    .sa-registro--una-cifra .sa-registro__fila { grid-template-columns: 2.4rem 1fr 3.4rem; }
+    .sa-registro--con-escudo .sa-registro__head,
+    .sa-registro--con-escudo .sa-registro__fila { grid-template-columns: 2.4rem 1.7rem 1fr 3.4rem; }
+    .sa-solo-ancho { display: none; }
+    .sa-solo-angosto { display: inline; }
+}
+
+/* ==========================================================================
+   El indice del archivo  (/partidos)
+   ==========================================================================
+   ⭐ Problema que resuelve: la pagina listaba TODOS los partidos. Con 114 se lee; con 4.000
+   es imposible. Un archivo grande no se recorre, se entra por algun lado — y el lado natural
+   es el tiempo. Estructura copiada de lahistoriariver.com/partidos.
+
+   El renglon es de hemeroteca pura: flecha, periodo, regla que estira, y el balance al final.
+   La regla horizontal ata el nombre con su cifra igual que en un indice impreso, y es lo que
+   hace legible una lista de cien años. */
+
+.sa-controles {
+    display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sa-4);
+    margin: var(--sa-4) 0 var(--sa-6);
+}
+.sa-controles .sa-form { margin: 0; flex: 1 1 260px; }
+.sa-form--indice { align-items: flex-end; }
+.sa-form--indice .sa-campo { flex: 1 1 180px; }
+
+/* Un input de texto con el mismo lenguaje que los select del sistema. */
+.sa-input { width: 100%; min-width: 0; }
+.sa-input::placeholder { color: var(--sa-ink-3); }
+
+/* Por año / Por temporada: dos links que se ven como un control unico. */
+.sa-toggle { display: inline-flex; border: 1px solid var(--sa-rule); border-radius: var(--sa-radius); overflow: hidden; }
+.sa-toggle__opcion {
+    font-size: .88rem; font-weight: 600; text-decoration: none;
+    color: var(--sa-ink-2); background: var(--sa-paper-2);
+    padding: var(--sa-2) var(--sa-4); min-height: 40px;
+    display: inline-flex; align-items: center;
+}
+.sa-toggle__opcion + .sa-toggle__opcion { border-left: 1px solid var(--sa-rule); }
+.sa-toggle__opcion:hover { background: var(--sa-hover); color: var(--sa-ink); }
+/* Lo elegido se tine de club, como todo lo seleccionado del sistema. */
+.sa-toggle__opcion.is-active { background: var(--sa-selected); color: var(--sa-accent-ink); }
+.sa-toggle__flecha { display: inline-block; margin-left: var(--sa-1); font-size: .7em; }
+.sa-toggle__flecha.is-arriba { transform: rotate(180deg); }
+
+.sa-ledger { list-style: none; margin: 0; padding: 0; }
+.sa-ledger > li { border-bottom: 1px solid var(--sa-rule-soft); }
+.sa-ledger a {
+    display: grid; align-items: baseline;
+    grid-template-columns: auto auto 1fr auto auto;
+    gap: 0 var(--sa-3);
+    padding: var(--sa-3) var(--sa-2);
+    margin: 0 calc(-1 * var(--sa-2));
+    text-decoration: none; color: inherit;
+    transition: background-color .1s ease;
+}
+.sa-ledger a:hover { background: var(--sa-hover); }
+.sa-ledger a:hover .sa-ledger__periodo { color: var(--sa-accent); }
+.sa-ledger a:hover .sa-ledger__flecha { opacity: 1; }
+
+.sa-ledger__flecha { color: var(--sa-accent); opacity: .35; transition: opacity .1s ease; }
+.sa-ledger__periodo {
+    font-family: var(--sa-serif); font-size: 1.4rem; font-weight: 700;
+    font-variant-numeric: tabular-nums; color: var(--sa-ink);
+}
+/* La regla que estira: es lo que ata el periodo con su cifra, como en un indice impreso. */
+.sa-ledger__regla { height: 1px; background: var(--sa-rule); align-self: center; }
+.sa-ledger__total { white-space: nowrap; color: var(--sa-ink-soft); font-size: .9rem; }
+.sa-ledger__total strong {
+    font-family: var(--sa-serif); font-size: 1.05rem; color: var(--sa-ink);
+    font-variant-numeric: tabular-nums;
+}
+.sa-ledger__balance { white-space: nowrap; font-size: .82rem; }
+
+/* ⭐ Variante en recuadro (✔ Nico, 2026-10-06, `/partidos`, como lahistoriariver.com/partidos):
+   la lista va enmarcada sobre una superficie elevada, con una regla fuerte arriba, y cada
+   renglón es una celda. Opt-in: las otras páginas que usan `.sa-ledger` no cambian. */
+.sa-ledger--recuadro {
+    background: var(--sa-paper-2);
+    border: 1px solid var(--sa-rule);
+}
+.sa-ledger--recuadro > li:last-child { border-bottom: 0; }
+.sa-ledger--recuadro a { margin: 0; padding: var(--sa-4); }
+
+@media (max-width: 700px) {
+    /* En mobile el balance no entra al lado: pasa abajo, alineado bajo el periodo. La regla
+       desaparece porque ya no ata nada. */
+    .sa-ledger a { grid-template-columns: auto 1fr auto; row-gap: var(--sa-1); }
+    .sa-ledger__regla { display: none; }
+    .sa-ledger__periodo { font-size: 1.2rem; }
+    .sa-ledger__balance { grid-column: 2 / -1; }
+}
+
+/* ==========================================================================
+   Palmarés (`/titulos`) — estructura de lahistoriariver.com/titulos, sólo diseño.
+   Un resumen enmarcado (el total grande + dos desgloses) y un registro con un
+   renglón por título: el año grande en el color del club manda la lectura.
+   ========================================================================== */
+
+/* ✔ Nico (2026-10-11): con el lenguaje del resto de los recuadros —raya de 2px arriba,
+   encabezados grises sin mayúsculas, rótulos en sans—. */
+.sa-palmares-resumen {
+    display: grid;
+    border: 1px solid var(--sa-rule);
+    background: var(--sa-paper-2);
+}
+.sa-palmares-resumen__total,
+.sa-palmares-resumen__bloque { border-bottom: 1px solid var(--sa-rule); min-width: 0; }
+.sa-palmares-resumen__bloque:last-child { border-bottom: 0; }
+.sa-palmares-resumen__total {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: var(--sa-6) var(--sa-4); min-height: 140px;
+}
+.sa-palmares-resumen__total strong {
+    font-family: var(--sa-serif); font-size: 3.6rem; font-weight: 700; line-height: 1;
+    color: var(--sa-accent); font-variant-numeric: tabular-nums;
+}
+.sa-palmares-resumen__total span { font-size: .85rem; color: var(--sa-ink-soft); margin-top: var(--sa-2); }
+.sa-palmares-resumen__encabezado {
+    margin: 0; padding: var(--sa-2) var(--sa-4);
+    border-bottom: 1px solid var(--sa-rule);
+    background: var(--sa-paper);
+    font-size: .78rem; font-weight: 600; color: var(--sa-ink-2);
+}
+.sa-palmares-resumen__desglose { margin: 0; }
+.sa-palmares-resumen__desglose > div {
+    display: flex; justify-content: space-between; align-items: baseline; gap: var(--sa-3);
+    padding: var(--sa-2) var(--sa-4);
+    border-bottom: 1px solid var(--sa-rule-soft);
+}
+.sa-palmares-resumen__desglose > div:last-child { border-bottom: 0; }
+.sa-palmares-resumen__desglose dt { color: var(--sa-ink-2); font-size: .92rem; min-width: 0; }
+.sa-palmares-resumen__desglose dd {
+    margin: 0; font-family: var(--sa-serif); font-size: 1.3rem; font-weight: 700;
+    color: var(--sa-ink); font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 768px) {
+    .sa-palmares-resumen { grid-template-columns: minmax(180px, .6fr) 1fr 1fr; }
+    .sa-palmares-resumen__total,
+    .sa-palmares-resumen__bloque { border-bottom: 0; border-right: 1px solid var(--sa-rule); }
+    .sa-palmares-resumen__bloque:last-child { border-right: 0; }
+}
+
+.sa-palmares { background: var(--sa-paper-2); }
+.sa-palmares__encabezado,
+.sa-palmares__fila {
+    display: grid; grid-template-columns: 84px minmax(0, 1fr);
+    align-items: center; gap: var(--sa-4);
+}
+.sa-palmares__encabezado {
+    border-top: 1px solid var(--sa-rule); border-bottom: 1px solid var(--sa-rule);
+    background: var(--sa-paper);
+    padding: var(--sa-2) var(--sa-4);
+    font-size: .78rem; font-weight: 600; color: var(--sa-ink-2);
+}
+.sa-palmares__encabezado span:first-child { text-align: center; }
+.sa-palmares__lista { list-style: none; margin: 0; padding: 0; }
+.sa-palmares__fila {
+    padding: var(--sa-4); min-height: 104px;
+    border-bottom: 1px solid var(--sa-rule-soft);
+    transition: background-color .12s ease;
+}
+.sa-palmares__fila:last-child { border-bottom: 0; }
+.sa-palmares__fila:hover { background: var(--sa-hover); }
+.sa-palmares__anio {
+    font-family: var(--sa-serif); font-size: 2rem; font-weight: 700; line-height: 1;
+    text-align: center; color: var(--sa-accent); font-variant-numeric: tabular-nums;
+}
+.sa-palmares__cuerpo { min-width: 0; }
+.sa-palmares__torneo {
+    margin: 0; font-family: var(--sa-serif); font-size: 1.15rem; font-weight: 700;
+    line-height: 1.2; color: var(--sa-ink);
+}
+.sa-palmares__dato { margin: var(--sa-1) 0 0; font-size: .88rem; color: var(--sa-ink-soft); line-height: 1.35; }
+.sa-palmares__enlace { color: var(--sa-ink); font-weight: 600; text-decoration: none; }
+.sa-palmares__enlace:hover,
+.sa-palmares__enlace:focus-visible { color: var(--sa-accent); text-decoration: underline; text-underline-offset: 3px; }
+.sa-palmares__partido {
+    display: inline-block; margin-top: var(--sa-2);
+    font-size: .85rem; color: var(--sa-ink-2); text-decoration: none;
+    border-bottom: 1px solid var(--sa-rule);
+}
+.sa-palmares__partido:hover,
+.sa-palmares__partido:focus-visible { color: var(--sa-accent); border-bottom-color: currentColor; }
+
+@media (max-width: 767px) {
+    .sa-palmares__encabezado,
+    .sa-palmares__fila { grid-template-columns: 64px minmax(0, 1fr); gap: var(--sa-3); }
+    .sa-palmares__fila { padding: var(--sa-3); min-height: 0; }
+    .sa-palmares__anio { font-size: 1.6rem; }
+    .sa-palmares__torneo { font-size: 1.02rem; }
+}
+
+/* Filtros en vivo (`public/js/filtros-vivos.js`): con el script activo el botón de enviar
+   sobra. Sin JS la clase no existe y el botón sigue ahí — el formulario anda igual. «Limpiar»
+   (un <a>) se queda. Mientras llegan los resultados, el contenido se atenúa (aria-busy). */
+.sa-js-filtros .sa-form--filtros button[type="submit"],
+.sa-js-filtros .sa-form--indice button[type="submit"] { display: none; }
+main.sa-shell[aria-busy="true"] { opacity: .55; transition: opacity .15s ease; }
+@media (prefers-reduced-motion: reduce) { main.sa-shell[aria-busy="true"] { transition: none; } }
+
+/* ==========================================================================
+   XI históricos (`/formaciones`) — estructura de lahistoriariver.com/formaciones, sólo diseño.
+   Una tarjeta por XI: el puesto grande en rojo y la cantidad de partidos arriba, los datos
+   del ciclo, y los once en dos columnas.
+   ========================================================================== */
+
+.sa-xis {
+    list-style: none; margin: var(--sa-4) 0 0; padding: 0;
+    display: grid; gap: var(--sa-4);
+}
+@media (min-width: 900px) { .sa-xis { grid-template-columns: 1fr 1fr; } }
+
+/* ✔ Nico (2026-10-11): la raya de arriba y la letra, como los recuadros nuevos. */
+.sa-xi {
+    border: 1px solid var(--sa-rule);
+    background: var(--sa-paper-2);
+    display: flex; flex-direction: column;
+}
+.sa-xi__cabeza {
+    display: flex; justify-content: space-between; align-items: baseline; gap: var(--sa-3);
+    padding: var(--sa-3) var(--sa-4);
+    border-bottom: 1px solid var(--sa-rule);
+    background: var(--sa-paper);
+}
+.sa-xi__puesto {
+    font-family: var(--sa-serif); font-size: 1.8rem; font-weight: 700; line-height: 1;
+    color: var(--sa-ink); font-variant-numeric: tabular-nums;
+}
+.sa-xi__partidos { color: var(--sa-ink-soft); font-size: .9rem; }
+.sa-xi__partidos strong {
+    font-family: var(--sa-serif); font-size: 1.4rem; color: var(--sa-ink);
+    font-variant-numeric: tabular-nums;
+}
+.sa-xi__datos { padding: var(--sa-3) var(--sa-4) 0; }
+.sa-xi__dato { margin: 0 0 var(--sa-1); font-size: .88rem; color: var(--sa-ink-soft); line-height: 1.35; }
+.sa-xi__once {
+    margin: var(--sa-3) 0 0; padding: var(--sa-3) var(--sa-4) var(--sa-4);
+    border-top: 1px solid var(--sa-rule-soft);
+    list-style: none;
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--sa-1) var(--sa-4);
+    /* Se lee de arriba abajo, como una planilla: primero la columna izquierda (arquero
+       primero), después la derecha. */
+    grid-auto-flow: column; grid-template-rows: repeat(6, auto);
+}
+/* ⚠️ Sin numerar a propósito: un «1 … 11» al lado de cada nombre se lee como el dorsal, y
+   el archivo no está afirmando ninguna camiseta. */
+.sa-xi__once li {
+    font-size: .92rem; font-weight: 500; color: var(--sa-ink);
+    min-width: 0; overflow-wrap: anywhere;
+}
+/* Los once fuera de la tarjeta (la ficha de un XI): sin el borde ni el aire de la tarjeta. */
+.sa-xi__once--suelto { margin: 0; padding: 0; border-top: 0; max-width: 640px; }
+/* El «Ver partidos y estadísticas» de la referencia: al pie de la tarjeta, siempre alineado
+   abajo aunque las tarjetas vecinas tengan más renglones. */
+.sa-xi__ver {
+    margin-top: auto; display: block;
+    padding: var(--sa-3) var(--sa-4);
+    border-top: 1px solid var(--sa-rule-soft);
+    font-size: .85rem; font-weight: 600;
+    color: var(--sa-ink-2); text-decoration: none;
+}
+.sa-xi__ver:hover,
+.sa-xi__ver:focus-visible { color: var(--sa-accent); background: var(--sa-hover); }
+@media (max-width: 420px) { .sa-xi__once { grid-template-columns: 1fr; grid-auto-flow: row; grid-template-rows: none; } }
+
+/* Dos secciones lado a lado (p. ej. rendimiento + XI en la ficha de un XI). Genérico a
+   propósito: desde 900px van en dos columnas; más angosto, una debajo de la otra. */
+.sa-par { display: grid; gap: 0 var(--sa-8); }
+@media (min-width: 900px) { .sa-par { grid-template-columns: 1fr 1fr; align-items: start; } }
+.sa-par > .sa-section { min-width: 0; }
+/* Tres secciones lado a lado desde 900px (los rankings de `/penales`). */
+@media (min-width: 900px) { .sa-par--tres { grid-template-columns: repeat(3, 1fr); gap: 0 var(--sa-6); } }
+/* En media columna, la ficha de datos va en una sola columna: partida en dos, los nombres largos
+   («César Luis Menotti») se cortan en dos renglones. */
+@media (min-width: 640px) { .sa-par .sa-meta { grid-template-columns: 1fr; } }
+
+/* ----- El pie del sitio (✔ Nico, 2026-10-14, la «D»): dos columnas —marca y aviso a la
+   izquierda; enlaces y autor a la derecha— separadas del contenido por una regla fina. */
+.sa-pie { border-top: 1px solid var(--sa-rule-strong); color: var(--sa-ink-2); }
+.sa-pie__adentro { max-width: var(--sa-ancho); margin: 0 auto; padding: var(--sa-6) var(--sa-4);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sa-4) var(--sa-8); }
+.sa-pie__izq { display: grid; gap: var(--sa-2); max-width: 46ch; }
+.sa-pie__marca { display: inline-flex; align-items: center; gap: var(--sa-2); justify-self: start; color: var(--sa-ink);
+  font: 900 1.15rem/1 var(--sa-titular); text-decoration: none; white-space: nowrap; }
+.sa-pie__marca .sa-logo { width: 1.5em; height: 1.5em; color: var(--sa-accent); --sa-logo-fondo: var(--sa-paper); }
+.sa-pie__acento { color: var(--sa-accent); }
+.sa-pie__aviso { margin: 0; font: .8rem/1.5 var(--sa-sans); }
+.sa-pie__der { display: grid; justify-items: end; gap: var(--sa-2); }
+.sa-pie__links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--sa-1) var(--sa-6);
+  list-style: none; margin: 0; padding: 0; font: 500 .9rem var(--sa-sans); }
+.sa-pie__links a, .sa-pie__autor a { display: inline-block; padding-block: var(--sa-1); color: var(--sa-ink); text-decoration: none; }
+.sa-pie__autor { margin: 0; font: .8rem var(--sa-sans); }
+.sa-pie__autor a { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+.sa-pie__autor .sa-icono { width: 1.15em; height: 1.15em; }
+.sa-pie__links a:hover, .sa-pie__autor a:hover, .sa-pie__marca:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sa-pie__marca:focus-visible, .sa-pie__links a:focus-visible, .sa-pie__autor a:focus-visible { outline: 2px solid var(--sa-accent); outline-offset: 3px; }
+/* Las páginas legales, debajo del aviso (2026-10-21). */
+.sa-pie__legales { display: flex; flex-wrap: wrap; gap: 0 var(--sa-4); list-style: none; margin: 0; padding: 0; font: .8rem var(--sa-sans); }
+.sa-pie__legales a { display: inline-block; padding-block: var(--sa-1); color: var(--sa-ink-2); text-underline-offset: 3px; }
+.sa-pie__legales a:hover { color: var(--sa-ink); }
+.sa-pie__legales a:focus-visible { outline: 2px solid var(--sa-accent); outline-offset: 3px; }
+@media (max-width: 720px) {
+  .sa-pie__der { justify-items: start; }
+  .sa-pie__links { justify-content: flex-start; gap: var(--sa-1) var(--sa-4); }
+}

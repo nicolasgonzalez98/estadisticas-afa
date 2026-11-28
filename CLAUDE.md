@@ -130,7 +130,7 @@ antes por ahí.
 #### ✅ Paleta: «Azul noche» (✔ Nico, 2026-11-13: «me gusta mas la 2»)
 
 Elegida entre tres opciones comparadas en el artifact «Paleta Selección Argentina»
-(https://claude.ai/artifact/VSRU4yBiEL1uwhhhRH9h9X). Reemplaza **sólo** los tokens del rojo de
+(Nico lo borró después; la decisión queda acá). Reemplaza **sólo** los tokens del rojo de
 Huracán; fondo, texto, tipografía y los colores de victoria, empate, derrota y tarjetas quedan como en
 Archivo Quemero.
 
@@ -146,11 +146,43 @@ Archivo Quemero.
 ⛔ **El celeste `#74ACDF` nunca va como color de texto**: mide 2,4:1 sobre blanco y hace falta
 4,5:1. Es relleno o raya, siempre con texto oscuro encima o como borde decorativo.
 
-### Commits: los hace Nico
+### Commits: los puede hacer Claude
 
-Cuando algo queda aprobado se le pasa un bloque listo para copiar, **un comando por línea**, con el
-mensaje en `commit-msg.txt` y `git commit -F commit-msg.txt`. Sin atribución a Claude (nada de
-`Co-Authored-By`). Conventional commits en español. **Sin acentos ni ñ en el subject.**
+✔ Nico, 2026-11-28: «vos podes hacer commit y push». En este proyecto el agente commitea y
+pushea él mismo cuando algo queda aprobado (cambia la regla general de la carpeta madre, que se los
+deja a Nico). El mensaje sigue en `commit-msg.txt` con `git commit -F commit-msg.txt`. Sin
+atribución a Claude (nada de `Co-Authored-By`). Conventional commits en español. **Sin acentos ni
+ñ en el subject.** Repo: `github.com/nicolasgonzalez98/estadisticas-afa`.
+
+## Cargas
+
+Cada tramo cargado (o pasado a un mapa) se anota acá: qué trajo, qué **no** trajo y qué sorprendió.
+Las copias de las páginas viven en `storage/app/private/snapshots/` con su `indice.json` (sha256,
+autor, de dónde salió cada una). **No se versionan** a propósito: son páginas de otros autores y el
+repo puede ser público. Tienen respaldo porque la carpeta se sincroniza con OneDrive.
+
+### 1901-1904 · mapa listo, **sin cargar en la base** (2026-11-14)
+
+✔ Nico: «los vamos a ir cargando año a año. Carga hasta el año 1904». Como todavía no hay tablas
+(etapa 1.1, con el modelo revisado antes), el tramo quedó como **mapa revisable**:
+`database/data/partidos-1901-1904.php`. Se ve en seco con
+`php artisan seleccion:plan database/data/partidos-1901-1904.php`, y `MapaDePartidosTest` lo coteja
+contra las copias (sha256, cada renglón literal y cada jugador en el HTML original, goles que suman).
+- **Trajo**: 5 partidos. Oficiales (lista numerada de Pelayes): 20/07/1902 Argentina 6-0 Uruguay en
+  Montevideo (n.º 1) y 13/09/1903 Argentina 2-3 Uruguay en Buenos Aires (n.º 2). No oficiales («Other
+  Matches» de Pelayes, con clubes): 16/05/1901 Argentina 3-2 Albion (Montevideo), «??-??-1902»
+  Argentina 0-1 Albion (Montevideo) y 09/07/1904 Argentina 0-8 Southampton (Sociedad Sportiva, Buenos
+  Aires), este último con formación de Argentina con clubes, formación de Southampton y goleadores
+  sin minuto (detalle de Ciullini).
+- **No trajo**: el DT de ninguno (la fuente pone «-»); formaciones, goleadores, cancha y árbitro de los
+  dos oficiales; el detalle de los no oficiales de 1901 y 1902 (Ciullini empieza en 1904); el día y el
+  mes del Albion de 1902; el árbitro del de Southampton («?»).
+- **Sorprendió**: RSSSF no dice quién fue local (dudas §13); el goleador «T.Bluff (4)» figura como
+  «E.Bluff» en la formación; el rival de 1901 podría ser un combinado de Uruguay según «algunas
+  fuentes» (nota de Pelayes).
+- **Copias guardadas** (de la carpeta `cye futbol/Seleccion Argentina` de Nico): `arg-intres`,
+  `arg-unoff-intres`, `arg-unoff-intres-det` y las Copas América 1916, 1917, 1919, 1921, 1922 y 1923
+  (`16safull` … `23safull`), cada una con su `.md` de consulta.
 
 ## Estado actual
 
@@ -160,10 +192,20 @@ Copa América 1916-1923 pasó a la etapa 2.
 
 - ✅ **0.1** Laravel 13.42 vacío (`APP_LOCALE=es`, zona de Buenos Aires, `DB_CONNECTION=mariadb`).
   Se descartaron el `CLAUDE.md` y el `AGENTS.md` que trae Laravel 13 (piden instalar PHP 8.5 y
-  Laravel Boost; acá va el PHP 8.4 de Hostinger). **Falta el `git init` y el repo en GitHub: los
-  hace Nico** (bloque en `commit-msg.txt`).
+  Laravel Boost; acá va el PHP 8.4 de Hostinger). Repo creado por Nico el 2026-11-28:
+  `github.com/nicolasgonzalez98/estadisticas-afa` (con el nombre viejo de la carpeta).
 - ✅ **0.2** `docker-compose.yml` con `mariadb:11.8` (11.8.9) en `127.0.0.1:3308`, bases
   `seleccion` y `seleccion_test` en `utf8mb4_unicode_ci`. El proyecto de Compose se llama
   **`seleccion`** a propósito: así el volumen sobrevive al renombre de la carpeta.
-- Sigue: **0.3** (comando de backup y la suite que se niega a correr fuera de `seleccion_test`),
-  **0.4** (Design System copiado) y después la etapa 1.
+- ✅ **0.4** Design System copiado de Archivo Quemero (2026-11-14): `public/css/site.css` entero
+  con prefijo **`sa-`** y la paleta «Azul noche» (hovers medidos: `#0e3560` en claro, 11,84:1;
+  `#bbdcf7` en oscuro, 12,54:1), el layout con la banda, la raya celeste y el menú del mapa del
+  sitio (`App\Support\NavPrincipal`: las entradas sin ruta salen **apagadas** y se encienden solas
+  cuando exista la página), el pie con el aviso de sitio no oficial, la portada con su estado
+  vacío, `/estilo` y `DesignSystemTest` (trinquete **sin deuda**: ninguna clase llega a una página
+  sin pasar por `/estilo`). Sin logo (dudas §10 bis). Los bloques del CSS que sólo usaban páginas
+  de Archivo Quemero siguen ahí: se sacan a medida que se armen las páginas.
+- ⏳ **0.3** (comando de backup y la suite que se niega a correr fuera de `seleccion_test`)
+  quedó para después: **es obligatorio antes del primer import** (etapa 2).
+- Sigue: la etapa 1 (las páginas con la base vacía), empezando por el 1.1 (migraciones del
+  modelo, revisadas con Nico antes).

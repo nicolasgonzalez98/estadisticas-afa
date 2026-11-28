@@ -1,0 +1,37 @@
+<?php
+
+namespace Tests\Feature;
+
+use Tests\TestCase;
+
+class PortadaTest extends TestCase
+{
+    public function test_la_portada_carga_con_la_base_vacia_y_lo_dice(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Selección Argentina')
+            ->assertSee('Todavía no hay partidos cargados');
+    }
+
+    public function test_el_pie_dice_que_el_sitio_no_es_oficial(): void
+    {
+        $this->get('/')->assertSee('Sitio no oficial, sin relación con la Asociación del Fútbol Argentino (AFA)', false);
+    }
+
+    public function test_el_menu_muestra_las_secciones_sin_enlazar_a_paginas_que_no_existen(): void
+    {
+        // Mientras no exista la página, la entrada se ve apagada y no es un enlace.
+        $html = $this->get('/')->getContent();
+
+        foreach (['Copas', 'Partidos', 'Jugadores', 'Técnicos', 'Clubes', 'Rivales', 'Goleadores', 'Árbitros', 'Estadios', 'Récords y curiosidades', 'Fuentes'] as $seccion) {
+            $this->assertMatchesRegularExpression('/is-apagado"[^>]*>\s*'.preg_quote($seccion, '/').'\s*</u', $html, $seccion);
+        }
+    }
+
+    public function test_no_hay_escudo_ni_logo_de_la_afa(): void
+    {
+        // El sitio no es oficial y no puede parecerlo (CLAUDE.md).
+        $this->get('/')->assertDontSee('escudo', false)->assertDontSee('logo-afa', false);
+    }
+}

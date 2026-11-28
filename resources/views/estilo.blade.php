@@ -1,0 +1,414 @@
+@extends('layouts.site')
+
+@section('title', 'Design System — Estadísticas Selección Argentina')
+@section('description', 'Los tokens y los componentes del sitio, en todos sus estados.')
+@section('robots', 'noindex')
+
+@php
+    // Los ejemplos de esta página llevan nombres sintéticos a propósito («Jugador de ejemplo»,
+    // «Competencia de ejemplo»), para que nadie los confunda con datos cargados. Un dato inventado
+    // adentro del archivo sería la peor violación de la regla dura.
+    $colores = [
+        'paper' => 'fondo papel', 'paper-2' => 'papel elevado', 'ink' => 'tinta',
+        'ink-2' => 'tinta media', 'ink-soft' => 'tinta suave', 'accent' => 'acento',
+        'accent-ink' => 'acento hover', 'accent-soft' => 'acento fondo', 'selected' => 'lo elegido',
+        'masthead-bg' => 'banda azul noche', 'masthead-stripe' => 'raya celeste (nunca texto)',
+        'rule' => 'regla', 'rule-soft' => 'regla suave', 'hover' => 'hover', 'ok' => 'confirmado',
+        'warn' => 'probable', 'doubt' => 'dudoso',
+    ];
+@endphp
+
+@section('content')
+
+    <article class="sa-head">
+        <p class="sa-kicker">Documento interno</p>
+        <div class="sa-prose">
+            <h1 class="sa-score__club">Design System</h1>
+            <p>
+                Esta página no es parte del archivo: es la herramienta que hace <strong>verificable</strong>
+                que todas las páginas usen el mismo sistema. Es el de Archivo Quemero, copiado sin
+                rediseñar: cambian el prefijo de las clases (<code>sa-</code>) y la paleta
+                («Azul noche»).
+            </p>
+            <p>
+                Dirección visual: <strong>hemeroteca</strong>. No hay tarjetas: la jerarquía se hace con
+                reglas horizontales y aire, como en el papel. Serif en los títulos y el resultado, sans en
+                los datos densos, y numerales tabulares en todo lo que sea número.
+            </p>
+            @unless ($hayPartidos)
+                <p class="sa-meta">La base está vacía: los componentes se muestran con ejemplos sintéticos.</p>
+            @endunless
+        </div>
+    </article>
+
+    {{-- ---------- Color ---------- --}}
+    <x-seccion title="Color" note="Un solo acento: el azul. El protagonista es el dato, no la marca. Todos los colores son tokens: ninguno se escribe suelto en una vista.">
+        <ul class="sa-swatches">
+            @foreach ($colores as $token => $uso)
+                <li>
+                    <div class="sa-swatch__chip sa-swatch--{{ $token }}"></div>
+                    <p class="sa-swatch__name">--sa-{{ $token }}</p>
+                    <p class="sa-swatch__name">{{ $uso }}</p>
+                </li>
+            @endforeach
+        </ul>
+        <p class="sa-footnote">
+            ⛔ El celeste (<code>--sa-masthead-stripe</code>) mide 2,41:1 sobre blanco y hace falta 4,5:1
+            para leer: va sólo como raya o relleno, nunca como color de texto.
+        </p>
+    </x-seccion>
+
+    {{-- ---------- Contraste ---------- --}}
+    <x-seccion title="Contraste, medido"
+               note="No es una tabla escrita a mano: mide los colores REALMENTE aplicados en esta página. Si alguien toca un token y rompe el contraste, se ve acá. Probalo en claro y en oscuro.">
+        <x-tabla caption="Contraste de los pares críticos del sistema.">
+            <thead>
+                <tr>
+                    <th>Par</th>
+                    <th>Muestra</th>
+                    <th class="is-num">Contraste</th>
+                    <th>Veredicto</th>
+                </tr>
+            </thead>
+            <tbody id="sa-contraste">
+                <tr data-fg="--sa-ink" data-bg="--sa-paper">
+                    <td>Texto principal</td>
+                    <td><span class="sa-contraste__muestra sa-cpar--texto">Aa</span></td>
+                    <td class="is-num" data-ratio>—</td>
+                    <td data-veredicto></td>
+                </tr>
+                <tr data-fg="--sa-ink-soft" data-bg="--sa-paper">
+                    <td>Texto secundario</td>
+                    <td><span class="sa-contraste__muestra sa-cpar--secundario">Aa</span></td>
+                    <td class="is-num" data-ratio>—</td>
+                    <td data-veredicto></td>
+                </tr>
+                <tr data-fg="--sa-accent" data-bg="--sa-paper">
+                    <td>Enlace</td>
+                    <td><span class="sa-contraste__muestra sa-cpar--enlace">Aa</span></td>
+                    <td class="is-num" data-ratio>—</td>
+                    <td data-veredicto></td>
+                </tr>
+                <tr data-fg="#ffffff" data-bg="--sa-masthead-bg" data-grande="1">
+                    <td>Banda · el nombre <span class="sa-player__note">(texto grande)</span></td>
+                    <td><span class="sa-contraste__muestra sa-cpar--marca">Aa</span></td>
+                    <td class="is-num" data-ratio>—</td>
+                    <td data-veredicto></td>
+                </tr>
+                <tr data-fg="--sa-on-masthead" data-bg="--sa-masthead-bg">
+                    <td>Banda · la bajada</td>
+                    <td><span class="sa-contraste__muestra sa-cpar--bajada">Aa</span></td>
+                    <td class="is-num" data-ratio>—</td>
+                    <td data-veredicto></td>
+                </tr>
+                <tr data-fg="--sa-ink" data-bg="--sa-selected">
+                    <td>Texto sobre lo elegido</td>
+                    <td><span class="sa-contraste__muestra sa-cpar--elegido">Aa</span></td>
+                    <td class="is-num" data-ratio>—</td>
+                    <td data-veredicto></td>
+                </tr>
+                <tr data-fg="--sa-ok" data-bg="--sa-ok-soft">
+                    <td>Badge «confirmado»</td>
+                    <td><span class="sa-contraste__muestra sa-cpar--ok">Aa</span></td>
+                    <td class="is-num" data-ratio>—</td>
+                    <td data-veredicto></td>
+                </tr>
+                <tr data-fg="--sa-doubt" data-bg="--sa-doubt-soft">
+                    <td>Badge «dudoso»</td>
+                    <td><span class="sa-contraste__muestra sa-cpar--doubt">Aa</span></td>
+                    <td class="is-num" data-ratio>—</td>
+                    <td data-veredicto></td>
+                </tr>
+            </tbody>
+        </x-tabla>
+    </x-seccion>
+
+    {{-- ---------- Tipografía ---------- --}}
+    <x-seccion title="Tipografía" note="Pila del sistema para todo, menos el nombre del sitio, que va en Playfair Display SC alojada acá.">
+        <div class="sa-spec">
+            <p class="sa-spec__label">Titular — sólo el nombre del sitio</p>
+            <p class="sa-portada__nombre">Estadísticas <span class="sa-portada__acento">Selección Argentina</span></p>
+        </div>
+        <div class="sa-spec">
+            <p class="sa-spec__label">Serif — títulos, resultado, números grandes</p>
+            <p class="sa-score__club">Equipo de ejemplo 2 – 1 Otro equipo</p>
+        </div>
+        <div class="sa-spec">
+            <p class="sa-spec__label">Sans — datos densos y prosa</p>
+            <p class="sa-prose">Formación inicial, goles, minutos, tarjetas y fuentes.</p>
+        </div>
+        <div class="sa-spec">
+            <p class="sa-spec__label">Numerales tabulares — las columnas tienen que alinear</p>
+            <x-tabla caption="Ejemplo sintético: no son datos del archivo.">
+                <thead>
+                    <tr><th>Equipo</th><th class="is-num">PJ</th><th class="is-num">GF</th><th class="is-num">GC</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Equipo de prueba A</td><td class="is-num">34</td><td class="is-num">111</td><td class="is-num">9</td></tr>
+                    <tr><td>Equipo de prueba B</td><td class="is-num">8</td><td class="is-num">7</td><td class="is-num">44</td></tr>
+                </tbody>
+            </x-tabla>
+        </div>
+    </x-seccion>
+
+    {{-- ---------- Estados ---------- --}}
+    <x-seccion title="Estados" note="Definidos por token, nunca por pantalla. Pasá el mouse y tabulá con el teclado para verlos.">
+        <div class="sa-spec">
+            <p class="sa-spec__label">Hover y foco</p>
+            <p class="sa-demo">
+                <a href="{{ route('styleguide') }}">Un enlace (hover y focus-visible)</a>
+                <button type="button">Un botón</button>
+                <button type="button" disabled>Un botón deshabilitado</button>
+            </p>
+        </div>
+        <div class="sa-spec">
+            <p class="sa-spec__label">Carga — el esqueleto tiene la forma del dato que viene</p>
+            <span class="sa-skeleton">cargando el nombre del jugador</span>
+        </div>
+        <div class="sa-spec">
+            <p class="sa-spec__label">Hover de fila (listas y tablas)</p>
+            <ul class="sa-players">
+                <li><span class="sa-shirt">1</span><span class="sa-player__name">Jugador de ejemplo</span></li>
+                <li><span class="sa-shirt">10</span><span class="sa-player__name">Otro jugador de ejemplo</span></li>
+            </ul>
+        </div>
+    </x-seccion>
+
+    {{-- ---------- x-dato ---------- --}}
+    <x-seccion title="Componente: dato" note="El componente central del archivo. Un dato que no existe se DICE, nunca se dibuja como 0 ni como guion.">
+        <ul class="sa-players">
+            <li><span class="sa-player__name">Con valor</span><x-dato value="12.500" /></li>
+            <li><span class="sa-player__name">Con valor y sufijo</span><x-dato value="12.500" suffix=" (estimado)" /></li>
+            <li><span class="sa-player__name">Sin valor (NULL)</span><x-dato :value="null" /></li>
+            <li><span class="sa-player__name">Sin valor, texto propio</span><x-dato :value="null" empty="s/d" /></li>
+        </ul>
+        <p class="sa-footnote">
+            Un <code>0</code> de público significa que no fue nadie a la cancha. «Sin dato» significa
+            que no lo sabemos. El archivo no confunde las dos cosas.
+        </p>
+    </x-seccion>
+
+    {{-- ---------- Badges ---------- --}}
+    <x-seccion title="Badges de estado"
+               note="Verde lo que está, naranja lo que falta, neutro lo que es trabajo pendiente.">
+        <p class="sa-demo">
+            <span class="sa-badge sa-badge--disponible">disponible</span>
+            <span class="sa-badge sa-badge--en-camino">en camino</span>
+            <span class="sa-badge sa-badge--sin-dato">falta el dato</span>
+        </p>
+    </x-seccion>
+
+    {{-- ---------- x-recuadro ---------- --}}
+    <x-seccion title="Componente: recuadro de un registro"
+               note="`<x-recuadro>`: título, cifra a la derecha y una bajada opcional; adentro va el listado (lo van a usar jugadores, técnicos, clubes y rivales). Cifras de ejemplo.">
+        <x-recuadro titulo="Registro de jugadores" cifra="2 jugadores en el registro">
+            <x-slot:bajada>Ordenado por partidos jugados.</x-slot:bajada>
+            <ul class="sa-registro">
+                <li class="sa-registro__head">
+                    <span class="sa-registro__puesto" aria-hidden="true">#</span>
+                    <span class="sa-registro__nombre">Jugador</span>
+                    <span class="sa-registro__cifra">Partidos</span>
+                    <span class="sa-registro__cifra">Goles</span>
+                </li>
+                <li class="sa-registro__fila">
+                    <span class="sa-registro__puesto">01</span>
+                    <span class="sa-registro__nombre"><a class="sa-enlace-sobrio" href="#">Jugador de ejemplo</a></span>
+                    <span class="sa-registro__cifra">120</span>
+                    <span class="sa-registro__cifra is-secundaria">14</span>
+                </li>
+                <li class="sa-registro__fila">
+                    <span class="sa-registro__puesto">02</span>
+                    <span class="sa-registro__nombre"><a class="sa-enlace-sobrio" href="#">Otro jugador</a></span>
+                    <span class="sa-registro__cifra">98</span>
+                    <span class="sa-registro__cifra is-secundaria">0</span>
+                </li>
+            </ul>
+        </x-recuadro>
+    </x-seccion>
+
+    {{-- ---------- .sa-enlaces + .sa-desplegable ---------- --}}
+    <x-seccion title="Lista de enlaces y desplegable"
+               note="`.sa-enlaces`: un renglón por destino con detalle gris y chevron (todo el renglón es el enlace). `.sa-desplegable`: un <details> nativo con título, cifra y chevron que gira. Lo va a usar /copas.">
+        <div class="sa-spec">
+            <p class="sa-spec__label">Lista de enlaces</p>
+            <ul class="sa-enlaces">
+                <li><a href="#"><span class="sa-enlaces__nombre">Competencia de ejemplo <span class="sa-badge sa-badge--disponible">disponible</span></span><span class="sa-enlaces__detalle">3 ediciones</span><span class="sa-enlaces__chevron" aria-hidden="true"></span></a></li>
+                <li><a href="#"><span class="sa-enlaces__nombre">Otra competencia de ejemplo</span><span class="sa-enlaces__detalle">1 edición</span><span class="sa-enlaces__chevron" aria-hidden="true"></span></a></li>
+            </ul>
+        </div>
+        <div class="sa-spec">
+            <p class="sa-spec__label">Desplegables (el primero abierto)</p>
+            <details class="sa-desplegable" open>
+                <summary class="sa-desplegable__head">
+                    <span class="sa-desplegable__chevron" aria-hidden="true"></span>
+                    <h2 class="sa-desplegable__titulo">Grupo de ejemplo</h2>
+                    <span class="sa-desplegable__cifra"><strong>1</strong> competencia</span>
+                </summary>
+                <ul class="sa-enlaces">
+                    <li><a href="#"><span class="sa-enlaces__nombre">Competencia de ejemplo</span><span class="sa-enlaces__detalle">3 ediciones · 9 partidos</span><span class="sa-enlaces__chevron" aria-hidden="true"></span></a></li>
+                </ul>
+            </details>
+            <details class="sa-desplegable">
+                <summary class="sa-desplegable__head">
+                    <span class="sa-desplegable__chevron" aria-hidden="true"></span>
+                    <h2 class="sa-desplegable__titulo">Otro grupo</h2>
+                    <span class="sa-desplegable__cifra"><strong>1</strong> competencia</span>
+                </summary>
+                <ul class="sa-enlaces">
+                    <li><a href="#"><span class="sa-enlaces__nombre">Otra competencia de ejemplo</span><span class="sa-enlaces__detalle">1 edición · 2 partidos</span><span class="sa-enlaces__chevron" aria-hidden="true"></span></a></li>
+                </ul>
+            </details>
+        </div>
+    </x-seccion>
+
+    {{-- ---------- x-bandera ---------- --}}
+    <x-seccion title="Componente: bandera"
+               note="Decorativa y siempre pegada al nombre del país: nunca sola, para que un dibujo no sea la única forma de leer el dato. La van a usar los rivales y el país organizador de cada torneo.">
+        <div class="sa-spec">
+            <p class="sa-spec__label">Un país — <code>public/banderas/{codigo}.svg</code>, vendorizadas desde flag-icons (MIT)</p>
+            <p class="sa-demo">
+                <span class="sa-nacionalidades__item"><x-bandera codigo="AR" /> Argentina</span>
+                <span class="sa-nacionalidades__item"><x-bandera codigo="UY" /> Uruguay</span>
+            </p>
+        </div>
+        <div class="sa-spec">
+            <p class="sa-spec__label">Sin bandera cargada — sólo el nombre: no rompe ni deja un cuadrado vacío</p>
+            <p class="sa-demo">
+                <span class="sa-nacionalidades__item"><x-bandera codigo="ZZ" /> (código sin bandera)</span>
+            </p>
+        </div>
+    </x-seccion>
+
+    {{-- ---------- Marcas y rótulos ---------- --}}
+    <x-seccion title="Marcas y rótulos"
+               note="Las piezas chicas que aparecen adentro de otras: el rótulo de un grupo, el minuto, la marca de un gol, el DT al pie de una formación.">
+        <div class="sa-spec">
+            <p class="sa-spec__label">Rótulo de grupo — abre una rejilla o una lista, y no compite con el título</p>
+            <p class="sa-rotulo">Cómo participó</p>
+        </div>
+        <div class="sa-spec">
+            <p class="sa-spec__label">Minuto, marca y capitán — dentro de una formación o de un gol</p>
+            <p class="sa-demo">
+                <span class="sa-minute">66'</span>
+                <span class="sa-marca" title="De penal">pen</span>
+                <span class="sa-cap" title="Capitán">C</span>
+            </p>
+        </div>
+        <div class="sa-spec">
+            <p class="sa-spec__label">Pie de dato — el neutro y el que avisa que algo falta</p>
+            <p class="sa-dt"><span class="sa-dt__label">DT:</span> Técnico de ejemplo</p>
+            <p class="sa-meta">Dato tomado de la fuente citada.</p>
+            <p class="sa-meta sa-meta--alerta">Falta la fuente de este dato.</p>
+        </div>
+    </x-seccion>
+
+    {{-- ---------- Controles de formulario ---------- --}}
+    <x-seccion title="Controles de formulario"
+               note="Todos los controles del sitio, juntos. Si dos buscadores no se ven iguales, se ve acá.">
+        <div class="sa-spec">
+            <p class="sa-spec__label">Campo de texto, desplegable y botones — misma caja, mismo alto de toque</p>
+            <div class="sa-form sa-form--filtros">
+                <div class="sa-campo">
+                    <label class="sa-label" for="sa-demo-buscar">Buscar en el archivo</label>
+                    <input class="sa-input" type="search" id="sa-demo-buscar" placeholder="Buscar jugador por nombre…">
+                </div>
+                <div class="sa-campo">
+                    <label class="sa-label" for="sa-demo-select">Competencia</label>
+                    <select class="sa-select" id="sa-demo-select">
+                        <option>Todas las competencias</option>
+                        <option>Competencia de ejemplo</option>
+                    </select>
+                </div>
+                <button class="sa-boton" type="button">Buscar</button>
+                <a class="sa-boton is-suave" href="{{ route('styleguide') }}">Limpiar</a>
+            </div>
+        </div>
+
+        <div class="sa-spec">
+            <p class="sa-spec__label">Toggle — lo elegido se tiñe del acento, como todo lo seleccionado. Es la forma que va a tomar el selector de categoría</p>
+            <div class="sa-controles">
+                <div class="sa-campo">
+                    <span class="sa-label" id="sa-demo-toggle">Categoría</span>
+                    <div class="sa-toggle" role="group" aria-labelledby="sa-demo-toggle">
+                        <span class="sa-toggle__opcion is-active" aria-current="true">Mayor</span>
+                        <a class="sa-toggle__opcion" href="{{ route('styleguide') }}">Olímpica</a>
+                        <a class="sa-toggle__opcion" href="{{ route('styleguide') }}">Sub-20</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </x-seccion>
+
+    {{-- ---------- x-paginacion ---------- --}}
+    <x-seccion title="Componente: paginación"
+               note="Anterior / Siguiente y dónde estás, nada más. Sin tira de números: con cien páginas ocupa más que el contenido.">
+        <x-paginacion :paginator="$paginaDelMedio" />
+
+        <div class="sa-spec">
+            <p class="sa-spec__label">En la primera página — el botón sigue estando, deshabilitado</p>
+            <x-paginacion :paginator="$primeraPagina" />
+        </div>
+
+        <div class="sa-spec">
+            <p class="sa-spec__label">Con folios (`:folios="true"`) — sólo donde saltar a una página tiene sentido</p>
+            <x-paginacion :paginator="$paginaLejana" label="jugadores" :folios="true" />
+        </div>
+    </x-seccion>
+
+    {{-- ---------- x-vacio ---------- --}}
+    <x-seccion title="Componente: estado vacío" note="Acá no es un error: es la mitad del archivo. Dice qué falta y cómo se podría conseguir.">
+        <x-vacio title="Todavía no hay formaciones de este partido">
+            Ninguna de las fuentes consultadas publica los once de este partido. Si tenés el diario, la
+            revista o el libro donde figuran, se pueden cargar citando la fuente.
+        </x-vacio>
+    </x-seccion>
+
+    {{-- ---------- Portada ---------- --}}
+    <x-seccion title="Componente: portada"
+               note="La «tapa de diario»: línea de arriba (el lado derecho se esconde en el celular), el nombre en titular y dos reglas dobles. Las cifras se suman cuando haya datos.">
+        <header class="sa-portada">
+            <p class="sa-portada__linea">
+                <span>Línea de la izquierda</span>
+                <span class="sa-portada__lugar">Línea de la derecha</span>
+            </p>
+            <div class="sa-portada__cabecera">
+                <p class="sa-portada__nombre">Estadísticas <span class="sa-portada__acento">Selección Argentina</span></p>
+            </div>
+        </header>
+    </x-seccion>
+
+    {{-- ---------- x-seccion y x-tabla, variantes ---------- --}}
+    <x-seccion title="Sección con cifra" cifra="3" cifra-rotulo="ejemplos"
+               note="`cifra` pone un número a la derecha del título. Sin ella, la sección se dibuja como todas las de esta página.">
+        <div class="sa-spec">
+            <p class="sa-spec__label">Tabla con la primera columna fija (`sticky`) — en pantalla chica es lo único que dice de qué fila estás leyendo</p>
+            <x-tabla :sticky="true" caption="Ejemplo sintético: no son datos del archivo.">
+                <thead>
+                    <tr><th>Equipo</th><th class="is-num">PJ</th><th class="is-num">G</th><th class="is-num">E</th><th class="is-num">P</th><th class="is-num">GF</th><th class="is-num">GC</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Equipo de prueba A</td><td class="is-num">6</td><td class="is-num">4</td><td class="is-num">1</td><td class="is-num">1</td><td class="is-num">12</td><td class="is-num">5</td></tr>
+                    <tr><td>Equipo de prueba B</td><td class="is-num">6</td><td class="is-num">2</td><td class="is-num">2</td><td class="is-num">2</td><td class="is-num">7</td><td class="is-num">8</td></tr>
+                </tbody>
+            </x-tabla>
+        </div>
+    </x-seccion>
+
+    {{-- ---------- x-pie ---------- --}}
+    <x-seccion title="Componente: pie del sitio"
+               note="Marca y aviso a la izquierda, enlaces y autor a la derecha. Sólo enlaza a páginas que existen; lo más importante es el aviso de sitio no oficial.">
+        <x-pie />
+        <div class="sa-spec">
+            <p class="sa-spec__label">Los enlaces del pie — aparecen solos cuando existe la primera página (ejemplo)</p>
+            <ul class="sa-pie__links">
+                <li><a href="#">Sección de ejemplo</a></li>
+                <li><a href="#">Otra sección</a></li>
+            </ul>
+        </div>
+    </x-seccion>
+
+@endsection
+
+@push('scripts')
+<script src="{{ \App\Support\Recurso::url('js/contraste.js') }}" defer></script>
+@endpush

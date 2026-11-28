@@ -16,6 +16,8 @@ logo.
 Queda abierto:
 - ✅ **La carpeta se renombra** a `estadisticas-seleccion-argentina/` (✔ Nico, 2026-11-13: «si»). ⏳ Falta
   hacerlo (lo hace Nico, con VS Code cerrado) y después actualizar las rutas de la carpeta madre.
+  ❓ El 2026-11-28 Nico creó el repo como **`estadisticas-afa`**: ¿se mantiene el renombre de la
+  carpeta, o carpeta y repo quedan con el nombre viejo?
   Pregunta original: ¿la renombramos antes de crear el repo? Conviene hacerlo antes del chunk 0.1:
   después cuesta más (rutas, remotos, docs de la carpeta madre). Si la renombrás, hacelo con VS Code
   cerrado y avisame para actualizar las rutas de la madre.
@@ -40,8 +42,9 @@ Lo que falta precisar:
 - **Criterio de «oficial»**: RSSSF separa la lista numerada de oficiales de los «not recognized by
   the FIFA». ¿Tomamos ese criterio (el de Pelayes en RSSSF) y lo citamos, o tenés otro (por ejemplo,
   el de la propia AFA)? Cada partido guarda en qué criterio se basa (`games.official_basis`).
-- ¿Desde **1902** (primer partido oficial según RSSSF, 20/07/1902) o también lo de **1901** que
-  RSSSF lista entre los no oficiales?
+- ✅ ¿Desde **1902** o también lo de **1901**? Resuelto el 2026-11-14 por el pedido de Nico («carga
+  hasta el año 1904»): entra el 16/05/1901 Argentina 3-2 Albion, **como no oficial**, igual que lo
+  lista RSSSF. Los oficiales siguen empezando el 20/07/1902.
 
 ## 3. 🔴 Hostinger: ¿el plan admite un segundo sitio?
 
@@ -100,7 +103,12 @@ celeste, acento azul `#174A7E`. Los tokens están en `CLAUDE.md`, «Paleta». Pr
 El Design System de Archivo Quemero tiñe la marca, lo elegido y la barra de arriba con el rojo de
 Huracán (`#e30613`). ¿Lo cambiamos? Si sí, ¿por cuál? Se cambian sólo los tokens; no se rediseña.
 
-## 10. 🟡 (etapa 0) El prefijo de las clases CSS
+## 10. ✅ (etapa 0) El prefijo de las clases CSS
+
+✅ **Resuelto el 2026-11-14 con la recomendación (A): `sa-`** (de Selección Argentina). Los tokens
+del rojo pasaron a nombres sin color: `--sa-accent`, `--sa-accent-ink`, `--sa-accent-soft`,
+`--sa-on-masthead`. Si Nico prefiere otro prefijo, es un reemplazo mecánico.
+
 
 Todo el Design System usa el prefijo `aq-` (de Archivo Quemero): `.aq-table`, `--aq-red`, etc.
 - **Opción A**: renombrarlo al copiar (con el nombre nuevo). Pro: el código no habla de otro
@@ -108,6 +116,27 @@ Todo el Design System usa el prefijo `aq-` (de Archivo Quemero): `.aq-table`, `-
 - **Opción B**: dejar `aq-`. Pro: los dos Design Systems siguen intercambiables. Contra: confunde a
   quien lea el código.
 - Recomendación: **A**, con un prefijo neutro, una vez que haya nombre (§1).
+
+## 10 bis. 🟡 El logo
+
+El globo de Archivo Quemero es de Huracán y no se copió. Por ahora el sitio va **sin logo**: el
+nombre solo, en la letra de titular, y un favicon provisorio («SA» en un círculo azul noche con la
+raya celeste). Prohibido: el escudo y el logo de la AFA (el sitio no es oficial). ¿Querés un logo?
+Si sí, se bocetan opciones en un artifact.
+
+## 13. 🟡 (etapa 1.1) Local y visitante cuando la fuente no los da
+
+Apareció al pasar a un mapa los partidos de 1901-1904 (2026-11-14). `modelo.md` decía «local y
+visitante como los ordena la fuente», pero las listas de Pelayes **siempre ponen primero a
+Argentina** (nota 3 de `arg-intres`: «In the results of the matches, Argentina is mentioned first»)
+y sólo dan la ciudad. El orden no dice quién fue local.
+- **Opción A** (recomendada): `games` guarda `argentina_goals` / `rival_goals` y el lugar, y
+  `home_team_id` queda nulo salvo que una fuente lo diga (las de Copa América de Tabeira sí ordenan
+  por local). Pro: no se deduce nada. Contra: dos formas de guardar el resultado.
+- **Opción B**: deducir el local por la ciudad (Montevideo → Uruguay). Contra: es deducir, y hay
+  partidos en cancha neutral o en la ciudad de un tercero.
+- Mientras tanto, el mapa `database/data/partidos-1901-1904.php` guarda `goles` como
+  [Argentina, rival] y no dice quién fue local.
 
 ## 11. ⚪ La API
 
