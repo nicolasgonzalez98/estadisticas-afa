@@ -162,13 +162,27 @@ Las copias de las páginas viven en `storage/app/private/snapshots/` con su `ind
 autor, de dónde salió cada una). **No se versionan** a propósito: son páginas de otros autores y el
 repo puede ser público. Tienen respaldo porque la carpeta se sincroniza con OneDrive.
 
-### 1901-1904 · mapa listo, **sin cargar en la base** (2026-11-14)
+### Cómo se carga un tramo
 
-✔ Nico: «los vamos a ir cargando año a año. Carga hasta el año 1904». Como todavía no hay tablas
-(etapa 1.1, con el modelo revisado antes), el tramo quedó como **mapa revisable**:
-`database/data/partidos-1901-1904.php`. Se ve en seco con
-`php artisan seleccion:plan database/data/partidos-1901-1904.php`, y `MapaDePartidosTest` lo coteja
-contra las copias (sha256, cada renglón literal y cada jugador en el HTML original, goles que suman).
+`php artisan seleccion:cargar database/data/partidos-XXXX.php` muestra en seco qué crearía (partidos,
+equipos, personas, canchas, ediciones, fuentes), las dudas y los problemas que frenan la carga (copia
+de la fuente con otro sha256, posible homónimo, número de RSSSF ya usado). Con `--confirmar` hace el
+backup, escribe en una transacción y deja el registro en `storage/app/imports/` (no se versiona);
+`--deshacer=<registro>` borra los partidos y lo que nadie más usa. Correrlo dos veces no duplica.
+`App\Support\CargaDeMapa` tiene la lógica; `CargaDeMapaTest` la prueba con un mapa sintético y
+carga el mapa real en `seleccion_test` si están las copias. `MapaDePartidosTest` coteja cada mapa
+contra las copias (sha256, renglones literales, jugadores, goles que suman).
+
+### 1901-1904 · ✅ cargado en la base (2026-11-28)
+
+✔ Nico: «los vamos a ir cargando año a año. Carga hasta el año 1904» (2026-11-14) y «dale, vamos con
+eso» / «con los partidos» (2026-11-28). Mapa: `database/data/partidos-1901-1904.php`. Cargado el
+2026-11-28 con backup `storage/app/backups/seleccion_20261128_152038_antes-de-cargar.sql.gz` y registro
+`storage/app/imports/partidos-1901-1904-20261128_152038.json`. Creó: 5 partidos, 3 fuentes con su copia,
+8 equipos (Argentina, Uruguay, Albion, Southampton y los clubes Rosario AC, Alumni, Quilmes y
+Belgrano AC), 11 personas, 1 cancha (Sociedad Sportiva), la competencia «Amistosos» y sus ediciones
+1901 a 1904. Cotejo contra el mapa: resultados, oficialidad, 22 renglones de formación y 8 goles en el
+de Southampton, y los números de RSSSF (oficiales 1 y 2, otros clubes 1 a 3).
 - **Trajo**: 5 partidos. Oficiales (lista numerada de Pelayes): 20/07/1902 Argentina 6-0 Uruguay en
   Montevideo (n.º 1) y 13/09/1903 Argentina 2-3 Uruguay en Buenos Aires (n.º 2). No oficiales («Other
   Matches» de Pelayes, con clubes): 16/05/1901 Argentina 3-2 Albion (Montevideo), «??-??-1902»
@@ -177,7 +191,12 @@ contra las copias (sha256, cada renglón literal y cada jugador en el HTML origi
   sin minuto (detalle de Ciullini).
 - **No trajo**: el DT de ninguno (la fuente pone «-»); formaciones, goleadores, cancha y árbitro de los
   dos oficiales; el detalle de los no oficiales de 1901 y 1902 (Ciullini empieza en 1904); el día y el
-  mes del Albion de 1902; el árbitro del de Southampton («?»).
+  mes del Albion de 1902; el árbitro del de Southampton («?»); el país de los clubes (no se deduce de la
+  ciudad del partido) y los números de camiseta.
+- **Decisiones de la carga**: el club de cada jugador se enlaza a un equipo con el nombre **tal cual lo
+  escribe la fuente** («Alumni», «Rosario AC»); dentro de un mismo mapa, el mismo nombre escrito igual
+  es la misma persona. Las notas públicas van en `nota` del mapa (la de Pelayes sobre el Albion de 1901,
+  citada textual, y la de Bluff); `dudas` no llega al sitio.
 - **Sorprendió**: RSSSF no dice quién fue local (dudas §13); el goleador «T.Bluff (4)» figura como
   «E.Bluff» en la formación; el rival de 1901 podría ser un combinado de Uruguay según «algunas
   fuentes» (nota de Pelayes).
@@ -231,6 +250,8 @@ Copa América 1916-1923 pasó a la etapa 2.
   nada para clubes), `icono-evento`; todos en `/estilo` con ejemplos armados en memoria
   (`App\Support\EjemplosDeEstilo`, nunca en la base). `PartidosTest`. El criterio de «oficial»
   quedó decidido (✔ Nico: el de las listas de Pelayes, dudas §2).
-- Sigue: con las páginas listas, **cargar 1901-1904** (importador en seco + `--confirmar`, que
-  adelanta el 2.1) para ver datos reales, o seguir con las páginas (1.2 portada, 1.4 copas).
-  Pendiente de Nico: renombrar la carpeta.
+- ✅ **Carga de 1901-1904** (2026-11-28): `seleccion:cargar` (adelanta el 2.1) y los 5 partidos en la
+  base de desarrollo (ver «Cargas»). Ya se ven en `/partidos`.
+- Sigue: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
+  pasar las fuentes de cada partido a un mapa) o seguir con las páginas (1.2 portada, 1.4 copas,
+  /fuentes). Pendiente de Nico: renombrar la carpeta.

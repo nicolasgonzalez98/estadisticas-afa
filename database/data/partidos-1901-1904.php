@@ -17,6 +17,8 @@
  * - Los nombres van como los escribe la fuente (APELLIDO en mayúsculas pasa a «Apellido» sólo en
  *   `nombre`; `crudo` guarda el renglón literal).
  * - El club es el que dice la fuente al lado del jugador, en ese partido.
+ * - `nota` es lo que se MUESTRA en la ficha (citado de la fuente o una aclaración sobre ella);
+ *   `dudas` es interno: lo lee Nico en la carga en seco y no llega al sitio.
  * - ⚠️ LOCAL Y VISITANTE: RSSSF no los da. La nota 3 de la lista de Pelayes dice «In the results of
  *   the matches, Argentina is mentioned first»: el orden no dice quién fue local. Por eso el mapa
  *   guarda `goles` como [Argentina, rival] y la ciudad, y NO dice quién fue local (dudas §13).
@@ -37,6 +39,10 @@ return [
             'snapshot' => 'rsssf/arg-intres.html',
             'sha256' => 'c7e57b0db6419db7769897b99a5989bc0e7ec75183cbf81cb2bc5c6c8bf5079d',
             'license_text' => '© Copyright Héctor Darío Pelayes and RSSSF 1998/2021. You are free to copy this document in whole or part provided that proper acknowledgement is given to the author. All rights reserved.',
+            'license_checked_on' => '2026-11-14',
+            'charset' => 'ISO-8859-1',
+            'copiada_el' => '2026-11-14',
+            'copia_nota' => 'Guardada por Nico desde el navegador; fecha de captura desconocida.',
         ],
         'rsssf-arg-unoff-intres' => [
             'title' => 'RSSSF — Argentina National Team - List of Other Matches 1901-2008',
@@ -46,6 +52,10 @@ return [
             'snapshot' => 'rsssf/arg-unoff-intres.html',
             'sha256' => '4e3cea5ac657cd49219a6e5218200ef891c29381ef54a38c33d9ada5b34c3456',
             'license_text' => '© Copyright Héctor Darío Pelayes and RSSSF 1998/2019. You are free to copy this document in whole or part provided that proper acknowledgement is given to the authors. All rights reserved.',
+            'license_checked_on' => '2026-11-14',
+            'charset' => 'ISO-8859-1',
+            'copiada_el' => '2026-11-14',
+            'copia_nota' => 'Guardada por Nico desde el navegador; fecha de captura desconocida.',
         ],
         'rsssf-arg-unoff-intres-det' => [
             'title' => 'RSSSF — Argentina National Team - Unofficial Matches - Match Details',
@@ -55,6 +65,10 @@ return [
             'snapshot' => 'rsssf/arg-unoff-intres-det.html',
             'sha256' => '8bdb4f353939d8994c3338d9de1b8e21bc0352aea4ba109629e4d3bec12f3634',
             'license_text' => '(C) Copyright Pablo Ciullini and RSSSF 2017/22. You are free to copy this document in whole or part provided that proper acknowledgement is given to the author. All rights reserved.',
+            'license_checked_on' => '2026-11-14',
+            'charset' => 'ISO-8859-1',
+            'copiada_el' => '2026-11-14',
+            'copia_nota' => 'Guardada por Nico desde el navegador; fecha de captura desconocida.',
             'notes' => 'La página cita como fuentes los diarios La Nación, La Prensa, Clarín y Los Andes.',
         ],
     ],
@@ -75,6 +89,7 @@ return [
             'fuente' => 'rsssf-arg-unoff-intres',
             'ref_externa' => ['proveedor' => 'rsssf-otros-clubes', 'id' => '1'],
             'crudo' => '  1  16-05-1901  Montevideo       Albion [1]             Friendly                   3-2   -',
+            'nota' => 'Nota de la fuente: «Algunas fuentes consideran al rival como Combinado de Uruguay».',
             'dudas' => [
                 'Nota [1] de la fuente: «Algunas fuentes consideran al rival como Combinado de Uruguay». Se guarda «Albion», como la fuente.',
             ],
@@ -149,6 +164,7 @@ return [
             'fuente_detalle' => 'rsssf-arg-unoff-intres-det',
             'ref_externa' => ['proveedor' => 'rsssf-otros-clubes', 'id' => '3'],
             'crudo' => '  3  09-07-1904  Buenos Aires     Southampton            Friendly                   0-8   -',
+            'nota' => 'La fuente da como goleador a «T.Bluff» (4 goles), pero en la formación de Southampton figura «E.Bluff». Se muestran las dos grafías tal cual.',
 
             // Goles: la fuente da autor y cantidad, sin minutos. Todos del rival.
             'goles_detalle' => [
