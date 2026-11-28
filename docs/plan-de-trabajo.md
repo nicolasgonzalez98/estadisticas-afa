@@ -36,7 +36,7 @@ entra nada hasta la etapa 2. Así no se inventa un dato para «ver cómo queda»
 |---|---|---|---|
 | 1.1 ✅ 2026-11-28 | **Migraciones del modelo** (`docs/modelo.md`, revisado con Nico antes) y sus modelos Eloquent, con las categorías desde el principio | Todas las páginas | `php artisan migrate` en una base vacía; un test que crea un partido mínimo con sus dos equipos, una formación y un gol |
 | 1.2 | **La barra, el pie y la portada**: menú del mapa del sitio (con «Más ▾» y el colapso en celular), aviso de sitio no oficial en el pie, portada con la base vacía | Navegar | Cada enlace del menú lleva a su página (aunque esté vacía); 375 px; foco visible con Tab |
-| 1.3 | **Selector de categoría** (componente compartido) y **Partidos por año** `/partidos/{año}` + **ficha de partido** `/partido/{slug}` con el bloque de fuentes | El corazón del sitio | Base vacía: estado vacío; en el test, un partido de prueba se ve completo y el selector no aparece con una sola categoría |
+| 1.3 ✅ 2026-11-28 | **Selector de categoría** (componente compartido) y **Partidos por año** `/partidos/{año}` + **ficha de partido** `/partido/{slug}` con el bloque de fuentes | El corazón del sitio | Base vacía: estado vacío; en el test, un partido de prueba se ve completo y el selector no aparece con una sola categoría |
 | 1.4 | **Copas**: `/copas`, `/copa/{competencia}` y `/copa/{competencia}/{edicion}` con país organizador, campeón, plantel y tabla | Navegar por torneo | Ídem; una edición sin organizador no muestra el renglón |
 | 1.5 | **Jugadores y técnicos**: registros y fichas (cifras por categoría, sin sumar) | — | Ídem; un jugador de prueba en dos categorías las muestra separadas |
 | 1.6 | **Clubes y rivales**: registros y fichas | — | Ídem |

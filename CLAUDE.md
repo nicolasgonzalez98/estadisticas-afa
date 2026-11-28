@@ -222,6 +222,15 @@ Copa América 1916-1923 pasó a la etapa 2.
   (`Relation::enforceMorphMap`). `App\Models\Game` no deja guardar un local que no sea uno de los
   dos, un partido sin `official_basis` ni un «resultado sin marcador» con marcador. `ModeloTest`
   arma un partido completo en `seleccion_test`. La base de desarrollo tiene las tablas, **vacías**.
-- Sigue: el **1.3** (partidos por año y ficha de partido, con su estado vacío), o primero el 1.2
-  si Nico quiere revisar la barra en el celular. Pendiente de Nico: el criterio de «oficial»
-  (dudas §2: tomar el de las listas de Pelayes) y renombrar la carpeta.
+- ✅ **1.3** Partidos (2026-11-28): `/partidos` (índice de años), `/partidos/{año}` (oficiales y no
+  oficiales por separado, flechas que saltean los años vacíos) y `/partido/{slug}` (cuadro con
+  marcador, goleadores y datos; formaciones con el club de la fuente; fuentes con el autor). El
+  selector de categoría (`<x-selector-categoria>`) es compartido y sólo aparece con más de una.
+  Argentina siempre a la izquierda; el balance cuenta sólo los oficiales. Componentes nuevos:
+  `partido-fila`, `ficha-partido`, `formaciones`, `fuente`, `escudo` (bandera para selecciones,
+  nada para clubes), `icono-evento`; todos en `/estilo` con ejemplos armados en memoria
+  (`App\Support\EjemplosDeEstilo`, nunca en la base). `PartidosTest`. El criterio de «oficial»
+  quedó decidido (✔ Nico: el de las listas de Pelayes, dudas §2).
+- Sigue: con las páginas listas, **cargar 1901-1904** (importador en seco + `--confirmar`, que
+  adelanta el 2.1) para ver datos reales, o seguir con las páginas (1.2 portada, 1.4 copas).
+  Pendiente de Nico: renombrar la carpeta.

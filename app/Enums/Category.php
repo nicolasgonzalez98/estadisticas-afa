@@ -19,6 +19,25 @@ enum Category: string
     case Sub15 = 'sub_15';
     case B = 'b';
 
+    /** Cómo va en la URL (`?categoria=sub-20`): con guion, como el resto de las URLs del sitio. */
+    public function slug(): string
+    {
+        return str_replace('_', '-', $this->value);
+    }
+
+    /**
+     * La categoría de un `?categoria=`. Sin parámetro es la Mayor (docs/mapa-del-sitio.md); un valor
+     * que no es una categoría devuelve NULL (la página contesta 404).
+     */
+    public static function fromSlug(?string $slug): ?self
+    {
+        if ($slug === null || $slug === '') {
+            return self::Mayor;
+        }
+
+        return self::tryFrom(str_replace('-', '_', $slug));
+    }
+
     /** Cómo se nombra en el sitio. */
     public function label(): string
     {

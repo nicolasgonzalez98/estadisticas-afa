@@ -40,7 +40,10 @@ Lo que falta precisar:
   y la que ya trae Archivo Quemero), y las demás categorías como bloques de la etapa 5.
 - Oficiales y no oficiales, **separados** dentro de cada categoría (como los amistosos en Archivo
   Quemero). ¿De acuerdo?
-- ⏳ **Criterio de «oficial»**: RSSSF separa la lista numerada de oficiales de los «not recognized by
+- ✅ **Criterio de «oficial»: el de las listas de Pelayes en RSSSF** (✔ Nico, 2026-11-28: «si, me
+  sirve»). Oficial = está en `arg-intres` (la lista numerada, que corresponde a la de la FIFA); no
+  oficial = está en `arg-unoff-intres` («Other Matches»). `games.official_basis` lo cita en cada
+  partido. Historia de la pregunta: RSSSF separa la lista numerada de oficiales de los «not recognized by
   the FIFA». ¿Tomamos ese criterio (el de Pelayes en RSSSF) y lo citamos, o tenés otro (por ejemplo,
   el de la propia AFA)? Cada partido guarda en qué criterio se basa (`games.official_basis`).
   Nico (2026-11-28): «no me acuerdo que te pase como oficial y no oficial ya». Se le explicó: de

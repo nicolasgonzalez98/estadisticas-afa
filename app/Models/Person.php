@@ -25,6 +25,12 @@ class Person extends Model
         ];
     }
 
+    /** Nombre y apellido; sólo el apellido si la fuente no da más. */
+    public function fullName(): string
+    {
+        return $this->display_name ?: trim(($this->first_name ?? '').' '.$this->last_name);
+    }
+
     public function aliases(): HasMany
     {
         return $this->hasMany(PersonAlias::class);

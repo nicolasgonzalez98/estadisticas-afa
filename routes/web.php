@@ -1,10 +1,20 @@
 <?php
 
+use App\Http\Controllers\PartidoController;
 use App\Http\Controllers\StyleGuideController;
 use App\Http\Middleware\SoloEnDesarrollo;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
+
+/*
+ * Los partidos (chunk 1.3). `/partidos/{año}` en plural y `/partido/{slug}` en singular, como en
+ * Archivo Quemero: el plural es el listado y el singular la ficha. La categoría va como filtro
+ * (`?categoria=sub-20`), no en la ruta (docs/mapa-del-sitio.md).
+ */
+Route::get('/partidos', [PartidoController::class, 'index'])->name('partidos.index');
+Route::get('/partidos/{anio}', [PartidoController::class, 'anio'])->whereNumber('anio')->name('partidos.anio');
+Route::get('/partido/{slug}', [PartidoController::class, 'show'])->name('partidos.show');
 
 // El Design System: página de trabajo, en producción da 404 (como en Archivo Quemero).
 Route::get('/estilo', [StyleGuideController::class, 'show'])->name('styleguide')->middleware(SoloEnDesarrollo::class);

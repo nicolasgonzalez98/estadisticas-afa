@@ -377,6 +377,97 @@
         </header>
     </x-seccion>
 
+    {{-- ---------- Partidos (chunk 1.3) ---------- --}}
+    <x-seccion id="selector-categoria" title="Componente: selector de categoría"
+               note="Filtro de cada listado (docs/mapa-del-sitio.md). Son enlaces: cada categoría tiene su dirección. Sólo muestra las categorías con datos; con una sola, no aparece.">
+        <x-selector-categoria :categorias="$categoriasDeEjemplo" :actual="App\Enums\Category::Mayor" :ruta="fn (array $p) => '#'" />
+    </x-seccion>
+
+    <x-seccion title="Índice de años"
+               note="/partidos: un renglón por año. El balance cuenta sólo los oficiales, y sin resultados oficiales no se dibuja: «0 victorias» se leería como que nunca ganó.">
+        <ul class="sa-ledger sa-ledger--recuadro">
+            @foreach ($indiceDeAnios as $fila)
+                <li>
+                    <a href="#">
+                        <span class="sa-ledger__flecha" aria-hidden="true">→</span>
+                        <span class="sa-ledger__periodo">{{ $fila['anio'] }}</span>
+                        <span class="sa-ledger__regla" aria-hidden="true"></span>
+                        <span class="sa-ledger__total">
+                            <strong>{{ $fila['total'] }}</strong> {{ $fila['total'] === 1 ? 'partido' : 'partidos' }}
+                            @if ($fila['noOficiales'] > 0)
+                                <span class="sa-event__meta">· {{ $fila['noOficiales'] }} no oficial</span>
+                            @endif
+                        </span>
+                        <span class="sa-ledger__balance">
+                            @if ($fila['g'] + $fila['e'] + $fila['p'] > 0)
+                                <span class="sa-balance__g">{{ $fila['g'] }} victoria</span>
+                                <span class="sa-balance__sep">·</span>
+                                <span class="sa-balance__e">{{ $fila['e'] }} empates</span>
+                                <span class="sa-balance__sep">·</span>
+                                <span class="sa-balance__p">{{ $fila['p'] }} derrota</span>
+                            @else
+                                <span class="sa-empty">sin resultados oficiales</span>
+                            @endif
+                        </span>
+                    </a>
+                </li>
+            @endforeach
+        </ul>
+        <div class="sa-spec">
+            <p class="sa-spec__label">Las flechas entre años (saltean los años sin partidos)</p>
+            <nav class="sa-periodo__nav" aria-label="Ejemplo de navegación entre años">
+                <a href="#" rel="prev"><span aria-hidden="true">←</span> 1899</a>
+                <a href="#" rel="next">1901 <span aria-hidden="true">→</span></a>
+            </nav>
+        </div>
+    </x-seccion>
+
+    <x-seccion id="fila-de-partido" title="Componente: fila de partido"
+               note="Argentina siempre a la izquierda y el marcador en ese orden (dudas §13). La barra es cómo le fue a Argentina; sin resultado no se pinta y se escribe «s/d», nunca 0-0. Un club no lleva bandera.">
+        <x-recuadro titulo="Partidos de ejemplo" cifra="3 partidos">
+            <x-slot:bajada>La bajada del recuadro: una línea que aclara qué hay adentro.</x-slot:bajada>
+            <ul class="sa-fixtures">
+                <x-partido-fila :game="$partidoCompleto" />
+                <x-partido-fila :game="$partidoSinMarcador" />
+                <x-partido-fila :game="$partidoMinimo" />
+            </ul>
+        </x-recuadro>
+    </x-seccion>
+
+    <x-seccion id="ficha-de-partido" title="Componente: ficha de partido"
+               note="El cuadro de /partido/{slug}: marcador, goleadores (una línea por autor) y datos. Lo que falta va junto en «Sin dato»; oficial o no, siempre con su criterio.">
+        <header class="sa-ficha-intro">
+            <div>
+                <p class="sa-kicker"><a href="#">Partidos de 1900</a></p>
+                <h1 class="sa-ficha-intro__titulo">Argentina <span>vs.</span> Club de ejemplo</h1>
+            </div>
+            <p class="sa-ficha-intro__fecha">09/07/1900</p>
+        </header>
+        <x-ficha-partido :game="$partidoCompleto" />
+        <div class="sa-spec">
+            <p class="sa-spec__label">Del que sólo se sabe el año: sin marcador, no oficial, con nota</p>
+            <x-ficha-partido :game="$partidoMinimo" />
+        </div>
+    </x-seccion>
+
+    <x-seccion id="formaciones" title="Componente: formaciones"
+               note="Una columna por equipo. El club es el que escribe la fuente en ese partido; los rivales van sin ficha (dudas §8). El DT va entre el once y el banco.">
+        <x-formaciones :game="$partidoCompleto" />
+        <div class="sa-spec">
+            <p class="sa-spec__label">Sin formación cargada</p>
+            <x-formaciones :game="$partidoMinimo" />
+        </div>
+    </x-seccion>
+
+    <x-seccion title="Componente: fuentes"
+               note="Cada fuente una vez, con el autor visible (lo pide la licencia de RSSSF) y, si respalda sólo una parte, cuál.">
+        <ul class="sa-sources">
+            <x-fuente :source="$fuenteDeEjemplo">
+                <span class="sa-source__note">· resultado y formaciones</span>
+            </x-fuente>
+        </ul>
+    </x-seccion>
+
     {{-- ---------- x-seccion y x-tabla, variantes ---------- --}}
     <x-seccion title="Sección con cifra" cifra="3" cifra-rotulo="ejemplos"
                note="`cifra` pone un número a la derecha del título. Sin ella, la sección se dibuja como todas las de esta página.">

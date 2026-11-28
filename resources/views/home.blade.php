@@ -18,8 +18,8 @@
     </header>
 
     <x-vacio title="Todavía no hay partidos cargados">
-        El sitio se está armando: primero las páginas, después los partidos. El primer bloque va a ser
-        la Copa América de 1916 a 1923, con la fuente de cada dato.
+        El sitio se está armando: primero las páginas, después los partidos, que se cargan año por
+        año desde 1901, cada uno con la fuente de la que sale.
     </x-vacio>
 
 @endsection

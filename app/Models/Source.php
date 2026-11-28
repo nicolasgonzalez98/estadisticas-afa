@@ -24,6 +24,15 @@ class Source extends Model
         ];
     }
 
+    /**
+     * El crédito al autor NO es decoración: la licencia de RSSSF lo pide «to the author» de cada
+     * página (Pelayes, Ciullini, Tabeira). Si la fuente tiene autor, va al lado del vínculo.
+     */
+    public function credit(): ?string
+    {
+        return $this->attribution ?: $this->author;
+    }
+
     /** Una fuente que sale de otra NO la corrobora. */
     public function derivesFrom(): BelongsTo
     {

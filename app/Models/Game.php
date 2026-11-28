@@ -2,8 +2,11 @@
 
 namespace App\Models;
 
+use App\Enums\Category;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use InvalidArgumentException;
@@ -57,6 +60,112 @@ class Game extends Model
                 throw new InvalidArgumentException("Partido {$game->slug}: falta decir por qué es (o no es) oficial.");
             }
         });
+    }
+
+    /** Los partidos de las selecciones argentinas de una categoría. */
+    public function scopeOfCategory(Builder $query, Category $category): void
+    {
+        $query->whereHas('argentina', fn (Builder $q) => $q->where('category', $category->value));
+    }
+
+    /**
+     * La fecha, sin inventar lo que la fuente no da: la precisión se conserva ACORTANDO el formato.
+     * De un partido del que se sabe el año sale «1902», nunca «01/01/1902» (como Archivo Quemero).
+     */
+    public function dateLabel(): string
+    {
+        if ($this->played_on === null) {
+            return 'Fecha sin dato';
+        }
+
+        return match ($this->date_precision) {
+            'ano' => $this->played_on->format('Y'),
+            'mes' => $this->played_on->format('m/Y'),
+            default => $this->played_on->format('d/m/Y'),
+        };
+    }
+
+    public function hasScore(): bool
+    {
+        return $this->argentina_goals !== null && $this->rival_goals !== null;
+    }
+
+    /**
+     * Cómo le fue a Argentina: 'g', 'e', 'p', o NULL si no se sabe. Sin marcador, vale lo que la
+     * fuente diga que pasó (`unscored_outcome`). No saber no es empatar.
+     */
+    public function outcome(): ?string
+    {
+        if ($this->hasScore()) {
+            return match ($this->argentina_goals <=> $this->rival_goals) {
+                1 => 'g',
+                0 => 'e',
+                -1 => 'p',
+            };
+        }
+
+        return match ($this->unscored_outcome) {
+            'victoria' => 'g',
+            'empate' => 'e',
+            'derrota' => 'p',
+            default => null,
+        };
+    }
+
+    /** «G-P» en el lugar del marcador cuando se sabe quién ganó y no por cuánto. */
+    public function lettersWithoutScore(): ?array
+    {
+        return match ($this->hasScore() ? null : $this->unscored_outcome) {
+            'victoria' => ['G', 'P'],
+            'empate' => ['E', 'E'],
+            'derrota' => ['P', 'G'],
+            default => null,
+        };
+    }
+
+    public function hasPenalties(): bool
+    {
+        return $this->argentina_penalties !== null && $this->rival_penalties !== null;
+    }
+
+    /**
+     * Los goles de un lado, UNA línea por autor con todos sus goles (en un 0-8 la lista no es el
+     * mismo nombre ocho veces). El gol en contra se guarda con el equipo al que le suma.
+     *
+     * @return Collection<int, array{nombre: string, persona: ?Person, goles: Collection<int, GameEvent>}>
+     */
+    public function goalsBySide(int $teamId): Collection
+    {
+        return $this->events
+            ->filter(fn (GameEvent $e) => $e->isGoal() && (int) $e->team_id === $teamId)
+            ->sortBy(fn (GameEvent $e) => [$e->minute === null ? 999 : $e->minute, $e->minute_extra ?? 0, $e->id])
+            ->groupBy(fn (GameEvent $e) => $e->person_id ? 'p'.$e->person_id : 'r'.$e->raw_name)
+            ->map(fn (Collection $goles) => [
+                'nombre' => $goles->first()->displayName(),
+                'persona' => $goles->first()->person,
+                'goles' => $goles->values(),
+            ])
+            ->values();
+    }
+
+    /** La formación de un lado, agrupada por rol, en el orden en que la da la fuente. */
+    public function lineupBySide(int $teamId): Collection
+    {
+        return $this->lineupEntries
+            ->filter(fn (LineupEntry $l) => (int) $l->team_id === $teamId)
+            ->sortBy(fn (LineupEntry $l) => [$l->source_order ?? 999, $l->id])
+            ->groupBy('role');
+    }
+
+    /** El técnico (o los técnicos, cuando dirigían de a varios) de un lado. */
+    public function coachesBySide(int $teamId): Collection
+    {
+        $principal = (int) $teamId === (int) $this->argentina_team_id ? $this->argentinaCoach : $this->rivalCoach;
+
+        return collect([$principal])
+            ->merge($this->coCoaches->filter(fn ($c) => (int) $c->team_id === $teamId)->pluck('person'))
+            ->filter()
+            ->values();
     }
 
     public function edition(): BelongsTo

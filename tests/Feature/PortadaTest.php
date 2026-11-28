@@ -24,9 +24,13 @@ class PortadaTest extends TestCase
         // Mientras no exista la página, la entrada se ve apagada y no es un enlace.
         $html = $this->get('/')->getContent();
 
-        foreach (['Copas', 'Partidos', 'Jugadores', 'Técnicos', 'Clubes', 'Rivales', 'Goleadores', 'Árbitros', 'Estadios', 'Récords y curiosidades', 'Fuentes'] as $seccion) {
+        foreach (['Copas', 'Jugadores', 'Técnicos', 'Clubes', 'Rivales', 'Goleadores', 'Árbitros', 'Estadios', 'Récords y curiosidades', 'Fuentes'] as $seccion) {
             $this->assertMatchesRegularExpression('/is-apagado"[^>]*>\s*'.preg_quote($seccion, '/').'\s*</u', $html, $seccion);
         }
+
+        // Partidos ya tiene página (chunk 1.3): se enciende solo.
+        $this->assertStringContainsString('href="'.route('partidos.index').'"', $html);
+        $this->assertDoesNotMatchRegularExpression('/is-apagado"[^>]*>\s*Partidos\s*</u', $html);
     }
 
     public function test_no_hay_escudo_ni_logo_de_la_afa(): void

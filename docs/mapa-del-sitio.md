@@ -1,8 +1,8 @@
 # Mapa del sitio
 
 > Qué páginas tiene el sitio, en qué URL, qué muestra cada una y de qué tablas sale. Decidido con
-> Nico el 2026-11-13. Los prototipos con que se eligió la navegación están en el artifact
-> «Navegación por categorías» (https://claude.ai/artifact/DYCXbTaLZ6U1VGEja446ke).
+> Nico el 2026-11-13. Los prototipos con que se eligió la navegación estaban en el artifact
+> «Navegación por categorías» (Nico lo borró después; las decisiones quedan acá).
 >
 > ⏳ Nico (2026-11-13): «creo que me olvido cosas pero despues te digo». Lo que sume va acá.
 
@@ -24,6 +24,11 @@
   los expone y Archivo Quemero los va a guardar.
 - Un selector de categoría sólo muestra las categorías que tienen datos en esa página. Si hay una
   sola, no se muestra (mismo criterio que los filtros de Archivo Quemero).
+- ✅ **Argentina siempre a la izquierda** en la fila de partido y en la ficha, con el marcador en ese
+  orden (consecuencia de dudas §13, 2026-11-28). Quién fue local va aparte, sólo si la fuente lo dice.
+- ✅ **El balance cuenta sólo los oficiales** (dudas §2). Los no oficiales se listan aparte en cada
+  año («Partidos no oficiales») y en el índice se dice cuántos hay.
+- ✅ **`/partidos` es un índice de años** (como en Archivo Quemero) y `/partidos/{año}` la lista.
 
 ## La barra
 
@@ -48,8 +53,9 @@ Archivo Quemero.
 | **Copas** | `/copas` | Cada competencia, con su cantidad de ediciones y de títulos de Argentina | Sí | `competitions`, `competition_editions` |
 | Una competencia | `/copa/{competencia}` | Sus ediciones: año, **país organizador** (con bandera), campeón y puesto de Argentina | Sí | ídem + `standings`, `edition_hosts` |
 | Una edición | `/copa/{competencia}/{edicion}` | **País organizador** en la cabecera, campeón, puesto y balance de Argentina, **plantel convocado**, partidos y la tabla de la fuente | No (la edición ya es de una categoría) | `competition_editions`, `squad_entries`, `games`, `standings` |
-| **Partidos por año** | `/partidos/{año}` | Los partidos del año, con filtros por competencia, rival y resultado, y flechas al año anterior y al siguiente | Sí | `games` |
-| Ficha de partido | `/partido/{slug}` | Resultado, entretiempo, sede, árbitro, DT, formaciones con el club que da la fuente, goles, tarjetas, cambios, penales, notas y **el bloque de fuentes con el autor** | No | `games`, `lineup_entries`, `game_events`, `shootout_kicks`, `fact_sources` |
+| **Partidos** ✅ | `/partidos` | Índice: un renglón por año con cuántos partidos hay (y cuántos no oficiales) y el balance de los oficiales | Sí | `games` |
+| **Partidos por año** ✅ | `/partidos/{año}` | Los partidos del año, oficiales y no oficiales por separado, y flechas al año anterior y al siguiente (salteando los vacíos). ⏳ Los filtros por competencia, rival y resultado se suman cuando haya años con muchos partidos | Sí | `games` |
+| Ficha de partido ✅ | `/partido/{slug}` | Resultado, entretiempo, sede, árbitro, DT, formaciones con el club que da la fuente, goles, tarjetas, cambios, penales, notas y **el bloque de fuentes con el autor**. ⏳ Falta la tanda de penales pateador por pateador (se suma con el primer partido que la tenga) | No | `games`, `lineup_entries`, `game_events`, `shootout_kicks`, `fact_sources` |
 | **Jugadores** | `/jugadores` | Registro: buscador, orden por partidos, goles o nombre, de a 50 | Sí | `player_totals` |
 | Ficha de jugador | `/jugador/{slug}` | Cifras **por categoría**, oficiales y no oficiales por separado, sus partidos por año con el club de la fuente en cada uno, sus convocatorias | No | `people`, `player_totals`, `lineup_entries`, `squad_entries` |
 | **Técnicos** | `/tecnicos` | Registro con partidos y balance | Sí | `coach_spells`, `games` |
