@@ -69,7 +69,15 @@ chunk 0.1 si la respuesta fuera no.
 ## 4. 🔴 Las demás fuentes
 
 Pasadas hasta ahora (2026-11-13): RSSSF, albicelestes.com (sólo cotejo: no tiene licencia) y la guía
-de El Gráfico de 1997 (faltan sus datos, ver `fuentes.md` §4). **Pasame las otras**: libros,
+de El Gráfico de 1997 (faltan sus datos, ver `fuentes.md` §4).
+
+✔ Nico, 2026-11-29: **El Gráfico es la fuente de los oficiales de la Mayor hasta 1998** (formación de
+Argentina, fecha, estadio y club de cada jugador) y el libro **«South American Football International
+Line-Ups & Statistics»** la de la formación del rival; los dos los tiene en PDF. Albicelestes es
+herramienta de trabajo y **no se cita**. ⏳ Falta: qué publicación de El Gráfico es (¿la guía de
+1997?), si da goles con minuto, árbitro y público, y abrir los dos PDF para completar sus filas.
+
+**Pasame las otras**: libros,
 sitios, archivos de diarios, lo que tengas. Por cada una necesito el título o la URL y, si es un
 libro, autores, año y editorial. Las abro, copio la licencia textual y completo la fila; no relleno
 nada de memoria. Dos baches que ya se ven y que RSSSF no cubre:
