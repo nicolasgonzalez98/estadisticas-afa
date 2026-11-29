@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Providers\AppServiceProvider;
 use App\Support\Backup;
 use App\Support\CargaDeMapa;
+use App\Support\CompletaPartidos;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
@@ -45,6 +46,9 @@ class CargarMapa extends Command
         }
 
         $mapa = require $archivo;
+        if (isset($mapa['completar'])) {
+            return $this->completar($mapa, $archivo);
+        }
         $carga = new CargaDeMapa($mapa, storage_path('app/private/snapshots'));
         $plan = $carga->plan();
 
@@ -124,7 +128,10 @@ class CargarMapa extends Command
         }
 
         $registro = json_decode(file_get_contents($ruta), true);
-        $resultado = CargaDeMapa::deshacer($registro['creado'] ?? []);
+        $creado = $registro['creado'] ?? [];
+        $resultado = ($creado['tipo'] ?? null) === 'completar'
+            ? CompletaPartidos::deshacer($creado)
+            : CargaDeMapa::deshacer($creado);
 
         $this->info('Deshecho: '.(collect($resultado['borrados'])->map(fn ($n, $t) => "{$t} {$n}")->implode(' · ') ?: 'nada para borrar'));
         if ($resultado['quedan'] !== []) {
@@ -132,6 +139,86 @@ class CargarMapa extends Command
         }
 
         return self::SUCCESS;
+    }
+
+    /**
+     * Un mapa `completar`: suma el detalle (formaciones, goles, cancha, árbitro, público) a partidos que
+     * ya están. Mismo camino que la carga: en seco salvo --confirmar, backup y registro para deshacer.
+     */
+    private function completar(array $mapa, string $archivo): int
+    {
+        $carga = new CompletaPartidos($mapa, storage_path('app/private/snapshots'));
+        $plan = $carga->plan();
+
+        $this->info(($this->option('confirmar') ? 'Detalle' : 'Detalle en seco').' de '.basename($archivo).': completa partidos que ya están.');
+        $this->table(['Partido', 'Cancha', 'Árbitro', 'Público', 'Formaciones', 'Goles', 'En la base'], array_map(fn ($p) => [
+            "{$p['clave']} ({$p['goles'][0]}-{$p['goles'][1]})",
+            $p['cancha'] ?? '—',
+            $p['arbitro'] ? "{$p['arbitro']['nombre']} {$p['arbitro']['apellido']}" : '—',
+            $p['publico'] ?? '—',
+            count($p['argentina']).' + '.count($p['rival_formacion']),
+            count($p['goles_detalle']).' con minuto',
+            $p['ya_esta'] ? 'ya completo' : 'se completa',
+        ], $plan['partidos']));
+
+        $rotulos = ['fuentes' => 'Fuentes nuevas', 'renombres' => 'Personas que cambian de nombre', 'alias' => 'Alias de clubes',
+            'personas' => 'Personas nuevas', 'equipos' => 'Equipos nuevos', 'canchas' => 'Canchas nuevas'];
+        foreach ($rotulos as $clave => $rotulo) {
+            if ($plan['nuevos'][$clave] !== []) {
+                $this->line("  {$rotulo} (".count($plan['nuevos'][$clave]).'): '.implode(', ', $plan['nuevos'][$clave]));
+            }
+        }
+
+        $dudas = collect($plan['partidos'])->where('ya_esta', false)->flatMap(fn ($p) => array_map(fn ($d) => "{$p['clave']}: {$d}", $p['dudas'] ?? []));
+        if ($dudas->isNotEmpty()) {
+            $this->newLine();
+            $this->warn('Dudas que trae el mapa:');
+            $dudas->each(fn ($d) => $this->line("  · {$d}"));
+        }
+
+        if ($problemas = $carga->problemas()) {
+            $this->newLine();
+            foreach ($problemas as $problema) {
+                $this->error("⛔ {$problema}");
+            }
+            $this->line('No se escribió nada.');
+
+            return self::FAILURE;
+        }
+
+        if (! $this->option('confirmar')) {
+            $this->newLine();
+            $this->line('No se escribió nada. Para cargarlo, agregá --confirmar.');
+
+            return self::SUCCESS;
+        }
+        if (collect($plan['partidos'])->where('ya_esta', false)->isEmpty()) {
+            $this->info('Nada nuevo: todos los partidos del mapa ya estaban completos.');
+
+            return self::SUCCESS;
+        }
+        if (! $this->backup('antes-de-completar')) {
+            return self::FAILURE;
+        }
+
+        $carga->escribir();
+        $this->guardarRegistro($archivo, $carga->registro);
+
+        return self::SUCCESS;
+    }
+
+    private function guardarRegistro(string $archivo, array $creado): void
+    {
+        $registro = storage_path(self::CARPETA_DE_REGISTROS.'/'.pathinfo($archivo, PATHINFO_FILENAME).'-'.now()->format('Ymd_His').'.json');
+        if (! is_dir(dirname($registro))) {
+            mkdir(dirname($registro), 0755, true);
+        }
+        file_put_contents($registro, json_encode(['mapa' => basename($archivo), 'creado' => $creado], JSON_PRETTY_PRINT));
+
+        $this->newLine();
+        $this->info('⭐ Cargado: '.collect($creado)->except('tipo')->map(fn ($ids, $tabla) => "{$tabla} ".count($ids))->implode(' · '));
+        $this->line("   Registro: {$registro}");
+        $this->line('   Para deshacerlo: php artisan seleccion:cargar --deshacer='.basename($registro));
     }
 
     /** El backup antes de escribir. En la base de la suite no hace falta (y no hay Docker en los tests). */

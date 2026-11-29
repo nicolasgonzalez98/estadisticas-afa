@@ -1,0 +1,104 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Game;
+use App\Models\Person;
+use App\Models\TeamAlias;
+use App\Support\CargaDeMapa;
+use App\Support\CompletaPartidos;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use RuntimeException;
+use Tests\TestCase;
+
+/**
+ * ⭐ COMPLETAR PARTIDOS QUE YA ESTÁN (`App\Support\CompletaPartidos`), con los mapas reales: carga
+ * 1901-1904 desde RSSSF y le suma el detalle de 1902-1903 en `seleccion_test`. Se saltea si en esta
+ * compu no están las copias (de RSSSF o de Albicelestes).
+ */
+class CompletaPartidosTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private string $copias;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->copias = storage_path('app/private/snapshots');
+        if (! is_file($this->copias.'/rsssf/arg-intres.html') || ! is_file($this->copias.'/albicelestes/1902/1902_uruguay-argentina.html')) {
+            $this->markTestSkipped('No están las copias de RSSSF o de Albicelestes en esta compu.');
+        }
+
+        (new CargaDeMapa(require base_path('database/data/partidos-1901-1904.php'), $this->copias))->escribir();
+    }
+
+    private function detalle(): CompletaPartidos
+    {
+        return new CompletaPartidos(require base_path('database/data/detalle-1902-1903.php'), $this->copias);
+    }
+
+    public function test_completa_los_dos_oficiales_con_lo_que_trae_el_mapa(): void
+    {
+        $this->assertSame([], $this->detalle()->problemas());
+        $this->detalle()->escribir();
+
+        $p1902 = Game::where('slug', '1902-07-20-uruguay')->first();
+        $this->assertSame(22, $p1902->lineupEntries()->count());
+        $this->assertSame(6, $p1902->events()->count());
+        $this->assertSame(2, $p1902->events()->where('type', 'gol_en_contra')->count());
+        $this->assertSame('Paso del Molino', $p1902->venue->name);
+        $this->assertSame(8000, (int) $p1902->attendance);
+        $this->assertSame('Roberto W. Ruud', $p1902->referee->fullName());
+
+        $p1903 = Game::where('slug', '1903-09-13-uruguay')->first();
+        $this->assertNull($p1903->referee_person_id);
+        $this->assertSame('Hípica', $p1903->venue->name);
+
+        // Las mismas personas que en 1904, con el nombre de Albicelestes y el de RSSSF como alias.
+        $jorge = Person::where('slug', 'jorge-brown')->first();
+        $this->assertSame(3, $jorge->lineupEntries()->count()); // 1902, 1903 y 1904
+        $this->assertFalse(Person::where('slug', 'charles-buchanan')->exists());
+        $this->assertTrue(Person::where('slug', 'carlos-buchanan')->first()->aliases()->where('name', 'Charles Buchanan')->exists());
+        $this->assertTrue(TeamAlias::where('name', 'Belgrano')->exists());
+
+        $this->get('/partido/1902-07-20-uruguay')->assertOk()
+            ->assertSee('Paso del Molino')->assertSee('José Buruca Laforia')->assertSee('Enrique Sardeson')
+            ->assertSee('Historia de la Selección Argentina de Fútbol')->assertSee('formación del rival');
+    }
+
+    public function test_correrlo_otra_vez_no_duplica(): void
+    {
+        $this->detalle()->escribir();
+        $this->detalle()->escribir();
+
+        $this->assertSame(22, Game::where('slug', '1902-07-20-uruguay')->first()->lineupEntries()->count());
+    }
+
+    public function test_se_niega_si_el_resultado_no_coincide_con_la_base(): void
+    {
+        Game::where('slug', '1902-07-20-uruguay')->update(['argentina_goals' => 5]);
+
+        $this->assertNotEmpty(array_filter($this->detalle()->problemas(), fn ($p) => str_contains($p, 'resultado del mapa')));
+        $this->expectException(RuntimeException::class);
+        $this->detalle()->escribir();
+    }
+
+    public function test_deshacer_deja_la_base_como_estaba(): void
+    {
+        $carga = $this->detalle();
+        $carga->escribir();
+        CompletaPartidos::deshacer(json_decode(json_encode($carga->registro), true));
+
+        $p1902 = Game::where('slug', '1902-07-20-uruguay')->first();
+        $this->assertSame(0, $p1902->lineupEntries()->count());
+        $this->assertSame(0, $p1902->events()->count());
+        $this->assertNull($p1902->venue_id);
+        $this->assertNull($p1902->referee_person_id);
+        $this->assertTrue(Person::where('slug', 'charles-buchanan')->exists());
+        $this->assertFalse(Person::where('slug', 'jose-buruca-laforia')->exists());
+        $this->assertFalse(TeamAlias::where('name', 'Belgrano')->exists());
+        $this->assertSame(22, Game::where('slug', '1904-07-09-southampton')->first()->lineupEntries()->count());
+    }
+}

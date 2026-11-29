@@ -26,6 +26,8 @@
     $campos = [
         'result' => 'resultado', 'lineups' => 'formaciones', 'events' => 'goles',
         'referee' => 'árbitro', 'venue' => 'lugar', 'coach' => 'técnico', 'official' => 'oficialidad',
+        'date' => 'fecha', 'lineup_argentina' => 'formación de Argentina', 'lineup_rival' => 'formación del rival',
+        'attendance' => 'público',
     ];
 @endphp
 

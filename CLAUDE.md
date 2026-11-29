@@ -173,6 +173,20 @@ backup, escribe en una transacción y deja el registro en `storage/app/imports/`
 carga el mapa real en `seleccion_test` si están las copias. `MapaDePartidosTest` coteja cada mapa
 contra las copias (sha256, renglones literales, jugadores, goles que suman).
 
+**Completar partidos que ya están** (2026-11-29): un mapa con la clave `completar`
+(`database/data/detalle-*.php`) suma formaciones, goles con minuto, cancha, árbitro y público a
+partidos ya cargados, con el mismo comando (en seco, `--confirmar`, `--deshacer`). Se niega si el
+resultado o la fecha no coinciden con la base. Las personas que ya existen se enlazan sólo si el mapa
+las nombra en `mismas_personas`; `renombrar` y `alias_de_clubes` aplican decisiones de Nico y se
+deshacen. `App\Support\CompletaPartidos`, probado en `CompletaPartidosTest`.
+
+### 1902-1903 (detalle) · ⏳ mapa listo, falta el cotejo de Nico
+
+`database/data/detalle-1902-1903.php`: formaciones de los dos lados, goles con minuto, cancha, y
+árbitro y público de 1902. Fuentes: guía de El Gráfico de 1997 y libro de formaciones sudamericanas
+(las coteja Nico en sus PDF); transcripto desde las fichas de Albicelestes, que no se citan (copias en
+`storage/app/private/snapshots/albicelestes/`). **No está cargado**: espera el OK de Nico tras cotejar.
+
 ### 1901-1904 · ✅ cargado en la base (2026-11-28)
 
 ✔ Nico: «los vamos a ir cargando año a año. Carga hasta el año 1904» (2026-11-14) y «dale, vamos con
