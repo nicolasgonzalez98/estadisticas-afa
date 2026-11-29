@@ -168,10 +168,11 @@
                 <dd>{{ Illuminate\Support\Str::ucfirst(str_replace('_', ' ', $game->status)) }}</dd>
             </div>
         @endif
-        {{-- ⭐ Oficial o no, con el criterio que lo decide, en todos los partidos (dudas §2). --}}
-        <div @class(['is-ancho', 'is-alerta' => ! $game->official])>
-            <dt>{{ $game->official ? 'Oficial' : 'No oficial' }}</dt>
-            <dd>{{ $game->official_basis }}</dd>
+        {{-- ⭐ Oficial o no, en todos los partidos (dudas §2). El criterio (`official_basis`) queda en la
+             base pero no se muestra (✔ Nico, 2026-11-29: «esta aclaración no hace falta»). --}}
+        <div @class(['is-alerta' => ! $game->official])>
+            <dt>Tipo</dt>
+            <dd>{{ $game->official ? 'Oficial' : 'No oficial' }}</dd>
         </div>
         @if ($game->notes)
             <div class="is-alerta is-ancho">

@@ -76,7 +76,7 @@ class PartidosTest extends TestCase
             ->assertSee('Ciudad de prueba')
             ->assertSee('Sin dato')
             ->assertSee('Oficial')
-            ->assertSee('Criterio de prueba')
+            ->assertDontSee('Criterio de prueba')
             // La fuente con su autor visible y lo que respalda.
             ->assertSee('Fuente de prueba')
             ->assertSee('por Autor de prueba')
@@ -100,7 +100,16 @@ class PartidosTest extends TestCase
 
         $this->get('/partidos')->assertSee('1 no oficial')->assertSee('sin resultados oficiales')->assertDontSee('1 victoria');
         $this->get('/partidos/1950')->assertSee('Partidos no oficiales')->assertDontSee('Partidos oficiales');
-        $this->get('/partido/no-oficial-de-prueba')->assertSee('No oficial')->assertSee('No oficial de prueba');
+        // El criterio queda en la base pero no se muestra (✔ Nico, 2026-11-29).
+        $this->get('/partido/no-oficial-de-prueba')->assertSee('No oficial')->assertDontSee('No oficial de prueba');
+    }
+
+    public function test_el_indice_va_del_anio_mas_nuevo_al_mas_viejo(): void
+    {
+        $this->partido(['slug' => 'viejo-de-prueba', 'played_on' => '1930-05-01']);
+        $this->partido(['slug' => 'nuevo-de-prueba', 'played_on' => '1990-05-01']);
+
+        $this->get('/partidos')->assertSeeInOrder(['/partidos/1990', '/partidos/1930'], false);
     }
 
     public function test_de_un_partido_del_que_solo_se_sabe_el_anio_no_se_inventa_el_dia(): void

@@ -38,7 +38,7 @@ class PartidoController extends Controller
 
         $anios = $partidos
             ->groupBy(fn (Game $g) => (int) $g->played_on->format('Y'))
-            ->sortKeys()
+            ->sortKeysDesc() // del más nuevo al más viejo (✔ Nico, 2026-11-29)
             ->map(fn (Collection $delAnio, int $anio) => $this->resumen($anio, $delAnio))
             ->values();
 
