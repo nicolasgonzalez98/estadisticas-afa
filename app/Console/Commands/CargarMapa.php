@@ -161,7 +161,7 @@ class CargarMapa extends Command
             $p['ya_esta'] ? 'ya completo' : 'se completa',
         ], $plan['partidos']));
 
-        $rotulos = ['fuentes' => 'Fuentes nuevas', 'renombres' => 'Personas que cambian de nombre', 'alias' => 'Alias de clubes',
+        $rotulos = ['fuentes' => 'Fuentes nuevas', 'renombres' => 'Cambian de nombre', 'alias' => 'Alias de clubes',
             'personas' => 'Personas nuevas', 'equipos' => 'Equipos nuevos', 'canchas' => 'Canchas nuevas'];
         foreach ($rotulos as $clave => $rotulo) {
             if ($plan['nuevos'][$clave] !== []) {

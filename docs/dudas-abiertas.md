@@ -194,7 +194,7 @@ re-descubren: se traen cuando se carguen esos partidos.
 - El autor, la fecha y el aviso del pie de `arg-unoff-intres-det.html` (se toman de Archivo Quemero
   hasta releerlos).
 - Hasta dónde llega el índice de oficiales de RSSSF (un resumen dice que hasta el 14/06/2016).
-- **Detalle de 1902-1903** (cargado el 2026-11-29; Nico lo coteja desde la app contra sus PDF):
-  «Migeul Nebel» (1902) o «Miguel Nebel» (1903) en el libro; la nacionalidad argentina del árbitro
-  Roberto W. Ruud (1902) en la guía; la formación de Uruguay de 1903 en el libro (la copia de
-  Albicelestes sólo nombra El Gráfico y AUF); si la guía trae árbitro o público de 1903.
+- **Detalle de 1902-1903** (cargado el 2026-11-29, ya con el cotejo de Nico de clubes, capitán,
+  árbitro y nombres). Queda: la **cancha de 1902** (copia: «Paso del Molino»; Wikipedia: «Albion FC
+  Field» / «Field del Albion», en Paso del Molino) y la de 1903 («Hípica» o «Palermo», según Wikipedia
+  es); la formación de Uruguay de 1903 contra el libro; si la guía trae árbitro o público de 1903.

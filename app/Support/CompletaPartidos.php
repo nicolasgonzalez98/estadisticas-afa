@@ -6,6 +6,7 @@ use App\Models\Game;
 use App\Models\Person;
 use App\Models\PersonNationality;
 use App\Models\Source;
+use App\Models\SourceSnapshot;
 use App\Models\Team;
 use App\Models\TeamAlias;
 use App\Models\Venue;
@@ -15,16 +16,19 @@ use Illuminate\Support\Str;
 use RuntimeException;
 
 /**
- * ⭐ COMPLETA PARTIDOS QUE YA ESTÁN EN LA BASE con el detalle de otra fuente (formaciones, goles con
- * minuto, cancha, árbitro, público). Lee un mapa con la clave `completar` (database/data/detalle-*.php).
+ * ⭐ COMPLETA PARTIDOS QUE YA ESTÁN EN LA BASE con el detalle de otras fuentes (formaciones, goles con
+ * minuto, cancha, árbitro, público, local, hora, capitanes). Lee un mapa con la clave `completar`
+ * (database/data/detalle-*.php).
  *
  * Mismas reglas que `CargaDeMapa`:
- * - Se niega si la copia de trabajo no es la que se leyó (sha256), si el partido no está o si el
- *   resultado del mapa no coincide con el de la base.
+ * - Se niega si una copia no es la que se leyó (sha256), si el partido no está o si el resultado del
+ *   mapa no coincide con el de la base.
  * - Nunca enlaza una persona por parecido de nombre: si ya existe alguien con ese nombre y el mapa no
  *   dice que es la misma (`mismas_personas`), la carga se frena.
  * - Volver a correrla no duplica: un partido que ya tiene formación se saltea.
  * - Deja en `$registro` lo que creó y lo que cambió, para que `deshacer()` lo deje como estaba.
+ *
+ * Las claves del mapa están explicadas en database/data/detalle-1902-1903.php.
  */
 class CompletaPartidos
 {
@@ -37,6 +41,18 @@ class CompletaPartidos
     {
         $problemas = [];
         $renombrados = $this->slugsDespuesDeRenombrar();
+        $equipos = $this->slugsDeEquiposDespues();
+
+        foreach ($this->mapa['fuentes'] as $clave => $fuente) {
+            if (isset($fuente['snapshot'])) {
+                $ruta = $this->carpetaDeCopias.'/'.$fuente['snapshot'];
+                if (! is_file($ruta)) {
+                    $problemas[] = "No está la copia de la fuente «{$clave}» ({$fuente['snapshot']}).";
+                } elseif (hash_file('sha256', $ruta) !== $fuente['sha256']) {
+                    $problemas[] = "La copia de la fuente «{$clave}» cambió desde que se leyó (sha256 distinto).";
+                }
+            }
+        }
 
         foreach ($this->mapa['renombrar'] ?? [] as $viejo => $nuevo) {
             $slugNuevo = Str::slug("{$nuevo['nombre']} {$nuevo['apellido']}");
@@ -53,10 +69,23 @@ class CompletaPartidos
                 $problemas[] = "El mapa dice que «{$slug}» ya está en la base, y no está.";
             }
         }
+        foreach ($this->mapa['personas'] ?? [] as $nombre => $slug) {
+            if (! in_array($slug, $this->mapa['mismas_personas'] ?? [], true)) {
+                $problemas[] = "«{$nombre}» apunta a «{$slug}», que no figura en `mismas_personas`.";
+            }
+        }
 
-        foreach ($this->mapa['alias_de_clubes'] ?? [] as $como => $slug) {
-            if (! Team::where('slug', $slug)->exists()) {
-                $problemas[] = "El club «{$como}» apunta a «{$slug}», que no está en la base.";
+        foreach ($this->mapa['renombrar_clubes'] ?? [] as $viejo => $nuevo) {
+            $slugNuevo = Str::slug($nuevo['nombre']);
+            if (! Team::where('slug', $viejo)->exists() && ! Team::where('slug', $slugNuevo)->exists()) {
+                $problemas[] = "No está el club «{$viejo}» que el mapa manda renombrar.";
+            } elseif (Team::where('slug', $viejo)->exists() && Team::where('slug', $slugNuevo)->exists()) {
+                $problemas[] = "No se puede renombrar el club «{$viejo}» a «{$slugNuevo}»: ya hay otro con ese nombre.";
+            }
+        }
+        foreach ($this->mapa['clubes'] ?? [] as $como => $slug) {
+            if (! in_array($slug, $equipos, true)) {
+                $problemas[] = "El club «{$como}» apunta a «{$slug}», que no está en la base ni en el mapa.";
             }
         }
 
@@ -67,6 +96,20 @@ class CompletaPartidos
                 $problemas[] = "{$p['clave']}: no está la copia de trabajo {$copia}.";
             } elseif (hash_file('sha256', $ruta) !== $sha) {
                 $problemas[] = "{$p['clave']}: la copia {$copia} cambió desde que se leyó (sha256 distinto).";
+            }
+
+            foreach ($p['citas'] as $clave => $campos) {
+                if (! isset($this->mapa['fuentes'][$clave])) {
+                    $problemas[] = "{$p['clave']}: cita la fuente «{$clave}», que no está en `fuentes`.";
+                }
+            }
+
+            $nombres = array_column($p['argentina'], 0);
+            if (($p['capitan'] ?? null) && ! in_array($p['capitan'], $nombres, true)) {
+                $problemas[] = "{$p['clave']}: el capitán «{$p['capitan']}» no está en la formación de Argentina.";
+            }
+            if (($p['capitan_rival'] ?? null) && ! in_array($p['capitan_rival'], $p['rival_formacion'], true)) {
+                $problemas[] = "{$p['clave']}: el capitán rival «{$p['capitan_rival']}» no está en su formación.";
             }
 
             $partido = Game::where('slug', $p['clave'])->first();
@@ -85,7 +128,6 @@ class CompletaPartidos
             $porLado = ['argentina' => 0, 'rival' => 0];
             foreach ($p['goles_detalle'] as $gol) {
                 $porLado[$gol['lado']]++;
-                $nombres = array_column($p['argentina'], 0);
                 if ($gol['lado'] === 'argentina' && $gol['tipo'] === 'gol' && ! in_array($gol['autor'], $nombres, true)) {
                     $problemas[] = "{$p['clave']}: el goleador «{$gol['autor']}» no está en la formación de Argentina.";
                 }
@@ -99,7 +141,7 @@ class CompletaPartidos
             }
 
             foreach ($p['argentina'] as [$nombre]) {
-                $slug = Str::slug($nombre);
+                $slug = $this->slugDeJugador($nombre);
                 $existe = in_array($slug, $renombrados, true) || Person::where('slug', $slug)->exists();
                 if ($existe && ! in_array($slug, $this->mapa['mismas_personas'] ?? [], true)) {
                     $problemas[] = "{$p['clave']}: ya hay una persona «{$slug}» en la base. Puede ser la misma o un homónimo: hay que decidirlo en el mapa.";
@@ -116,9 +158,13 @@ class CompletaPartidos
         $partidos = [];
         $nuevos = ['personas' => [], 'equipos' => [], 'canchas' => [], 'fuentes' => [], 'renombres' => [], 'alias' => []];
         $renombrados = $this->slugsDespuesDeRenombrar();
+        $equipos = $this->slugsDeEquiposDespues();
 
         foreach ($this->mapa['fuentes'] as $fuente) {
-            if (! Source::where('title', $fuente['title'])->where('type', $fuente['tipo'])->exists()) {
+            $existe = isset($fuente['url'])
+                ? Source::where('url', $fuente['url'])->exists()
+                : Source::where('title', $fuente['title'])->where('type', $fuente['tipo'])->exists();
+            if (! $existe) {
                 $nuevos['fuentes'][] = $fuente['title'];
             }
         }
@@ -127,9 +173,19 @@ class CompletaPartidos
                 $nuevos['renombres'][] = "{$persona->fullName()} → {$nuevo['nombre']} {$nuevo['apellido']}";
             }
         }
-        foreach ($this->mapa['alias_de_clubes'] ?? [] as $como => $slug) {
-            if (! TeamAlias::where('name', $como)->exists()) {
-                $nuevos['alias'][] = "«{$como}» = ".(Team::where('slug', $slug)->value('name') ?? $slug);
+        foreach ($this->mapa['renombrar_clubes'] ?? [] as $viejo => $nuevo) {
+            if ($equipo = Team::where('slug', $viejo)->first()) {
+                $nuevos['renombres'][] = "{$equipo->name} → {$nuevo['nombre']} (club)";
+            }
+        }
+        foreach ($this->mapa['clubes_nuevos'] ?? [] as $nombre => $datos) {
+            if (! Team::where('slug', Str::slug($nombre))->exists()) {
+                $nuevos['equipos'][] = "{$nombre} (club)";
+            }
+        }
+        foreach ($this->mapa['clubes'] ?? [] as $como => $slug) {
+            if (! TeamAlias::where('name', $como)->exists() && Str::slug($como) !== $slug) {
+                $nuevos['alias'][] = "«{$como}» = ".$this->nombreDeEquipoDespues($slug);
             }
         }
 
@@ -142,10 +198,11 @@ class CompletaPartidos
             }
 
             foreach ($p['argentina'] as [$nombre, $club]) {
-                if (! in_array(Str::slug($nombre), $renombrados, true) && ! Person::where('slug', Str::slug($nombre))->exists()) {
+                $slug = $this->slugDeJugador($nombre);
+                if (! in_array($slug, $renombrados, true) && ! Person::where('slug', $slug)->exists()) {
                     $nuevos['personas'][] = $nombre;
                 }
-                if (! isset($this->mapa['alias_de_clubes'][$club]) && ! Team::where('slug', Str::slug($club))->exists()) {
+                if (! isset($this->mapa['clubes'][$club]) && ! in_array(Str::slug($club), $equipos, true)) {
                     $nuevos['equipos'][] = "{$club} (club)";
                 }
             }
@@ -172,6 +229,8 @@ class CompletaPartidos
                 $fuentes[$clave] = $this->fuente($fuente);
             }
             $this->renombrar();
+            $this->renombrarClubes();
+            $this->clubesNuevos();
             $this->aliasDeClubes();
 
             foreach ($this->mapa['completar'] as $p) {
@@ -180,6 +239,8 @@ class CompletaPartidos
                     $this->completar($partido, $p, $fuentes);
                 }
             }
+
+            $this->notasDePersonas();
         });
     }
 
@@ -213,8 +274,14 @@ class CompletaPartidos
             foreach ($registro['renombres'] ?? [] as $id => $antes) {
                 DB::table('people')->where('id', $id)->update($antes);
             }
+            foreach ($registro['notas'] ?? [] as $id => $antes) {
+                DB::table('people')->where('id', $id)->update(['notes' => $antes]);
+            }
+            foreach ($registro['renombres_de_clubes'] ?? [] as $id => $antes) {
+                DB::table('teams')->where('id', $id)->update($antes);
+            }
 
-            $resto = CargaDeMapa::deshacer(array_intersect_key($registro, array_flip(['people', 'venues', 'teams', 'sources'])));
+            $resto = CargaDeMapa::deshacer(array_intersect_key($registro, array_flip(['people', 'venues', 'teams', 'source_snapshots', 'sources'])));
         });
 
         return ['borrados' => $borrados + $resto['borrados'], 'quedan' => $resto['quedan']];
@@ -224,6 +291,12 @@ class CompletaPartidos
     private function yaCompleto(Game $partido): bool
     {
         return $partido->lineupEntries()->exists();
+    }
+
+    /** La ficha de un jugador: la que el mapa indica para ese nombre, o la que sale del nombre. */
+    private function slugDeJugador(string $nombre): string
+    {
+        return $this->mapa['personas'][$nombre] ?? Str::slug($nombre);
     }
 
     /** Los slugs que habrá en la base después de aplicar los renombres del mapa. */
@@ -236,6 +309,37 @@ class CompletaPartidos
         }
 
         return array_values(array_unique($slugs));
+    }
+
+    /** Los slugs de equipos que habrá después de renombrar y crear los clubes del mapa. */
+    private function slugsDeEquiposDespues(): array
+    {
+        $slugs = Team::pluck('slug')->all();
+        foreach ($this->mapa['renombrar_clubes'] ?? [] as $viejo => $nuevo) {
+            $slugs = array_diff($slugs, [$viejo]);
+            $slugs[] = Str::slug($nuevo['nombre']);
+        }
+        foreach (array_keys($this->mapa['clubes_nuevos'] ?? []) as $nombre) {
+            $slugs[] = Str::slug($nombre);
+        }
+
+        return array_values(array_unique($slugs));
+    }
+
+    private function nombreDeEquipoDespues(string $slug): string
+    {
+        foreach ($this->mapa['renombrar_clubes'] ?? [] as $nuevo) {
+            if (Str::slug($nuevo['nombre']) === $slug) {
+                return $nuevo['nombre'];
+            }
+        }
+        foreach (array_keys($this->mapa['clubes_nuevos'] ?? []) as $nombre) {
+            if (Str::slug($nombre) === $slug) {
+                return $nombre;
+            }
+        }
+
+        return Team::where('slug', $slug)->value('name') ?? $slug;
     }
 
     private function renombrar(): void
@@ -260,22 +364,66 @@ class CompletaPartidos
         }
     }
 
+    /** Clubes que ya están y pasan a otro nombre; el de antes queda como alias. */
+    private function renombrarClubes(): void
+    {
+        foreach ($this->mapa['renombrar_clubes'] ?? [] as $viejo => $nuevo) {
+            $equipo = Team::where('slug', $viejo)->first();
+            if (! $equipo) {
+                continue; // ya se renombró en una corrida anterior
+            }
+            $this->registro['renombres_de_clubes'][$equipo->id] = [
+                'slug' => $equipo->slug, 'name' => $equipo->name, 'full_name' => $equipo->full_name,
+            ];
+            $this->anotar('team_aliases', TeamAlias::firstOrCreate(['team_id' => $equipo->id, 'name' => $equipo->name]));
+            $equipo->update([
+                'slug' => Str::slug($nuevo['nombre']), 'name' => $nuevo['nombre'],
+                'full_name' => $nuevo['nombre_completo'] ?? $equipo->full_name,
+            ]);
+        }
+    }
+
+    private function clubesNuevos(): void
+    {
+        foreach ($this->mapa['clubes_nuevos'] ?? [] as $nombre => $datos) {
+            $equipo = Team::firstOrCreate(['slug' => Str::slug($nombre)], [
+                'name' => $nombre, 'full_name' => $datos['nombre_completo'] ?? null,
+                'kind' => Team::CLUB, 'notes' => $datos['nota'] ?? null,
+            ]);
+            $this->anotar('teams', $equipo);
+        }
+    }
+
+    /** Cómo escribe la copia un club que en la base tiene otro nombre: queda como alias. */
     private function aliasDeClubes(): void
     {
-        foreach ($this->mapa['alias_de_clubes'] ?? [] as $como => $slug) {
+        foreach ($this->mapa['clubes'] ?? [] as $como => $slug) {
             $equipo = Team::where('slug', $slug)->firstOrFail();
-            $alias = TeamAlias::firstOrCreate(['team_id' => $equipo->id, 'name' => $como]);
-            $this->anotar('team_aliases', $alias);
+            if ($equipo->name !== $como) {
+                $this->anotar('team_aliases', TeamAlias::firstOrCreate(['team_id' => $equipo->id, 'name' => $como]));
+            }
+        }
+    }
+
+    private function notasDePersonas(): void
+    {
+        foreach ($this->mapa['notas_de_personas'] ?? [] as $slug => $nota) {
+            $persona = Person::where('slug', $slug)->firstOrFail();
+            if ($persona->notes === $nota) {
+                continue;
+            }
+            if (! in_array($persona->id, $this->registro['people'] ?? [], true)) {
+                $this->registro['notas'][$persona->id] = $persona->notes;
+            }
+            $persona->update(['notes' => $nota]);
         }
     }
 
     private function completar(Game $partido, array $p, array $fuentes): void
     {
-        $general = $fuentes['el-grafico-1997'];
-        $nota = $this->mapa['nota_de_cotejo'] ?? null;
-
         $this->registro['campos'][$partido->id] = [
-            'venue_id' => $partido->venue_id, 'referee_person_id' => $partido->referee_person_id, 'attendance' => $partido->attendance,
+            'venue_id' => $partido->venue_id, 'referee_person_id' => $partido->referee_person_id,
+            'attendance' => $partido->attendance, 'home_team_id' => $partido->home_team_id, 'kickoff_at' => $partido->kickoff_at,
         ];
 
         $cambios = [];
@@ -285,7 +433,7 @@ class CompletaPartidos
             $cambios['venue_id'] = $venue->id;
         }
         if ($p['arbitro']) {
-            $arbitro = $this->persona($p['arbitro']['nombre'], $p['arbitro']['apellido']);
+            $arbitro = $this->persona($this->slugDe($p['arbitro']), $p['arbitro']['nombre'], $p['arbitro']['apellido']);
             if ($p['arbitro']['pais'] ?? null) {
                 $this->anotar('person_nationalities', PersonNationality::firstOrCreate(['person_id' => $arbitro->id, 'country' => $p['arbitro']['pais']]));
             }
@@ -294,38 +442,47 @@ class CompletaPartidos
         if ($p['publico']) {
             $cambios['attendance'] = $p['publico'];
         }
+        if ($p['local'] ?? null) {
+            $cambios['home_team_id'] = $p['local'] === 'argentina' ? $partido->argentina_team_id : $partido->rival_team_id;
+        }
+        if ($p['hora'] ?? null) {
+            $cambios['kickoff_at'] = $p['hora'];
+        }
         $partido->update($cambios);
 
         // Qué respalda cada fuente en este partido.
-        $campos = array_keys(array_filter([
-            'date' => true, 'venue' => (bool) $p['cancha'], 'lineup_argentina' => true, 'events' => true,
-            'referee' => (bool) $p['arbitro'], 'attendance' => (bool) $p['publico'],
-        ]));
-        foreach ($campos as $campo) {
-            $this->cita($partido, $general, $campo, $nota);
+        foreach ($p['citas'] as $clave => $campos) {
+            foreach ($campos as $campo) {
+                $this->anotar('fact_sources', $partido->factSources()->create([
+                    'source_id' => $fuentes[$clave]->id, 'field' => $campo, 'confidence' => 'confirmado',
+                    'note' => $this->mapa['fuentes'][$clave]['nota'] ?? null,
+                ]));
+            }
         }
-        $this->cita($partido, $fuentes['sa-lineups'], 'lineup_rival', $nota);
 
         $personas = [];
         foreach ($p['argentina'] as $i => [$nombre, $club]) {
+            $slug = $this->slugDeJugador($nombre);
             $partes = explode(' ', $nombre);
             $apellido = array_pop($partes);
-            $persona = $this->persona(implode(' ', $partes), $apellido);
+            $persona = $this->persona($slug, implode(' ', $partes), $apellido);
             $personas[$nombre] = $persona;
 
-            $equipo = isset($this->mapa['alias_de_clubes'][$club])
-                ? Team::where('slug', $this->mapa['alias_de_clubes'][$club])->firstOrFail()
+            $equipo = isset($this->mapa['clubes'][$club])
+                ? Team::where('slug', $this->mapa['clubes'][$club])->firstOrFail()
                 : $this->equipo($club);
 
             $this->anotar('lineup_entries', $partido->lineupEntries()->create([
                 'team_id' => $partido->argentina_team_id, 'person_id' => $persona->id, 'raw_name' => $nombre,
                 'source_club' => $club, 'source_club_team_id' => $equipo->id, 'role' => 'titular', 'source_order' => $i + 1,
+                'captain' => $nombre === ($p['capitan'] ?? null),
             ]));
         }
 
         foreach ($p['rival_formacion'] as $i => $nombre) {
             $this->anotar('lineup_entries', $partido->lineupEntries()->create([
                 'team_id' => $partido->rival_team_id, 'raw_name' => $nombre, 'role' => 'titular', 'source_order' => $i + 1,
+                'captain' => $nombre === ($p['capitan_rival'] ?? null),
             ]));
         }
 
@@ -341,19 +498,9 @@ class CompletaPartidos
         }
     }
 
-    private function cita(Game $partido, Source $fuente, string $campo, ?string $nota): void
+    private function persona(string $slug, string $nombre, string $apellido): Person
     {
-        $this->anotar('fact_sources', $partido->factSources()->create([
-            'source_id' => $fuente->id, 'field' => $campo, 'confidence' => 'confirmado', 'note' => $nota,
-        ]));
-    }
-
-    private function persona(string $nombre, string $apellido): Person
-    {
-        $persona = Person::firstOrCreate(
-            ['slug' => Str::slug("{$nombre} {$apellido}")],
-            ['first_name' => $nombre ?: null, 'last_name' => $apellido],
-        );
+        $persona = Person::firstOrCreate(['slug' => $slug], ['first_name' => $nombre ?: null, 'last_name' => $apellido]);
         $this->anotar('people', $persona);
 
         return $persona;
@@ -372,18 +519,43 @@ class CompletaPartidos
         return $equipo;
     }
 
-    /** Una fuente impresa: sin URL ni copia guardada, se reconoce por título y tipo. */
+    /**
+     * Una fuente impresa (sin URL ni copia: se reconoce por título y tipo) o una página web, que se
+     * reconoce por su URL y guarda la copia que se leyó.
+     */
     private function fuente(array $f): Source
     {
-        $fuente = Source::firstOrCreate(['title' => $f['title'], 'type' => $f['tipo']], [
+        $datos = [
+            'type' => $f['tipo'],
+            'title' => $f['title'],
             'tier' => $f['tier'] ?? null,
             'publication' => $f['publication'] ?? null,
             'author' => $f['author'] ?? null,
             'attribution' => $f['attribution'] ?? null,
             'license_text' => $f['license_text'] ?? null,
+            'license_checked_on' => $f['license_checked_on'] ?? null,
             'notes' => $f['notes'] ?? null,
-        ]);
+        ];
+        $fuente = isset($f['url'])
+            ? Source::firstOrCreate(['url' => $f['url']], $datos)
+            : Source::firstOrCreate(['title' => $f['title'], 'type' => $f['tipo']], $datos);
         $this->anotar('sources', $fuente);
+
+        if (isset($f['snapshot'])) {
+            $this->anotar('source_snapshots', SourceSnapshot::firstOrCreate(
+                ['source_id' => $fuente->id, 'content_sha256' => $f['sha256']],
+                [
+                    'url' => $f['url'],
+                    'url_hash' => hash('sha256', $f['url']),
+                    'storage_path' => 'snapshots/'.$f['snapshot'],
+                    'content_type' => 'text/html',
+                    'charset' => 'UTF-8',
+                    'bytes' => filesize($this->carpetaDeCopias.'/'.$f['snapshot']),
+                    'fetched_at' => $f['copiada_el'] ?? now(),
+                    'notes' => $f['copia_nota'] ?? null,
+                ],
+            ));
+        }
 
         return $fuente;
     }

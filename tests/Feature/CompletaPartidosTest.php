@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Game;
 use App\Models\Person;
+use App\Models\Team;
 use App\Models\TeamAlias;
 use App\Support\CargaDeMapa;
 use App\Support\CompletaPartidos;
@@ -57,15 +58,33 @@ class CompletaPartidosTest extends TestCase
         $this->assertSame('Hípica', $p1903->venue->name);
 
         // Las mismas personas que en 1904, con el nombre de Albicelestes y el de RSSSF como alias.
-        $jorge = Person::where('slug', 'jorge-brown')->first();
+        $jorge = Person::where('slug', 'jorge-gibson-brown')->first();
         $this->assertSame(3, $jorge->lineupEntries()->count()); // 1902, 1903 y 1904
+        $this->assertFalse(Person::where('slug', 'jorge-brown')->exists());
         $this->assertFalse(Person::where('slug', 'charles-buchanan')->exists());
         $this->assertTrue(Person::where('slug', 'carlos-buchanan')->first()->aliases()->where('name', 'Charles Buchanan')->exists());
         $this->assertTrue(TeamAlias::where('name', 'Belgrano')->exists());
+        $this->assertSame('Belgrano Athletic', Team::where('slug', 'belgrano-athletic')->value('name'));
+        $this->assertTrue(TeamAlias::where('name', 'Belgrano AC')->exists());
+        $this->assertSame('Rosario Athletic', Team::where('slug', 'rosario-athletic')->value('name'));
+        $this->assertSame('Barracas Athletic Club', Team::where('slug', 'barracas-athletic')->value('full_name'));
+        $this->assertStringContainsString('Juan Osvaldo', Person::where('slug', 'james-oswald-anderson')->value('notes'));
+
+        // Capitanes, local y hora.
+        $this->assertSame('Juan José Moore', $p1902->lineupEntries()->where('captain', true)->where('team_id', $p1902->argentina_team_id)->first()->raw_name);
+        $this->assertSame('Miguel Nebel', $p1902->lineupEntries()->where('captain', true)->where('team_id', $p1902->rival_team_id)->first()->raw_name);
+        $this->assertSame($p1902->rival_team_id, $p1902->home_team_id);
+        $this->assertSame('14:35', substr($p1902->kickoff_at, 0, 5));
+        $this->assertSame($p1903->argentina_team_id, $p1903->home_team_id);
 
         $this->get('/partido/1902-07-20-uruguay')->assertOk()
             ->assertSee('Paso del Molino')->assertSee('José Buruca Laforia')->assertSee('Enrique Sardeson')
-            ->assertSee('Historia de la Selección Argentina de Fútbol')->assertSee('formación del rival');
+            ->assertSee('Historia de la Selección Argentina de Fútbol')->assertSee('formación del rival')
+            ->assertSee('Barracas Athletic')->assertSee('Belgrano Athletic')->assertSee('(Argentina)', false)
+            ->assertSee('Clásico del Río de la Plata');
+
+        $this->get('/partido/1904-07-09-southampton')->assertOk()
+            ->assertSee('Jorge Gibson Brown')->assertSee('Rosario Athletic')->assertSee('Belgrano Athletic');
     }
 
     public function test_correrlo_otra_vez_no_duplica(): void
@@ -99,6 +118,10 @@ class CompletaPartidosTest extends TestCase
         $this->assertTrue(Person::where('slug', 'charles-buchanan')->exists());
         $this->assertFalse(Person::where('slug', 'jose-buruca-laforia')->exists());
         $this->assertFalse(TeamAlias::where('name', 'Belgrano')->exists());
+        $this->assertSame('Belgrano AC', Team::where('slug', 'belgrano-ac')->value('name'));
+        $this->assertFalse(Team::where('slug', 'barracas-athletic')->exists());
+        $this->assertNull($p1902->home_team_id);
+        $this->assertNull($p1902->kickoff_at);
         $this->assertSame(22, Game::where('slug', '1904-07-09-southampton')->first()->lineupEntries()->count());
     }
 }

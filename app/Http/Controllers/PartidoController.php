@@ -83,8 +83,8 @@ class PartidoController extends Controller
         $partido = Game::query()->where('slug', $slug)
             ->with([
                 'edition.competition', 'stage', 'argentina', 'rival', 'home', 'venue',
-                'referee', 'argentinaCoach', 'rivalCoach', 'coCoaches.person',
-                'lineupEntries.person', 'events.person', 'shootoutKicks',
+                'referee.nationalities', 'argentinaCoach', 'rivalCoach', 'coCoaches.person',
+                'lineupEntries.person', 'lineupEntries.sourceClub', 'events.person', 'shootoutKicks',
                 'factSources.source', 'lineupEntries.factSources.source', 'events.factSources.source',
             ])
             ->firstOrFail();

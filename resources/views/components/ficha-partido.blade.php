@@ -140,7 +140,12 @@
         @if ($game->referee)
             <div>
                 <dt>Árbitro</dt>
-                <dd>{{ $game->referee->fullName() }}</dd>
+                <dd>
+                    {{ $game->referee->fullName() }}
+                    @if ($paises = $game->referee->nationalities->map(fn ($n) => App\Support\Paises::nombre($n->country) ?? $n->country)->join(', '))
+                        ({{ $paises }})
+                    @endif
+                </dd>
             </div>
         @endif
         @if ($game->kickoff_at)

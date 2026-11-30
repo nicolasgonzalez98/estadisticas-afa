@@ -5,7 +5,9 @@
     `/partido/{slug}` y `/estilo`.
 
     - El DT va entre el once y el banco, como en cualquier ficha impresa, aunque no haya once.
-    - El club de cada jugador es el que escribe la fuente al lado del nombre, en ese partido.
+    - El club de cada jugador es el que escribe la fuente al lado del nombre, en ese partido, con el
+      nombre que tiene el club en el archivo («Belgrano» → Belgrano Athletic, ✔ Nico 2026-11-29). Lo
+      que escribe la fuente queda en el `title`.
     - Los jugadores rivales no tienen ficha (dudas §8): van con el nombre que da la fuente.
     - Al lado de cada uno, sus goles y tarjetas de ESTE partido (por persona, o por el nombre que da
       la fuente). Un gol que la fuente escribe distinto que la formación («T.Bluff» y «E.Bluff») no
@@ -62,9 +64,10 @@
                                             <span class="sa-oculto">{{ $hecho->label() }}</span>
                                         </span>
                                     @endforeach
-                                    {{-- El club tal cual lo escribe la fuente, en ese partido. --}}
+                                    {{-- El club que da la fuente en ese partido, con su nombre en el archivo. --}}
                                     @if ($renglon->source_club)
-                                        <span class="sa-player__note">· {{ $renglon->source_club }}</span>
+                                        @php $club = $renglon->sourceClub?->name ?? $renglon->source_club; @endphp
+                                        <span class="sa-player__note" @if ($club !== $renglon->source_club) title="La fuente escribe «{{ $renglon->source_club }}»" @endif>· {{ $club }}</span>
                                     @endif
                                 </span>
                                 @if ($renglon->minute_in !== null)
