@@ -180,12 +180,26 @@ resultado o la fecha no coinciden con la base. Las personas que ya existen se en
 las nombra en `mismas_personas`; `renombrar` y `alias_de_clubes` aplican decisiones de Nico y se
 deshacen. `App\Support\CompletaPartidos`, probado en `CompletaPartidosTest`.
 
-### 1902-1903 (detalle) · ⏳ mapa listo, falta el cotejo de Nico
+### 1902-1903 (detalle) · ✅ cargado en la base (2026-11-29), Nico lo coteja desde la app
 
-`database/data/detalle-1902-1903.php`: formaciones de los dos lados, goles con minuto, cancha, y
-árbitro y público de 1902. Fuentes: guía de El Gráfico de 1997 y libro de formaciones sudamericanas
-(las coteja Nico en sus PDF); transcripto desde las fichas de Albicelestes, que no se citan (copias en
-`storage/app/private/snapshots/albicelestes/`). **No está cargado**: espera el OK de Nico tras cotejar.
+✔ Nico: «cargalo y lo cotejo yo desde la app» (2026-11-29). Mapa: `database/data/detalle-1902-1903.php`.
+Cargado con backup `storage/app/backups/seleccion_20261129_220031_antes-de-completar.sql.gz` y registro
+`storage/app/imports/detalle-1902-1903-20261129_220031.json` (`--deshacer=` ese nombre lo revierte).
+Fuentes citadas: guía de El Gráfico de 1997 y libro de formaciones sudamericanas, con la nota «Cotejado
+por Nico en el PDF.»; transcripto desde las fichas de Albicelestes, que no se citan (copias en
+`storage/app/private/snapshots/albicelestes/`).
+- **Trajo**: en los dos oficiales, formación de Argentina con el club de cada jugador, formación de
+  Uruguay (filas sin ficha), goles con minuto (1902: 6, dos en contra; 1903: 5) y cancha (Paso del
+  Molino, Hípica); en 1902 además árbitro (Roberto W. Ruud) y público (8000). Creó 2 fuentes, 10
+  personas, los clubes Barracas y Lomas, 2 canchas, 44 renglones de formación y 11 goles.
+- **Decisiones aplicadas**: los 7 jugadores que ya estaban por 1904 se enlazaron (no son homónimos);
+  Charles Buchanan, Charles Dickinson y Jorge Gibson Brown pasaron a Carlos Buchanan, Carlos Edgard
+  Dickinson y Jorge Brown, con el nombre de RSSSF como alias; «Belgrano» quedó como alias de Belgrano AC.
+- **No trajo**: árbitro y público de 1903 (la copia no los da); DT; números de camiseta; autor,
+  editorial y año del libro de formaciones.
+- **A cotejar por Nico** (dudas del mapa): «Migeul Nebel» (1902) contra «Miguel Nebel» (1903); la
+  nacionalidad argentina del árbitro de 1902; la formación de Uruguay de 1903 contra el libro (la copia
+  sólo nombra El Gráfico y AUF); si la guía trae árbitro o público de 1903.
 
 ### 1901-1904 · ✅ cargado en la base (2026-11-28)
 
@@ -266,6 +280,8 @@ Copa América 1916-1923 pasó a la etapa 2.
   quedó decidido (✔ Nico: el de las listas de Pelayes, dudas §2).
 - ✅ **Carga de 1901-1904** (2026-11-28): `seleccion:cargar` (adelanta el 2.1) y los 5 partidos en la
   base de desarrollo (ver «Cargas»). Ya se ven en `/partidos`.
+- ✅ **Detalle de 1902-1903** (2026-11-29): modo «completar» del importador y formaciones, goles con
+  minuto y cancha de los dos oficiales en la base (ver «Cargas»). Nico lo coteja desde la app.
 - Sigue: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
   pasar las fuentes de cada partido a un mapa) o seguir con las páginas (1.2 portada, 1.4 copas,
   /fuentes). Pendiente de Nico: renombrar la carpeta.
