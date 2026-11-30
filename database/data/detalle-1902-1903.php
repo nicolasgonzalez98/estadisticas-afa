@@ -198,7 +198,7 @@ return [
             'goles' => [2, 3],
             'copia' => ['albicelestes/1903/1903_argentina-uruguay.html', '71efce973f3fedcaa6940a993c6676a794d8b0079913cae326cf132989c6d42f'],
             'cancha' => 'Hípica',
-            'arbitro' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'Roberto W.', 'apellido' => 'Ruud', 'pais' => 'AR'], // ✔ Nico en la guía, 2026-11-30 (la copia no lo da)
             'publico' => null, // la copia no lo da
             'local' => 'argentina', // Wikipedia (es): «ARG»
             'hora' => null,
@@ -230,7 +230,7 @@ return [
                 ['lado' => 'argentina', 'autor' => 'Jorge Brown', 'minuto' => 80, 'tipo' => 'gol'],
             ],
             'citas' => [
-                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events', 'referee'],
                 'sa-lineups' => ['lineup_rival'],
                 // Sólo lo que coincide: la cancha y los minutos de los goles son otros (ver dudas).
                 'wikipedia-es-clasico' => ['date', 'result', 'home_team'],
@@ -238,7 +238,7 @@ return [
             'dudas' => [
                 'Wikipedia (es) da otros minutos (C. Céspedes 29\' y 58\', B. Céspedes 73\'; J. Brown 52\' y 84\') y la cancha como «Palermo». Mandan los de la guía; no se cita Wikipedia para goles ni cancha.',
                 'La copia no nombra el libro de formaciones (dice «Verified with El Gráfico, AUF»): cotejar la formación de Uruguay con el libro.',
-                'Árbitro y público: la copia no los da. Si la guía los tiene, se agregan.',
+                'Público: la copia no lo da. Si la guía lo tiene, se agrega.',
             ],
         ],
     ],

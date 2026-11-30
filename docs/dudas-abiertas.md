@@ -197,4 +197,4 @@ re-descubren: se traen cuando se carguen esos partidos.
 - **Detalle de 1902-1903** (cargado el 2026-11-29, ya con el cotejo de Nico de clubes, capitán,
   árbitro y nombres). Queda: la **cancha de 1902** (copia: «Paso del Molino»; Wikipedia: «Albion FC
   Field» / «Field del Albion», en Paso del Molino) y la de 1903 («Hípica» o «Palermo», según Wikipedia
-  es); la formación de Uruguay de 1903 contra el libro; si la guía trae árbitro o público de 1903.
+  es); la formación de Uruguay de 1903 contra el libro; si la guía trae el público de 1903 (el árbitro sí: Ruud, ✔ Nico 2026-11-30).
