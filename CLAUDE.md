@@ -184,8 +184,8 @@ deshacen. `App\Support\CompletaPartidos`, probado en `CompletaPartidosTest`.
 
 ✔ Nico: «cargalo y lo cotejo yo desde la app» (2026-11-29). La primera carga se deshizo y se volvió a
 hacer con sus correcciones del cotejo. Mapa: `database/data/detalle-1902-1903.php`. Backup
-`storage/app/backups/seleccion_20261130_004014_antes-de-completar.sql.gz`, registro
-`storage/app/imports/detalle-1902-1903-20261130_004014.json` (`--deshacer=` ese nombre lo revierte).
+`storage/app/backups/seleccion_20261130_110040_antes-de-completar.sql.gz`, registro
+`storage/app/imports/detalle-1902-1903-20261130_110040.json` (`--deshacer=` ese nombre lo revierte).
 Fuentes citadas: guía de El Gráfico de 1997 y libro de formaciones sudamericanas («Cotejado por Nico
 en el PDF.»), más dos de Wikipedia que pasó Nico, con copia y sha256 en
 `storage/app/private/snapshots/wikipedia/`: la ficha en inglés del partido de 1902 y la tabla del
@@ -194,8 +194,8 @@ no se citan.
 - **Trajo**: formación de los dos lados (Argentina con club; Uruguay en filas sin ficha), goles con
   minuto (1902: 6, dos en contra; 1903: 5), cancha (Paso del Molino, Hípica), capitán de Argentina
   (Juan José Moore en los dos, ✔ Nico) y local (Wikipedia es). Árbitro Roberto W. Ruud, argentino, en los dos (el de 1903 lo
-  vio Nico en la guía el 2026-11-30). En 1902 además público 8000, hora 14:35 y capitán de Uruguay Miguel Nebel (Wikipedia
-  en). 4 fuentes, 10 personas, 2 clubes nuevos, 2 canchas, 44 renglones, 11 goles, 26 citas.
+  vio Nico en la guía el 2026-11-30, igual que el público de 1903: 4500). En 1902 además público 8000, hora 14:35 y capitán de Uruguay Miguel Nebel (Wikipedia
+  en). 4 fuentes, 10 personas, 2 clubes nuevos, 2 canchas, 44 renglones, 11 goles, 27 citas.
 - **Decisiones de Nico aplicadas**: los 7 jugadores de 1904 son los mismos; Carlos Buchanan y Carlos
   Edgard Dickinson (antes Charles, quedan como alias); **Jorge Gibson Brown** conserva ese nombre
   («Jorge Brown» en la copia); clubes **Barracas Athletic** (Barracas Athletic Club; no es Sportivo
@@ -203,7 +203,7 @@ no se citan.
   «Belgrano», «Belgrano AC» y «Rosario AC» como alias. James Oswald Anderson lleva la nota «En la guía
   de El Gráfico (1997) figura como "Juan Osvaldo Anderson"». En las formaciones el club se muestra
   con el nombre del archivo; lo que escribe la fuente queda en el `title`.
-- **No trajo**: público y hora de 1903; DT; números de camiseta; autor, editorial y año del
+- **No trajo**: la hora de 1903; DT; números de camiseta; autor, editorial y año del
   libro de formaciones.
 - **Sorprendió**: Wikipedia (es) da para 1903 otros minutos (29', 58', 73'; 52', 84') y la cancha
   «Palermo»: no se la cita para eso. Para 1902 la cancha figura como «Albion FC Field» / «Field del

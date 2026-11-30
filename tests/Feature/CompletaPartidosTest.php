@@ -55,6 +55,7 @@ class CompletaPartidosTest extends TestCase
 
         $p1903 = Game::where('slug', '1903-09-13-uruguay')->first();
         $this->assertSame($p1902->referee_person_id, $p1903->referee_person_id); // Ruud en los dos
+        $this->assertSame(4500, (int) $p1903->attendance);
         $this->assertSame('Hípica', $p1903->venue->name);
 
         // Las mismas personas que en 1904, con el nombre de Albicelestes y el de RSSSF como alias.
