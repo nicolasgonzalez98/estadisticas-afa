@@ -36,6 +36,11 @@ class CargaDeMapa
     /** Las competencias que sabe cargar, por cómo las escribe RSSSF. */
     private const COMPETENCIAS = [
         'Friendly' => ['slug' => 'amistosos', 'name' => 'Amistosos', 'type' => 'amistoso'],
+        // Nombres en castellano como los escribe Albicelestes (que no se cita); el de RSSSF es la clave.
+        'Lipton Cup' => ['slug' => 'copa-lipton', 'name' => 'Copa Lipton', 'type' => 'copa_bilateral'],
+        'Newton Cup' => ['slug' => 'copa-newton', 'name' => 'Copa Newton', 'type' => 'copa_bilateral'],
+        'Argentine Honour Cup' => ['slug' => 'copa-honor-argentino', 'name' => 'Copa Honor Argentino', 'type' => 'copa_bilateral'],
+        'South America Cup' => ['slug' => 'copa-centenario-revolucion-de-mayo', 'name' => 'Copa Centenario Revolución de Mayo', 'type' => 'torneo'],
     ];
 
     /** Lo que creó `escribir()`, por tabla: lo que lee `deshacer()`. */

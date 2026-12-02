@@ -198,3 +198,7 @@ re-descubren: se traen cuando se carguen esos partidos.
   árbitro y nombres). Queda: la **cancha de 1902** (copia: «Paso del Molino»; Wikipedia: «Albion FC
   Field» / «Field del Albion», en Paso del Molino) y la de 1903 («Hípica» o «Palermo», según Wikipedia
   es); la formación de Uruguay de 1903 contra el libro. Árbitro (Ruud) y público (4500) de 1903, ✔ Nico en la guía el 2026-11-30.
+- **1905-1910** (cargado el 2026-12-02): los nombres en castellano de las copas («Copa Honor Argentino»,
+  «Copa Centenario Revolución de Mayo») son los de Albicelestes, a confirmar con la guía; el desempate
+  de la Copa Honor 1910 (1-1 el 13/11 «definido en tiempo suplementario» y 2-6 el 27/11); el
+  «Brazil-Argentina» de 1908 que Albicelestes da como no oficial y RSSSF no lista con ese rival.

@@ -180,6 +180,26 @@ resultado o la fecha no coinciden con la base. Las personas que ya existen se en
 las nombra en `mismas_personas`; `renombrar` y `alias_de_clubes` aplican decisiones de Nico y se
 deshacen. `App\Support\CompletaPartidos`, probado en `CompletaPartidosTest`.
 
+### 1905-1910 · ✅ cargado en la base (2026-12-02), sólo el resultado
+
+✔ Nico (2026-12-02): «las fichas de oficiales y no oficiales hasta 1910», antes de la Copa América
+1916. Mapa: `database/data/partidos-1905-1910.php` (generado desde los renglones literales de las dos
+listas de Pelayes). Backup `storage/app/backups/seleccion_20261202_014031_antes-de-cargar.sql.gz`,
+registro `storage/app/imports/partidos-1905-1910-20261202_014032.json`.
+- **Trajo**: 35 partidos. 18 oficiales (n.º 3 a 20: Copa Lipton, Copa Newton, Copa Honor Argentino,
+  Copa Centenario Revolución de Mayo 1910 y amistosos con Chile) y 17 no oficiales (3 con clubes:
+  Nottingham Forest, Tottenham Hotspur, Montevideo Wanderers; 12 con combinados, incluida la gira por
+  Brasil de 1908 y la de Chile de 1910; 2 con combinados argentinos). 15 equipos y 19 ediciones. Las
+  notas 1-3 de Pelayes van traducidas como nota pública (alargue de 1905, primera camiseta albiceleste
+  en 1908, tiempo suplementario el 13/11/1910).
+- **No trajo**: formaciones, goles, cancha, árbitro ni público (van en los mapas de detalle: oficiales
+  desde Albicelestes citado a la guía y al libro; no oficiales desde Ciullini); el país de los rivales.
+- **Decisiones**: los nombres de las copas en castellano son los de Albicelestes (el de RSSSF es la
+  clave en `CargaDeMapa::COMPETENCIAS`); los rivales van como los escribe RSSSF («Valparaíso League»).
+- **Sorprendió**: la copa de 1910 se llama «South America Cup» y «Centenary Cup» en la misma página;
+  el 1-1 del 13/11/1910 «se definió en tiempo suplementario» y el 27/11 se jugó otro (2-6);
+  Albicelestes tiene un «Brazil-Argentina» de 1908 como no oficial que RSSSF no lista con ese rival.
+
 ### 1902-1903 (detalle) · ✅ cargado en la base (2026-11-29), con las correcciones de Nico
 
 ✔ Nico: «cargalo y lo cotejo yo desde la app» (2026-11-29). La primera carga se deshizo y se volvió a
@@ -292,6 +312,9 @@ Copa América 1916-1923 pasó a la etapa 2.
 - ✅ **Detalle de 1902-1903** (2026-11-29): modo «completar» del importador y formaciones, goles con
   minuto, cancha, capitanes y local de los dos oficiales en la base, con las correcciones del cotejo
   de Nico (ver «Cargas»).
-- Sigue: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
+- ✅ **1905-1910** (2026-12-02): 35 partidos con su resultado (ver «Cargas»).
+- Sigue: el detalle de los oficiales de 1905-1910 (Albicelestes → guía y libro), el de los no
+  oficiales (Ciullini) y después la Copa América 1916 con tabla y planteles de Argentina, campeón y
+  subcampeón (✔ Nico, 2026-12-02); después, las páginas. Antes: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
   pasar las fuentes de cada partido a un mapa) o seguir con las páginas (1.2 portada, 1.4 copas,
   /fuentes). Pendiente de Nico: renombrar la carpeta.
