@@ -229,9 +229,9 @@ re-descubren: se traen cuando se carguen esos partidos.
   - **Estudiantes (BA)**: quedaron así todos los «Estudiantes» de la copia (Ginocchio, Colin Campbell y
     Enrique Rojo incluidos). Si alguno es de La Plata, se separa.
   - **Libro de Gabriel Mantz**: editorial y año.
-- **Capitanes de 1905-1910** (✔ Nico, 2026-12-09, por número de oficial): falta saber la fuente
-  (¿guía o libro de Mantz?) para citarlos. El n.º 15 (27/05/1910, Maximiliano Susán) no se puede
-  cargar sin la formación de ese partido.
+- ✅ **Capitanes de 1905-1910** (✔ Nico, 2026-12-09: de la guía): cargados en los 18 con formación.
+  Queda el n.º 15 (27/05/1910, Maximiliano Susán según Nico): el partido no tiene formación y no está
+  en la guía; se carga si aparece una fuente con su formación.
 - ✅ **No oficiales 1905-1910** (cargado el 2026-12-09 con las decisiones de Nico: identidades,
   Frederick Dickinson aparte, Mariano Reyna jugador y árbitro, Laranjeiras = Liga Metropolitana, local
   en Rosario el combinado). Quedan:
@@ -239,8 +239,6 @@ re-descubren: se traen cuando se carguen esos partidos.
     goleadores de Argentina. Va como lo escribe.
   - **Liga de Valparaíso** (18/09/1910): Ciullini lo pone en Viña del Mar; Pelayes, en Valparaíso.
   - **25/09/1910** (6-2 a la Liga de Valparaíso): sin detalle en ninguna fuente.
-- **Traducciones** de los combinados de RSSSF (2026-12-09, propuestas por Claude, a revisar): ¿«Combinado
-  del Estado de São Paulo» o «Selección Paulista»? ¿«Combinado de Británicos Residentes» está bien?
-- **Banderas sin país**: Combinado de Sudáfrica (1906, antes de la Unión Sudafricana de 1910: ¿la
-  bandera actual, otra o ninguna?) y Combinado de Británicos Residentes (¿de Argentina?). Los clubes no
-  llevan bandera (escudos, §6): ¿se mantiene?
+- ✅ **Traducciones y banderas** de los combinados (2026-12-09): Nico no objetó los nombres en
+  castellano; sin bandera el Combinado de Sudáfrica y el de Británicos Residentes (✔ Nico). Los clubes,
+  sin bandera: Nico va a buscar los escudos (§6).

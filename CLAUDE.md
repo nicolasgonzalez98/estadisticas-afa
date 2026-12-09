@@ -180,12 +180,13 @@ resultado o la fecha no coinciden con la base. Las personas que ya existen se en
 las nombra en `mismas_personas`; `renombrar` y `alias_de_clubes` aplican decisiones de Nico y se
 deshacen. `App\Support\CompletaPartidos`, probado en `CompletaPartidosTest`.
 
-### Registros vigentes (2026-12-09, 20:20) · para `--deshacer`, en orden inverso
+### Registros vigentes (2026-12-09, 20:25) · para `--deshacer`, en orden inverso
 
-Backup previo `storage/app/backups/seleccion_20261209_202036_manual.sql.gz`. En `storage/app/imports/`:
-`partidos-1901-1904-20261209_202041.json`, `detalle-1902-1903-20261209_202042.json`,
-`partidos-1905-1910-20261209_202043.json`, `detalle-1905-1910-20261209_202046.json` y
-`detalle-no-oficiales-1905-1910-20261209_202048.json`. Los registros de las secciones de abajo ya no
+Backups previos `storage/app/backups/seleccion_20261209_202036_manual.sql.gz` (recarga de los cinco
+tramos) y `seleccion_20261209_202530_manual.sql.gz` (capitanes: se recargaron los dos detalles). En
+`storage/app/imports/`: `partidos-1901-1904-20261209_202041.json`,
+`detalle-1902-1903-20261209_202042.json`, `partidos-1905-1910-20261209_202043.json`,
+`detalle-1905-1910-20261209_202535.json` y `detalle-no-oficiales-1905-1910-20261209_202537.json`. Los registros de las secciones de abajo ya no
 sirven. Base: 40 partidos (33 con formación), 86 personas.
 
 ### No oficiales 1905-1910 (detalle) + nombres en castellano y banderas · ✅ cargado (2026-12-09)
@@ -215,17 +216,18 @@ recargaron los cuatro tramos anteriores (por las traducciones) y se sumó éste.
   clubes (Albion, Southampton, Nottingham Forest, Tottenham Hotspur, Montevideo Wanderers) no se tocan.
 - **Banderas** (✔ Nico: «poné las banderas de los países»): Uruguay, Chile y Brasil tienen país; los
   combinados llevan el de donde son (los de São Paulo, Río y Santos: Brasil; los de Chile y Valparaíso:
-  Chile; Rosario: Argentina). `<x-escudo>` muestra bandera en selecciones **y combinados**; los clubes
-  siguen sin nada. Sin país todavía: Combinado de Sudáfrica (1906, antes de la Unión: ¿qué bandera?) y
-  Combinado de Británicos Residentes (la fuente no dice de dónde).
+  Chile; Rosario: Argentina). `<x-escudo>` muestra bandera en selecciones **y combinados**. Sin
+  bandera (✔ Nico, 2026-12-09): Combinado de Sudáfrica («nada») y Combinado de Británicos Residentes
+  («sin bandera, listo el nombre»). Los clubes siguen sin nada: Nico va a buscar los escudos (dudas §6).
 - **Importador**: `CargaDeMapa` acepta en el rival `pais` y `como_la_fuente` (alias). `CompletaPartidos`
   acepta club `null` (la fuente pone «[?]»), goles con `sin_ficha` (partidos sin formación: quedan por
   nombre) y `nota_de_alias`; un partido con goles ya cargados también se saltea.
 - **Capitanes de los oficiales 1905-1910** (✔ Nico, 2026-12-09, por número de oficial de la lista
   de 21): 3 Moore; 4 Dickinson; 5, 8, 9, 12, 13, 14, 16, 17, 18 Jorge Gibson Brown; 6, 7, 10, 11
   Alfredo Brown; 15 Maximiliano Susán; 19 Patricio Browne; 20 y 21 Juan José Rithner. Todos están en
-  la formación de su partido; el 15 es el 27/05/1910, que no tiene formación cargada. **Sin cargar**
-  hasta saber de qué fuente salen.
+  la formación de su partido. **Cargados** en `detalle-1905-1910.php` (✔ Nico: «la misma guía del
+  Gráfico»; quedan cubiertos por la cita de la guía a la formación de Argentina, como Moore en
+  1902-1903): 18. El 15 es el 27/05/1910, que no tiene formación ni está en la guía: queda afuera.
 
 ### Recarga completa de 1901-1910 (2026-12-09) · registros vigentes
 
@@ -445,7 +447,8 @@ Copa América 1916-1923 pasó a la etapa 2.
   local, Estudiantes (BA), el partido de Río de 1908 y Gabriel Mantz (ver «Cargas»).
 - ✅ **No oficiales 1905-1910** (2026-12-09): detalle de Ciullini, combinados en castellano y banderas
   de selecciones y combinados (ver «Cargas»).
-- Sigue: los capitanes de 1905-1910 (falta que Nico diga la fuente) y después la Copa América 1916 con tabla y planteles de Argentina, campeón y
+- ✅ **Capitanes de los oficiales 1905-1910** (2026-12-09), de la guía (ver «Cargas»).
+- Sigue: la Copa América 1916 con tabla y planteles de Argentina, campeón y
   subcampeón (✔ Nico, 2026-12-02); después, las páginas. Antes: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
   pasar las fuentes de cada partido a un mapa) o seguir con las páginas (1.2 portada, 1.4 copas,
   /fuentes). Pendiente de Nico: renombrar la carpeta.

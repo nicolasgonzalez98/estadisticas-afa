@@ -7,7 +7,8 @@
  * Mismas fuentes y método que detalle-1902-1903.php: se citan la guía de El Gráfico (1997) para la
  * formación de Argentina con clubes, la cancha y los goles, y el libro de formaciones sudamericanas para
  * la del rival; Nico coteja las dos desde la app. La copia de trabajo es la ficha de Albicelestes de cada
- * partido (no se cita; su sha256 queda acá). Las fichas de estos años no traen árbitro ni público. Del de
+ * partido (no se cita; su sha256 queda acá). Las fichas de estos años no traen árbitro, público ni capitán;
+ * los capitanes los pasó Nico de la guía (2026-12-09), por número de oficial. Del de
  * Río de 1908, la formación de Brasil, sus goles y el árbitro salen de la ficha de Ciullini (RSSSF).
  *
  * Nombres de los jugadores como los escribe la copia; club como lo escribe su tabla «Player Details»
@@ -131,6 +132,7 @@ return [
             'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
+            'capitan' => 'Juan José Moore', // ✔ Nico, 2026-12-09: la guía, oficial n.º 3
             'argentina' => [
                 ['José Buruca Laforia', 'Alumni'],
                 ['Carlos Brown', 'Alumni'],
@@ -173,6 +175,7 @@ return [
             'local' => 'rival', // ✔ Nico: se juega en Montevideo
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
+            'capitan' => 'Carlos Edgard Dickinson', // ✔ Nico, 2026-12-09: la guía, oficial n.º 4
             'argentina' => [
                 ['José Buruca Laforia', 'Alumni'],
                 ['Jorge Brown', 'Alumni'],
@@ -210,6 +213,7 @@ return [
             'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
+            'capitan' => 'Jorge Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 5 (Jorge Gibson Brown)
             'argentina' => [
                 ['Ricardo Coulthurst', 'Quilmes'],
                 ['Juan Domingo Brown', 'Alumni'],
@@ -250,6 +254,7 @@ return [
             'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
+            'capitan' => 'Alfredo Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 6
             'argentina' => [
                 ['José Buruca Laforia', 'Alumni'],
                 ['Jorge Brown', 'Alumni'],
@@ -292,6 +297,7 @@ return [
             'local' => 'rival', // ✔ Nico: se juega en Montevideo
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
+            'capitan' => 'Alfredo Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 7
             'argentina' => [
                 ['Carlos Tomás Wilson', 'San Isidro'],
                 ['Juan Domingo Brown', 'Alumni'],
@@ -332,6 +338,7 @@ return [
             'local' => 'rival', // ✔ Nico: se juega en Rio de Janeiro
             'arbitro' => ['nombre' => 'Mariano', 'apellido' => 'Reyna', 'pais' => 'AR'], // Ciullini: «Referee: Mariano Reyna (Arg).»
             'publico' => null,
+            'capitan' => 'Jorge Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 8 (Jorge Gibson Brown)
             'argentina' => [
                 ['Guillermo Campbell', 'Alumni'],
                 ['Jorge Brown', 'Alumni'],
@@ -380,6 +387,7 @@ return [
             'local' => 'rival', // ✔ Nico: se juega en Montevideo
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
+            'capitan' => 'Jorge Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 9 (Jorge Gibson Brown)
             'argentina' => [
                 ['Carlos Tomás Wilson', 'San Isidro'],
                 ['Jorge Brown', 'Alumni'],
@@ -419,6 +427,7 @@ return [
             'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
+            'capitan' => 'Alfredo Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 10
             'argentina' => [
                 ['Carlos Tomás Wilson', 'San Isidro'],
                 ['Juan Domingo Brown', 'Alumni'],
@@ -457,6 +466,7 @@ return [
             'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
+            'capitan' => 'Alfredo Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 11
             'argentina' => [
                 ['Carlos Tomás Wilson', 'San Isidro'],
                 ['Jorge Brown', 'Alumni'],
@@ -495,6 +505,7 @@ return [
             'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
+            'capitan' => 'Jorge Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 12 (Jorge Gibson Brown)
             'argentina' => [
                 ['Carlos Tomás Wilson', 'San Isidro'],
                 ['Jorge Brown', 'Alumni'],
@@ -533,6 +544,7 @@ return [
             'local' => 'rival', // ✔ Nico: se juega en Montevideo
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
+            'capitan' => 'Jorge Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 13 (Jorge Gibson Brown)
             'argentina' => [
                 ['Carlos Tomás Wilson', 'San Isidro'],
                 ['Jorge Brown', 'Alumni'],
@@ -572,6 +584,7 @@ return [
             'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
+            'capitan' => 'Jorge Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 14 (Jorge Gibson Brown)
             'argentina' => [
                 ['Carlos Tomás Wilson', 'San Isidro'],
                 ['Jorge Brown', 'Alumni'],
@@ -615,6 +628,7 @@ return [
             'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
+            'capitan' => 'Jorge Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 16 (Jorge Gibson Brown)
             'argentina' => [
                 ['Carlos Tomás Wilson', 'San Isidro'],
                 ['Jorge Brown', 'Alumni'],
@@ -658,6 +672,7 @@ return [
             'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
+            'capitan' => 'Jorge Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 17 (Jorge Gibson Brown)
             'argentina' => [
                 ['Carlos Tomás Wilson', 'San Isidro'],
                 ['Jorge Brown', 'Alumni'],
@@ -698,6 +713,7 @@ return [
             'local' => 'rival', // ✔ Nico: se juega en Montevideo
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
+            'capitan' => 'Jorge Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 18 (Jorge Gibson Brown)
             'argentina' => [
                 ['Carlos Tomás Wilson', 'San Isidro'],
                 ['Jorge Brown', 'Alumni'],
@@ -737,6 +753,7 @@ return [
             'local' => 'rival', // ✔ Nico: se juega en Viña del Mar
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
+            'capitan' => 'Patricio Browne', // ✔ Nico, 2026-12-09: la guía, oficial n.º 19
             'argentina' => [
                 ['Carlos Tomás Wilson', 'San Isidro'],
                 ['Juan Domingo Brown', 'Alumni'],
@@ -775,6 +792,7 @@ return [
             'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
+            'capitan' => 'Juan José Rithner', // ✔ Nico, 2026-12-09: la guía, oficial n.º 20
             'argentina' => [
                 ['Juan José Rithner', 'Porteño'],
                 ['Santiago Gallino', 'Gimnasia y Esgrima BA'],
@@ -812,6 +830,7 @@ return [
             'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
+            'capitan' => 'Juan José Rithner', // ✔ Nico, 2026-12-09: la guía, oficial n.º 21
             'argentina' => [
                 ['Juan José Rithner', 'Porteño'],
                 ['Santiago Gallino', 'Gimnasia y Esgrima BA'],

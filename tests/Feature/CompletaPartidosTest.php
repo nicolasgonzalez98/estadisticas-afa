@@ -132,6 +132,13 @@ class CompletaPartidosTest extends TestCase
         $this->assertSame(0, Game::where('slug', '1910-05-27-chile')->first()->lineupEntries()->count());
         $this->assertSame('Gran Premio de Honor Argentino 1908', Game::where('slug', '1908-10-04-uruguay')->first()->edition->label);
 
+        // Capitanes de la guía (✔ Nico): uno por partido con formación; Gibson Brown, por su nombre de la copia.
+        $capitanes = \App\Models\LineupEntry::where('captain', true)->whereIn('game_id', Game::whereYear('played_on', '>=', 1905)->pluck('id'));
+        $this->assertSame(18, $capitanes->count());
+        $this->assertSame('alfredo-brown', $p1908->lineupEntries()->where('captain', true)->first()->person->slug); // n.º 10
+        $this->assertSame('jorge-gibson-brown', Game::where('slug', '1908-07-09-brasil')->first()->lineupEntries()->where('captain', true)->first()->person->slug); // n.º 8
+        $this->assertSame('Juan José Rithner', Game::where('slug', '1910-11-27-uruguay')->first()->lineupEntries()->where('captain', true)->value('raw_name'));
+
         // Deshacer devuelve las notas y el local.
         CompletaPartidos::deshacer($carga->registro);
         $p1907 = Game::where('slug', '1907-08-15-uruguay')->first();
