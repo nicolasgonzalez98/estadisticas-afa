@@ -164,11 +164,13 @@ return [
             'fuente_detalle' => 'rsssf-arg-unoff-intres-det',
             'ref_externa' => ['proveedor' => 'rsssf-otros-clubes', 'id' => '3'],
             'crudo' => '  3  09-07-1904  Buenos Aires     Southampton            Friendly                   0-8   -',
-            'nota' => 'La fuente da como goleador a «T.Bluff» (4 goles), pero en la formación de Southampton figura «E.Bluff». Se muestran las dos grafías tal cual.',
+            // ✔ Nico, 2026-12-09: «es Edgar Bluff» (el «E.Bluff» de la formación; Wikipedia en inglés tiene un
+            // «Edgar Bluff» que llegó al Southampton en 1904, antes de la gira: no se cita).
+            'nota' => 'La fuente da los cuatro goles a «T.Bluff», pero en la formación de Southampton el único Bluff es «E.Bluff»: van a su nombre.',
 
             // Goles: la fuente da autor y cantidad, sin minutos. Todos del rival.
             'goles_detalle' => [
-                ['lado' => 'rival', 'autor' => 'T.Bluff', 'cantidad' => 4, 'minuto' => null],
+                ['lado' => 'rival', 'autor' => 'E.Bluff', 'cantidad' => 4, 'minuto' => null], // la fuente: «T.Bluff (4)»
                 ['lado' => 'rival', 'autor' => 'J.Fraser', 'cantidad' => 2, 'minuto' => null],
                 ['lado' => 'rival', 'autor' => 'G.A.Hedley', 'cantidad' => 1, 'minuto' => null],
                 ['lado' => 'rival', 'autor' => 'W.Whiting', 'cantidad' => 1, 'minuto' => null],
@@ -193,7 +195,7 @@ return [
             'rival_formacion' => 'G.Clawley; J.Hoare, D.Gordon; W.Whiting, H.Dainty, A.E.Houlker; C.Webb, G.A.Hedley, E.Bluff, J.Fraser, F.W.Mouncher.',
 
             'dudas' => [
-                'El goleador figura como «T.Bluff (4)» pero en la formación de Southampton está «E.Bluff». La fuente se contradice; se guardan las dos grafías como las escribe.',
+                'El goleador figura como «T.Bluff (4)» pero en la formación de Southampton está «E.Bluff». ✔ Nico, 2026-12-09: es Edgar Bluff; los goles van a «E.Bluff» y la grafía de los goles queda en la nota.',
                 'La fecha la dan dos páginas de RSSSF (Pelayes y Ciullini) y coinciden; no son fuentes independientes entre sí.',
             ],
         ],

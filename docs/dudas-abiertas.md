@@ -199,10 +199,14 @@ re-descubren: se traen cuando se carguen esos partidos.
   como estaban (Wikipedia dice «Albion FC Field» y «Palermo»: no se la cita para eso). Árbitro (Ruud) y
   público (4500) de 1903, ✔ Nico en la guía el 2026-11-30. Queda: la formación de Uruguay de 1903
   contra el libro.
-- **Southampton 1904, «T.Bluff» o «E.Bluff»**: Ciullini pone «T.Bluff (4)» en los goles y «E.Bluff» en
-  la formación. Nico (2026-12-09): «pone T. Bluff» (falta saber en qué fuente). Una búsqueda trae un
-  artículo de Wikipedia en inglés, «Edgar Bluff», delantero del Southampton que llegó en 1904 antes de
-  la gira (sin abrir ni guardar; no se cita). Hasta decidirlo, la ficha sigue mostrando las dos grafías.
+- ✅ **Southampton 1904, «T.Bluff» o «E.Bluff»** (✔ Nico, 2026-12-09: «es Edgar Bluff»): Ciullini pone
+  «T.Bluff (4)» en los goles y «E.Bluff» en la formación; los cuatro goles van a «E.Bluff» y la grafía
+  de los goles queda en la nota pública. La pista salió de un artículo de Wikipedia en inglés («Edgar
+  Bluff», sin abrir ni guardar; no se cita), por eso el nombre completo no va al sitio.
+- **Árbitros y capitanes de los oficiales 1905-1910**: las fichas de Albicelestes de esos años no los
+  traen (sólo la de 1902 trae árbitro; «Cap» en su tabla es la cantidad de partidos, no el capitán).
+  Hoy hay árbitro en 1902, 1903 y Río 1908 (Ciullini) y capitán en 1902 y 1903. ¿Los trae la guía o
+  el libro de Mantz?
 - **1905-1910** (estado al 2026-12-09, después del cotejo de Nico):
   - ✅ Resueltas por Nico (2026-12-08/09): Gran Premio de Honor Argentino en 1908 y 1909 (es **el único
     nombre que cambia**: Copa Lipton, Copa Newton, Copa Honor Argentino 1910 y Copa Centenario
@@ -218,9 +222,10 @@ re-descubren: se traen cuando se carguen esos partidos.
     Laranjeiras»), ni en el nombre de Dickinson (la copia: Carlos Edgard; Ciullini: Frederick). Quedan
     los de la guía, con la diferencia en la nota pública. ¿Carlos Edgard o Frederick Dickinson?
   - **Copa Lipton 1905**: la guía dice que la copa quedó para Uruguay; RSSSF (Gorgazzi y Pierrend), que
-    fue compartida y Argentina quedó de tenedora. Van las dos en la nota; no se carga campeón.
-  - **27/05/1910 con Chile**: no figura en la guía. Sin detalle hasta tener otra fuente; ¿sigue oficial
-    (Pelayes lo cuenta, n.º 14)?
+    fue compartida y Argentina quedó de tenedora. Van las dos en la nota; no se carga campeón. Nico
+    (2026-12-09) va a pasar un archivo de la Copa Lipton para aclararlo.
+  - ✅ **27/05/1910 con Chile** sigue **oficial** (✔ Nico, 2026-12-09). No figura en la guía: sin
+    detalle hasta tener otra fuente.
   - **Estudiantes (BA)**: quedaron así todos los «Estudiantes» de la copia (Ginocchio, Colin Campbell y
     Enrique Rojo incluidos). Si alguno es de La Plata, se separa.
   - **Libro de Gabriel Mantz**: editorial y año.

@@ -180,6 +180,21 @@ resultado o la fecha no coinciden con la base. Las personas que ya existen se en
 las nombra en `mismas_personas`; `renombrar` y `alias_de_clubes` aplican decisiones de Nico y se
 deshacen. `App\Support\CompletaPartidos`, probado en `CompletaPartidosTest`.
 
+### Recarga completa de 1901-1910 (2026-12-09) · registros vigentes
+
+✔ Nico (2026-12-09): «es Edgar Bluff». Los 4 goles del Southampton 1904 pasan de «T.Bluff» a
+**«E.Bluff»** (el de la formación) en `partidos-1901-1904.php`, con la grafía de la fuente en la nota
+pública. Para que llegue a la base se deshicieron y volvieron a cargar los cuatro tramos, en orden
+inverso y después en orden. Backup `storage/app/backups/seleccion_20261209_190858_manual.sql.gz`.
+Quedó igual que antes (40 partidos, 8 fuentes, 6 copias, 66 personas). **Registros vigentes** (en
+`storage/app/imports/`; los de las secciones de abajo ya no sirven para `--deshacer`):
+`partidos-1901-1904-20261209_190908.json`, `detalle-1902-1903-20261209_190909.json`,
+`partidos-1905-1910-20261209_190912.json` y `detalle-1905-1910-20261209_190915.json`. Para
+deshacer, en el orden inverso al de carga.
+- **Confirmado** (✔ Nico, 2026-12-09): el 27/05/1910 con Chile sigue oficial.
+- **Árbitros y capitanes** de los oficiales: las fichas de Albicelestes de 1905-1910 no los traen. Hay
+  árbitro en 1902, 1903 y Río 1908, y capitán en 1902 y 1903 (dudas).
+
 ### 1905-1910 · correcciones del cotejo de Nico · ✅ recargado (2026-12-08)
 
 ✔ Nico (2026-12-08), mirando la app contra la guía. Se deshicieron y se volvieron a cargar los tres
@@ -212,7 +227,7 @@ tramos (detalle 1902-1903, partidos 1905-1910 y detalle 1905-1910). Backup previ
 - **Confirmado sin cambios** (✔ Nico, 2026-12-09): canchas de 1902 (Paso del Molino) y 1903 (Hípica);
   el Gran Premio de Honor Argentino es el único nombre de copa que cambia; la guía no dice nada del
   desempate de la Copa Honor Argentino 1910. Southampton 1904: Nico ve «T. Bluff» (fuente por
-  confirmar); sigue con las dos grafías de Ciullini.
+  confirmar); sigue con las dos grafías de Ciullini. → Resuelto en la recarga del 2026-12-09: es E.Bluff.
 - **Clubes y nombres**: el Estudiantes de Susán y Tristán González es **Estudiantes (BA)** (no LP).
   «JB Sheridan» → **J.B. Sheridan**; «Harry Hayes» → **Juan Enrique Hayes**, apodo «Harry» (el de la
   copia queda como alias).

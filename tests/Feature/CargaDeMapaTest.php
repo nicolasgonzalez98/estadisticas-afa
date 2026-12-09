@@ -186,13 +186,15 @@ class CargaDeMapaTest extends TestCase
 
         $this->assertSame(5, Game::count());
         $this->assertSame(2, Game::where('official', true)->count());
+        // ✔ Nico: los cuatro goles de «T.Bluff» son de «E.Bluff», el de la formación.
+        $this->assertSame(4, Game::where('slug', '1904-07-09-southampton')->first()->events()->where('raw_name', 'E.Bluff')->count());
 
         $this->get('/partido/1904-07-09-southampton')->assertOk()
             ->assertSee('Southampton')
             ->assertSee('Federico Boardman')
             ->assertSee('· Rosario AC')
             ->assertSee('Sociedad Sportiva')
-            ->assertSee('T.Bluff')
+            ->assertSee('T.Bluff') // en la nota: así escribe la fuente los goles
             ->assertSee('(4)')
             ->assertSee('E.Bluff')
             ->assertSee('por Pablo Ciullini')
