@@ -17,8 +17,9 @@
  * único Susán M. del once); lo que escribe la fuente queda en el comentario. En los partidos sin
  * formación («unknown») los goles van por nombre, sin enlazar a nadie (`sin_ficha`).
  *
- * ⏳ Identidades: las decide Nico (docs/dudas-abiertas.md). Mientras haya un nombre que ya está en la
- * base y no figure en `mismas_personas`, el importador no carga.
+ * Identidades (✔ Nico, 2026-12-09): los nombres que ya estaban son los mismos futbolistas, también los
+ * parecidos («después sí, son todos el mismo futbolista»), salvo Frederick Dickinson, que es otra
+ * persona. Mariano Reyna, jugador en 1906, es el mismo que arbitró en la gira de 1908.
  *
  * No está el 25/09/1910 (6-2 a la Valparaíso League): la fuente no da formaciones, goles ni árbitro.
  */
@@ -46,13 +47,33 @@ return [
     // El nombre como lo escribe la fuente queda como alias de la persona.
     'nota_de_alias' => 'Como lo escribe la ficha de Ciullini (RSSSF).',
 
-    // Decisiones anteriores de Nico (2026-11-29): «Charles Dickinson» y «Charles Buchanan» ya son alias.
+    // Nombre de la fuente → la persona que ya está. «Charles» ya era alias (✔ Nico, 2026-11-29); los
+    // demás, ✔ Nico, 2026-12-09. Frederick Dickinson no está: es otra persona (✔ Nico).
     'personas' => [
         'Charles Dickinson' => 'carlos-edgard-dickinson',
+        'Carlos Dickinson' => 'carlos-edgard-dickinson',
         'Charles Buchanan' => 'carlos-buchanan',
+        'Harold Ratcliff' => 'haroldo-ratcliff',
+        'Juan Doods Brown' => 'juan-domingo-brown', // sic en la fuente (1906)
+        'Juan Dodds Brown' => 'juan-domingo-brown',
+        'William Campbell' => 'guillermo-campbell',
+        'Amadeo Vernet' => 'luis-vernet-amadeo',
+        'Carlos Wilson' => 'carlos-tomas-wilson',
+        'Haroldo M. Grant' => 'haroldo-grant',
+        'Manuel González' => 'manuel-paulino-gonzalez',
+        'James H. Lawrie' => 'henry-lawrie',
+        'John B. Sheridan' => 'jb-sheridan',
     ],
+    // ✔ Nico, 2026-12-09: los que se llaman igual que alguien que ya está son la misma persona.
     'mismas_personas' => [
-        'carlos-edgard-dickinson', 'carlos-buchanan',
+        'carlos-edgard-dickinson', 'carlos-buchanan', 'haroldo-ratcliff', 'juan-domingo-brown',
+        'guillermo-campbell', 'luis-vernet-amadeo', 'carlos-tomas-wilson', 'haroldo-grant',
+        'manuel-paulino-gonzalez', 'henry-lawrie', 'jb-sheridan',
+        'jose-buruca-laforia', 'carlos-brown', 'zenon-diaz', 'eugenio-moore', 'carlos-lett',
+        'jorge-gibson-brown', 'gottlob-weiss', 'arturo-jacobs', 'patricio-browne', 'eliseo-brown',
+        'ricardo-malbran', 'maximiliano-susan', 'lucio-burgos', 'alfredo-brown', 'ernesto-brown',
+        'edward-morgan', 'jose-viale', 'arnoldo-watson-hutton', 'elias-fernandez', 'juan-olegario-gil',
+        'martin-murphy', 'mariano-reyna',
     ],
 
     'nombres' => [
@@ -62,6 +83,9 @@ return [
     'canchas' => [
         'Sociedad Sportiva' => 'campo-de-la-sociedad-sportiva', // ✔ Nico, 2026-12-08: «Campo de la Sociedad Sportiva»
         'Gimnasia y Esgrima' => 'gimnasia-y-esgrima-rosario', // la de Rosario, no la de Buenos Aires
+        // ✔ Nico, 2026-12-09: es la misma que la guía llama «Campo de la Liga Metropolitana» (el oficial
+        // con Brasil del 09/07/1908 está en las dos fuentes, cada una con su nombre).
+        'Campo das Laranjeiras' => 'campo-de-la-liga-metropolitana',
     ],
 
     'clubes_nuevos' => [
@@ -113,7 +137,7 @@ return [
             'dudas' => [],
         ],
         [
-            'clave' => '1906-07-09-south-africa-combined',
+            'clave' => '1906-07-09-combinado-de-sudafrica',
             'fecha' => '1906-07-09',
             'goles' => [0, 1],
             'copia' => ['rsssf/arg-unoff-intres-det.html', '8bdb4f353939d8994c3338d9de1b8e21bc0352aea4ba109629e4d3bec12f3634'],
@@ -148,7 +172,7 @@ return [
             'dudas' => [],
         ],
         [
-            'clave' => '1908-07-02-foreigners-of-sao-paulo',
+            'clave' => '1908-07-02-extranjeros-de-sao-paulo',
             'fecha' => '1908-07-02',
             'goles' => [2, 2],
             'copia' => ['rsssf/arg-unoff-intres-det.html', '8bdb4f353939d8994c3338d9de1b8e21bc0352aea4ba109629e4d3bec12f3634'],
@@ -187,7 +211,7 @@ return [
             'dudas' => [],
         ],
         [
-            'clave' => '1908-07-05-foreigners-of-sao-paulo',
+            'clave' => '1908-07-05-extranjeros-de-sao-paulo',
             'fecha' => '1908-07-05',
             'goles' => [6, 0],
             'copia' => ['rsssf/arg-unoff-intres-det.html', '8bdb4f353939d8994c3338d9de1b8e21bc0352aea4ba109629e4d3bec12f3634'],
@@ -227,7 +251,7 @@ return [
             'dudas' => [],
         ],
         [
-            'clave' => '1908-07-07-sao-paulo-state-team',
+            'clave' => '1908-07-07-combinado-del-estado-de-sao-paulo',
             'fecha' => '1908-07-07',
             'goles' => [4, 0],
             'copia' => ['rsssf/arg-unoff-intres-det.html', '8bdb4f353939d8994c3338d9de1b8e21bc0352aea4ba109629e4d3bec12f3634'],
@@ -265,7 +289,7 @@ return [
             'dudas' => [],
         ],
         [
-            'clave' => '1908-07-11-english-of-rio-de-janeiro',
+            'clave' => '1908-07-11-ingleses-de-rio-de-janeiro',
             'fecha' => '1908-07-11',
             'goles' => [7, 1],
             'copia' => ['rsssf/arg-unoff-intres-det.html', '8bdb4f353939d8994c3338d9de1b8e21bc0352aea4ba109629e4d3bec12f3634'],
@@ -308,7 +332,7 @@ return [
             'dudas' => [],
         ],
         [
-            'clave' => '1908-07-12-rio-de-janeiro-league',
+            'clave' => '1908-07-12-liga-de-rio-de-janeiro',
             'fecha' => '1908-07-12',
             'goles' => [3, 0],
             'copia' => ['rsssf/arg-unoff-intres-det.html', '8bdb4f353939d8994c3338d9de1b8e21bc0352aea4ba109629e4d3bec12f3634'],
@@ -345,7 +369,7 @@ return [
             'dudas' => [],
         ],
         [
-            'clave' => '1908-07-14-sao-paulo-santos-combined',
+            'clave' => '1908-07-14-combinado-sao-paulo-santos',
             'fecha' => '1908-07-14',
             'goles' => [6, 1],
             'copia' => ['rsssf/arg-unoff-intres-det.html', '8bdb4f353939d8994c3338d9de1b8e21bc0352aea4ba109629e4d3bec12f3634'],
@@ -421,7 +445,7 @@ return [
             'dudas' => [],
         ],
         [
-            'clave' => '1910-05-28-resident-british-combined',
+            'clave' => '1910-05-28-combinado-de-britanicos-residentes',
             'fecha' => '1910-05-28',
             'goles' => [5, 1],
             'copia' => ['rsssf/arg-unoff-intres-det.html', '8bdb4f353939d8994c3338d9de1b8e21bc0352aea4ba109629e4d3bec12f3634'],
@@ -462,7 +486,7 @@ return [
             'dudas' => [],
         ],
         [
-            'clave' => '1910-09-13-british-of-chile',
+            'clave' => '1910-09-13-britanicos-de-chile',
             'fecha' => '1910-09-13',
             'goles' => [5, 1],
             'copia' => ['rsssf/arg-unoff-intres-det.html', '8bdb4f353939d8994c3338d9de1b8e21bc0352aea4ba109629e4d3bec12f3634'],
@@ -489,7 +513,7 @@ return [
             ],
         ],
         [
-            'clave' => '1910-09-18-valparaiso-league',
+            'clave' => '1910-09-18-liga-de-valparaiso',
             'fecha' => '1910-09-18',
             'goles' => [3, 0],
             'copia' => ['rsssf/arg-unoff-intres-det.html', '8bdb4f353939d8994c3338d9de1b8e21bc0352aea4ba109629e4d3bec12f3634'],
@@ -526,7 +550,7 @@ return [
             ],
         ],
         [
-            'clave' => '1910-09-22-valparaiso-league',
+            'clave' => '1910-09-22-liga-de-valparaiso',
             'fecha' => '1910-09-22',
             'goles' => [5, 0],
             'copia' => ['rsssf/arg-unoff-intres-det.html', '8bdb4f353939d8994c3338d9de1b8e21bc0352aea4ba109629e4d3bec12f3634'],
@@ -588,12 +612,12 @@ return [
             'dudas' => [],
         ],
         [
-            'clave' => '1910-11-20-rosario-combined',
+            'clave' => '1910-11-20-combinado-de-rosario',
             'fecha' => '1910-11-20',
             'goles' => [3, 1],
             'copia' => ['rsssf/arg-unoff-intres-det.html', '8bdb4f353939d8994c3338d9de1b8e21bc0352aea4ba109629e4d3bec12f3634'],
             'cancha' => 'Gimnasia y Esgrima',
-            'local' => null,
+            'local' => 'rival', // ✔ Nico, 2026-12-09: «el combinado de Rosario»
             'arbitro' => null, // la fuente: «?»
             'publico' => null,
             'argentina' => [], // la fuente: «unknown»
@@ -607,7 +631,6 @@ return [
                 'rsssf-arg-unoff-intres-det' => ['venue', 'events'],
             ],
             'dudas' => [
-                'Local: se juega en Rosario contra un combinado de Rosario; la regla de la ciudad no alcanza. Queda sin local hasta que decida Nico.',
                 'El único goleador que da la fuente, «M.González», es del combinado de Rosario.',
             ],
         ],

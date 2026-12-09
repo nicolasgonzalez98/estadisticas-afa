@@ -30,6 +30,8 @@ use RuntimeException;
  *   un posible homónimo y la carga se frena hasta decidirlo en el mapa.
  * - Volver a correrla no duplica: un partido que ya está (por su slug) se saltea entero.
  * - Lo que el mapa no trae queda en NULL. El país de un club no se deduce de la ciudad del partido.
+ * - El rival puede traer `pais` (selecciones y combinados: la bandera) y `como_la_fuente` (el nombre
+ *   en inglés de RSSSF cuando el mapa lo traduce): queda como alias del equipo.
  */
 class CargaDeMapa
 {
@@ -95,6 +97,9 @@ class CargaDeMapa
             $rival = Team::where('slug', Str::slug($p['rival']['nombre']))->first();
             if ($rival && $rival->kind !== $p['rival']['tipo']) {
                 $problemas[] = "{$p['clave']}: ya hay un equipo «{$rival->slug}» de tipo {$rival->kind}, y el mapa dice {$p['rival']['tipo']}.";
+            }
+            if ($rival && isset($p['rival']['pais']) && $rival->country !== null && $rival->country !== $p['rival']['pais']) {
+                $problemas[] = "{$p['clave']}: el equipo «{$rival->slug}» ya está con el país {$rival->country}, y el mapa dice {$p['rival']['pais']}.";
             }
 
             if (isset($p['ref_externa'])) {
@@ -270,7 +275,10 @@ class CargaDeMapa
     private function partido(array $p, array $fuentes): void
     {
         $argentina = $this->equipo('Argentina', Team::SELECCION, ['country' => 'AR', 'category' => Category::Mayor->value]);
-        $rival = $this->equipo($p['rival']['nombre'], $p['rival']['tipo']);
+        $rival = $this->equipo($p['rival']['nombre'], $p['rival']['tipo'], array_filter(['country' => $p['rival']['pais'] ?? null]));
+        if (($fuente = $p['rival']['como_la_fuente'] ?? null) && ! $rival->aliases()->where('name', $fuente)->exists()) {
+            $rival->aliases()->create(['name' => $fuente, 'notes' => 'Como lo escribe RSSSF.']);
+        }
 
         $venue = null;
         if ($p['cancha']) {

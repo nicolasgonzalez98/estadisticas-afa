@@ -180,23 +180,52 @@ resultado o la fecha no coinciden con la base. Las personas que ya existen se en
 las nombra en `mismas_personas`; `renombrar` y `alias_de_clubes` aplican decisiones de Nico y se
 deshacen. `App\Support\CompletaPartidos`, probado en `CompletaPartidosTest`.
 
-### No oficiales 1905-1910 (detalle) · 🔨 mapa armado, sin cargar: esperan identidades (2026-12-09)
+### Registros vigentes (2026-12-09, 20:20) · para `--deshacer`, en orden inverso
+
+Backup previo `storage/app/backups/seleccion_20261209_202036_manual.sql.gz`. En `storage/app/imports/`:
+`partidos-1901-1904-20261209_202041.json`, `detalle-1902-1903-20261209_202042.json`,
+`partidos-1905-1910-20261209_202043.json`, `detalle-1905-1910-20261209_202046.json` y
+`detalle-no-oficiales-1905-1910-20261209_202048.json`. Los registros de las secciones de abajo ya no
+sirven. Base: 40 partidos (33 con formación), 86 personas.
+
+### No oficiales 1905-1910 (detalle) + nombres en castellano y banderas · ✅ cargado (2026-12-09)
 
 ✔ Nico (2026-12-09): «arrancá». Mapa `database/data/detalle-no-oficiales-1905-1910.php`, armado a
-mano desde la ficha de Ciullini (`rsssf/arg-unoff-intres-det.html`, única fuente y copia). 15 de los
-16 no oficiales de 1905-1910; el 25/09/1910 no está (la fuente no da nada). En seco: 11 con las dos
-formaciones, 1 con la de Argentina sola (18/09/1910), 3 sin formación; 62 goles (14 con minuto) y 4
-sin autor; 10 partidos con árbitro (Guillermo Jordán, Mariano Reyna, H. Friese, H. Torre, Héctor Alfano); 5 canchas nuevas.
-**No se cargó**: el importador frena porque 21 nombres ya están en la base y hay 11 parecidos y el
-caso de Mariano Reyna (jugador en 1906 y árbitro en 1908), que decide Nico (dudas).
-- **Importador**: `CompletaPartidos` acepta club `null` (la fuente pone «[?]»), goles con
-  `sin_ficha` (partidos sin formación: quedan por nombre) y `nota_de_alias`; un partido con goles ya
-  cargados también se saltea. `seleccion:cargar` en seco muestra cuántos goles tienen minuto.
+mano desde la ficha de Ciullini (`rsssf/arg-unoff-intres-det.html`, única fuente y copia). Se
+recargaron los cuatro tramos anteriores (por las traducciones) y se sumó éste.
+- **Trajo**: 15 de los 16 no oficiales de 1905-1910: 11 con las dos formaciones, 1 con la de Argentina
+  sola (18/09/1910), 3 sin formación; 62 goles (14 con minuto) y 4 sin autor; 10 con árbitro
+  (Guillermo Jordán, Mariano Reyna, H. Friese, H. Torre, Héctor Alfano); 20 personas nuevas, 3 clubes
+  (Argentino de Quilmes, Racing Club, Banfield), 4 canchas (Campo do Velódromo, C.A.Independiente,
+  Belgrano Athletic, Gimnasia y Esgrima de Rosario).
+- **No trajo**: el 25/09/1910 (la fuente no da nada); capitanes, público y casi todos los minutos.
+- **Decisiones de Nico**: los nombres iguales o parecidos a los que ya estaban son las mismas personas
+  (William Campbell → Guillermo Campbell, Juan Dodds Brown → Juan Domingo Brown, Amadeo Vernet → Luis
+  Vernet Amadeo, Carlos Wilson → Carlos Tomás Wilson, etc.), salvo **Frederick Dickinson**, que es otra
+  persona; **Mariano Reyna** jugó en 1906 y arbitró la gira de 1908; «Campo das Laranjeiras» es el
+  **Campo de la Liga Metropolitana**; en Rosario (20/11/1910) es local el combinado.
+- **Sorprendió**: en el 2-2 del 02/07/1908 la fuente repite a Eliseo Brown (van 10, con nota pública);
+  en el 5-1 a Británicos de Chile pone a «Goodfellow» entre los goleadores de Argentina; el 1-2 con
+  Montevideo Wanderers lo jugó un equipo casi sin jugadores de la mayor, con clubes «[?]».
+- **Nombres en castellano** (✔ Nico, 2026-12-09: «están en inglés, traducilos»): los combinados de
+  RSSSF van traducidos (Extranjeros de São Paulo, Combinado del Estado de São Paulo, Ingleses de Río de
+  Janeiro, Liga de Río de Janeiro, Combinado São Paulo/Santos, Combinado de Sudáfrica, Combinado de
+  Británicos Residentes, Británicos de Chile, Liga de Valparaíso, Combinado de Rosario), con el nombre
+  de RSSSF como alias; los slugs de esos partidos cambiaron (`1910-09-18-liga-de-valparaiso`). Los
+  clubes (Albion, Southampton, Nottingham Forest, Tottenham Hotspur, Montevideo Wanderers) no se tocan.
+- **Banderas** (✔ Nico: «poné las banderas de los países»): Uruguay, Chile y Brasil tienen país; los
+  combinados llevan el de donde son (los de São Paulo, Río y Santos: Brasil; los de Chile y Valparaíso:
+  Chile; Rosario: Argentina). `<x-escudo>` muestra bandera en selecciones **y combinados**; los clubes
+  siguen sin nada. Sin país todavía: Combinado de Sudáfrica (1906, antes de la Unión: ¿qué bandera?) y
+  Combinado de Británicos Residentes (la fuente no dice de dónde).
+- **Importador**: `CargaDeMapa` acepta en el rival `pais` y `como_la_fuente` (alias). `CompletaPartidos`
+  acepta club `null` (la fuente pone «[?]»), goles con `sin_ficha` (partidos sin formación: quedan por
+  nombre) y `nota_de_alias`; un partido con goles ya cargados también se saltea.
 - **Capitanes de los oficiales 1905-1910** (✔ Nico, 2026-12-09, por número de oficial de la lista
   de 21): 3 Moore; 4 Dickinson; 5, 8, 9, 12, 13, 14, 16, 17, 18 Jorge Gibson Brown; 6, 7, 10, 11
   Alfredo Brown; 15 Maximiliano Susán; 19 Patricio Browne; 20 y 21 Juan José Rithner. Todos están en
-  la formación de su partido; el 15 es el 27/05/1910, que no tiene formación cargada. Sin cargar hasta
-  saber de qué fuente salen.
+  la formación de su partido; el 15 es el 27/05/1910, que no tiene formación cargada. **Sin cargar**
+  hasta saber de qué fuente salen.
 
 ### Recarga completa de 1901-1910 (2026-12-09) · registros vigentes
 
@@ -204,11 +233,8 @@ caso de Mariano Reyna (jugador en 1906 y árbitro en 1908), que decide Nico (dud
 **«E.Bluff»** (el de la formación) en `partidos-1901-1904.php`, con la grafía de la fuente en la nota
 pública. Para que llegue a la base se deshicieron y volvieron a cargar los cuatro tramos, en orden
 inverso y después en orden. Backup `storage/app/backups/seleccion_20261209_190858_manual.sql.gz`.
-Quedó igual que antes (40 partidos, 8 fuentes, 6 copias, 66 personas). **Registros vigentes** (en
-`storage/app/imports/`; los de las secciones de abajo ya no sirven para `--deshacer`):
-`partidos-1901-1904-20261209_190908.json`, `detalle-1902-1903-20261209_190909.json`,
-`partidos-1905-1910-20261209_190912.json` y `detalle-1905-1910-20261209_190915.json`. Para
-deshacer, en el orden inverso al de carga.
+Quedó igual que antes (40 partidos, 8 fuentes, 6 copias, 66 personas). Registros: ver «Registros
+vigentes» arriba.
 - **Confirmado** (✔ Nico, 2026-12-09): el 27/05/1910 con Chile sigue oficial.
 - **Árbitros y capitanes** de los oficiales: las fichas de Albicelestes de 1905-1910 no los traen. Hay
   árbitro en 1902, 1903 y Río 1908, y capitán en 1902 y 1903 (dudas).
@@ -417,8 +443,9 @@ Copa América 1916-1923 pasó a la etapa 2.
 - ✅ **Detalle de los oficiales de 1905-1910** (2026-12-08): formaciones, goles y cancha (ver «Cargas»).
 - ✅ **Correcciones del cotejo de 1905-1910** (2026-12-08): Gran Premio de Honor Argentino, fechas,
   local, Estudiantes (BA), el partido de Río de 1908 y Gabriel Mantz (ver «Cargas»).
-- Sigue: la bandera de los rivales (el importador no les carga el país), el detalle de los no
-  oficiales (Ciullini) y después la Copa América 1916 con tabla y planteles de Argentina, campeón y
+- ✅ **No oficiales 1905-1910** (2026-12-09): detalle de Ciullini, combinados en castellano y banderas
+  de selecciones y combinados (ver «Cargas»).
+- Sigue: los capitanes de 1905-1910 (falta que Nico diga la fuente) y después la Copa América 1916 con tabla y planteles de Argentina, campeón y
   subcampeón (✔ Nico, 2026-12-02); después, las páginas. Antes: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
   pasar las fuentes de cada partido a un mapa) o seguir con las páginas (1.2 portada, 1.4 copas,
   /fuentes). Pendiente de Nico: renombrar la carpeta.

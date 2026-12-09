@@ -423,7 +423,7 @@
     </x-seccion>
 
     <x-seccion id="fila-de-partido" title="Componente: fila de partido"
-               note="Argentina siempre a la izquierda y el marcador en ese orden (dudas §13). La barra es cómo le fue a Argentina; sin resultado no se pinta y se escribe «s/d», nunca 0-0. Un club no lleva bandera.">
+               note="Argentina siempre a la izquierda y el marcador en ese orden (dudas §13). La barra es cómo le fue a Argentina; sin resultado no se pinta y se escribe «s/d», nunca 0-0. Una selección o un combinado lleva la bandera de su país; un club, nada.">
         <x-recuadro titulo="Partidos de ejemplo" cifra="3 partidos">
             <x-slot:bajada>La bajada del recuadro: una línea que aclara qué hay adentro.</x-slot:bajada>
             <ul class="sa-fixtures">

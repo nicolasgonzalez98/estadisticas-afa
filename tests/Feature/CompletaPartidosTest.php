@@ -139,6 +139,61 @@ class CompletaPartidosTest extends TestCase
         $this->assertNull($p1907->notes);
     }
 
+    public function test_completa_los_no_oficiales_de_1905_a_1910_desde_ciullini(): void
+    {
+        if (! is_file($this->copias.'/albicelestes/1910/1910_argentina-uruguay.html')) {
+            $this->markTestSkipped('No están las copias de Albicelestes de 1905-1910.');
+        }
+        $this->detalle()->escribir();
+        (new CargaDeMapa(require base_path('database/data/partidos-1905-1910.php'), $this->copias))->escribir();
+        (new CompletaPartidos(require base_path('database/data/detalle-1905-1910.php'), $this->copias))->escribir();
+        $carga = new CompletaPartidos(require base_path('database/data/detalle-no-oficiales-1905-1910.php'), $this->copias);
+        $this->assertSame([], $carga->problemas());
+        $carga->escribir();
+
+        // Nombres de RSSSF traducidos, con el original como alias, y la bandera del país.
+        $liga = Team::where('slug', 'liga-de-valparaiso')->first();
+        $this->assertSame('CL', $liga->country);
+        $this->assertTrue($liga->aliases()->where('name', 'Valparaíso League')->exists());
+        $this->assertSame('UY', Team::where('slug', 'uruguay')->value('country'));
+        $this->assertNull(Team::where('slug', 'nottingham-forest')->value('country')); // un club no lleva país deducido
+
+        // Goles con minuto enlazados a la ficha; la cancha de Ciullini es la de la guía (✔ Nico).
+        $rio = Game::where('slug', '1908-07-12-liga-de-rio-de-janeiro')->first();
+        $this->assertSame([1, 55, 70], $rio->events()->orderBy('minute')->pluck('minute')->all());
+        $this->assertSame('ernesto-brown', $rio->events()->first()->person->slug);
+        $this->assertSame('campo-de-la-liga-metropolitana', $rio->venue->slug);
+
+        // Identidades decididas por Nico: los parecidos son la misma persona, Frederick Dickinson no.
+        $this->assertSame('guillermo-campbell', Game::where('slug', '1908-07-07-combinado-del-estado-de-sao-paulo')->first()
+            ->lineupEntries()->where('raw_name', 'William Campbell')->first()->person->slug);
+        $this->assertTrue(Person::where('slug', 'frederick-dickinson')->exists());
+        $reyna = Person::where('slug', 'mariano-reyna')->first();
+        $this->assertSame(1, $reyna->lineupEntries()->count()); // jugó en 1906
+        $this->assertSame(6, Game::where('referee_person_id', $reyna->id)->count()); // y arbitró 6 de la gira de 1908, Río incluido
+
+        // Sin formación: los goles quedan por nombre. Club «[?]»: sin club. Local de Rosario: el combinado.
+        $chile = Game::where('slug', '1910-09-13-britanicos-de-chile')->first();
+        $this->assertSame(5, $chile->events()->whereNull('person_id')->count());
+        $wanderers = Game::where('slug', '1910-10-09-montevideo-wanderers')->first();
+        $this->assertNull($wanderers->lineupEntries()->where('raw_name', 'Casavalle')->value('source_club_team_id'));
+        $this->assertSame(1, $wanderers->events()->where('type', 'gol_en_contra')->where('team_id', $wanderers->rival_team_id)->count());
+        $rosario = Game::where('slug', '1910-11-20-combinado-de-rosario')->first();
+        $this->assertSame($rosario->rival_team_id, $rosario->home_team_id);
+        $this->assertSame('Rosario', $rosario->venue->city);
+
+        $this->get('/partido/1910-09-18-liga-de-valparaiso')->assertOk()
+            ->assertSee('Liga de Valparaíso')->assertSee('banderas/cl.svg', false)->assertSee('Pablo Ciullini');
+
+        // Otra vez no duplica (los partidos sin formación se reconocen por sus goles) y se deshace.
+        (new CompletaPartidos(require base_path('database/data/detalle-no-oficiales-1905-1910.php'), $this->copias))->escribir();
+        $this->assertSame(5, $chile->events()->count());
+        CompletaPartidos::deshacer($carga->registro);
+        $this->assertSame(0, $rio->events()->count());
+        $this->assertFalse(Person::where('slug', 'frederick-dickinson')->exists());
+        $this->assertTrue(Person::where('slug', 'mariano-reyna')->exists()); // el árbitro de Río sigue
+    }
+
     public function test_correrlo_otra_vez_no_duplica(): void
     {
         $this->detalle()->escribir();

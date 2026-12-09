@@ -364,11 +364,11 @@ return [
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'rsssf-arg-unoff-intres-det' => ['lineup_rival', 'events', 'referee'],
             ],
-            'nota' => 'La formación de Brasil, sus dos goles y el árbitro salen de la ficha de Pablo Ciullini (RSSSF). Esa ficha da otros goles de Argentina (V. Etchegaray en contra a los 7\', F. Dickinson a los 17\' y L. Burgos a los 55\') y otra cancha («Campo das Laranjeiras»); acá van los de la guía de El Gráfico.',
+            'nota' => 'La formación de Brasil, sus dos goles y el árbitro salen de la ficha de Pablo Ciullini (RSSSF). Esa ficha da otros goles de Argentina (V. Etchegaray en contra a los 7\', F. Dickinson a los 17\' y L. Burgos a los 55\'), pone a Frederick Dickinson en lugar de Carlos Edgard Dickinson y llama a la cancha «Campo das Laranjeiras». Acá van la formación y los goles de la guía de El Gráfico.',
             'dudas' => [
                 '✔ Nico, 2026-12-09: es el partido 8 de la guía, oficial y contra Brasil. RSSSF lo da como no oficial contra «Guanabara State Team»; la copia, contra «Brazil Rio XI».',
                 '✔ Nico, 2026-12-09: los goles de Brasil, de Ciullini. Con ellos van su formación y el árbitro (misma ficha).',
-                'Ciullini y la guía no coinciden en los goles de Argentina ni en la cancha; tampoco en el nombre de Dickinson (la copia: Carlos Edgard; Ciullini: «Frederick DICKINSON [Belgrano AC]»).',
+                'Ciullini y la guía no coinciden en los goles de Argentina ni en Dickinson (la copia: Carlos Edgard; Ciullini: «Frederick DICKINSON [Belgrano AC]», que es otra persona: ✔ Nico, 2026-12-09). La cancha es la misma con otro nombre (✔ Nico, 2026-12-09).',
             ],
         ],
         [
