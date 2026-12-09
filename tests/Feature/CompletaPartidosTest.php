@@ -88,6 +88,32 @@ class CompletaPartidosTest extends TestCase
             ->assertSee('Jorge Gibson Brown')->assertSee('Rosario Athletic')->assertSee('Belgrano Athletic');
     }
 
+    public function test_completa_los_oficiales_de_1905_a_1910_con_penales_alias_y_renombres(): void
+    {
+        if (! is_file($this->copias.'/albicelestes/1910/1910_argentina-uruguay.html')) {
+            $this->markTestSkipped('No están las copias de Albicelestes de 1905-1910.');
+        }
+        $this->detalle()->escribir();
+        (new CargaDeMapa(require base_path('database/data/partidos-1905-1910.php'), $this->copias))->escribir();
+        $carga = new CompletaPartidos(require base_path('database/data/detalle-1905-1910.php'), $this->copias);
+        $this->assertSame([], $carga->problemas());
+        $carga->escribir();
+
+        // Penal convertido de un argentino, enlazado a su ficha (Watson Hutton, 13/09/1908).
+        $p1908 = Game::where('slug', '1908-09-13-uruguay')->first();
+        $penal = $p1908->events()->where('type', 'penal_convertido')->first();
+        $this->assertSame('Arnoldo Watson Hutton', $penal->person->fullName());
+        // Gol en contra de un uruguayo que suma para Argentina (García, 19/09/1909).
+        $this->assertSame(1, Game::where('slug', '1909-09-19-uruguay')->first()->events()->where('type', 'gol_en_contra')->count());
+
+        // «Belgrano» va al club por su alias; los nombres que decidió Nico, con el de la copia como alias.
+        $this->assertSame(0, Team::where('slug', 'belgrano')->count());
+        $this->assertTrue(TeamAlias::where('name', 'Estudiantes')->whereHas('team', fn ($q) => $q->where('slug', 'estudiantes-lp'))->exists());
+        $this->assertSame('Campo de la Sociedad Sportiva', Game::where('slug', '1904-07-09-southampton')->first()->venue->name);
+        $this->assertSame(3, Person::where('slug', 'arturo-forrester')->first()->lineupEntries()->count()); // 1904, 1905 y 1907
+        $this->assertSame(15, Person::where('slug', 'jorge-gibson-brown')->first()->lineupEntries()->count()); // 3 de 1902-1904 y 12 de 1905-1910
+    }
+
     public function test_correrlo_otra_vez_no_duplica(): void
     {
         $this->detalle()->escribir();

@@ -34,6 +34,9 @@ class CompletaPartidos
 {
     public array $registro = ['tipo' => 'completar'];
 
+    /** Goles que hizo un jugador del propio equipo (el gol en contra lo hace un rival). */
+    private const GOLES_PROPIOS = ['gol', 'penal_convertido'];
+
     public function __construct(private array $mapa, private string $carpetaDeCopias) {}
 
     /** @return array<int, string> */
@@ -83,6 +86,11 @@ class CompletaPartidos
                 $problemas[] = "No se puede renombrar el club «{$viejo}» a «{$slugNuevo}»: ya hay otro con ese nombre.";
             }
         }
+        foreach ($this->mapa['renombrar_canchas'] ?? [] as $viejo => $nombre) {
+            if (! Venue::where('slug', $viejo)->exists() && ! Venue::where('slug', Str::slug($nombre))->exists()) {
+                $problemas[] = "No está la cancha «{$viejo}» que el mapa manda renombrar.";
+            }
+        }
         foreach ($this->mapa['clubes'] ?? [] as $como => $slug) {
             if (! in_array($slug, $equipos, true)) {
                 $problemas[] = "El club «{$como}» apunta a «{$slug}», que no está en la base ni en el mapa.";
@@ -128,7 +136,7 @@ class CompletaPartidos
             $porLado = ['argentina' => 0, 'rival' => 0];
             foreach ($p['goles_detalle'] as $gol) {
                 $porLado[$gol['lado']]++;
-                if ($gol['lado'] === 'argentina' && $gol['tipo'] === 'gol' && ! in_array($gol['autor'], $nombres, true)) {
+                if ($gol['lado'] === 'argentina' && in_array($gol['tipo'], self::GOLES_PROPIOS, true) && ! in_array($gol['autor'], $nombres, true)) {
                     $problemas[] = "{$p['clave']}: el goleador «{$gol['autor']}» no está en la formación de Argentina.";
                 }
             }
@@ -178,6 +186,11 @@ class CompletaPartidos
                 $nuevos['renombres'][] = "{$equipo->name} → {$nuevo['nombre']} (club)";
             }
         }
+        foreach ($this->mapa['renombrar_canchas'] ?? [] as $viejo => $nombre) {
+            if ($cancha = Venue::where('slug', $viejo)->first()) {
+                $nuevos['renombres'][] = "{$cancha->name} → {$nombre} (cancha)";
+            }
+        }
         foreach ($this->mapa['clubes_nuevos'] ?? [] as $nombre => $datos) {
             if (! Team::where('slug', Str::slug($nombre))->exists()) {
                 $nuevos['equipos'][] = "{$nombre} (club)";
@@ -202,14 +215,16 @@ class CompletaPartidos
                 if (! in_array($slug, $renombrados, true) && ! Person::where('slug', $slug)->exists()) {
                     $nuevos['personas'][] = $nombre;
                 }
-                if (! isset($this->mapa['clubes'][$club]) && ! in_array(Str::slug($club), $equipos, true)) {
+                if (! isset($this->mapa['clubes'][$club]) && ! in_array(Str::slug($club), $equipos, true) && ! TeamAlias::where('name', $club)->exists()) {
                     $nuevos['equipos'][] = "{$club} (club)";
                 }
             }
             if ($p['arbitro'] && ! Person::where('slug', $this->slugDe($p['arbitro']))->exists()) {
                 $nuevos['personas'][] = "{$p['arbitro']['nombre']} {$p['arbitro']['apellido']} (árbitro)";
             }
-            if ($p['cancha'] && ! Venue::where('slug', Str::slug($p['cancha']))->exists()) {
+            $slugCancha = $p['cancha'] ? ($this->mapa['canchas'][$p['cancha']] ?? Str::slug($p['cancha'])) : null;
+            $renombradas = array_map(fn ($n) => Str::slug($n), $this->mapa['renombrar_canchas'] ?? []);
+            if ($slugCancha && ! in_array($slugCancha, $renombradas, true) && ! Venue::where('slug', $slugCancha)->exists()) {
                 $nuevos['canchas'][] = $p['cancha'];
             }
         }
@@ -230,6 +245,7 @@ class CompletaPartidos
             }
             $this->renombrar();
             $this->renombrarClubes();
+            $this->renombrarCanchas();
             $this->clubesNuevos();
             $this->aliasDeClubes();
 
@@ -279,6 +295,9 @@ class CompletaPartidos
             }
             foreach ($registro['renombres_de_clubes'] ?? [] as $id => $antes) {
                 DB::table('teams')->where('id', $id)->update($antes);
+            }
+            foreach ($registro['renombres_de_canchas'] ?? [] as $id => $antes) {
+                DB::table('venues')->where('id', $id)->update($antes);
             }
 
             $resto = CargaDeMapa::deshacer(array_intersect_key($registro, array_flip(['people', 'venues', 'teams', 'source_snapshots', 'sources'])));
@@ -383,6 +402,19 @@ class CompletaPartidos
         }
     }
 
+    /** Canchas que ya están y pasan al nombre que da la copia (✔ Nico). */
+    private function renombrarCanchas(): void
+    {
+        foreach ($this->mapa['renombrar_canchas'] ?? [] as $viejo => $nombre) {
+            $cancha = Venue::where('slug', $viejo)->first();
+            if (! $cancha) {
+                continue; // ya se renombró en una corrida anterior
+            }
+            $this->registro['renombres_de_canchas'][$cancha->id] = ['slug' => $cancha->slug, 'name' => $cancha->name];
+            $cancha->update(['slug' => Str::slug($nombre), 'name' => $nombre]);
+        }
+    }
+
     private function clubesNuevos(): void
     {
         foreach ($this->mapa['clubes_nuevos'] ?? [] as $nombre => $datos) {
@@ -428,7 +460,7 @@ class CompletaPartidos
 
         $cambios = [];
         if ($p['cancha']) {
-            $venue = Venue::firstOrCreate(['slug' => Str::slug($p['cancha'])], ['name' => $p['cancha'], 'city' => $partido->city, 'country' => $partido->country]);
+            $venue = Venue::firstOrCreate(['slug' => $this->mapa['canchas'][$p['cancha']] ?? Str::slug($p['cancha'])], ['name' => $p['cancha'], 'city' => $partido->city, 'country' => $partido->country]);
             $this->anotar('venues', $venue);
             $cambios['venue_id'] = $venue->id;
         }
@@ -490,7 +522,7 @@ class CompletaPartidos
             $this->anotar('game_events', $partido->events()->create([
                 'team_id' => $gol['lado'] === 'argentina' ? $partido->argentina_team_id : $partido->rival_team_id,
                 // Sólo el gol propio de un argentino se enlaza a su ficha; el resto queda por nombre.
-                'person_id' => $gol['tipo'] === 'gol' && $gol['lado'] === 'argentina' ? $personas[$gol['autor']]->id : null,
+                'person_id' => in_array($gol['tipo'], self::GOLES_PROPIOS, true) && $gol['lado'] === 'argentina' ? $personas[$gol['autor']]->id : null,
                 'raw_name' => $gol['autor'],
                 'type' => $gol['tipo'],
                 'minute' => $gol['minuto'],
@@ -513,6 +545,10 @@ class CompletaPartidos
 
     private function equipo(string $nombre): Team
     {
+        // Un nombre que ya es alias de un club (decisión anterior de Nico) va a ese club.
+        if ($alias = TeamAlias::where('name', $nombre)->first()) {
+            return $alias->team;
+        }
         $equipo = Team::firstOrCreate(['slug' => Str::slug($nombre)], ['name' => $nombre, 'kind' => Team::CLUB]);
         $this->anotar('teams', $equipo);
 
