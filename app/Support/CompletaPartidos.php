@@ -25,7 +25,9 @@ use RuntimeException;
  *   mapa no coincide con el de la base.
  * - Nunca enlaza una persona por parecido de nombre: si ya existe alguien con ese nombre y el mapa no
  *   dice que es la misma (`mismas_personas`), la carga se frena.
- * - Volver a correrla no duplica: un partido que ya tiene formación se saltea.
+ * - Volver a correrla no duplica: un partido que ya tiene formación o goles se saltea.
+ * - Un jugador con club `null` es uno al que la fuente le pone «[?]»: va sin club. Un gol con
+ *   `'sin_ficha' => true` es de un partido sin formación: queda por nombre, sin enlazar a nadie.
  * - Deja en `$registro` lo que creó y lo que cambió, para que `deshacer()` lo deje como estaba.
  *
  * Las claves del mapa están explicadas en database/data/detalle-1902-1903.php.
@@ -141,7 +143,7 @@ class CompletaPartidos
             $porLado = ['argentina' => 0, 'rival' => 0];
             foreach ($p['goles_detalle'] as $gol) {
                 $porLado[$gol['lado']]++;
-                if ($gol['lado'] === 'argentina' && in_array($gol['tipo'], self::GOLES_PROPIOS, true) && ! in_array($gol['autor'], $nombres, true)) {
+                if ($gol['lado'] === 'argentina' && in_array($gol['tipo'], self::GOLES_PROPIOS, true) && ! ($gol['sin_ficha'] ?? false) && ! in_array($gol['autor'], $nombres, true)) {
                     $problemas[] = "{$p['clave']}: el goleador «{$gol['autor']}» no está en la formación de Argentina.";
                 }
             }
@@ -228,7 +230,7 @@ class CompletaPartidos
                 if (! in_array($slug, $renombrados, true) && ! Person::where('slug', $slug)->exists()) {
                     $nuevos['personas'][] = $nombre;
                 }
-                if (! isset($this->mapa['clubes'][$club]) && ! in_array(Str::slug($club), $equipos, true) && ! TeamAlias::where('name', $club)->exists()) {
+                if ($club !== null && ! isset($this->mapa['clubes'][$club]) && ! in_array(Str::slug($club), $equipos, true) && ! TeamAlias::where('name', $club)->exists()) {
                     $nuevos['equipos'][] = "{$club} (club)";
                 }
             }
@@ -322,7 +324,7 @@ class CompletaPartidos
     /** Un partido con formación cargada ya está completo: no se vuelve a tocar. */
     private function yaCompleto(Game $partido): bool
     {
-        return $partido->lineupEntries()->exists();
+        return $partido->lineupEntries()->exists() || $partido->events()->exists();
     }
 
     /** La ficha de un jugador: la que el mapa indica para ese nombre, o la que sale del nombre. */
@@ -500,9 +502,7 @@ class CompletaPartidos
         }
         // La nota pública se suma a la que ya tenga el partido (la de la carga del resultado).
         if ($p['nota'] ?? null) {
-            $cambios['notes'] = trim(($partido->notes ? $partido->notes."
-
-" : '').$p['nota']);
+            $cambios['notes'] = trim(($partido->notes ? $partido->notes."\n\n" : '').$p['nota']);
         }
         $partido->update($cambios);
 
@@ -528,13 +528,15 @@ class CompletaPartidos
             }
             $personas[$nombre] = $persona;
 
-            $equipo = isset($this->mapa['clubes'][$club])
-                ? Team::where('slug', $this->mapa['clubes'][$club])->firstOrFail()
-                : $this->equipo($club);
+            $equipo = match (true) {
+                $club === null => null, // la fuente pone «[?]»
+                isset($this->mapa['clubes'][$club]) => Team::where('slug', $this->mapa['clubes'][$club])->firstOrFail(),
+                default => $this->equipo($club),
+            };
 
             $this->anotar('lineup_entries', $partido->lineupEntries()->create([
                 'team_id' => $partido->argentina_team_id, 'person_id' => $persona->id, 'raw_name' => $nombre,
-                'source_club' => $club, 'source_club_team_id' => $equipo->id, 'role' => 'titular', 'source_order' => $i + 1,
+                'source_club' => $club, 'source_club_team_id' => $equipo?->id, 'role' => 'titular', 'source_order' => $i + 1,
                 'captain' => $nombre === ($p['capitan'] ?? null),
             ]));
         }
@@ -550,7 +552,7 @@ class CompletaPartidos
             $this->anotar('game_events', $partido->events()->create([
                 'team_id' => $gol['lado'] === 'argentina' ? $partido->argentina_team_id : $partido->rival_team_id,
                 // Sólo el gol propio de un argentino se enlaza a su ficha; el resto queda por nombre.
-                'person_id' => in_array($gol['tipo'], self::GOLES_PROPIOS, true) && $gol['lado'] === 'argentina' ? $personas[$gol['autor']]->id : null,
+                'person_id' => in_array($gol['tipo'], self::GOLES_PROPIOS, true) && $gol['lado'] === 'argentina' && ! ($gol['sin_ficha'] ?? false) ? $personas[$gol['autor']]->id : null,
                 'raw_name' => $gol['autor'],
                 'type' => $gol['tipo'],
                 'minute' => $gol['minuto'],
@@ -565,7 +567,7 @@ class CompletaPartidos
         $this->anotar('people', $persona);
         if ($persona->wasRecentlyCreated && $comoLaCopia && $comoLaCopia !== $persona->fullName()) {
             $this->anotar('person_aliases', $persona->aliases()->create([
-                'name' => $comoLaCopia, 'kind' => 'variante', 'notes' => 'Como lo escribe la copia de trabajo.',
+                'name' => $comoLaCopia, 'kind' => 'variante', 'notes' => $this->mapa['nota_de_alias'] ?? 'Como lo escribe la copia de trabajo.',
             ]));
         }
 

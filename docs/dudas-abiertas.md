@@ -229,3 +229,26 @@ re-descubren: se traen cuando se carguen esos partidos.
   - **Estudiantes (BA)**: quedaron así todos los «Estudiantes» de la copia (Ginocchio, Colin Campbell y
     Enrique Rojo incluidos). Si alguno es de La Plata, se separa.
   - **Libro de Gabriel Mantz**: editorial y año.
+- **Capitanes de 1905-1910** (✔ Nico, 2026-12-09, por número de oficial): falta saber la fuente
+  (¿guía o libro de Mantz?) para citarlos. El n.º 15 (27/05/1910, Maximiliano Susán) no se puede
+  cargar sin la formación de ese partido.
+- **No oficiales 1905-1910** (mapa armado el 2026-12-09, sin cargar). Para Nico:
+  - **Mismo nombre que alguien que ya está** (¿son los mismos?): José Buruca Laforia, Carlos Brown,
+    Zenón Díaz, Eugenio Moore, Carlos Lett, Jorge Gibson Brown, Gottlob Weiss, Arturo Jacobs, Patricio
+    Browne, Eliseo Brown, Ricardo Malbrán, Maximiliano Susán, Lucio Burgos, Alfredo Brown, Ernesto
+    Brown, Edward Morgan, José Viale, Arnoldo Watson Hutton, Elías Fernández, Juan Olegario Gil y
+    Martín Murphy (en la base, «Martin»).
+  - **Parecidos** (¿el mismo?): Carlos Dickinson y Frederick Dickinson → Carlos Edgard Dickinson;
+    Harold Ratcliff → Haroldo Ratcliff; Juan Dodds (y «Doods») Brown → Juan Domingo Brown; William
+    Campbell → Guillermo Campbell; Amadeo Vernet → Luis Vernet Amadeo; Carlos Wilson → Carlos Tomás
+    Wilson; Haroldo M. Grant → Haroldo Grant; Manuel González → Manuel Paulino González; James H.
+    Lawrie → Henry Lawrie; John B. Sheridan → J.B. Sheridan.
+  - **Mariano Reyna**: jugador de Alumni en 1906 y árbitro de la gira de 1908. ¿La misma persona?
+  - Nuevos sin parecido: Julián H. Parr, Henry Knight, Juan Stanfield, Rolando Lennie, George
+    Scholefield y los diez del 1-2 con Montevideo Wanderers (un equipo casi sin jugadores de la mayor).
+  - **Canchas**: ¿«Campo das Laranjeiras» (Ciullini) es el «Campo de la Liga Metropolitana» del
+    oficial con Brasil? Nuevas: Campo do Velódromo, C.A.Independiente (Santos), Belgrano Athletic y
+    Gimnasia y Esgrima (Rosario, aparte de la de Buenos Aires).
+  - **Rosario Combined** (20/11/1910): ¿quién es local?
+  - **British of Chile** (13/09/1910): la fuente pone a «Goodfellow» entre los goleadores de Argentina.
+  - **Valparaíso League** (18/09/1910): Ciullini lo pone en Viña del Mar; Pelayes, en Valparaíso.

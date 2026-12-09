@@ -180,6 +180,24 @@ resultado o la fecha no coinciden con la base. Las personas que ya existen se en
 las nombra en `mismas_personas`; `renombrar` y `alias_de_clubes` aplican decisiones de Nico y se
 deshacen. `App\Support\CompletaPartidos`, probado en `CompletaPartidosTest`.
 
+### No oficiales 1905-1910 (detalle) · 🔨 mapa armado, sin cargar: esperan identidades (2026-12-09)
+
+✔ Nico (2026-12-09): «arrancá». Mapa `database/data/detalle-no-oficiales-1905-1910.php`, armado a
+mano desde la ficha de Ciullini (`rsssf/arg-unoff-intres-det.html`, única fuente y copia). 15 de los
+16 no oficiales de 1905-1910; el 25/09/1910 no está (la fuente no da nada). En seco: 11 con las dos
+formaciones, 1 con la de Argentina sola (18/09/1910), 3 sin formación; 62 goles (14 con minuto) y 4
+sin autor; 10 partidos con árbitro (Guillermo Jordán, Mariano Reyna, H. Friese, H. Torre, Héctor Alfano); 5 canchas nuevas.
+**No se cargó**: el importador frena porque 21 nombres ya están en la base y hay 11 parecidos y el
+caso de Mariano Reyna (jugador en 1906 y árbitro en 1908), que decide Nico (dudas).
+- **Importador**: `CompletaPartidos` acepta club `null` (la fuente pone «[?]»), goles con
+  `sin_ficha` (partidos sin formación: quedan por nombre) y `nota_de_alias`; un partido con goles ya
+  cargados también se saltea. `seleccion:cargar` en seco muestra cuántos goles tienen minuto.
+- **Capitanes de los oficiales 1905-1910** (✔ Nico, 2026-12-09, por número de oficial de la lista
+  de 21): 3 Moore; 4 Dickinson; 5, 8, 9, 12, 13, 14, 16, 17, 18 Jorge Gibson Brown; 6, 7, 10, 11
+  Alfredo Brown; 15 Maximiliano Susán; 19 Patricio Browne; 20 y 21 Juan José Rithner. Todos están en
+  la formación de su partido; el 15 es el 27/05/1910, que no tiene formación cargada. Sin cargar hasta
+  saber de qué fuente salen.
+
 ### Recarga completa de 1901-1910 (2026-12-09) · registros vigentes
 
 ✔ Nico (2026-12-09): «es Edgar Bluff». Los 4 goles del Southampton 1904 pasan de «T.Bluff» a

@@ -157,7 +157,7 @@ class CargarMapa extends Command
             $p['arbitro'] ? "{$p['arbitro']['nombre']} {$p['arbitro']['apellido']}" : '—',
             $p['publico'] ?? '—',
             count($p['argentina']).' + '.count($p['rival_formacion']),
-            count($p['goles_detalle']).' con minuto',
+            count($p['goles_detalle']).' ('.count(array_filter($p['goles_detalle'], fn ($g) => $g['minuto'] !== null)).' con minuto)',
             $p['ya_esta'] ? 'ya completo' : 'se completa',
         ], $plan['partidos']));
 
