@@ -1,7 +1,7 @@
 <?php
 
 /*
- * ⭐ DETALLE DE LOS 18 OFICIALES DE 1905-1910 (completa partidos cargados el 2026-12-02 desde RSSSF con
+ * ⭐ DETALLE DE 17 OFICIALES DE 1905-1910 Y DEL DE RÍO DE 1908 (completa partidos cargados el 2026-12-02 desde RSSSF con
  * sólo el resultado). ✔ Nico, 2026-12-08: las síntesis de D:\Nicolas\albiceleste.
  *
  * Mismas fuentes y método que detalle-1902-1903.php: se citan la guía de El Gráfico (1997) para la
@@ -35,13 +35,35 @@ return [
             'tipo' => 'libro',
             'title' => 'South American Football International Line-Ups & Statistics 1902-2013',
             'publication' => null,
-            'author' => null,
-            'attribution' => null,
+            'author' => 'Gabriel Mantz', // ✔ Nico, 2026-12-08
+            'attribution' => 'Gabriel Mantz',
             'tier' => 'secundaria',
             'license_text' => null,
             'notes' => 'Libro digitalizado en PDF por Nico; el cotejo de cada partido lo hace él.',
             'nota' => 'Cotejado por Nico en el PDF.',
         ],
+        // Sólo para la nota de la Copa Lipton 1905: quién se quedó con la copa.
+        'rsssf-lipton' => [
+            'tipo' => 'sitio',
+            'title' => 'Copa Lipton',
+            'url' => 'https://www.rsssf.org/tablesl/lipton.html',
+            'author' => 'Osvaldo Gorgazzi y José Luis Pierrend',
+            'attribution' => 'Osvaldo Gorgazzi y José Luis Pierrend (RSSSF)',
+            'tier' => 'secundaria',
+            'license_text' => 'You are free to copy this document in whole or part provided that proper acknowledgement is given to the authors. All rights reserved.',
+            'license_checked_on' => '2026-12-08',
+            'snapshot' => 'rsssf/lipton.html',
+            'sha256' => '4002f977e393a7328e529d831646d0d234491e3ab94dd96795b45808522c371e',
+            'copiada_el' => '2026-12-08',
+            'copia_nota' => 'Última actualización según la página: 3 Nov 2022.',
+            'nota' => null,
+        ],
+    ],
+
+    // ✔ Nico, 2026-12-08: nombres que corrige sobre el de la copia (que queda como alias).
+    'nombres' => [
+        'JB Sheridan' => ['nombre' => 'J.B.', 'apellido' => 'Sheridan'],
+        'Harry Hayes' => ['nombre' => 'Juan Enrique', 'apellido' => 'Hayes', 'apodo' => 'Harry'],
     ],
 
     // ✔ Nico: «Jorge Brown es Jorge Gibson Brown».
@@ -68,13 +90,14 @@ return [
         'Campo de la Sociedad Sportiva' => 'campo-de-la-sociedad-sportiva',
     ],
 
-    // ✔ Nico, 2026-12-08: «Estudiantes (LP). Newell's Old Boys. Después los demás perfecto».
+    // ✔ Nico, 2026-12-08: Newell's Old Boys; el Estudiantes de Susán y Tristán González es
+    // Estudiantes (BA) (había quedado «Estudiantes (LP)»). Los demás, como los escribe la copia.
     'clubes_nuevos' => [
-        'Estudiantes (LP)' => [],
+        'Estudiantes (BA)' => [],
         "Newell's Old Boys" => [],
     ],
     'clubes' => [
-        'Estudiantes' => 'estudiantes-lp',
+        'Estudiantes' => 'estudiantes-ba',
         "Newell's" => 'newells-old-boys',
     ],
 
@@ -86,6 +109,7 @@ return [
             'goles' => [0, 0],
             'copia' => ['albicelestes/1905/1905_argentina-uruguay.html', '7797baa4b7ad35bff4d7ed6ae147cdc0dd09bcdca0baa988569682358c8893ae'],
             'cancha' => 'Campo de la Sociedad Sportiva',
+            'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
             'argentina' => [
@@ -111,9 +135,12 @@ return [
             'citas' => [
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
+                'rsssf-lipton' => ['notes'],
             ],
+            // ✔ Nico, 2026-12-08: «Copa Lipton 1905 sí, es verdad»; RSSSF dice otra cosa.
+            'nota' => 'Según la guía de El Gráfico, la copa quedó para Uruguay pese al empate. RSSSF la da como compartida, con Argentina como tenedora.',
             'dudas' => [
-                'La copia dice que la copa quedó para Uruguay pese al empate, «como agradecimiento por la visita»: a confirmar en la guía antes de anotarlo.',
+                'Quién se quedó con la copa: la guía (✔ Nico) y la copia dicen Uruguay; RSSSF (Gorgazzi y Pierrend), «Shared» y Argentina «Holder». Van las dos en la nota y no se carga campeón.',
             ],
         ],
 
@@ -124,6 +151,7 @@ return [
             'goles' => [2, 0],
             'copia' => ['albicelestes/1906/1906_uruguay-argentina.html', '19b9239b40ef69619bda245d22b3d5b90c6a209806558fa1dd434ea056df973e'],
             'cancha' => 'Parque Central',
+            'local' => 'rival', // ✔ Nico: se juega en Montevideo
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
             'argentina' => [
@@ -160,6 +188,7 @@ return [
             'goles' => [2, 1],
             'copia' => ['albicelestes/1906/1906_argentina-uruguay.html', '6901ba5f2fb083772af17e6822fa8420ec1dea51977fc48230aaed2abb32d2dc'],
             'cancha' => 'Campo de la Sociedad Sportiva',
+            'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
             'argentina' => [
@@ -199,6 +228,7 @@ return [
             'goles' => [2, 1],
             'copia' => ['albicelestes/1907/1907_argentina-uruguay.html', '264177e36690d2d396ebd6a5b77c1d8b379e64c8f342b17f7ae51eebbf6aa85a'],
             'cancha' => 'Estudiantes',
+            'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
             'argentina' => [
@@ -228,8 +258,10 @@ return [
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
+            // ✔ Nico, 2026-12-08: «salió reemplazado por Alfredo Brown, ponelo en nota».
+            'nota' => 'José Buruca Laforia se lesionó y salió reemplazado por Alfredo Brown, que atajó el segundo tiempo. La fuente no da el minuto.',
             'dudas' => [
-                'La copia cuenta que Buruca Laforia se lesionó y Alfredo Brown atajó el segundo tiempo: no se carga como cambio (no da minuto); a confirmar en la guía.',
+                'El cambio no se carga como tal porque no hay minuto: va como nota.',
             ],
         ],
         [
@@ -238,6 +270,7 @@ return [
             'goles' => [2, 1],
             'copia' => ['albicelestes/1907/1907_uruguay-argentina.html', '502da260556f66c29a3d05004cd61a3f00df4dec14314352076d444f8f86c80b'],
             'cancha' => 'Parque Central',
+            'local' => 'rival', // ✔ Nico: se juega en Montevideo
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
             'argentina' => [
@@ -272,11 +305,49 @@ return [
 
         // ---------------------------------------------------------------- 1908
         [
+            'clave' => '1908-07-09-guanabara-state-team',
+            'fecha' => '1908-07-09',
+            'goles' => [3, 2],
+            'copia' => ['albicelestes/1908/1908_brazil-argentina.html', '417e8d0cfba7117715ce0ba8ed09697b00be08f24bb15f95502eb66336945302'],
+            'cancha' => null, // la copia dice «Liga Metropolitana, Rio de Janeiro»: es una liga, no una cancha
+            'local' => 'rival', // ✔ Nico: se juega en Rio de Janeiro
+            'arbitro' => null,
+            'publico' => null,
+            'argentina' => [
+                ['Guillermo Campbell', 'Alumni'],
+                ['Jorge Brown', 'Alumni'],
+                ['Juan Domingo Brown', 'Alumni'],
+                ['Carlos Edgard Dickinson', 'Belgrano'],
+                ['Ernesto Brown', 'Alumni'],
+                ['Patricio Browne', 'Alumni'],
+                ['Luis Vernet Amadeo', 'San Isidro'],
+                ['Alfredo Brown', 'Alumni'],
+                ['Eliseo Brown', 'Alumni'],
+                ['Lucio Burgos', 'San Isidro'],
+                ['Maximiliano Susán', 'Estudiantes'],
+            ],
+            'rival_formacion' => [], // la copia no la da
+            'goles_detalle' => [
+                ['lado' => 'argentina', 'autor' => 'Lucio Burgos', 'minuto' => 14, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Maximiliano Susán', 'minuto' => 58, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Lucio Burgos', 'minuto' => 81, 'tipo' => 'gol'],
+            ],
+            'goles_sin_autor' => ['rival' => 2], // la copia no da los goles del rival
+            'citas' => [
+                'el-grafico-1997' => ['date', 'lineup_argentina', 'events'],
+            ],
+            'dudas' => [
+                '✔ Nico, 2026-12-08: «falta el partido 8 de la guía». Por el orden de la guía es éste (1902, 1903, 1905, dos de 1906, dos de 1907 y éste): a confirmar.',
+                'RSSSF lo da como no oficial, contra «Guanabara State Team»; la copia, contra «Brazil Rio XI», y aclara que no es oficial porque la CBF no existía. Queda no oficial (criterio de Pelayes) hasta que Nico decida.',
+            ],
+        ],
+        [
             'clave' => '1908-08-15-uruguay',
             'fecha' => '1908-08-15',
             'goles' => [2, 2],
             'copia' => ['albicelestes/1908/1908_uruguay-argentina.html', '9367269d96e944cc7c096dcaa7fcafc6317a2d1c403390980e8bc9354038b37f'],
             'cancha' => 'Parque Central',
+            'local' => 'rival', // ✔ Nico: se juega en Montevideo
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
             'argentina' => [
@@ -315,6 +386,7 @@ return [
             'goles' => [2, 1],
             'copia' => ['albicelestes/1908/1908_argentina-uruguay.html', '75dd0bd11642089bfb980911a4e69addd78f798dc0d3ed5619af04cac6be16ff'],
             'cancha' => 'Gimnasia y Esgrima',
+            'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
             'argentina' => [
@@ -352,6 +424,7 @@ return [
             'goles' => [0, 1],
             'copia' => ['albicelestes/1908/1908_argentina-uruguay-2.html', 'd00f4e660fb7ebeb3232580a9f8c40ed2ee4032e775adad333b320dbeaeb09ab'],
             'cancha' => 'Gimnasia y Esgrima',
+            'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
             'argentina' => [
@@ -389,6 +462,7 @@ return [
             'goles' => [2, 1],
             'copia' => ['albicelestes/1909/1909_argentina-uruguay.html', '146b83e5f96eec365b732f0f1e9081896b8b21675a4d40bfddfb55a828535dc6'],
             'cancha' => 'Gimnasia y Esgrima',
+            'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
             'argentina' => [
@@ -421,11 +495,12 @@ return [
             'dudas' => [],
         ],
         [
-            'clave' => '1909-09-19-uruguay',
-            'fecha' => '1909-09-19',
+            'clave' => '1909-09-09-uruguay',
+            'fecha' => '1909-09-09', // ✔ Nico: la guía dice 9/9/09 (RSSSF y la copia, 19/09)
             'goles' => [2, 2],
             'copia' => ['albicelestes/1909/1909_uruguay-argentina.html', '762ac456ef25ac37e799f42b6c597d8a6f14d6dab9cc635044b6ae13058c32aa'],
             'cancha' => 'Belvedere',
+            'local' => 'rival', // ✔ Nico: se juega en Montevideo
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
             'argentina' => [
@@ -464,6 +539,7 @@ return [
             'goles' => [3, 1],
             'copia' => ['albicelestes/1909/1909_argentina-uruguay-2.html', 'cf5d48f0c62a49df39fcbc9482baf0bf3b59135ce03a45987722374b9f8e3c81'],
             'cancha' => 'Gimnasia y Esgrima',
+            'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
             'argentina' => [
@@ -498,53 +574,15 @@ return [
         ],
 
         // ---------------------------------------------------------------- 1910
-        [
-            'clave' => '1910-05-27-chile',
-            'fecha' => '1910-05-27',
-            'goles' => [3, 1],
-            'copia' => ['albicelestes/1910/1910_argentina-chile.html', 'f691e90a76b83b73ede412f4fc7b7a0aae7d3cf1c6ca7a36f3b33f3b54e0e8b9'],
-            'cancha' => 'Belgrano',
-            'arbitro' => null, // la copia no lo da
-            'publico' => null, // la copia no lo da
-            'argentina' => [
-                ['Enrique Rojo', 'Estudiantes'],
-                ['Santiago Gallino', 'Gimnasia y Esgrima BA'],
-                ['Arturo Chiappe', 'River Plate'],
-                ['Luis Vernet Amadeo', 'Gimnasia y Esgrima BA'],
-                ['Haroldo Grant', 'Belgrano'],
-                ['Armando Ginocchio', 'Newell\'s'],
-                ['Elías Fernández', 'River Plate'],
-                ['Maximiliano Susán', 'Estudiantes'],
-                ['Harry Hayes', 'Rosario Central'],
-                ['Manuel Paulino González', 'Newell\'s'],
-                ['José Viale', 'Newell\'s'],
-            ],
-            'rival_formacion' => [
-                'Leonard Gibson', 'Carlos Hormazábal', 'Luis Barriga', 'Andrés Hoyl',
-                'Henry Allen', 'Próspero González', 'Arturo Acuña', 'Frank Simmons',
-                'Colin Campbell', 'JP Davidson', 'Juan Hamilton',
-            ],
-            'goles_detalle' => [
-                ['lado' => 'argentina', 'autor' => 'José Viale', 'minuto' => 38, 'tipo' => 'gol'],
-                ['lado' => 'argentina', 'autor' => 'Maximiliano Susán', 'minuto' => 43, 'tipo' => 'gol'],
-                ['lado' => 'argentina', 'autor' => 'Harry Hayes', 'minuto' => 68, 'tipo' => 'gol'],
-                ['lado' => 'rival', 'autor' => 'Frank Simmons', 'minuto' => null, 'tipo' => 'gol'],
-            ],
-            'citas' => [
-                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
-                'sa-lineups' => ['lineup_rival'],
-            ],
-            'dudas' => [
-                'La copia lo pone como amistoso y el del 05/06 como Copa Centenario; RSSSF, al revés (27/05 «South America Cup», 05/06 «Friendly»). Queda la competencia de RSSSF hasta que Nico lo vea en la guía.',
-                'La copia da el gol de Chile (Frank Simmons) sin minuto.',
-            ],
-        ],
+        // 1910-05-27-chile: ✔ Nico, 2026-12-08: «no aparece en la guía, queda pendiente». La copia tiene
+        // formaciones y goles, pero sin una fuente citable no se cargan.
         [
             'clave' => '1910-06-05-chile',
             'fecha' => '1910-06-05',
             'goles' => [5, 1],
             'copia' => ['albicelestes/1910/1910_argentina-chile-2.html', '1a6761626b9a7649044aef005fbb501ad4641566d2d00144389b8d956f1af335'],
             'cancha' => 'Gimnasia y Esgrima',
+            'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
             'argentina' => [
@@ -578,7 +616,7 @@ return [
                 'sa-lineups' => ['lineup_rival'],
             ],
             'dudas' => [
-                'La copia lo pone como Copa Centenario y RSSSF como amistoso (ver el del 27/05).',
+                'Competencia: la guía (✔ Nico) y la copia, Copa Centenario; RSSSF, amistoso. Va la de la guía.',
             ],
         ],
         [
@@ -587,6 +625,7 @@ return [
             'goles' => [4, 1],
             'copia' => ['albicelestes/1910/1910_argentina-uruguay.html', '2f5b74b375a4bb438df346ccbd06901abe48079fdd796a12b89897bd70bad83e'],
             'cancha' => 'Gimnasia y Esgrima',
+            'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
             'argentina' => [
@@ -626,6 +665,7 @@ return [
             'goles' => [1, 3],
             'copia' => ['albicelestes/1910/1910_uruguay-argentina.html', '455cff446bdefca8236735699bac0cb9d91a9713cb4c98ecd2a348fc275a89c7'],
             'cancha' => 'Belvedere',
+            'local' => 'rival', // ✔ Nico: se juega en Montevideo
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
             'argentina' => [
@@ -664,6 +704,7 @@ return [
             'goles' => [3, 0],
             'copia' => ['albicelestes/1910/1910_chile-argentina.html', 'b189116ac6be30d5b53b67bd09d3d6152a5fdb9d42a9c679ba8f835305e28f2f'],
             'cancha' => 'Valparaíso Sporting Club',
+            'local' => 'rival', // ✔ Nico: se juega en Viña del Mar
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
             'argentina' => [
@@ -701,6 +742,7 @@ return [
             'goles' => [1, 1],
             'copia' => ['albicelestes/1910/1910_argentina-uruguay-2.html', 'bd7064e89ff6fb7e86ab5ca50b1e1f98eb31dfb1055446711e523507f9546058'],
             'cancha' => 'Gimnasia y Esgrima',
+            'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
             'argentina' => [
@@ -737,6 +779,7 @@ return [
             'goles' => [2, 6],
             'copia' => ['albicelestes/1910/1910_argentina-uruguay-3.html', '9d551a95419b133ed06cd0389e00b6691fe79890ec6e650ae22477a077f8182f'],
             'cancha' => 'Gimnasia y Esgrima',
+            'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
             'arbitro' => null, // la copia no lo da
             'publico' => null, // la copia no lo da
             'argentina' => [

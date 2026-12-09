@@ -205,3 +205,12 @@ re-descubren: se traen cuando se carguen esos partidos.
 - **Detalle de los oficiales de 1905-1910** (cargado el 2026-12-08; Nico lo coteja desde la app): la
   competencia del 27/05 y del 05/06/1910 (Albicelestes y RSSSF las cruzan); el minuto del gol de
   Chile del 27/05; si la Copa Lipton 1905 quedó para Uruguay pese al 0-0; el cambio de arquero de 1907.
+- **Cotejo de 1905-1910** (2026-12-08, después de las correcciones de Nico):
+  - **El partido 8 de la guía**: ¿es el de Río del 09/07/1908 (RSSSF «Guanabara State Team», no
+    oficial)? Si la guía lo cuenta, ¿pasa a oficial o se mantiene el criterio de Pelayes?
+  - **Copa Lipton 1905**: la guía dice que la copa quedó para Uruguay; RSSSF (Gorgazzi y Pierrend), que
+    fue compartida y Argentina quedó de tenedora. Van las dos en la nota; no se carga campeón.
+  - **27/05/1910 con Chile**: no figura en la guía. Sin detalle hasta tener otra fuente; ¿sigue oficial?
+  - **Estudiantes (BA)**: quedaron así todos los «Estudiantes» de la copia (Ginocchio, Colin Campbell y
+    Enrique Rojo incluidos). Si alguno es de La Plata, se separa.
+  - **Libro de Gabriel Mantz**: editorial y año.

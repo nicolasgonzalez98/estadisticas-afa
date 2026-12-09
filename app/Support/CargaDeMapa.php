@@ -41,6 +41,9 @@ class CargaDeMapa
         'Newton Cup' => ['slug' => 'copa-newton', 'name' => 'Copa Newton', 'type' => 'copa_bilateral'],
         'Argentine Honour Cup' => ['slug' => 'copa-honor-argentino', 'name' => 'Copa Honor Argentino', 'type' => 'copa_bilateral'],
         'South America Cup' => ['slug' => 'copa-centenario-revolucion-de-mayo', 'name' => 'Copa Centenario Revolución de Mayo', 'type' => 'torneo'],
+        // Nombre de la guía de El Gráfico donde corrige al de RSSSF (✔ Nico, 2026-12-08: el «Argentine
+        // Honour Cup» de 1908 y 1909 es el «Gran Premio de Honor Argentino»; el de 1910 sigue como copa).
+        'Gran Premio de Honor Argentino' => ['slug' => 'gran-premio-de-honor-argentino', 'name' => 'Gran Premio de Honor Argentino', 'type' => 'copa_bilateral'],
     ];
 
     /** Lo que creó `escribir()`, por tabla: lo que lee `deshacer()`. */

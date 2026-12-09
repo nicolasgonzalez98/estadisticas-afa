@@ -180,6 +180,36 @@ resultado o la fecha no coinciden con la base. Las personas que ya existen se en
 las nombra en `mismas_personas`; `renombrar` y `alias_de_clubes` aplican decisiones de Nico y se
 deshacen. `App\Support\CompletaPartidos`, probado en `CompletaPartidosTest`.
 
+### 1905-1910 · correcciones del cotejo de Nico · ✅ recargado (2026-12-08)
+
+✔ Nico (2026-12-08), mirando la app contra la guía. Se deshicieron y se volvieron a cargar los tres
+tramos (detalle 1902-1903, partidos 1905-1910 y detalle 1905-1910). Backup previo
+`storage/app/backups/seleccion_20261208_230546_manual.sql.gz`; registros nuevos
+`detalle-1902-1903-20261208_230559.json`, `partidos-1905-1910-20261208_230600.json` y
+`detalle-1905-1910-20261208_230612.json` (en `storage/app/imports/`).
+- **Fuentes**: el libro de formaciones es de **Gabriel Mantz** (editorial y año, pendientes). Nueva
+  fuente RSSSF «Copa Lipton» (Gorgazzi y Pierrend, copia `rsssf/lipton.html`), citada sólo para la
+  nota de 1905.
+- **Competencias**: 1908 y 1909 «Argentine Honour Cup» pasan a **Gran Premio de Honor Argentino**
+  (competencia aparte; 1910 sigue como Copa Honor Argentino). 1910 con Chile, según la guía: el 27/05
+  amistoso y el 05/06 Copa Centenario (RSSSF los da al revés).
+- **Fechas**: el de Montevideo de la Copa Newton 1909 pasa al **09/09/1909** (la guía; RSSSF y la copia
+  dicen 19/09): slug `1909-09-09-uruguay`, con nota pública.
+- **27/05/1910 con Chile**: no figura en la guía → queda sin detalle (pendiente); sigue oficial por Pelayes.
+- **Partido 8 de la guía**: por el orden, es el de Río del 09/07/1908 (RSSSF: «Guanabara State Team»,
+  no oficial; la copia: «Brazil Rio XI»). Se cargó su detalle citado a la guía: formación de Argentina y
+  los 3 goles argentinos; los 2 del rival sin autor (`goles_sin_autor`); sin cancha («Liga
+  Metropolitana» es una liga). Sigue **no oficial** hasta que Nico decida.
+- **Clubes y nombres**: el Estudiantes de Susán y Tristán González es **Estudiantes (BA)** (no LP).
+  «JB Sheridan» → **J.B. Sheridan**; «Harry Hayes» → **Juan Enrique Hayes**, apodo «Harry» (el de la
+  copia queda como alias).
+- **Local**: por la ciudad (✔ Nico: «si jugamos en Buenos Aires… es local Argentina»).
+- **Notas**: Copa Lipton 1905, la guía dice que la copa quedó para Uruguay y RSSSF que fue compartida
+  (no se carga campeón); 1907, Buruca Laforia salió reemplazado por Alfredo Brown (sin minuto).
+- **Importador**: `CompletaPartidos` acepta `nombres` (nombre corregido con apodo; el de la copia queda
+  como alias), `nota` por partido (se suma a la que ya tenga y se deshace) y `goles_sin_autor`.
+  `CargaDeMapa::COMPETENCIAS` suma «Gran Premio de Honor Argentino».
+
 ### 1905-1910 (detalle de los oficiales) · ✅ cargado en la base (2026-12-08)
 
 ✔ Nico (2026-12-08): las síntesis de `D:\Nicolas\albiceleste`. Mapa: `database/data/detalle-1905-1910.php`
@@ -339,6 +369,8 @@ Copa América 1916-1923 pasó a la etapa 2.
   de Nico (ver «Cargas»).
 - ✅ **1905-1910** (2026-12-02): 35 partidos con su resultado (ver «Cargas»).
 - ✅ **Detalle de los oficiales de 1905-1910** (2026-12-08): formaciones, goles y cancha (ver «Cargas»).
+- ✅ **Correcciones del cotejo de 1905-1910** (2026-12-08): Gran Premio de Honor Argentino, fechas,
+  local, Estudiantes (BA), el partido de Río de 1908 y Gabriel Mantz (ver «Cargas»).
 - Sigue: la bandera de los rivales (el importador no les carga el país), el detalle de los no
   oficiales (Ciullini) y después la Copa América 1916 con tabla y planteles de Argentina, campeón y
   subcampeón (✔ Nico, 2026-12-02); después, las páginas. Antes: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y

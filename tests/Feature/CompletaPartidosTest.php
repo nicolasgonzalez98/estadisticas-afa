@@ -103,15 +103,36 @@ class CompletaPartidosTest extends TestCase
         $p1908 = Game::where('slug', '1908-09-13-uruguay')->first();
         $penal = $p1908->events()->where('type', 'penal_convertido')->first();
         $this->assertSame('Arnoldo Watson Hutton', $penal->person->fullName());
-        // Gol en contra de un uruguayo que suma para Argentina (García, 19/09/1909).
-        $this->assertSame(1, Game::where('slug', '1909-09-19-uruguay')->first()->events()->where('type', 'gol_en_contra')->count());
+        // Gol en contra de un uruguayo que suma para Argentina (García, 09/09/1909: fecha de la guía).
+        $this->assertSame(1, Game::where('slug', '1909-09-09-uruguay')->first()->events()->where('type', 'gol_en_contra')->count());
 
         // «Belgrano» va al club por su alias; los nombres que decidió Nico, con el de la copia como alias.
         $this->assertSame(0, Team::where('slug', 'belgrano')->count());
-        $this->assertTrue(TeamAlias::where('name', 'Estudiantes')->whereHas('team', fn ($q) => $q->where('slug', 'estudiantes-lp'))->exists());
+        $this->assertTrue(TeamAlias::where('name', 'Estudiantes')->whereHas('team', fn ($q) => $q->where('slug', 'estudiantes-ba'))->exists());
         $this->assertSame('Campo de la Sociedad Sportiva', Game::where('slug', '1904-07-09-southampton')->first()->venue->name);
         $this->assertSame(3, Person::where('slug', 'arturo-forrester')->first()->lineupEntries()->count()); // 1904, 1905 y 1907
-        $this->assertSame(15, Person::where('slug', 'jorge-gibson-brown')->first()->lineupEntries()->count()); // 3 de 1902-1904 y 12 de 1905-1910
+        $this->assertSame(16, Person::where('slug', 'jorge-gibson-brown')->first()->lineupEntries()->count()); // 3 de 1902-1904 y 13 de 1905-1910 (Río incluido)
+
+        // Nombre corregido con apodo; el de la copia queda como alias.
+        $hayes = Person::where('slug', 'juan-enrique-hayes')->first();
+        $this->assertSame('Harry', $hayes->nickname);
+        $this->assertTrue($hayes->aliases()->where('name', 'Harry Hayes')->exists());
+        $this->assertTrue(Person::where('slug', 'jb-sheridan')->where('first_name', 'J.B.')->exists());
+
+        // Local por la ciudad, nota que se suma a la de la carga, goles del rival sin autor y el 27/05 sin detalle.
+        $this->assertSame('Argentina', $p1908->home->name);
+        $this->assertStringContainsString('Alfredo Brown', Game::where('slug', '1907-08-15-uruguay')->first()->notes);
+        $rio = Game::where('slug', '1908-07-09-guanabara-state-team')->first();
+        $this->assertSame(3, $rio->events()->count());
+        $this->assertSame(0, $rio->lineupEntries()->where('team_id', $rio->rival_team_id)->count());
+        $this->assertSame(0, Game::where('slug', '1910-05-27-chile')->first()->lineupEntries()->count());
+        $this->assertSame('Gran Premio de Honor Argentino 1908', Game::where('slug', '1908-10-04-uruguay')->first()->edition->label);
+
+        // Deshacer devuelve las notas y el local.
+        CompletaPartidos::deshacer($carga->registro);
+        $p1907 = Game::where('slug', '1907-08-15-uruguay')->first();
+        $this->assertNull($p1907->home_team_id);
+        $this->assertNull($p1907->notes);
     }
 
     public function test_correrlo_otra_vez_no_duplica(): void

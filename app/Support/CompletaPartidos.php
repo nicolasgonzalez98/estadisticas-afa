@@ -72,6 +72,11 @@ class CompletaPartidos
                 $problemas[] = "El mapa dice que «{$slug}» ya está en la base, y no está.";
             }
         }
+        foreach (array_keys($this->mapa['nombres'] ?? []) as $nombre) {
+            if (isset($this->mapa['personas'][$nombre])) {
+                $problemas[] = "«{$nombre}» está en `nombres` y en `personas`: o es alguien nuevo o es alguien que ya está.";
+            }
+        }
         foreach ($this->mapa['personas'] ?? [] as $nombre => $slug) {
             if (! in_array($slug, $this->mapa['mismas_personas'] ?? [], true)) {
                 $problemas[] = "«{$nombre}» apunta a «{$slug}», que no figura en `mismas_personas`.";
@@ -140,7 +145,10 @@ class CompletaPartidos
                     $problemas[] = "{$p['clave']}: el goleador «{$gol['autor']}» no está en la formación de Argentina.";
                 }
             }
-            if (array_values($porLado) !== $p['goles']) {
+            // `goles_sin_autor`: la fuente da el resultado pero no todos los goles de un lado.
+            $sinAutor = $p['goles_sin_autor'] ?? ['argentina' => 0, 'rival' => 0];
+            $sumados = [$porLado['argentina'] + ($sinAutor['argentina'] ?? 0), $porLado['rival'] + ($sinAutor['rival'] ?? 0)];
+            if ($sumados !== $p['goles']) {
                 $problemas[] = "{$p['clave']}: los goles del detalle ({$porLado['argentina']}-{$porLado['rival']}) no suman el resultado.";
             }
 
@@ -205,6 +213,11 @@ class CompletaPartidos
         foreach ($this->mapa['completar'] as $p) {
             $partido = Game::where('slug', $p['clave'])->first();
             $yaEsta = $partido && $this->yaCompleto($partido);
+            foreach ($p['argentina'] as [$nombre]) {
+                if (($c = $this->mapa['nombres'][$nombre] ?? null) && ! $yaEsta) {
+                    $nuevos['renombres'][] = "{$nombre} → ".trim("{$c['nombre']} ".(isset($c['apodo']) ? "«{$c['apodo']}» " : '').$c['apellido']);
+                }
+            }
             $partidos[] = $p + ['ya_esta' => $yaEsta];
             if ($yaEsta) {
                 continue;
@@ -315,6 +328,10 @@ class CompletaPartidos
     /** La ficha de un jugador: la que el mapa indica para ese nombre, o la que sale del nombre. */
     private function slugDeJugador(string $nombre): string
     {
+        if (isset($this->mapa['nombres'][$nombre])) {
+            return $this->slugDe($this->mapa['nombres'][$nombre]);
+        }
+
         return $this->mapa['personas'][$nombre] ?? Str::slug($nombre);
     }
 
@@ -456,6 +473,7 @@ class CompletaPartidos
         $this->registro['campos'][$partido->id] = [
             'venue_id' => $partido->venue_id, 'referee_person_id' => $partido->referee_person_id,
             'attendance' => $partido->attendance, 'home_team_id' => $partido->home_team_id, 'kickoff_at' => $partido->kickoff_at,
+            'notes' => $partido->notes,
         ];
 
         $cambios = [];
@@ -480,6 +498,12 @@ class CompletaPartidos
         if ($p['hora'] ?? null) {
             $cambios['kickoff_at'] = $p['hora'];
         }
+        // La nota pública se suma a la que ya tenga el partido (la de la carga del resultado).
+        if ($p['nota'] ?? null) {
+            $cambios['notes'] = trim(($partido->notes ? $partido->notes."
+
+" : '').$p['nota']);
+        }
         $partido->update($cambios);
 
         // Qué respalda cada fuente en este partido.
@@ -495,9 +519,13 @@ class CompletaPartidos
         $personas = [];
         foreach ($p['argentina'] as $i => [$nombre, $club]) {
             $slug = $this->slugDeJugador($nombre);
-            $partes = explode(' ', $nombre);
-            $apellido = array_pop($partes);
-            $persona = $this->persona($slug, implode(' ', $partes), $apellido);
+            if ($corregido = $this->mapa['nombres'][$nombre] ?? null) {
+                $persona = $this->persona($slug, $corregido['nombre'], $corregido['apellido'], $corregido['apodo'] ?? null, $nombre);
+            } else {
+                $partes = explode(' ', $nombre);
+                $apellido = array_pop($partes);
+                $persona = $this->persona($slug, implode(' ', $partes), $apellido);
+            }
             $personas[$nombre] = $persona;
 
             $equipo = isset($this->mapa['clubes'][$club])
@@ -530,10 +558,16 @@ class CompletaPartidos
         }
     }
 
-    private function persona(string $slug, string $nombre, string $apellido): Person
+    /** `$comoLaCopia`: si el mapa corrige el nombre (`nombres`), el de la copia queda como alias. */
+    private function persona(string $slug, string $nombre, string $apellido, ?string $apodo = null, ?string $comoLaCopia = null): Person
     {
-        $persona = Person::firstOrCreate(['slug' => $slug], ['first_name' => $nombre ?: null, 'last_name' => $apellido]);
+        $persona = Person::firstOrCreate(['slug' => $slug], ['first_name' => $nombre ?: null, 'last_name' => $apellido, 'nickname' => $apodo]);
         $this->anotar('people', $persona);
+        if ($persona->wasRecentlyCreated && $comoLaCopia && $comoLaCopia !== $persona->fullName()) {
+            $this->anotar('person_aliases', $persona->aliases()->create([
+                'name' => $comoLaCopia, 'kind' => 'variante', 'notes' => 'Como lo escribe la copia de trabajo.',
+            ]));
+        }
 
         return $persona;
     }

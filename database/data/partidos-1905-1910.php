@@ -305,7 +305,7 @@ return [
             'fecha' => '1908-10-04', 'precision' => 'dia',
             'ciudad' => 'Buenos Aires', 'pais' => 'AR', 'cancha' => null,
             'rival' => ['nombre' => 'Uruguay', 'tipo' => 'seleccion'],
-            'competencia' => 'Argentine Honour Cup',
+            'competencia' => 'Gran Premio de Honor Argentino',
             'goles' => [0, 1],
             'oficial' => true,
             'base_oficial' => 'Partido n° 10 de la lista numerada de oficiales de Pelayes (RSSSF).',
@@ -313,7 +313,9 @@ return [
             'fuente' => 'rsssf-arg-intres',
             'ref_externa' => ['proveedor' => 'rsssf-oficiales', 'id' => '10'],
             'crudo' => ' 10  04-10-1908  Buenos Aires    Uruguay           Argentine Honour Cup        0-1  -',
-            'dudas' => [],
+            'dudas' => [
+                'Competencia: RSSSF dice «Argentine Honour Cup»; según la guía de El Gráfico es el «Gran Premio de Honor Argentino» (✔ Nico, 2026-12-08).',
+            ],
         ],
 
         // ---------------------------------------------------------------- 1909
@@ -348,8 +350,8 @@ return [
             'dudas' => [],
         ],
         [
-            'clave' => '1909-09-19-uruguay',
-            'fecha' => '1909-09-19', 'precision' => 'dia',
+            'clave' => '1909-09-09-uruguay',
+            'fecha' => '1909-09-09', 'precision' => 'dia',
             'ciudad' => 'Montevideo', 'pais' => 'UY', 'cancha' => null,
             'rival' => ['nombre' => 'Uruguay', 'tipo' => 'seleccion'],
             'competencia' => 'Newton Cup',
@@ -360,14 +362,17 @@ return [
             'fuente' => 'rsssf-arg-intres',
             'ref_externa' => ['proveedor' => 'rsssf-oficiales', 'id' => '12'],
             'crudo' => ' 12  19-09-1909  Montevideo      Uruguay           Newton Cup                  2-2  -',
-            'dudas' => [],
+            'nota' => 'RSSSF lo fecha el 19/09/1909; la guía de El Gráfico (1997), el 09/09/1909.',
+            'dudas' => [
+                'Fecha: el renglón de RSSSF dice 19-09-1909 (y Albicelestes también); manda la guía de El Gráfico, que da el 09/09/1909 (✔ Nico, 2026-12-08).',
+            ],
         ],
         [
             'clave' => '1909-10-10-uruguay',
             'fecha' => '1909-10-10', 'precision' => 'dia',
             'ciudad' => 'Buenos Aires', 'pais' => 'AR', 'cancha' => null,
             'rival' => ['nombre' => 'Uruguay', 'tipo' => 'seleccion'],
-            'competencia' => 'Argentine Honour Cup',
+            'competencia' => 'Gran Premio de Honor Argentino',
             'goles' => [3, 1],
             'oficial' => true,
             'base_oficial' => 'Partido n° 13 de la lista numerada de oficiales de Pelayes (RSSSF).',
@@ -375,7 +380,9 @@ return [
             'fuente' => 'rsssf-arg-intres',
             'ref_externa' => ['proveedor' => 'rsssf-oficiales', 'id' => '13'],
             'crudo' => ' 13  10-10-1909  Buenos Aires    Uruguay           Argentine Honour Cup        3-1  -',
-            'dudas' => [],
+            'dudas' => [
+                'Competencia: RSSSF dice «Argentine Honour Cup»; según la guía de El Gráfico es el «Gran Premio de Honor Argentino» (✔ Nico, 2026-12-08).',
+            ],
         ],
 
         // ---------------------------------------------------------------- 1910
@@ -384,7 +391,7 @@ return [
             'fecha' => '1910-05-27', 'precision' => 'dia',
             'ciudad' => 'Buenos Aires', 'pais' => 'AR', 'cancha' => null,
             'rival' => ['nombre' => 'Chile', 'tipo' => 'seleccion'],
-            'competencia' => 'South America Cup',
+            'competencia' => 'Friendly',
             'goles' => [3, 1],
             'oficial' => true,
             'base_oficial' => 'Partido n° 14 de la lista numerada de oficiales de Pelayes (RSSSF).',
@@ -393,6 +400,7 @@ return [
             'ref_externa' => ['proveedor' => 'rsssf-oficiales', 'id' => '14'],
             'crudo' => ' 14  27-05-1910  Buenos Aires    Chile             South America Cup           3-1  -',
             'dudas' => [
+                'Competencia: RSSSF lo da como «South America Cup»; según la guía de El Gráfico fue amistoso (✔ Nico, 2026-12-08). Además no figura en la lista de partidos de la guía: queda pendiente.',
                 'RSSSF lo llama «South America Cup» en la lista y «Centenary Cup» en otra tabla de la misma página; el nombre en castellano es el de Albicelestes. Cuadrangular con Chile y Uruguay: la tabla se carga más adelante.',
             ],
         ],
@@ -418,7 +426,7 @@ return [
             'fecha' => '1910-06-05', 'precision' => 'dia',
             'ciudad' => 'Buenos Aires', 'pais' => 'AR', 'cancha' => null,
             'rival' => ['nombre' => 'Chile', 'tipo' => 'seleccion'],
-            'competencia' => 'Friendly',
+            'competencia' => 'South America Cup',
             'goles' => [5, 1],
             'oficial' => true,
             'base_oficial' => 'Partido n° 15 de la lista numerada de oficiales de Pelayes (RSSSF).',
@@ -426,7 +434,9 @@ return [
             'fuente' => 'rsssf-arg-intres',
             'ref_externa' => ['proveedor' => 'rsssf-oficiales', 'id' => '15'],
             'crudo' => ' 15  05-06-1910  Buenos Aires    Chile             Friendly                    5-1  -',
-            'dudas' => [],
+            'dudas' => [
+                'Competencia: RSSSF lo da como «Friendly»; según la guía de El Gráfico fue por la Copa Centenario (✔ Nico, 2026-12-08).',
+            ],
         ],
         [
             'clave' => '1910-06-12-uruguay',

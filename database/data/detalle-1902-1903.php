@@ -58,8 +58,8 @@ return [
             'tipo' => 'libro',
             'title' => 'South American Football International Line-Ups & Statistics 1902-2013',
             'publication' => null,
-            'author' => null, // ⏳ autor, editorial y año: si Nico los pasa
-            'attribution' => null,
+            'author' => 'Gabriel Mantz', // ✔ Nico, 2026-12-08 (editorial y año: si Nico los pasa)
+            'attribution' => 'Gabriel Mantz',
             'tier' => 'secundaria',
             'license_text' => null,
             'notes' => 'Libro digitalizado en PDF por Nico; el cotejo de cada partido lo hace él.',
