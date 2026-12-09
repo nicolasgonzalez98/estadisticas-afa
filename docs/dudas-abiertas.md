@@ -195,24 +195,32 @@ re-descubren: se traen cuando se carguen esos partidos.
   hasta releerlos).
 - Hasta dónde llega el índice de oficiales de RSSSF (un resumen dice que hasta el 14/06/2016).
 - **Detalle de 1902-1903** (cargado el 2026-11-29, ya con el cotejo de Nico de clubes, capitán,
-  árbitro y nombres). Queda: la **cancha de 1902** (copia: «Paso del Molino»; Wikipedia: «Albion FC
-  Field» / «Field del Albion», en Paso del Molino) y la de 1903 («Hípica» o «Palermo», según Wikipedia
-  es); la formación de Uruguay de 1903 contra el libro. Árbitro (Ruud) y público (4500) de 1903, ✔ Nico en la guía el 2026-11-30.
+  árbitro y nombres). ✅ Canchas (✔ Nico, 2026-12-09): **Paso del Molino** en 1902 y **Hípica** en 1903,
+  como estaban (Wikipedia dice «Albion FC Field» y «Palermo»: no se la cita para eso). Árbitro (Ruud) y
+  público (4500) de 1903, ✔ Nico en la guía el 2026-11-30. Queda: la formación de Uruguay de 1903
+  contra el libro.
+- **Southampton 1904, «T.Bluff» o «E.Bluff»**: Ciullini pone «T.Bluff (4)» en los goles y «E.Bluff» en
+  la formación. Nico (2026-12-09): «pone T. Bluff» (falta saber en qué fuente). Una búsqueda trae un
+  artículo de Wikipedia en inglés, «Edgar Bluff», delantero del Southampton que llegó en 1904 antes de
+  la gira (sin abrir ni guardar; no se cita). Hasta decidirlo, la ficha sigue mostrando las dos grafías.
 - **1905-1910** (estado al 2026-12-09, después del cotejo de Nico):
-  - ✅ Resueltas por Nico (2026-12-08/09): Gran Premio de Honor Argentino en 1908 y 1909; 27/05/1910
-    amistoso y 05/06 Copa Centenario; Copa Newton 1909 el 09/09; el cambio de 1907 va como nota; el
-    partido de Río del 09/07/1908 es el **n.º 8 de la guía, oficial y contra Brasil**, en el «Campo de
-    la Liga Metropolitana» (primera excepción al criterio de Pelayes de §2).
+  - ✅ Resueltas por Nico (2026-12-08/09): Gran Premio de Honor Argentino en 1908 y 1909 (es **el único
+    nombre que cambia**: Copa Lipton, Copa Newton, Copa Honor Argentino 1910 y Copa Centenario
+    Revolución de Mayo quedan como están); 27/05/1910 amistoso y 05/06 Copa Centenario; Copa Newton
+    1909 el 09/09; el cambio de 1907 va como nota; el partido de Río del 09/07/1908 es el **n.º 8 de la
+    guía, oficial y contra Brasil**, en el «Campo de la Liga Metropolitana» (primera excepción al
+    criterio de Pelayes de §2); la guía **no dice nada** del desempate de la Copa Honor Argentino 1910
+    (sólo que los dos partidos son de esa copa): queda la nota de Pelayes.
+  - ✅ **Brasil 1908** (✔ Nico, 2026-12-09): los goles de Brasil salen de Ciullini («Raphael Sampaio ?,
+    E.Etchegaray 34p»); con ellos, su formación y el árbitro (Mariano Reyna), de la misma ficha.
+    Ciullini y la guía no coinciden en los goles de Argentina (Ciullini: V. Etchegaray en contra 7',
+    F. Dickinson 17', L. Burgos 55'; la guía: Burgos 14' y 81', Susán 58'), ni en la cancha («Campo das
+    Laranjeiras»), ni en el nombre de Dickinson (la copia: Carlos Edgard; Ciullini: Frederick). Quedan
+    los de la guía, con la diferencia en la nota pública. ¿Carlos Edgard o Frederick Dickinson?
   - **Copa Lipton 1905**: la guía dice que la copa quedó para Uruguay; RSSSF (Gorgazzi y Pierrend), que
     fue compartida y Argentina quedó de tenedora. Van las dos en la nota; no se carga campeón.
   - **27/05/1910 con Chile**: no figura en la guía. Sin detalle hasta tener otra fuente; ¿sigue oficial
     (Pelayes lo cuenta, n.º 14)?
-  - **Nombres de las copas** que quedan de Albicelestes: «Copa Lipton», «Copa Newton», «Copa Honor
-    Argentino» (1910) y «Copa Centenario Revolución de Mayo»: ¿así en la guía?
-  - **Desempate de la Copa Honor Argentino 1910**: 1-1 el 13/11 «definido en tiempo suplementario» y
-    2-6 el 27/11. ¿Qué dice la guía?
   - **Estudiantes (BA)**: quedaron así todos los «Estudiantes» de la copia (Ginocchio, Colin Campbell y
     Enrique Rojo incluidos). Si alguno es de La Plata, se separa.
-  - **Brasil 1908**: la formación de Brasil y los autores de sus 2 goles (la copia no los da): ¿están
-    en el libro de Mantz?
   - **Libro de Gabriel Mantz**: editorial y año.

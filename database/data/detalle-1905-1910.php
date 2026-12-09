@@ -7,7 +7,8 @@
  * Mismas fuentes y método que detalle-1902-1903.php: se citan la guía de El Gráfico (1997) para la
  * formación de Argentina con clubes, la cancha y los goles, y el libro de formaciones sudamericanas para
  * la del rival; Nico coteja las dos desde la app. La copia de trabajo es la ficha de Albicelestes de cada
- * partido (no se cita; su sha256 queda acá). Las fichas de estos años no traen árbitro ni público.
+ * partido (no se cita; su sha256 queda acá). Las fichas de estos años no traen árbitro ni público. Del de
+ * Río de 1908, la formación de Brasil, sus goles y el árbitro salen de la ficha de Ciullini (RSSSF).
  *
  * Nombres de los jugadores como los escribe la copia; club como lo escribe su tabla «Player Details»
  * («Belgrano» ya es alias de Belgrano Athletic). Goles: «[ P penalty ]» es penal convertido y
@@ -56,6 +57,24 @@ return [
             'sha256' => '4002f977e393a7328e529d831646d0d234491e3ab94dd96795b45808522c371e',
             'copiada_el' => '2026-12-08',
             'copia_nota' => 'Última actualización según la página: 3 Nov 2022.',
+            'nota' => null,
+        ],
+        // Sólo para el de Río de 1908: la formación de Brasil, sus goles y el árbitro (✔ Nico,
+        // 2026-12-09: «Raphael Sampaio ?, E.Etchegaray 34p», de esta página). Ya está en la base desde
+        // partidos-1901-1904.php: se reconoce por la URL y por el sha256 de la copia.
+        'rsssf-arg-unoff-intres-det' => [
+            'tipo' => 'sitio',
+            'title' => 'RSSSF — Argentina National Team - Unofficial Matches - Match Details',
+            'url' => 'https://www.rsssf.org/tablesa/arg-unoff-intres-det.html',
+            'author' => 'Pablo Ciullini',
+            'attribution' => 'Pablo Ciullini (RSSSF)',
+            'tier' => 'secundaria',
+            'license_text' => '(C) Copyright Pablo Ciullini and RSSSF 2017/22. You are free to copy this document in whole or part provided that proper acknowledgement is given to the author. All rights reserved.',
+            'license_checked_on' => '2026-11-14',
+            'snapshot' => 'rsssf/arg-unoff-intres-det.html',
+            'sha256' => '8bdb4f353939d8994c3338d9de1b8e21bc0352aea4ba109629e4d3bec12f3634',
+            'copiada_el' => '2026-11-14',
+            'copia_nota' => 'Guardada por Nico desde el navegador; fecha de captura desconocida.',
             'nota' => null,
         ],
     ],
@@ -311,7 +330,7 @@ return [
             'copia' => ['albicelestes/1908/1908_brazil-argentina.html', '417e8d0cfba7117715ce0ba8ed09697b00be08f24bb15f95502eb66336945302'],
             'cancha' => 'Campo de la Liga Metropolitana', // ✔ Nico, 2026-12-09 (la copia: «Liga Metropolitana, Rio de Janeiro»)
             'local' => 'rival', // ✔ Nico: se juega en Rio de Janeiro
-            'arbitro' => null,
+            'arbitro' => ['nombre' => 'Mariano', 'apellido' => 'Reyna', 'pais' => 'AR'], // Ciullini: «Referee: Mariano Reyna (Arg).»
             'publico' => null,
             'argentina' => [
                 ['Guillermo Campbell', 'Alumni'],
@@ -326,19 +345,30 @@ return [
                 ['Lucio Burgos', 'San Isidro'],
                 ['Maximiliano Susán', 'Estudiantes'],
             ],
-            'rival_formacion' => [], // la copia no la da
+            // La copia no da la de Brasil: va la de Ciullini, tal cual la escribe («GUANABARA STATE TEAM:
+            // Coggin; V.Etchegaray, Octávio; Leal, Mutzenbecher, Lulu Rocha; F.Ramos, O.Gomes, E.Cox,
+            // E.Etchegaray, Raphael Sampaio.»).
+            'rival_formacion' => [
+                'Coggin', 'V.Etchegaray', 'Octávio', 'Leal', 'Mutzenbecher', 'Lulu Rocha',
+                'F.Ramos', 'O.Gomes', 'E.Cox', 'E.Etchegaray', 'Raphael Sampaio',
+            ],
+            // Los de Argentina, de la guía; los de Brasil, de Ciullini («Raphael Sampaio ?, E.Etchegaray 34p»).
             'goles_detalle' => [
                 ['lado' => 'argentina', 'autor' => 'Lucio Burgos', 'minuto' => 14, 'tipo' => 'gol'],
                 ['lado' => 'argentina', 'autor' => 'Maximiliano Susán', 'minuto' => 58, 'tipo' => 'gol'],
                 ['lado' => 'argentina', 'autor' => 'Lucio Burgos', 'minuto' => 81, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'Raphael Sampaio', 'minuto' => null, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'E.Etchegaray', 'minuto' => 34, 'tipo' => 'penal_convertido'],
             ],
-            'goles_sin_autor' => ['rival' => 2], // la copia no da los goles del rival
             'citas' => [
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'rsssf-arg-unoff-intres-det' => ['lineup_rival', 'events', 'referee'],
             ],
+            'nota' => 'La formación de Brasil, sus dos goles y el árbitro salen de la ficha de Pablo Ciullini (RSSSF). Esa ficha da otros goles de Argentina (V. Etchegaray en contra a los 7\', F. Dickinson a los 17\' y L. Burgos a los 55\') y otra cancha («Campo das Laranjeiras»); acá van los de la guía de El Gráfico.',
             'dudas' => [
                 '✔ Nico, 2026-12-09: es el partido 8 de la guía, oficial y contra Brasil. RSSSF lo da como no oficial contra «Guanabara State Team»; la copia, contra «Brazil Rio XI».',
-                'La copia no da la formación de Brasil ni los autores de sus 2 goles: a cotejar con el libro de Mantz.',
+                '✔ Nico, 2026-12-09: los goles de Brasil, de Ciullini. Con ellos van su formación y el árbitro (misma ficha).',
+                'Ciullini y la guía no coinciden en los goles de Argentina ni en la cancha; tampoco en el nombre de Dickinson (la copia: Carlos Edgard; Ciullini: «Frederick DICKINSON [Belgrano AC]»).',
             ],
         ],
         [

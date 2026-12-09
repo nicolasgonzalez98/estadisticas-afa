@@ -201,8 +201,18 @@ tramos (detalle 1902-1903, partidos 1905-1910 y detalle 1905-1910). Backup previ
   `1908-07-09-brasil`) y cancha **Campo de la Liga Metropolitana**. RSSSF lo da como no oficial contra
   «Guanabara State Team» (queda en la nota pública y en `official_basis`): es la primera excepción al
   criterio de Pelayes. Detalle citado a la guía: formación de Argentina y los 3 goles argentinos; los 2
-  de Brasil sin autor (`goles_sin_autor`). Registros vigentes del 2026-12-09:
-  `partidos-1905-1910-20261209_105516.json` y `detalle-1905-1910-20261209_105519.json`.
+  de Brasil sin autor (`goles_sin_autor`). Después (✔ Nico, 2026-12-09: «Raphael Sampaio ?,
+  E.Etchegaray 34p», de Ciullini) se sumaron de la ficha de Ciullini (`rsssf-arg-unoff-intres-det`,
+  la misma copia de 1901-1904) los 2 goles de Brasil (Sampaio sin minuto, Etchegaray de penal a los
+  34'), su formación y el árbitro **Mariano Reyna** (Arg). Ciullini da otros goles de Argentina (V.
+  Etchegaray en contra 7', F. Dickinson 17', L. Burgos 55'), otra cancha («Campo das Laranjeiras») y
+  «Frederick» Dickinson: quedan los de la guía, con la diferencia en la nota pública. Backup
+  `seleccion_20261209_190403_manual.sql.gz`. Registros vigentes: `partidos-1905-1910-20261209_105516.json`
+  y `detalle-1905-1910-20261209_190407.json`.
+- **Confirmado sin cambios** (✔ Nico, 2026-12-09): canchas de 1902 (Paso del Molino) y 1903 (Hípica);
+  el Gran Premio de Honor Argentino es el único nombre de copa que cambia; la guía no dice nada del
+  desempate de la Copa Honor Argentino 1910. Southampton 1904: Nico ve «T. Bluff» (fuente por
+  confirmar); sigue con las dos grafías de Ciullini.
 - **Clubes y nombres**: el Estudiantes de Susán y Tristán González es **Estudiantes (BA)** (no LP).
   «JB Sheridan» → **J.B. Sheridan**; «Harry Hayes» → **Juan Enrique Hayes**, apodo «Harry» (el de la
   copia queda como alias).

@@ -125,8 +125,10 @@ class CompletaPartidosTest extends TestCase
         $rio = Game::where('slug', '1908-07-09-brasil')->first();
         $this->assertTrue($rio->official); // ✔ Nico: el partido 8 de la guía
         $this->assertSame('Campo de la Liga Metropolitana', $rio->venue->name);
-        $this->assertSame(3, $rio->events()->count());
-        $this->assertSame(0, $rio->lineupEntries()->where('team_id', $rio->rival_team_id)->count());
+        $this->assertSame(5, $rio->events()->count()); // 3 de la guía y 2 de Brasil de Ciullini
+        $this->assertSame(11, $rio->lineupEntries()->where('team_id', $rio->rival_team_id)->count());
+        $this->assertSame(34, $rio->events()->where('type', 'penal_convertido')->where('team_id', $rio->rival_team_id)->value('minute'));
+        $this->assertSame('Mariano Reyna', $rio->referee->fullName());
         $this->assertSame(0, Game::where('slug', '1910-05-27-chile')->first()->lineupEntries()->count());
         $this->assertSame('Gran Premio de Honor Argentino 1908', Game::where('slug', '1908-10-04-uruguay')->first()->edition->label);
 
