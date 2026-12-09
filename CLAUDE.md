@@ -180,6 +180,31 @@ resultado o la fecha no coinciden con la base. Las personas que ya existen se en
 las nombra en `mismas_personas`; `renombrar` y `alias_de_clubes` aplican decisiones de Nico y se
 deshacen. `App\Support\CompletaPartidos`, probado en `CompletaPartidosTest`.
 
+### 1905-1910 (detalle de los oficiales) · ✅ cargado en la base (2026-12-08)
+
+✔ Nico (2026-12-08): las síntesis de `D:\Nicolas\albiceleste`. Mapa: `database/data/detalle-1905-1910.php`
+(generado desde las 18 fichas de Albicelestes, copias en `snapshots/albicelestes/`). Backup
+`storage/app/backups/seleccion_20261208_222747_antes-de-completar.sql.gz`, registro
+`storage/app/imports/detalle-1905-1910-20261208_222749.json`. Se citan la guía de El Gráfico (formación
+de Argentina con club, cancha, goles) y el libro de formaciones (la del rival), «Cotejado por Nico en
+el PDF.»; Albicelestes no se cita.
+- **Trajo**: los 18 oficiales con las dos formaciones (396 renglones), 62 goles con minuto (penales
+  convertidos y un gol en contra de Alberto García en 1909) y la cancha. 44 personas, 7 clubes, 6
+  canchas, 90 citas.
+- **Decisiones de Nico**: los 8 que ya estaban (Buruca Laforia, Carlos Brown, Jorge Gibson Brown,
+  Carlos Edgard Dickinson, Gottlob Weiss, Juan José Moore, Carlos Buchanan, Ernesto Brown) son los
+  mismos; «Arthur Forrester» (1904) pasa a **Arturo Forrester** (Arthur queda como alias); la cancha de
+  1904 pasa a **Campo de la Sociedad Sportiva**; clubes **Estudiantes (LP)** y **Newell's Old Boys**
+  (con «Estudiantes» y «Newell's» como alias); los demás como los escribe la copia (Gimnasia y
+  Esgrima BA, River Plate, Rosario Central, San Isidro, Porteño).
+- **No trajo**: árbitro, público, local, capitanes y DT (las fichas de estos años no los dan); el
+  cambio de arquero de 1907 (Alfredo Brown atajó el segundo tiempo, sin minuto).
+- **Sorprendió**: Albicelestes pone el 27/05/1910 como amistoso y el 05/06 como Copa Centenario;
+  RSSSF al revés (queda RSSSF hasta que Nico lo vea en la guía). El gol de Chile del 27/05 no tiene
+  minuto. Según la copia, la Copa Lipton 1905 quedó para Uruguay pese al 0-0 (sin cargar).
+- **Importador**: `CompletaPartidos` ahora reconoce clubes por sus alias, enlaza los penales
+  convertidos y acepta `canchas` y `renombrar_canchas` (se deshacen).
+
 ### 1905-1910 · ✅ cargado en la base (2026-12-02), sólo el resultado
 
 ✔ Nico (2026-12-02): «las fichas de oficiales y no oficiales hasta 1910», antes de la Copa América
@@ -313,7 +338,8 @@ Copa América 1916-1923 pasó a la etapa 2.
   minuto, cancha, capitanes y local de los dos oficiales en la base, con las correcciones del cotejo
   de Nico (ver «Cargas»).
 - ✅ **1905-1910** (2026-12-02): 35 partidos con su resultado (ver «Cargas»).
-- Sigue: el detalle de los oficiales de 1905-1910 (Albicelestes → guía y libro), el de los no
+- ✅ **Detalle de los oficiales de 1905-1910** (2026-12-08): formaciones, goles y cancha (ver «Cargas»).
+- Sigue: la bandera de los rivales (el importador no les carga el país), el detalle de los no
   oficiales (Ciullini) y después la Copa América 1916 con tabla y planteles de Argentina, campeón y
   subcampeón (✔ Nico, 2026-12-02); después, las páginas. Antes: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
   pasar las fuentes de cada partido a un mapa) o seguir con las páginas (1.2 portada, 1.4 copas,

@@ -202,3 +202,6 @@ re-descubren: se traen cuando se carguen esos partidos.
   «Copa Centenario Revolución de Mayo») son los de Albicelestes, a confirmar con la guía; el desempate
   de la Copa Honor 1910 (1-1 el 13/11 «definido en tiempo suplementario» y 2-6 el 27/11); el
   «Brazil-Argentina» de 1908 que Albicelestes da como no oficial y RSSSF no lista con ese rival.
+- **Detalle de los oficiales de 1905-1910** (cargado el 2026-12-08; Nico lo coteja desde la app): la
+  competencia del 27/05 y del 05/06/1910 (Albicelestes y RSSSF las cruzan); el minuto del gol de
+  Chile del 27/05; si la Copa Lipton 1905 quedó para Uruguay pese al 0-0; el cambio de arquero de 1907.
