@@ -208,19 +208,24 @@ return [
             'dudas' => [],
         ],
         [
-            'clave' => '1908-07-09-guanabara-state-team',
+            // ✔ Nico, 2026-12-09: «este partido es el partido 8, es oficial y contra Brasil». Manda la guía
+            // sobre el criterio de Pelayes (que lo pone entre los no oficiales, contra un combinado).
+            'clave' => '1908-07-09-brasil',
             'fecha' => '1908-07-09', 'precision' => 'dia',
             'ciudad' => 'Rio de Janeiro', 'pais' => 'BR', 'cancha' => null,
-            'rival' => ['nombre' => 'Guanabara State Team', 'tipo' => 'combinado'],
+            'rival' => ['nombre' => 'Brasil', 'tipo' => 'seleccion'],
             'competencia' => 'Friendly',
             'goles' => [3, 2],
-            'oficial' => false,
-            'base_oficial' => 'Figura en la «List of Other Matches» de Pelayes (sección «With Combineds»), no en la lista numerada de oficiales.',
+            'oficial' => true,
+            'base_oficial' => 'Partido n.º 8 de la guía de El Gráfico (1997). RSSSF lo pone en la «List of Other Matches» de Pelayes (sección «With Combineds»), no en la lista numerada de oficiales.',
             'dt' => null,
             'fuente' => 'rsssf-arg-unoff-intres',
             'ref_externa' => ['proveedor' => 'rsssf-otros-combinados', 'id' => '5'],
             'crudo' => ' 5  09-07-1908  Rio de Janeiro  Guanabara State Team             Friendly           3-2   -',
-            'dudas' => [],
+            'nota' => 'RSSSF lo da como no oficial, contra un combinado («Guanabara State Team»); la guía de El Gráfico lo cuenta como oficial, contra Brasil.',
+            'dudas' => [
+                'Oficial y contra Brasil por la guía (✔ Nico, 2026-12-09), no por las listas de Pelayes: es la primera excepción al criterio de §2.',
+            ],
         ],
         [
             'clave' => '1908-07-11-english-of-rio-de-janeiro',

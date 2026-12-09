@@ -122,7 +122,9 @@ class CompletaPartidosTest extends TestCase
         // Local por la ciudad, nota que se suma a la de la carga, goles del rival sin autor y el 27/05 sin detalle.
         $this->assertSame('Argentina', $p1908->home->name);
         $this->assertStringContainsString('Alfredo Brown', Game::where('slug', '1907-08-15-uruguay')->first()->notes);
-        $rio = Game::where('slug', '1908-07-09-guanabara-state-team')->first();
+        $rio = Game::where('slug', '1908-07-09-brasil')->first();
+        $this->assertTrue($rio->official); // ✔ Nico: el partido 8 de la guía
+        $this->assertSame('Campo de la Liga Metropolitana', $rio->venue->name);
         $this->assertSame(3, $rio->events()->count());
         $this->assertSame(0, $rio->lineupEntries()->where('team_id', $rio->rival_team_id)->count());
         $this->assertSame(0, Game::where('slug', '1910-05-27-chile')->first()->lineupEntries()->count());

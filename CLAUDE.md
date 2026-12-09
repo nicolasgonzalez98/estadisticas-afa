@@ -196,10 +196,13 @@ tramos (detalle 1902-1903, partidos 1905-1910 y detalle 1905-1910). Backup previ
 - **Fechas**: el de Montevideo de la Copa Newton 1909 pasa al **09/09/1909** (la guía; RSSSF y la copia
   dicen 19/09): slug `1909-09-09-uruguay`, con nota pública.
 - **27/05/1910 con Chile**: no figura en la guía → queda sin detalle (pendiente); sigue oficial por Pelayes.
-- **Partido 8 de la guía**: por el orden, es el de Río del 09/07/1908 (RSSSF: «Guanabara State Team»,
-  no oficial; la copia: «Brazil Rio XI»). Se cargó su detalle citado a la guía: formación de Argentina y
-  los 3 goles argentinos; los 2 del rival sin autor (`goles_sin_autor`); sin cancha («Liga
-  Metropolitana» es una liga). Sigue **no oficial** hasta que Nico decida.
+- **Partido 8 de la guía**: el de Río del 09/07/1908 (✔ Nico, 2026-12-09: «es el partido 8, es
+  oficial y contra Brasil»). Pasó a **oficial**, rival **Brasil** (selección; slug
+  `1908-07-09-brasil`) y cancha **Campo de la Liga Metropolitana**. RSSSF lo da como no oficial contra
+  «Guanabara State Team» (queda en la nota pública y en `official_basis`): es la primera excepción al
+  criterio de Pelayes. Detalle citado a la guía: formación de Argentina y los 3 goles argentinos; los 2
+  de Brasil sin autor (`goles_sin_autor`). Registros vigentes del 2026-12-09:
+  `partidos-1905-1910-20261209_105516.json` y `detalle-1905-1910-20261209_105519.json`.
 - **Clubes y nombres**: el Estudiantes de Susán y Tristán González es **Estudiantes (BA)** (no LP).
   «JB Sheridan» → **J.B. Sheridan**; «Harry Hayes» → **Juan Enrique Hayes**, apodo «Harry» (el de la
   copia queda como alias).

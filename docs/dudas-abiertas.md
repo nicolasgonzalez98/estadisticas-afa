@@ -198,19 +198,21 @@ re-descubren: se traen cuando se carguen esos partidos.
   árbitro y nombres). Queda: la **cancha de 1902** (copia: «Paso del Molino»; Wikipedia: «Albion FC
   Field» / «Field del Albion», en Paso del Molino) y la de 1903 («Hípica» o «Palermo», según Wikipedia
   es); la formación de Uruguay de 1903 contra el libro. Árbitro (Ruud) y público (4500) de 1903, ✔ Nico en la guía el 2026-11-30.
-- **1905-1910** (cargado el 2026-12-02): los nombres en castellano de las copas («Copa Honor Argentino»,
-  «Copa Centenario Revolución de Mayo») son los de Albicelestes, a confirmar con la guía; el desempate
-  de la Copa Honor 1910 (1-1 el 13/11 «definido en tiempo suplementario» y 2-6 el 27/11); el
-  «Brazil-Argentina» de 1908 que Albicelestes da como no oficial y RSSSF no lista con ese rival.
-- **Detalle de los oficiales de 1905-1910** (cargado el 2026-12-08; Nico lo coteja desde la app): la
-  competencia del 27/05 y del 05/06/1910 (Albicelestes y RSSSF las cruzan); el minuto del gol de
-  Chile del 27/05; si la Copa Lipton 1905 quedó para Uruguay pese al 0-0; el cambio de arquero de 1907.
-- **Cotejo de 1905-1910** (2026-12-08, después de las correcciones de Nico):
-  - **El partido 8 de la guía**: ¿es el de Río del 09/07/1908 (RSSSF «Guanabara State Team», no
-    oficial)? Si la guía lo cuenta, ¿pasa a oficial o se mantiene el criterio de Pelayes?
+- **1905-1910** (estado al 2026-12-09, después del cotejo de Nico):
+  - ✅ Resueltas por Nico (2026-12-08/09): Gran Premio de Honor Argentino en 1908 y 1909; 27/05/1910
+    amistoso y 05/06 Copa Centenario; Copa Newton 1909 el 09/09; el cambio de 1907 va como nota; el
+    partido de Río del 09/07/1908 es el **n.º 8 de la guía, oficial y contra Brasil**, en el «Campo de
+    la Liga Metropolitana» (primera excepción al criterio de Pelayes de §2).
   - **Copa Lipton 1905**: la guía dice que la copa quedó para Uruguay; RSSSF (Gorgazzi y Pierrend), que
     fue compartida y Argentina quedó de tenedora. Van las dos en la nota; no se carga campeón.
-  - **27/05/1910 con Chile**: no figura en la guía. Sin detalle hasta tener otra fuente; ¿sigue oficial?
+  - **27/05/1910 con Chile**: no figura en la guía. Sin detalle hasta tener otra fuente; ¿sigue oficial
+    (Pelayes lo cuenta, n.º 14)?
+  - **Nombres de las copas** que quedan de Albicelestes: «Copa Lipton», «Copa Newton», «Copa Honor
+    Argentino» (1910) y «Copa Centenario Revolución de Mayo»: ¿así en la guía?
+  - **Desempate de la Copa Honor Argentino 1910**: 1-1 el 13/11 «definido en tiempo suplementario» y
+    2-6 el 27/11. ¿Qué dice la guía?
   - **Estudiantes (BA)**: quedaron así todos los «Estudiantes» de la copia (Ginocchio, Colin Campbell y
     Enrique Rojo incluidos). Si alguno es de La Plata, se separa.
+  - **Brasil 1908**: la formación de Brasil y los autores de sus 2 goles (la copia no los da): ¿están
+    en el libro de Mantz?
   - **Libro de Gabriel Mantz**: editorial y año.

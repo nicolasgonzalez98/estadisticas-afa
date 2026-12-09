@@ -305,11 +305,11 @@ return [
 
         // ---------------------------------------------------------------- 1908
         [
-            'clave' => '1908-07-09-guanabara-state-team',
+            'clave' => '1908-07-09-brasil',
             'fecha' => '1908-07-09',
             'goles' => [3, 2],
             'copia' => ['albicelestes/1908/1908_brazil-argentina.html', '417e8d0cfba7117715ce0ba8ed09697b00be08f24bb15f95502eb66336945302'],
-            'cancha' => null, // la copia dice «Liga Metropolitana, Rio de Janeiro»: es una liga, no una cancha
+            'cancha' => 'Campo de la Liga Metropolitana', // ✔ Nico, 2026-12-09 (la copia: «Liga Metropolitana, Rio de Janeiro»)
             'local' => 'rival', // ✔ Nico: se juega en Rio de Janeiro
             'arbitro' => null,
             'publico' => null,
@@ -334,11 +334,11 @@ return [
             ],
             'goles_sin_autor' => ['rival' => 2], // la copia no da los goles del rival
             'citas' => [
-                'el-grafico-1997' => ['date', 'lineup_argentina', 'events'],
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
             ],
             'dudas' => [
-                '✔ Nico, 2026-12-08: «falta el partido 8 de la guía». Por el orden de la guía es éste (1902, 1903, 1905, dos de 1906, dos de 1907 y éste): a confirmar.',
-                'RSSSF lo da como no oficial, contra «Guanabara State Team»; la copia, contra «Brazil Rio XI», y aclara que no es oficial porque la CBF no existía. Queda no oficial (criterio de Pelayes) hasta que Nico decida.',
+                '✔ Nico, 2026-12-09: es el partido 8 de la guía, oficial y contra Brasil. RSSSF lo da como no oficial contra «Guanabara State Team»; la copia, contra «Brazil Rio XI».',
+                'La copia no da la formación de Brasil ni los autores de sus 2 goles: a cotejar con el libro de Mantz.',
             ],
         ],
         [
