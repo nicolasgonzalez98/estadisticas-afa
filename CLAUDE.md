@@ -112,6 +112,24 @@ Docker sería lento.
 - **Se puede publicar incompleto**, pero diciendo honestamente qué falta: los estados vacíos son
   parte del diseño.
 
+### Lo que dejó Archivo Quemero para las páginas (resumen pedido por Nico, 2026-12-10)
+
+Las decisiones de cada pantalla están en `../archivo-quemero/CLAUDE.md`, en bloques con fecha: buscar
+«Revisión UX: tandas 0 a 3», «Menos textos aclaratorios», «Filtros con lo que hay», «La ficha del
+jugador, primera tanda», «/competencia/{competencia}/{edicion} rediseñada», «La ficha del rival, como
+la referencia», «/estadios rediseñado», «/arbitros y /arbitro/{slug} rediseñados» y «/records». Lo que
+sólo estaba en la memoria de ese proyecto, y vale acá:
+- **Un ajuste va sólo a la página que nombra Nico.** Si toca un componente compartido, se acota con
+  una prop o se avisa antes; los cambios generales los pide él aparte.
+- **Sin cookies ni avisos de permisos**: Nico no quiere que un sitio nuevo pida permisos (medición sin
+  cookies, como Cloudflare Web Analytics).
+- **Quejas que se repitieron** (no repetirlas): hacer cosas no pedidas («gastás tokens al pedo»); decir
+  «cargué todo» sin cruzar cada fuente con la base; elegir solo entre fechas que no coinciden (siempre
+  se pregunta, mostrando lo que dice cada fuente).
+- **Lo rechazado allá**: la barrita V/E/D por año en la ficha del rival y esconder los filtros en el
+  celular. Lo elegido: filtros en vivo sin recargar, un bloque de cifras por ficha, menos textos
+  aclaratorios, índice al costado en récords.
+
 ### 🎨 Revisión de diseño
 
 El Design System **se copia del de Archivo Quemero** (Nico, 2026-11-12): tokens, componentes, la
