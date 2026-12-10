@@ -253,8 +253,8 @@ re-descubren: se traen cuando se carguen esos partidos.
     Roque Sáenz Peña, Copa Julio Roca, Copa América (RSSSF: «Extra America Cup») y **Trofeo Circular**
     (RSSSF: «Press Circle Cup»; ¿no es la Copa Círculo de la Prensa?). La de Honor de 1911-1914 va como
     «Copa Honor Argentino», como la de 1910.
-  - **Selección disidente**: Pelayes marca 6 oficiales (22/09/1912, 31/08/1913, 30/08/1914, 13/09/1914,
-    20/09/1914 y 27/09/1914) como de la «Dissident Argentine national team», «oficializado por FIFA».
-    ¿La guía los cuenta?
-  - **27/04/1913, Argentina 0-0 Uruguay** (amistoso): está en Albicelestes y no en Pelayes. ¿Está en la
-    guía? Si es oficial, cambia la numeración desde ahí.
+  - **Selección disidente** (✔ Nico, 2026-12-09: «están todos» en la guía, salvo los de Brasil, que
+    busca): los de Brasil son el 20/09/1914 (amistoso, 3-0) y el 27/09/1914 (Copa Julio Roca, 0-1),
+    los dos en Buenos Aires.
+  - ✅ **27/04/1913, Argentina 0-0 Uruguay** (✔ Nico: está en la guía): cargado como oficial, citado a
+    la guía. La ciudad (Buenos Aires) sale de la copia: a cotejar.

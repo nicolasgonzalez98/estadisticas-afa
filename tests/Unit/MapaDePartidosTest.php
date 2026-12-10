@@ -72,6 +72,9 @@ class MapaDePartidosTest extends TestCase
         $textos = [];
 
         foreach ($mapa['fuentes'] as $clave => $fuente) {
+            if (\App\Support\CargaDeMapa::esImpresa($fuente)) {
+                continue; // impresa: la coteja Nico en su PDF
+            }
             $ruta = $carpeta.$fuente['snapshot'];
 
             if (! is_file($ruta)) {
@@ -83,6 +86,11 @@ class MapaDePartidosTest extends TestCase
         }
 
         foreach ($mapa['partidos'] as $p) {
+            if (! isset($textos[$p['fuente']])) {
+                $this->assertNotEmpty($p['base_oficial'], "{$p['clave']}: un partido de fuente impresa dice por qué está");
+
+                continue;
+            }
             $this->assertStringContainsString(
                 $this->normalizar($p['crudo']), $textos[$p['fuente']],
                 "{$p['clave']}: el renglón literal no está en la fuente",

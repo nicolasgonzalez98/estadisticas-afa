@@ -75,6 +75,9 @@ class CargaDeMapa
         $problemas = [];
 
         foreach ($this->mapa['fuentes'] as $clave => $fuente) {
+            if (self::esImpresa($fuente)) {
+                continue; // la guía o un libro: no hay copia que comprobar, la coteja Nico
+            }
             $ruta = $this->carpetaDeCopias.'/'.$fuente['snapshot'];
             if (! is_file($ruta)) {
                 $problemas[] = "No está la copia de «{$clave}» ({$fuente['snapshot']}): sin ella no se puede comprobar qué se leyó.";
@@ -84,6 +87,9 @@ class CargaDeMapa
         }
 
         foreach ($this->mapa['partidos'] as $p) {
+            if (($p['crudo'] ?? null) === null && ! self::esImpresa($this->mapa['fuentes'][$p['fuente']] ?? [])) {
+                $problemas[] = "{$p['clave']}: falta el renglón literal de la fuente (sólo puede faltar si la fuente es impresa).";
+            }
             if (! isset(self::COMPETENCIAS[$p['competencia']])) {
                 $problemas[] = "{$p['clave']}: no sé cargar la competencia «{$p['competencia']}» todavía.";
             }
@@ -134,7 +140,10 @@ class CargaDeMapa
         $nuevos = ['equipos' => [], 'personas' => [], 'canchas' => [], 'ediciones' => [], 'fuentes' => []];
 
         foreach ($this->mapa['fuentes'] as $fuente) {
-            if (! Source::where('url', $fuente['url'])->exists()) {
+            $existe = self::esImpresa($fuente)
+                ? Source::where('title', $fuente['title'])->where('type', $fuente['tipo'])->exists()
+                : Source::where('url', $fuente['url'])->exists();
+            if (! $existe) {
                 $nuevos['fuentes'][] = $fuente['title'];
             }
         }
@@ -319,6 +328,7 @@ class CargaDeMapa
         // La fuente del renglón respalda el partido entero; la del detalle, formaciones, goles y cancha.
         $partido->factSources()->create([
             'source_id' => $fuentes[$p['fuente']]->id, 'stated_value' => $p['crudo'], 'confidence' => 'confirmado',
+            'note' => $this->mapa['fuentes'][$p['fuente']]['nota'] ?? null,
         ]);
         if (isset($p['fuente_detalle'])) {
             $campos = array_filter([
@@ -416,8 +426,28 @@ class CargaDeMapa
     }
 
     /** La fuente y su copia guardada, con la licencia textual que se leyó en su pie. */
+    /** Una fuente impresa (la guía de El Gráfico, un libro): sin URL ni copia; la coteja Nico en su PDF. */
+    public static function esImpresa(array $fuente): bool
+    {
+        return in_array($fuente['tipo'] ?? null, ['revista', 'libro'], true);
+    }
+
     private function fuente(array $fuente): Source
     {
+        if (self::esImpresa($fuente)) {
+            // Igual que en CompletaPartidos: se reconoce por título y tipo.
+            $source = Source::firstOrCreate(['title' => $fuente['title'], 'type' => $fuente['tipo']], [
+                'publication' => $fuente['publication'] ?? null,
+                'author' => $fuente['author'] ?? null,
+                'attribution' => $fuente['attribution'] ?? null,
+                'tier' => $fuente['tier'] ?? null,
+                'notes' => $fuente['notes'] ?? null,
+            ]);
+            $this->anotar('sources', $source);
+
+            return $source;
+        }
+
         $source = Source::firstOrCreate(['url' => $fuente['url']], [
             'type' => 'sitio',
             'title' => $fuente['title'],

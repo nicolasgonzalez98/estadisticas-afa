@@ -196,8 +196,9 @@ tramos), `seleccion_20261209_202530_manual.sql.gz` (capitanes) y `seleccion_2026
 `partidos-1901-1904-20261209_202041.json`, `detalle-1902-1903-20261209_202042.json`,
 `partidos-1905-1910-20261209_202043.json`, `detalle-1905-1910-20261209_211611.json` y
 `detalle-no-oficiales-1905-1910-20261209_211613.json`; después, `partidos-1911-1916-20261209_212329.json`
-(backup automático `seleccion_20261209_212328_antes-de-cargar.sql.gz`). Los registros de las secciones
-de abajo ya no sirven. Base: 88 partidos (33 con formación), 94 personas, 18 fuentes.
+(backup automático `seleccion_20261209_212328_antes-de-cargar.sql.gz`) y `partidos-1911-1916-20261209_223646.json`
+(sólo el 27/04/1913; backup `seleccion_20261209_223646_antes-de-cargar.sql.gz`). Los registros de las
+secciones de abajo ya no sirven. Base: 89 partidos (33 con formación), 94 personas, 18 fuentes.
 
 ### 1911-1916 · ✅ cargado en la base (2026-12-09), sólo el resultado
 
@@ -215,8 +216,12 @@ Pelayes (las mismas copias que 1905-1910).
   día llevan la ciudad en la clave (`1916-08-15-uruguay-montevideo` y `-avellaneda`, ídem el 01/10).
 - **Sorprendió**: Pelayes marca 6 oficiales de 1912-1914 como de la «selección argentina disidente»,
   «oficializado por FIFA» (nota pública); Albicelestes tiene un Argentina 0-0 Uruguay amistoso del
-  27/04/1913 que Pelayes no lista (no se cargó); el 30/08/1914 hubo dos selecciones argentinas
-  jugando (la disidente en Montevideo y otra contra Torino en Buenos Aires).
+  27/04/1913 que Pelayes no lista; el 30/08/1914 hubo dos selecciones argentinas jugando (la
+  disidente en Montevideo y otra contra Torino en Buenos Aires).
+- **27/04/1913, Argentina 0-0 Uruguay** (✔ Nico, 2026-12-09: está en la guía): cargado como **oficial**
+  con la guía como fuente (impresa, sin renglón literal; RSSSF no lo lista, tampoco la lista de Uruguay
+  de Tabeira). La ciudad sale de la copia de trabajo, a cotejar. `CargaDeMapa` acepta ahora una fuente
+  `revista`/`libro` sin copia (`esImpresa()`): el partido va con `crudo` null y la nota de la fuente.
 
 ### Árbitros de los oficiales 1905-1910 · ✅ cargado (2026-12-09)
 

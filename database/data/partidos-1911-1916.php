@@ -8,7 +8,7 @@
  * Fuentes: las dos listas de Pelayes en RSSSF (las mismas copias que 1905-1910). Generado desde los
  * renglones literales. Lo que la fuente no dice queda en null; RSSSF no dice quién fue local.
  *
- * 32 oficiales (n.º 21 a 52) y 16 no oficiales: 5 con clubes y 11 con combinados (✔ Nico, 2026-12-09:
+ * 33 oficiales (los n.º 21 a 52 de Pelayes y el 27/04/1913, que sólo está en la guía) y 16 no oficiales: 5 con clubes y 11 con combinados (✔ Nico, 2026-12-09:
  * los combinados de RSSSF van en castellano, con el nombre de RSSSF como alias, y con la bandera de
  * donde son). Las copas nuevas van con el nombre de Albicelestes (`CargaDeMapa::COMPETENCIAS`).
  * Cuando hay dos partidos con el mismo rival el mismo día (15/08 y 01/10/1916, en Montevideo y en
@@ -43,6 +43,17 @@ return [
             'charset' => 'ISO-8859-1',
             'copiada_el' => '2026-11-14',
             'copia_nota' => 'Guardada por Nico desde el navegador; fecha de captura desconocida.',
+        ],
+        // Fuente impresa: sólo para el 27/04/1913, que no está en RSSSF (✔ Nico, 2026-12-09: está en la guía).
+        'el-grafico-1997' => [
+            'tipo' => 'revista',
+            'title' => 'Historia de la Selección Argentina de Fútbol',
+            'publication' => 'El Gráfico',
+            'author' => null,
+            'attribution' => 'El Gráfico',
+            'tier' => 'secundaria',
+            'notes' => 'Guía de 1997. Digitalizada en PDF por Nico; el cotejo de cada partido lo hace él.',
+            'nota' => 'Cotejado por Nico en el PDF.',
         ],
     ],
 
@@ -347,6 +358,23 @@ return [
         ],
 
         // ---------------------------------------------------------------- 1913
+        [
+            'clave' => '1913-04-27-uruguay',
+            'fecha' => '1913-04-27', 'precision' => 'dia',
+            'ciudad' => 'Buenos Aires', 'pais' => 'AR', 'cancha' => null,
+            'rival' => ['nombre' => 'Uruguay', 'tipo' => 'seleccion', 'pais' => 'UY'],
+            'competencia' => 'Friendly',
+            'goles' => [0, 0],
+            'oficial' => true,
+            'base_oficial' => 'Figura en la guía de El Gráfico (1997) (✔ Nico, 2026-12-09). RSSSF no lo lista: ni Pelayes ni la lista de Uruguay de Martín Tabeira.',
+            'dt' => null,
+            'fuente' => 'el-grafico-1997',
+            'crudo' => null, // fuente impresa
+            'nota' => 'No figura en las listas de RSSSF; lo cuenta la guía de El Gráfico.',
+            'dudas' => [
+                'La ciudad sale de la copia de trabajo (Albicelestes: «Gimnasia y Esgrima, Buenos Aires»): a cotejar en la guía.',
+            ],
+        ],
         [
             'clave' => '1913-06-15-uruguay',
             'fecha' => '1913-06-15', 'precision' => 'dia',
