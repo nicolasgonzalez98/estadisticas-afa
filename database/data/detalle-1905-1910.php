@@ -78,6 +78,164 @@ return [
             'copia_nota' => 'Guardada por Nico desde el navegador; fecha de captura desconocida.',
             'nota' => null,
         ],
+        // Árbitros de los oficiales (2026-12-09): los encontró el agente de árbitros de Nico; cada renglón se
+        // cotejó en estas copias. Los nombres completos de las iniciales, ✔ Nico.
+        'rsssf-newton-det' => [
+            'tipo' => 'sitio',
+            'title' => 'RSSSF — Copa Newton - Match Details',
+            'url' => 'https://www.rsssf.org/tablesn/newton-det.html',
+            'author' => 'Pablo Ciullini',
+            'attribution' => 'Pablo Ciullini (RSSSF)',
+            'tier' => 'secundaria',
+            'license_text' => '(C) Copyright Pablo Ciullini and RSSSF 2019/21. You are free to copy this document in whole or part provided that proper acknowledgement is given to the author. All rights reserved.',
+            'license_checked_on' => '2026-12-09',
+            'snapshot' => 'rsssf/newton-det.html',
+            'sha256' => '7beef2878a5ff07f880156508ede9bcb0c78842ac7514caf871a7d723c6dd3a3',
+            'copiada_el' => '2026-12-09',
+            'copia_nota' => 'Última actualización según la página: 8 Apr 2021. La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'rsssf-honorarg' => [
+            'tipo' => 'sitio',
+            'title' => 'RSSSF — Copa Premio Honor Argentino',
+            'url' => 'https://www.rsssf.org/tablesh/honorarg.html',
+            'author' => 'José Luis Pierrend',
+            'attribution' => 'José Luis Pierrend (RSSSF)',
+            'tier' => 'secundaria',
+            'license_text' => '(C) Copyright José Luis Pierrend and RSSSF 1998/2019. You are free to copy this document in whole or part provided that proper acknowledgement is given to the author. All rights reserved.',
+            'license_checked_on' => '2026-12-09',
+            'snapshot' => 'rsssf/honorarg.html',
+            'sha256' => '599adc4114ad4c633d979096520fb579260dc2ff5fbfb1e382e8bdbf9f29f0ea',
+            'copiada_el' => '2026-12-09',
+            'copia_nota' => 'Última actualización según la página: 29 May 2019. La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'wikipedia-es-centenario' => [
+            'tipo' => 'sitio',
+            'title' => 'Wikipedia (español) — Copa Centenario Revolución de Mayo',
+            'url' => 'https://es.wikipedia.org/wiki/Copa_Centenario_Revoluci%C3%B3n_de_Mayo',
+            'author' => null,
+            'attribution' => 'Colaboradores de Wikipedia',
+            'tier' => 'terciaria',
+            'license_text' => 'Creative Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA 4.0).',
+            'license_checked_on' => '2026-12-09',
+            'snapshot' => 'wikipedia/es-copa-centenario-revolucion-de-mayo.html',
+            'sha256' => '9aadaeaa9fd1dd7a7764f00daaab8282e0378e61647f3ca6c3dbbed133259a53',
+            'copiada_el' => '2026-12-09',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'partidosdelaroja-1910-09-11' => [
+            'tipo' => 'sitio',
+            'title' => 'Partidos de la Roja — [11/09/1910] Chile-Argentina | 0:3',
+            'url' => 'https://www.partidosdelaroja.com/1970/01/11091910-chile-argentina-03.html',
+            'author' => null,
+            'attribution' => 'Partidos de la Roja',
+            'tier' => 'secundaria',
+            'license_text' => 'Creative Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA 4.0). Según el pie de la página.',
+            'license_checked_on' => '2026-12-09',
+            'snapshot' => 'partidosdelaroja/11091910-chile-argentina-03.html',
+            'sha256' => '4897051843b6d1a86841647499162964d5f817f2ff62af66205acda31c936cf5',
+            'copiada_el' => '2026-12-09',
+            'copia_nota' => 'Bajada con curl; mismo sha256 que la copia del agente de árbitros.',
+            'nota' => null,
+        ],
+        'auf-1905-08-15' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Argentina vs Uruguay (15/08/1905)',
+            'url' => 'https://www.auf.org.uy/amistosoargentina-vs-uruguay1905-08-15/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-09',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistosoargentina-vs-uruguay1905-08-15.html',
+            'sha256' => '343bad5de173d6fec3e6f375fea94a28696161aa47c41902d7fd60cdbf2312be',
+            'copiada_el' => '2026-12-09',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-1906-08-15' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Uruguay vs Argentina (15/08/1906)',
+            'url' => 'https://www.auf.org.uy/amistosouruguay-vs-argentina1906-08-15/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-09',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistosouruguay-vs-argentina1906-08-15.html',
+            'sha256' => '099baad8ce3f17781e3484697e06afc70e95b90e2ae52420f923c4472c7cb51f',
+            'copiada_el' => '2026-12-09',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-1907-08-15' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Argentina vs Uruguay (15/08/1907)',
+            'url' => 'https://www.auf.org.uy/amistosoargentina-vs-uruguay1907-08-15/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-09',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistosoargentina-vs-uruguay1907-08-15.html',
+            'sha256' => 'cd9815d5ad970802e8053c34531088f01ff948022afccfbda7bf8d79a697ac86',
+            'copiada_el' => '2026-12-09',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-1908-08-15' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Uruguay vs Argentina (15/08/1908)',
+            'url' => 'https://www.auf.org.uy/amistosouruguay-vs-argentina1908-08-15/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-09',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistosouruguay-vs-argentina1908-08-15.html',
+            'sha256' => '817c6ad7b2a25f0d6f724d3fbae53d7d3cba7698181093c8124364341069d63f',
+            'copiada_el' => '2026-12-09',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-1909-08-15' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Argentina vs Uruguay (15/08/1909)',
+            'url' => 'https://www.auf.org.uy/amistosoargentina-vs-uruguay1909-08-15/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-09',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistosoargentina-vs-uruguay1909-08-15.html',
+            'sha256' => 'dfdc364773294a61d5b157cf8672abf2c65fc2ad2c1c4c48937498199532935f',
+            'copiada_el' => '2026-12-09',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-1910-08-15' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Uruguay vs Argentina (15/08/1910)',
+            'url' => 'https://www.auf.org.uy/amistosouruguay-vs-argentina1910-08-15/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-09',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistosouruguay-vs-argentina1910-08-15.html',
+            'sha256' => '1e5d26f6b5e1e03540077b516e6450e6c3ba016ce0888849f29d8ad3e1966774',
+            'copiada_el' => '2026-12-09',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
     ],
 
     // ✔ Nico, 2026-12-08: nombres que corrige sobre el de la copia (que queda como alias).
@@ -130,7 +288,7 @@ return [
             'copia' => ['albicelestes/1905/1905_argentina-uruguay.html', '7797baa4b7ad35bff4d7ed6ae147cdc0dd09bcdca0baa988569682358c8893ae'],
             'cancha' => 'Campo de la Sociedad Sportiva',
             'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
-            'arbitro' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'Guillermo A.', 'apellido' => 'Jordan', 'pais' => 'AR'], // «Árbitro: Guillermo A. Jordan (ARG)»
             'publico' => null, // la copia no lo da
             'capitan' => 'Juan José Moore', // ✔ Nico, 2026-12-09: la guía, oficial n.º 3
             'argentina' => [
@@ -154,6 +312,7 @@ return [
             'goles_detalle' => [
             ],
             'citas' => [
+                'auf-1905-08-15' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
                 'rsssf-lipton' => ['notes'],
@@ -173,7 +332,7 @@ return [
             'copia' => ['albicelestes/1906/1906_uruguay-argentina.html', '19b9239b40ef69619bda245d22b3d5b90c6a209806558fa1dd434ea056df973e'],
             'cancha' => 'Parque Central',
             'local' => 'rival', // ✔ Nico: se juega en Montevideo
-            'arbitro' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'Guillermo', 'apellido' => 'McFarlane', 'pais' => 'AR'], // «Árbitro: Guillermo McFarlane (ARG)»
             'publico' => null, // la copia no lo da
             'capitan' => 'Carlos Edgard Dickinson', // ✔ Nico, 2026-12-09: la guía, oficial n.º 4
             'argentina' => [
@@ -199,6 +358,7 @@ return [
                 ['lado' => 'argentina', 'autor' => 'Tristan González', 'minuto' => 85, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-1906-08-15' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -211,7 +371,7 @@ return [
             'copia' => ['albicelestes/1906/1906_argentina-uruguay.html', '6901ba5f2fb083772af17e6822fa8420ec1dea51977fc48230aaed2abb32d2dc'],
             'cancha' => 'Campo de la Sociedad Sportiva',
             'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
-            'arbitro' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'Guillermo A.', 'apellido' => 'Jordan', 'pais' => 'AR'], // «Referee: G.Jordan (ARG).» (✔ Nico, 2026-12-09: el nombre completo)
             'publico' => null, // la copia no lo da
             'capitan' => 'Jorge Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 5 (Jorge Gibson Brown)
             'argentina' => [
@@ -238,6 +398,7 @@ return [
                 ['lado' => 'rival', 'autor' => 'Gilberto Peralta', 'minuto' => 87, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'rsssf-newton-det' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -252,7 +413,7 @@ return [
             'copia' => ['albicelestes/1907/1907_argentina-uruguay.html', '264177e36690d2d396ebd6a5b77c1d8b379e64c8f342b17f7ae51eebbf6aa85a'],
             'cancha' => 'Estudiantes',
             'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
-            'arbitro' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'Guillermo E.', 'apellido' => 'Leslie', 'pais' => 'AR'], // «Árbitro: Guillermo E. Leslie (ARG)»
             'publico' => null, // la copia no lo da
             'capitan' => 'Alfredo Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 6
             'argentina' => [
@@ -279,6 +440,7 @@ return [
                 ['lado' => 'rival', 'autor' => 'Pedro Zibechi', 'minuto' => 68, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-1907-08-15' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -295,7 +457,7 @@ return [
             'copia' => ['albicelestes/1907/1907_uruguay-argentina.html', '502da260556f66c29a3d05004cd61a3f00df4dec14314352076d444f8f86c80b'],
             'cancha' => 'Parque Central',
             'local' => 'rival', // ✔ Nico: se juega en Montevideo
-            'arbitro' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'Cecil B.', 'apellido' => 'Poole', 'pais' => 'UY'], // «Referee: C.Poole (URU).» (✔ Nico, 2026-12-09: el nombre completo)
             'publico' => null, // la copia no lo da
             'capitan' => 'Alfredo Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 7
             'argentina' => [
@@ -322,6 +484,7 @@ return [
                 ['lado' => 'argentina', 'autor' => 'Ricardo Malbrán', 'minuto' => 59, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'rsssf-newton-det' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -385,7 +548,7 @@ return [
             'copia' => ['albicelestes/1908/1908_uruguay-argentina.html', '9367269d96e944cc7c096dcaa7fcafc6317a2d1c403390980e8bc9354038b37f'],
             'cancha' => 'Parque Central',
             'local' => 'rival', // ✔ Nico: se juega en Montevideo
-            'arbitro' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'León', 'apellido' => 'Peyrou', 'pais' => 'UY'], // «Árbitro: León Peyrou (URU)»
             'publico' => null, // la copia no lo da
             'capitan' => 'Jorge Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 9 (Jorge Gibson Brown)
             'argentina' => [
@@ -413,6 +576,7 @@ return [
                 ['lado' => 'rival', 'autor' => 'Juan Carlos Bertone', 'minuto' => 75, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-1908-08-15' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -425,7 +589,7 @@ return [
             'copia' => ['albicelestes/1908/1908_argentina-uruguay.html', '75dd0bd11642089bfb980911a4e69addd78f798dc0d3ed5619af04cac6be16ff'],
             'cancha' => 'Gimnasia y Esgrima',
             'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
-            'arbitro' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'Mariano', 'apellido' => 'Reyna', 'pais' => 'AR'], // «Referee: M.Reyna (ARG).» (✔ Nico, 2026-12-09: el nombre completo)
             'publico' => null, // la copia no lo da
             'capitan' => 'Alfredo Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 10
             'argentina' => [
@@ -452,6 +616,7 @@ return [
                 ['lado' => 'rival', 'autor' => 'José Brachi', 'minuto' => 82, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'rsssf-newton-det' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -464,7 +629,7 @@ return [
             'copia' => ['albicelestes/1908/1908_argentina-uruguay-2.html', 'd00f4e660fb7ebeb3232580a9f8c40ed2ee4032e775adad333b320dbeaeb09ab'],
             'cancha' => 'Gimnasia y Esgrima',
             'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
-            'arbitro' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'Mariano', 'apellido' => 'Reyna', 'pais' => 'AR'], // «Referee: M.Reyna (ARG).» (✔ Nico, 2026-12-09: el nombre completo)
             'publico' => null, // la copia no lo da
             'capitan' => 'Alfredo Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 11
             'argentina' => [
@@ -489,6 +654,7 @@ return [
                 ['lado' => 'rival', 'autor' => 'José Brachi', 'minuto' => 82, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'rsssf-honorarg' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -503,7 +669,7 @@ return [
             'copia' => ['albicelestes/1909/1909_argentina-uruguay.html', '146b83e5f96eec365b732f0f1e9081896b8b21675a4d40bfddfb55a828535dc6'],
             'cancha' => 'Gimnasia y Esgrima',
             'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
-            'arbitro' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'Guillermo A.', 'apellido' => 'Jordan', 'pais' => 'AR'], // «Árbitro: Guillermo A. Jordan (ARG)»
             'publico' => null, // la copia no lo da
             'capitan' => 'Jorge Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 12 (Jorge Gibson Brown)
             'argentina' => [
@@ -530,6 +696,7 @@ return [
                 ['lado' => 'rival', 'autor' => 'Alberto Zumarán', 'minuto' => 88, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-1909-08-15' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -542,7 +709,7 @@ return [
             'copia' => ['albicelestes/1909/1909_uruguay-argentina.html', '762ac456ef25ac37e799f42b6c597d8a6f14d6dab9cc635044b6ae13058c32aa'],
             'cancha' => 'Belvedere',
             'local' => 'rival', // ✔ Nico: se juega en Montevideo
-            'arbitro' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'J.', 'apellido' => 'Dall\'Orto', 'pais' => 'UY'], // «Referee: J.Dall'Orto (URU).» (la página fecha el partido el 19/09/1909)
             'publico' => null, // la copia no lo da
             'capitan' => 'Jorge Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 13 (Jorge Gibson Brown)
             'argentina' => [
@@ -570,6 +737,7 @@ return [
                 ['lado' => 'rival', 'autor' => 'Robert Buck', 'minuto' => 68, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'rsssf-newton-det' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -582,7 +750,7 @@ return [
             'copia' => ['albicelestes/1909/1909_argentina-uruguay-2.html', 'cf5d48f0c62a49df39fcbc9482baf0bf3b59135ce03a45987722374b9f8e3c81'],
             'cancha' => 'Gimnasia y Esgrima',
             'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
-            'arbitro' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'Apeles', 'apellido' => 'Bordabehere', 'pais' => 'UY'], // «Referee: A.Bordabehere (URU).» (✔ Nico, 2026-12-09: el nombre completo)
             'publico' => null, // la copia no lo da
             'capitan' => 'Jorge Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 14 (Jorge Gibson Brown)
             'argentina' => [
@@ -610,6 +778,7 @@ return [
                 ['lado' => 'argentina', 'autor' => 'Alfredo Brown', 'minuto' => 70, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'rsssf-honorarg' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -626,7 +795,7 @@ return [
             'copia' => ['albicelestes/1910/1910_argentina-chile-2.html', '1a6761626b9a7649044aef005fbb501ad4641566d2d00144389b8d956f1af335'],
             'cancha' => 'Gimnasia y Esgrima',
             'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
-            'arbitro' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'León', 'apellido' => 'Peyrou'], // «Árbitro(s): León Peyrou» (Partidos de la Roja: «León Peyrou Imbert»)
             'publico' => null, // la copia no lo da
             'capitan' => 'Jorge Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 16 (Jorge Gibson Brown)
             'argentina' => [
@@ -656,6 +825,7 @@ return [
                 ['lado' => 'argentina', 'autor' => 'Maximiliano Susán', 'minuto' => 82, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'wikipedia-es-centenario' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -670,7 +840,7 @@ return [
             'copia' => ['albicelestes/1910/1910_argentina-uruguay.html', '2f5b74b375a4bb438df346ccbd06901abe48079fdd796a12b89897bd70bad83e'],
             'cancha' => 'Gimnasia y Esgrima',
             'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
-            'arbitro' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'Armando', 'apellido' => 'Bergalli', 'pais' => 'CL'], // «Árbitro(s): Armando Bergalli» (✔ Nico, 2026-12-09: chileno)
             'publico' => null, // la copia no lo da
             'capitan' => 'Jorge Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 17 (Jorge Gibson Brown)
             'argentina' => [
@@ -699,6 +869,7 @@ return [
                 ['lado' => 'argentina', 'autor' => 'Maximiliano Susán', 'minuto' => 64, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'wikipedia-es-centenario' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -711,7 +882,7 @@ return [
             'copia' => ['albicelestes/1910/1910_uruguay-argentina.html', '455cff446bdefca8236735699bac0cb9d91a9713cb4c98ecd2a348fc275a89c7'],
             'cancha' => 'Belvedere',
             'local' => 'rival', // ✔ Nico: se juega en Montevideo
-            'arbitro' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'León', 'apellido' => 'Peyrou', 'pais' => 'UY'], // «Árbitro: León Peyrou (URU)»
             'publico' => null, // la copia no lo da
             'capitan' => 'Jorge Brown', // ✔ Nico, 2026-12-09: la guía, oficial n.º 18 (Jorge Gibson Brown)
             'argentina' => [
@@ -739,6 +910,7 @@ return [
                 ['lado' => 'argentina', 'autor' => 'Harry Hayes', 'minuto' => 71, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-1910-08-15' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -751,7 +923,7 @@ return [
             'copia' => ['albicelestes/1910/1910_chile-argentina.html', 'b189116ac6be30d5b53b67bd09d3d6152a5fdb9d42a9c679ba8f835305e28f2f'],
             'cancha' => 'Valparaíso Sporting Club',
             'local' => 'rival', // ✔ Nico: se juega en Viña del Mar
-            'arbitro' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'John', 'apellido' => 'Hamilton Smith'], // «Árbitro: John Hamilton Smith»
             'publico' => null, // la copia no lo da
             'capitan' => 'Patricio Browne', // ✔ Nico, 2026-12-09: la guía, oficial n.º 19
             'argentina' => [
@@ -778,6 +950,7 @@ return [
                 ['lado' => 'argentina', 'autor' => 'Manuel Paulino González', 'minuto' => 80, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'partidosdelaroja-1910-09-11' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -790,7 +963,7 @@ return [
             'copia' => ['albicelestes/1910/1910_argentina-uruguay-2.html', 'bd7064e89ff6fb7e86ab5ca50b1e1f98eb31dfb1055446711e523507f9546058'],
             'cancha' => 'Gimnasia y Esgrima',
             'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
-            'arbitro' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'Héctor', 'apellido' => 'Alfano', 'pais' => 'AR'], // «Referee: H.Alfano (ARG).» (✔ Nico, 2026-12-09: el nombre completo)
             'publico' => null, // la copia no lo da
             'capitan' => 'Juan José Rithner', // ✔ Nico, 2026-12-09: la guía, oficial n.º 20
             'argentina' => [
@@ -816,6 +989,7 @@ return [
                 ['lado' => 'argentina', 'autor' => 'Manuel Paulino González', 'minuto' => 65, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'rsssf-honorarg' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -828,7 +1002,7 @@ return [
             'copia' => ['albicelestes/1910/1910_argentina-uruguay-3.html', '9d551a95419b133ed06cd0389e00b6691fe79890ec6e650ae22477a077f8182f'],
             'cancha' => 'Gimnasia y Esgrima',
             'local' => 'argentina', // ✔ Nico: se juega en Buenos Aires
-            'arbitro' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'Héctor', 'apellido' => 'Alfano', 'pais' => 'AR'], // «Referee: H.Alfano (ARG).» (✔ Nico, 2026-12-09: el nombre completo)
             'publico' => null, // la copia no lo da
             'capitan' => 'Juan José Rithner', // ✔ Nico, 2026-12-09: la guía, oficial n.º 21
             'argentina' => [
@@ -860,6 +1034,7 @@ return [
                 ['lado' => 'argentina', 'autor' => 'José Viale', 'minuto' => 83, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'rsssf-honorarg' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],

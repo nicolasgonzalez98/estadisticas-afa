@@ -180,14 +180,34 @@ resultado o la fecha no coinciden con la base. Las personas que ya existen se en
 las nombra en `mismas_personas`; `renombrar` y `alias_de_clubes` aplican decisiones de Nico y se
 deshacen. `App\Support\CompletaPartidos`, probado en `CompletaPartidosTest`.
 
-### Registros vigentes (2026-12-09, 20:25) · para `--deshacer`, en orden inverso
+### Registros vigentes (2026-12-09, 21:16) · para `--deshacer`, en orden inverso
 
 Backups previos `storage/app/backups/seleccion_20261209_202036_manual.sql.gz` (recarga de los cinco
-tramos) y `seleccion_20261209_202530_manual.sql.gz` (capitanes: se recargaron los dos detalles). En
-`storage/app/imports/`: `partidos-1901-1904-20261209_202041.json`,
-`detalle-1902-1903-20261209_202042.json`, `partidos-1905-1910-20261209_202043.json`,
-`detalle-1905-1910-20261209_202535.json` y `detalle-no-oficiales-1905-1910-20261209_202537.json`. Los registros de las secciones de abajo ya no
-sirven. Base: 40 partidos (33 con formación), 86 personas.
+tramos), `seleccion_20261209_202530_manual.sql.gz` (capitanes) y `seleccion_20261209_211606_manual.sql.gz`
+(árbitros: se recargaron los dos detalles). En `storage/app/imports/`:
+`partidos-1901-1904-20261209_202041.json`, `detalle-1902-1903-20261209_202042.json`,
+`partidos-1905-1910-20261209_202043.json`, `detalle-1905-1910-20261209_211611.json` y
+`detalle-no-oficiales-1905-1910-20261209_211613.json`. Los registros de las secciones de abajo ya no
+sirven. Base: 40 partidos (33 con formación), 94 personas, 18 fuentes.
+
+### Árbitros de los oficiales 1905-1910 · ✅ cargado (2026-12-09)
+
+Los buscó un agente aparte (prompt de Claude; tabla en `D:\Nicolas\albiceleste\arbitros-1902-1910.md`,
+copias en `_fuentes-arbitros`). Claude cotejó cada renglón en las copias y las pasó a `snapshots/`
+(`rsssf/newton-det.html`, `rsssf/honorarg.html`, `auf/` ×6, `wikipedia/es-copa-centenario…` y
+`partidosdelaroja/` ×3, éstas bajadas con curl, mismo sha256). 10 fuentes nuevas en
+`detalle-1905-1910.php`, cada una citada sólo para `referee`.
+- **Trajo**: árbitro en 17 oficiales; con 1902, 1903 y Río, 20 de 21. Guillermo A. Jordan (3),
+  Guillermo McFarlane, Guillermo E. Leslie, Cecil B. Poole, León Peyrou (3), Mariano Reyna (2 más),
+  J. Dall'Orto, Apeles Bordabehere, Armando Bergalli, John Hamilton Smith y Héctor Alfano (2).
+- **Decisiones de Nico**: nombres completos de las iniciales de RSSSF (G.Jordan, C.Poole, M.Reyna,
+  A.Bordabehere, H.Alfano); Bergalli es chileno; el «Guillermo Jordán» de Ciullini (no oficiales de
+  1905 y 1906) es Guillermo A. Jordan.
+- **No trajo**: el del 27/05/1910 (sólo lo da Partidos de la Roja, que trae también formaciones y
+  goles de ese partido: queda para decidir). AUF no tiene aviso de licencia (fuentes.md).
+- **Sorprendió**: Partidos de la Roja escribe «León Peyrou Imbert» y nombres argentinos completos con
+  otros clubes; RSSSF `tables/10sa.html` pone nombres después del público sin decir que son árbitros
+  (no se usó).
 
 ### No oficiales 1905-1910 (detalle) + nombres en castellano y banderas · ✅ cargado (2026-12-09)
 
@@ -448,6 +468,7 @@ Copa América 1916-1923 pasó a la etapa 2.
 - ✅ **No oficiales 1905-1910** (2026-12-09): detalle de Ciullini, combinados en castellano y banderas
   de selecciones y combinados (ver «Cargas»).
 - ✅ **Capitanes de los oficiales 1905-1910** (2026-12-09), de la guía (ver «Cargas»).
+- ✅ **Árbitros de los oficiales 1905-1910** (2026-12-09): 20 de 21 con árbitro (ver «Cargas»).
 - Sigue: la Copa América 1916 con tabla y planteles de Argentina, campeón y
   subcampeón (✔ Nico, 2026-12-02); después, las páginas. Antes: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
   pasar las fuentes de cada partido a un mapa) o seguir con las páginas (1.2 portada, 1.4 copas,

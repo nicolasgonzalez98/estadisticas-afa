@@ -104,7 +104,7 @@ return [
             'copia' => ['rsssf/arg-unoff-intres-det.html', '8bdb4f353939d8994c3338d9de1b8e21bc0352aea4ba109629e4d3bec12f3634'],
             'cancha' => 'Sociedad Sportiva',
             'local' => 'argentina', // ✔ Nico: por la ciudad
-            'arbitro' => ['nombre' => 'Guillermo', 'apellido' => 'Jordán'], // «Referee: Guillermo Jordán»
+            'arbitro' => ['nombre' => 'Guillermo A.', 'apellido' => 'Jordan'], // «Referee: Guillermo Jordán» (✔ Nico, 2026-12-09: es Guillermo A. Jordan)
             'publico' => null,
             'argentina' => [
                 ['José Buruca Laforia', 'Alumni'],
@@ -143,7 +143,7 @@ return [
             'copia' => ['rsssf/arg-unoff-intres-det.html', '8bdb4f353939d8994c3338d9de1b8e21bc0352aea4ba109629e4d3bec12f3634'],
             'cancha' => 'Sociedad Sportiva',
             'local' => 'argentina', // ✔ Nico: por la ciudad
-            'arbitro' => ['nombre' => 'Guillermo', 'apellido' => 'Jordán', 'pais' => 'AR'], // «Referee: Guillermo Jordán (Arg).»
+            'arbitro' => ['nombre' => 'Guillermo A.', 'apellido' => 'Jordan', 'pais' => 'AR'], // «Referee: Guillermo Jordán (Arg).» (✔ Nico, 2026-12-09: es Guillermo A. Jordan)
             'publico' => null,
             'argentina' => [
                 ['José Buruca Laforia', 'Alumni'],

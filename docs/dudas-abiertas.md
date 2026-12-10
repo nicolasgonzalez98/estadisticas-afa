@@ -242,3 +242,9 @@ re-descubren: se traen cuando se carguen esos partidos.
 - ✅ **Traducciones y banderas** de los combinados (2026-12-09): Nico no objetó los nombres en
   castellano; sin bandera el Combinado de Sudáfrica y el de Británicos Residentes (✔ Nico). Los clubes,
   sin bandera: Nico va a buscar los escudos (§6).
+- **27/05/1910 con Chile** (2026-12-09): Partidos de la Roja (CC BY-SA, copia guardada) trae árbitro
+  (Armando Héctor Bergalli), formaciones con nombres completos y clubes, y goles. ¿Se usa para
+  completar ese partido? Hay que decidir identidades («John Henry Hayes», «Santiago Pío Gallino»…) y
+  clubes («Gimnasia y Esgrima La Plata»).
+- **Árbitros**: «León Peyrou» (AUF, Wikipedia) es «León Peyrou Imbert» en Partidos de la Roja; Wikipedia
+  (en y es) escribe «Robert Rudd» / «Robert Whall Rudd» al Ruud de 1902. Quedan como están.

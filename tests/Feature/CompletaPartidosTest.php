@@ -139,6 +139,12 @@ class CompletaPartidosTest extends TestCase
         $this->assertSame('jorge-gibson-brown', Game::where('slug', '1908-07-09-brasil')->first()->lineupEntries()->where('captain', true)->first()->person->slug); // n.º 8
         $this->assertSame('Juan José Rithner', Game::where('slug', '1910-11-27-uruguay')->first()->lineupEntries()->where('captain', true)->value('raw_name'));
 
+        // Árbitros: todos los oficiales menos el 27/05/1910; nombres completos y país que decidió Nico.
+        $this->assertSame(20, Game::where('official', true)->whereNotNull('referee_person_id')->count());
+        $this->assertSame('Cecil B. Poole', Game::where('slug', '1907-10-06-uruguay')->first()->referee->fullName());
+        $this->assertSame(3, Game::whereHas('referee', fn ($q) => $q->where('slug', 'guillermo-a-jordan'))->count());
+        $this->assertTrue(Person::where('slug', 'armando-bergalli')->first()->nationalities()->where('country', 'CL')->exists());
+
         // Deshacer devuelve las notas y el local.
         CompletaPartidos::deshacer($carga->registro);
         $p1907 = Game::where('slug', '1907-08-15-uruguay')->first();
@@ -177,7 +183,8 @@ class CompletaPartidosTest extends TestCase
         $this->assertTrue(Person::where('slug', 'frederick-dickinson')->exists());
         $reyna = Person::where('slug', 'mariano-reyna')->first();
         $this->assertSame(1, $reyna->lineupEntries()->count()); // jugó en 1906
-        $this->assertSame(6, Game::where('referee_person_id', $reyna->id)->count()); // y arbitró 6 de la gira de 1908, Río incluido
+        $this->assertSame(8, Game::where('referee_person_id', $reyna->id)->count()); // 6 de la gira de 1908 (Río incluido) y 2 oficiales con Uruguay
+        $this->assertSame(5, Game::whereHas('referee', fn ($q) => $q->where('slug', 'guillermo-a-jordan'))->count()); // «Guillermo Jordán» en Ciullini (✔ Nico)
 
         // Sin formación: los goles quedan por nombre. Club «[?]»: sin club. Local de Rosario: el combinado.
         $chile = Game::where('slug', '1910-09-13-britanicos-de-chile')->first();
