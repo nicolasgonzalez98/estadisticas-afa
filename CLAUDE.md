@@ -197,15 +197,23 @@ En `storage/app/imports/`, en orden de carga: `partidos-1901-1904-20261209_20204
 `partidos-1911-1916-20261209_232927.json`. Los registros de las secciones de abajo ya no sirven.
 Base: 89 partidos (33 con formación), 94 personas, 18 fuentes, 30 partidos con árbitro.
 
-### 1911-1916 (detalle de los oficiales) · 🔨 mapa armado, sin cargar: esperan identidades (2026-12-09)
+### 1911-1916 (detalle de los oficiales) · ✅ cargado (2026-12-09)
 
 Mapa `database/data/detalle-1911-1916.php`, generado desde las 33 fichas de Albicelestes de 1911-1916
 (copiadas de `D:\Nicolas\albiceleste` a `snapshots/albicelestes/1911…1916/`). Mismo método que
 1905-1910: cita la guía (formación de Argentina con club, cancha, goles) y el libro de Mantz (la del
-rival). En seco: 33 partidos con las dos formaciones, goles con minuto (el 27/09/1914 con Brasil, sin
-goleador argentino en la copia: va como gol sin autor), 2 canchas nuevas (Racing Club, Parque
-Belvedere), 15 clubes nuevos y 80 personas nuevas. **No se cargó**: 18 nombres ya están en la base
-(Nico decide). Árbitros y capitanes van después, con su fuente.
+rival). Backup `seleccion_20261209_234113_antes-de-completar.sql.gz`, registro
+`detalle-1911-1916-20261209_234116.json` (va después de `partidos-1911-1916` en el orden de carga).
+- **Trajo**: 33 partidos con las dos formaciones (726 renglones), 96 goles, cancha y local por ciudad;
+  78 personas y 15 clubes nuevos, 1 cancha (Racing Club). Base: 89 partidos (66 con formación), 172
+  personas.
+- **Decisiones de Nico**: los 18 que ya estaban con el mismo nombre son los mismos; los que sólo
+  comparten apellido (Manuel Malbrán, Alfredo Lorenzo Dickinson, Carlos González, Pedro Rithner, Ennis
+  Hayes, Emilio Fernández) son personas nuevas; «Parque Belvedere» es Belvedere; **Tiro Federal (R)** y
+  **Gimnasia y Esgrima (R)**; «Estudiantes LP» aparte de «Estudiantes» (BA). Notas de la guía: el
+  alargue del 15/06/1913 duró 7 minutos (falta de luz); el 01/10/1916 Emilio Fernández (Avellaneda) y
+  Carlos Isola (Montevideo, 75') atajaron un penal.
+- **No trajo**: árbitros, capitanes y público (van aparte); el gol de Brasil del 27/09/1914, sin minuto.
 
 ### Nombres de las copas · ✅ recargado (2026-12-09)
 
