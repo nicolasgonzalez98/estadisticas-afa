@@ -157,6 +157,14 @@ atribución a Claude (nada de `Co-Authored-By`). Conventional commits en españo
 
 ## Cargas
 
+**Planteles** (✔ Nico, 2026-12-09: «de ahora en más, guardá el plantel de los que salgan campeón de
+una copa… copas de un partido NO, sólo torneos de más de uno»): en cada **torneo** (más de un partido,
+como la Copa América) se guarda el plantel de Argentina y el del **campeón** (en 1916, Uruguay) en
+`squad_entries`, con su fuente. En las copas de un solo partido (Lipton, Newton, Honor…) no se guardan
+planteles. Los jugadores del campeón rival van por nombre, sin ficha (dudas §8), como en las
+formaciones. Reemplaza lo del 2026-12-02 («Argentina, campeón y subcampeón»).
+
+
 Cada tramo cargado (o pasado a un mapa) se anota acá: qué trajo, qué **no** trajo y qué sorprendió.
 Las copias de las páginas viven en `storage/app/private/snapshots/` con su `indice.json` (sha256,
 autor, de dónde salió cada una). **No se versionan** a propósito: son páginas de otros autores y el
@@ -491,7 +499,6 @@ Copa América 1916-1923 pasó a la etapa 2.
 - ✅ **Árbitros de los oficiales 1905-1910** (2026-12-09): 20 de 21 con árbitro (ver «Cargas»).
 - ✅ **1911-1916** (2026-12-09): 48 partidos con su resultado (ver «Cargas»). Sigue su detalle
   (oficiales desde Albicelestes citado a la guía y al libro; no oficiales desde Ciullini; árbitros).
-- Sigue: la Copa América 1916 con tabla y planteles de Argentina, campeón y
-  subcampeón (✔ Nico, 2026-12-02); después, las páginas. Antes: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
+- Sigue: la Copa América 1916 con tabla y planteles (regla de abajo); después, las páginas. Antes: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
   pasar las fuentes de cada partido a un mapa) o seguir con las páginas (1.2 portada, 1.4 copas,
   /fuentes). Pendiente de Nico: renombrar la carpeta.
