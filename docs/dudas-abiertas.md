@@ -262,3 +262,15 @@ re-descubren: se traen cuando se carguen esos partidos.
   que faltan» con dos opciones por pantalla, hechas con datos reales: ficha de jugador (A: cifras y
   todos los partidos; B: resumen por competencia, rival y año) y edición de copa (Copa América 1916; A:
   una página larga; B: resumen al costado y planteles en pestañas). Nico elige ahí.
+- **No oficiales 1912-1914** (Ciullini leído el 2026-12-10, sin mapa todavía). Para Nico:
+  - **01/03/1914, Argentina 1-1 Uruguay**: Ciullini lo tiene (formaciones, goles de Dannaher y Romano,
+    árbitro Guillermo Jordán); Pelayes no lo lista en ninguna de las dos listas. ¿Está en la guía? ¿Es
+    oficial?
+  - **Liga de Valparaíso 1913**: Pelayes, 18/09/1913; Ciullini, 21/09/1913 (2-1 en los dos).
+  - **Ciudad**: el 10/08/1913 (Liga de São Paulo) y el 30/08/1914 (Torino) Pelayes dice Buenos Aires y
+    Ciullini «Racing Club, Avellaneda».
+  - **Identidades**: «Cecil Russ» (y una vez «Cirilo Russ») ↔ Cirilo Russ; Mario Negri ↔ Mario Luis Negri;
+    John Luis Povey ↔ Luis Povey; «A.Ameal Pereyra» ↔ Antonio Ameal; Zoilo Canaveri ↔ Zoilo Canavery;
+    «Roland Lennie» (14/09/1912) ↔ Rolando Lennie. Nuevo: William Millward. Más 26 con el mismo nombre
+    que alguien que ya está.
+  - **Canchas nuevas**: Campo da Rua Guanabara (Río) y Ferro Carril Oeste (Buenos Aires).
