@@ -215,6 +215,24 @@ En `storage/app/imports/`, en orden de carga: `partidos-1901-1904-20261209_20204
 `partidos-1911-1916-20261209_232927.json`. Los registros de las secciones de abajo ya no sirven.
 Base: 89 partidos (33 con formación), 94 personas, 18 fuentes, 30 partidos con árbitro.
 
+### Copa América 1916 (torneo) · ✅ cargado (2026-12-10)
+
+Mapa `database/data/torneo-copa-america-1916.php`, desde «South American Championship 1916» de
+Martín Tabeira (RSSSF, copia `rsssf/16safull.html`). Nuevo importador `App\Support\CargaDeTorneo`
+(clave `torneo` en `seleccion:cargar`: en seco, `--confirmar` con backup, `--deshacer`). Backup
+`seleccion_20261210_010437_antes-del-torneo.sql.gz`, registro
+`torneo-copa-america-1916-20261210_010438.json` (va después de `detalle-1911-1916`).
+- **Trajo**: campeón Uruguay, organizador Argentina, la tabla de 4 (2 puntos por partido ganado,
+  comprobado en la carga) y los planteles de Argentina (23, enlazados a sus fichas) y del campeón
+  (Uruguay, 19, por nombre y con el club como texto). Cita la fuente en la edición (`champion`,
+  `hosts`, `standings`, `squads`) y en cada renglón de plantel.
+- **Decisiones de Nico**: se guardan el plantel de Argentina y el del campeón de cada torneo de más de
+  un partido; Heissinger, Marcovecchio, Ohaco, Olazar y Perinetti como los escribe RSSSF son los que ya
+  estaban (2026-12-10).
+- **No trajo**: el DT de Uruguay (Alfredo Foglino según la fuente: no hay dónde guardarlo todavía); los
+  partidos entre terceros (sólo están en la tabla). Todavía no hay página que lo muestre (1.4, Nico
+  elige el diseño en el artifact).
+
 ### 1911-1916 (detalle de los oficiales) · ✅ cargado (2026-12-09)
 
 Mapa `database/data/detalle-1911-1916.php`, generado desde las 33 fichas de Albicelestes de 1911-1916
@@ -524,6 +542,8 @@ Copa América 1916-1923 pasó a la etapa 2.
 - ✅ **Árbitros de los oficiales 1905-1910** (2026-12-09): 20 de 21 con árbitro (ver «Cargas»).
 - ✅ **1911-1916** (2026-12-09): 48 partidos con su resultado (ver «Cargas»). Sigue su detalle
   (oficiales desde Albicelestes citado a la guía y al libro; no oficiales desde Ciullini; árbitros).
-- Sigue: la Copa América 1916 con tabla y planteles (regla de abajo); después, las páginas. Antes: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
+- ✅ **Copa América 1916** (2026-12-10): tabla, campeón, organizador y planteles (ver «Cargas»).
+- Sigue: árbitros y capitanes de 1911-1916 (espera la guía de Nico), no oficiales 1912-1914 (Ciullini) y
+  las páginas (artifact). Antes decía: la Copa América 1916 con tabla y planteles (regla de abajo); después, las páginas. Antes: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
   pasar las fuentes de cada partido a un mapa) o seguir con las páginas (1.2 portada, 1.4 copas,
   /fuentes). Pendiente de Nico: renombrar la carpeta.

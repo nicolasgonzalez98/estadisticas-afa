@@ -233,6 +233,25 @@ class CompletaPartidosTest extends TestCase
         $this->assertSame('Gimnasia y Esgrima (R)', Team::where('slug', 'gimnasia-y-esgrima-r')->value('name'));
         $this->assertSame('Gran Premio de Honor Uruguayo 1916', $montevideo->edition->label);
         $this->assertSame(1, Game::where('slug', '1914-09-27-brasil')->first()->events()->count());
+
+        // Copa América 1916: organizador, campeón, tabla y planteles de Argentina y del campeón (✔ Nico).
+        $torneo = new \App\Support\CargaDeTorneo(require base_path('database/data/torneo-copa-america-1916.php'), $this->copias);
+        $this->assertSame([], $torneo->problemas());
+        $torneo->escribir();
+        $edicion = \App\Models\CompetitionEdition::where('slug', 'copa-america-1916')->first();
+        $this->assertSame('uruguay', $edicion->champion->slug);
+        $this->assertSame(['AR'], $edicion->hosts()->pluck('country')->all());
+        $this->assertSame(4, (int) $edicion->standings()->where('team_id', $edicion->games()->value('argentina_team_id'))->value('points'));
+        $argentina = $edicion->squadEntries()->whereHas('team', fn ($q) => $q->where('slug', 'argentina'));
+        $this->assertSame(23, $argentina->count());
+        $this->assertSame(23, $argentina->whereNotNull('person_id')->count());
+        $this->assertSame(19, $edicion->squadEntries()->whereNull('person_id')->count()); // Uruguay, por nombre
+        $this->assertSame('huracan', $edicion->squadEntries()->where('raw_name', 'José Laguna')->first()->sourceClub?->slug);
+        $torneo->escribir(); // otra vez no duplica
+        $this->assertSame(42, $edicion->squadEntries()->count());
+        \App\Support\CargaDeTorneo::deshacer($torneo->registro);
+        $this->assertSame(0, $edicion->standings()->count());
+        $this->assertNull($edicion->fresh()->champion_team_id);
     }
 
     public function test_correrlo_otra_vez_no_duplica(): void

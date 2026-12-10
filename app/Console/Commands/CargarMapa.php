@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Providers\AppServiceProvider;
 use App\Support\Backup;
 use App\Support\CargaDeMapa;
+use App\Support\CargaDeTorneo;
 use App\Support\CompletaPartidos;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -48,6 +49,9 @@ class CargarMapa extends Command
         $mapa = require $archivo;
         if (isset($mapa['completar'])) {
             return $this->completar($mapa, $archivo);
+        }
+        if (isset($mapa['torneo'])) {
+            return $this->torneo($mapa, $archivo);
         }
         $carga = new CargaDeMapa($mapa, storage_path('app/private/snapshots'));
         $plan = $carga->plan();
@@ -129,9 +133,11 @@ class CargarMapa extends Command
 
         $registro = json_decode(file_get_contents($ruta), true);
         $creado = $registro['creado'] ?? [];
-        $resultado = ($creado['tipo'] ?? null) === 'completar'
-            ? CompletaPartidos::deshacer($creado)
-            : CargaDeMapa::deshacer($creado);
+        $resultado = match ($creado['tipo'] ?? null) {
+            'completar' => CompletaPartidos::deshacer($creado),
+            'torneo' => CargaDeTorneo::deshacer($creado),
+            default => CargaDeMapa::deshacer($creado),
+        };
 
         $this->info('Deshecho: '.(collect($resultado['borrados'])->map(fn ($n, $t) => "{$t} {$n}")->implode(' · ') ?: 'nada para borrar'));
         if ($resultado['quedan'] !== []) {
@@ -198,6 +204,56 @@ class CargarMapa extends Command
             return self::SUCCESS;
         }
         if (! $this->backup('antes-de-completar')) {
+            return self::FAILURE;
+        }
+
+        $carga->escribir();
+        $this->guardarRegistro($archivo, $carga->registro);
+
+        return self::SUCCESS;
+    }
+
+    /**
+     * Un mapa `torneo`: organizador, campeón, tabla y planteles de una edición que ya está. Mismo
+     * camino: en seco salvo --confirmar, backup y registro para deshacer.
+     */
+    private function torneo(array $mapa, string $archivo): int
+    {
+        $carga = new CargaDeTorneo($mapa, storage_path('app/private/snapshots'));
+        $t = $mapa['torneo'];
+
+        $this->info(($this->option('confirmar') ? 'Torneo' : 'Torneo en seco').' de '.basename($archivo).": {$t['edicion']}.");
+        $this->line("  Campeón: {$t['campeon']} · Organizador: ".implode(', ', $t['organizadores']));
+        $this->table(['Pos.', 'Equipo', 'PJ', 'G', 'E', 'P', 'GF', 'GC', 'Pts.'], array_map(
+            fn ($f) => [$f['pos'], $f['equipo'], $f['pj'], $f['g'], $f['e'], $f['p'], $f['gf'], $f['gc'], $f['pts']],
+            $t['tabla'],
+        ));
+        foreach ($t['planteles'] as $equipo => $jugadores) {
+            $this->line("  Plantel de {$equipo}: ".count($jugadores).' jugadores');
+        }
+        if ($carga->yaEsta()) {
+            $this->line('  La edición ya tiene tabla o planteles: no se vuelve a cargar.');
+        }
+
+        if ($problemas = $carga->problemas()) {
+            $this->newLine();
+            foreach ($problemas as $problema) {
+                $this->error("⛔ {$problema}");
+            }
+            $this->line('No se escribió nada.');
+
+            return self::FAILURE;
+        }
+        if (! $this->option('confirmar')) {
+            $this->newLine();
+            $this->line('No se escribió nada. Para cargarlo, agregá --confirmar.');
+
+            return self::SUCCESS;
+        }
+        if ($carga->yaEsta()) {
+            return self::SUCCESS;
+        }
+        if (! $this->backup('antes-del-torneo')) {
             return self::FAILURE;
         }
 
