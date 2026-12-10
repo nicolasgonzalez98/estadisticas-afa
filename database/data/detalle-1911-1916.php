@@ -49,12 +49,31 @@ return [
         'Harry Hayes' => 'juan-enrique-hayes',
     ],
 
-    // ⏳ Lo decide Nico: fichas que ya están y son las mismas personas.
+    // ✔ Nico, 2026-12-09: «son los mismos» (los 18 que ya estaban con el mismo nombre). Los que sólo
+    // comparten apellido con alguien (Manuel Malbrán, Alfredo Lorenzo Dickinson, Carlos González, Pedro
+    // Rithner, Ennis Hayes, Emilio Fernández) son personas nuevas.
     'mismas_personas' => [
         'jorge-gibson-brown', 'juan-enrique-hayes',
+        'alfredo-brown', 'arnoldo-watson-hutton', 'arturo-jacobs', 'carlos-lett', 'carlos-tomas-wilson',
+        'elias-fernandez', 'eliseo-brown', 'ernesto-brown', 'haroldo-grant', 'henry-lawrie', 'jose-viale',
+        'juan-domingo-brown', 'juan-hospital', 'juan-jose-rithner', 'juan-rossi', 'manuel-paulino-gonzalez',
+        'maximiliano-susan', 'zenon-diaz',
     ],
 
+    // ✔ Nico, 2026-12-09: el «Parque Belvedere» de la copia es la «Belvedere» de 1909-1910.
     'canchas' => [
+        'Parque Belvedere' => 'belvedere',
+    ],
+
+    // ✔ Nico, 2026-12-09: los de Rosario llevan «(R)»; los demás, como los escribe la copia
+    // («Estudiantes LP» aparte de «Estudiantes», que es Estudiantes (BA)).
+    'clubes_nuevos' => [
+        'Tiro Federal (R)' => [],
+        'Gimnasia y Esgrima (R)' => [],
+    ],
+    'clubes' => [
+        'Tiro Federal' => 'tiro-federal-r',
+        'Gimnasia y Esgrima Rosario' => 'gimnasia-y-esgrima-r',
     ],
 
     'completar' => [
@@ -513,8 +532,10 @@ return [
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
+            // ✔ Nico, 2026-12-09: «el alargue duró 7 minutos (suspendido por falta de luz)».
+            'nota' => 'Según la guía de El Gráfico, el alargue duró 7 minutos y se suspendió por falta de luz.',
             'dudas' => [
-                'La copia: según El Gráfico el alargue duró 7 minutos y se suspendió por falta de luz; según el libro de Mantz, se paró a los 17 minutos del alargue. Pelayes: «addition of 7 minutes». ¿Qué dice la guía?',
+                'La copia cita al libro de Mantz: el partido se paró a los 17 minutos del alargue. Va la guía.',
             ],
         ],
         [
@@ -1247,9 +1268,9 @@ return [
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
-            'dudas' => [
-                'La copia dice «Fernández saved a penalty» (sin minuto ni pateador): no se carga; ¿lo trae la guía?',
-            ],
+            // ✔ Nico, 2026-12-09: está en la guía. Emilio Fernández es el único Fernández del once.
+            'nota' => 'Según la guía de El Gráfico, Emilio Fernández le atajó un penal a Uruguay.',
+            'dudas' => [],
         ],
         [
             'clave' => '1916-10-01-uruguay-montevideo',
@@ -1285,9 +1306,9 @@ return [
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
-            'dudas' => [
-                'La copia dice «Isola saved a penalty at 75\'» (sin pateador): no se carga; ¿lo trae la guía?',
-            ],
+            // ✔ Nico, 2026-12-09: está en la guía.
+            'nota' => 'Según la guía de El Gráfico, Carlos Isola le atajó un penal a Uruguay a los 75\'.',
+            'dudas' => [],
         ],
         [
             'clave' => '1916-10-29-uruguay',

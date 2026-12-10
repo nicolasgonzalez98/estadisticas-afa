@@ -208,6 +208,33 @@ class CompletaPartidosTest extends TestCase
         $this->assertTrue(Person::where('slug', 'mariano-reyna')->exists()); // el árbitro de Río sigue
     }
 
+    public function test_completa_los_oficiales_de_1911_a_1916(): void
+    {
+        if (! is_file($this->copias.'/albicelestes/1916/1916_argentina-uruguay.html')) {
+            $this->markTestSkipped('No están las copias de Albicelestes de 1911-1916.');
+        }
+        $this->detalle()->escribir();
+        (new CargaDeMapa(require base_path('database/data/partidos-1905-1910.php'), $this->copias))->escribir();
+        (new CompletaPartidos(require base_path('database/data/detalle-1905-1910.php'), $this->copias))->escribir();
+        (new CompletaPartidos(require base_path('database/data/detalle-no-oficiales-1905-1910.php'), $this->copias))->escribir();
+        (new CargaDeMapa(require base_path('database/data/partidos-1911-1916.php'), $this->copias))->escribir();
+        $carga = new CompletaPartidos(require base_path('database/data/detalle-1911-1916.php'), $this->copias);
+        $this->assertSame([], $carga->problemas());
+        $carga->escribir();
+
+        $this->assertSame(33, Game::whereYear('played_on', '>=', 1911)->where('official', true)->whereHas('lineupEntries')->count());
+        // Las mismas personas que antes (✔ Nico): Juan Hospital, del 1-2 con Wanderers de 1910.
+        $this->assertGreaterThan(1, Person::where('slug', 'juan-hospital')->first()->lineupEntries()->count());
+        // Decisiones de Nico: Belvedere, los clubes de Rosario con «(R)» y las notas de la guía.
+        $montevideo = Game::where('slug', '1916-10-01-uruguay-montevideo')->first();
+        $this->assertSame('belvedere', $montevideo->venue->slug);
+        $this->assertStringContainsString('Carlos Isola', $montevideo->notes);
+        $this->assertTrue(Team::where('slug', 'tiro-federal-r')->first()->aliases()->where('name', 'Tiro Federal')->exists());
+        $this->assertSame('Gimnasia y Esgrima (R)', Team::where('slug', 'gimnasia-y-esgrima-r')->value('name'));
+        $this->assertSame('Gran Premio de Honor Uruguayo 1916', $montevideo->edition->label);
+        $this->assertSame(1, Game::where('slug', '1914-09-27-brasil')->first()->events()->count());
+    }
+
     public function test_correrlo_otra_vez_no_duplica(): void
     {
         $this->detalle()->escribir();
