@@ -197,6 +197,16 @@ En `storage/app/imports/`, en orden de carga: `partidos-1901-1904-20261209_20204
 `partidos-1911-1916-20261209_232927.json`. Los registros de las secciones de abajo ya no sirven.
 Base: 89 partidos (33 con formación), 94 personas, 18 fuentes, 30 partidos con árbitro.
 
+### 1911-1916 (detalle de los oficiales) · 🔨 mapa armado, sin cargar: esperan identidades (2026-12-09)
+
+Mapa `database/data/detalle-1911-1916.php`, generado desde las 33 fichas de Albicelestes de 1911-1916
+(copiadas de `D:\Nicolas\albiceleste` a `snapshots/albicelestes/1911…1916/`). Mismo método que
+1905-1910: cita la guía (formación de Argentina con club, cancha, goles) y el libro de Mantz (la del
+rival). En seco: 33 partidos con las dos formaciones, goles con minuto (el 27/09/1914 con Brasil, sin
+goleador argentino en la copia: va como gol sin autor), 2 canchas nuevas (Racing Club, Parque
+Belvedere), 15 clubes nuevos y 80 personas nuevas. **No se cargó**: 18 nombres ya están en la base
+(Nico decide). Árbitros y capitanes van después, con su fuente.
+
 ### Nombres de las copas · ✅ recargado (2026-12-09)
 
 ✔ Nico, cotejando con la guía: **toda** «Copa Honor Argentino» es el **Gran Premio de Honor

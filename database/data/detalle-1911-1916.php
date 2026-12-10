@@ -1,0 +1,1332 @@
+<?php
+
+/*
+ * ⭐ DETALLE DE LOS 33 OFICIALES DE 1911-1916 (completa partidos cargados el 2026-12-09 desde RSSSF, y el
+ * 27/04/1913 desde la guía, con sólo el resultado). ✔ Nico, 2026-12-09: «podés continuar con los
+ * partidos hasta el último de 1916».
+ *
+ * Mismo método que detalle-1905-1910.php: se citan la guía de El Gráfico (1997) para la formación de
+ * Argentina con clubes, la cancha y los goles, y el libro de Gabriel Mantz para la del rival; Nico coteja
+ * las dos desde la app. La copia de trabajo es la ficha de Albicelestes de cada partido (no se cita; su
+ * sha256 queda acá). Árbitros y capitanes van aparte, con su fuente.
+ *
+ * Nombres de los jugadores como los escribe la copia; club como lo escribe su tabla «Player Details».
+ * Goles: «[ P penalty ]» es penal convertido y «[ OG own goal ]» gol en contra (va del lado al que le
+ * suma). Local por la ciudad (✔ Nico). Generado desde las copias; las identidades las decide Nico.
+ */
+
+return [
+
+    'fuentes' => [
+        'el-grafico-1997' => [
+            'tipo' => 'revista',
+            'title' => 'Historia de la Selección Argentina de Fútbol',
+            'publication' => 'El Gráfico',
+            'author' => null,
+            'attribution' => 'El Gráfico',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'notes' => 'Guía de 1997. Digitalizada en PDF por Nico; el cotejo de cada partido lo hace él.',
+            'nota' => 'Cotejado por Nico en el PDF.',
+        ],
+        'sa-lineups' => [
+            'tipo' => 'libro',
+            'title' => 'South American Football International Line-Ups & Statistics 1902-2013',
+            'publication' => null,
+            'author' => 'Gabriel Mantz', // ✔ Nico, 2026-12-08
+            'attribution' => 'Gabriel Mantz',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'notes' => 'Libro digitalizado en PDF por Nico; el cotejo de cada partido lo hace él.',
+            'nota' => 'Cotejado por Nico en el PDF.',
+        ],
+    ],
+
+    // Decisiones anteriores de Nico: «Jorge Brown» es Jorge Gibson Brown (2026-11-29) y «Harry Hayes»
+    // es Juan Enrique «Harry» Hayes (2026-12-08).
+    'personas' => [
+        'Jorge Brown' => 'jorge-gibson-brown',
+        'Harry Hayes' => 'juan-enrique-hayes',
+    ],
+
+    // ⏳ Lo decide Nico: fichas que ya están y son las mismas personas.
+    'mismas_personas' => [
+        'jorge-gibson-brown', 'juan-enrique-hayes',
+    ],
+
+    'canchas' => [
+    ],
+
+    'completar' => [
+        // ---------------------------------------------------------------- 1911
+        [
+            'clave' => '1911-08-15-uruguay',
+            'fecha' => '1911-08-15',
+            'goles' => [0, 2],
+            'copia' => ['albicelestes/1911/1911_argentina-uruguay.html', '5f0f0bdb19d18fbfbd6995f206a72d9bdb5070bcb70368eaed167328eccb5f1a'],
+            'cancha' => 'Gimnasia y Esgrima', // la copia: «Gimnasia y Esgrima, Buenos Aires»
+            'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Carlos Tomás Wilson', 'San Isidro'],
+                ['Jorge Brown', 'Alumni'],
+                ['Juan Domingo Brown', 'Alumni'],
+                ['Manuel Malbrán', 'San Isidro'],
+                ['Haroldo Grant', 'Belgrano'],
+                ['Ernesto Brown', 'Alumni'],
+                ['Elías Fernández', 'San Isidro'],
+                ['Maximiliano Susán', 'Estudiantes'],
+                ['Harry Hayes', 'Rosario Central'],
+                ['Carlos Lett', 'Alumni'],
+                ['José Viale', 'Newell\'s'],
+            ],
+            'rival_formacion' => [
+                'Cayetano Saporiti', 'Carlos Ronzoni', 'José Benincasa', 'Jorge Pacheco',
+                'José María Durán', 'Ramón Ríos', 'José Brachi', 'Pablo Dacal',
+                'José Piendibene', 'Ángel Romano', 'Pascual Somma',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'rival', 'autor' => 'José Piendibene', 'minuto' => 84, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'Pablo Dacal', 'minuto' => 88, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1911-09-17-uruguay',
+            'fecha' => '1911-09-17',
+            'goles' => [3, 2],
+            'copia' => ['albicelestes/1911/1911_uruguay-argentina.html', 'a9a56529db05035f176e1520a4317bf17cc4f6adb8757af3b5d299aed85c267a'],
+            'cancha' => 'Parque Central', // la copia: «Parque Central, Montevideo»
+            'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Carlos Tomás Wilson', 'San Isidro'],
+                ['Jorge Brown', 'Alumni'],
+                ['Juan Domingo Brown', 'Alumni'],
+                ['Alfredo Lorenzo Dickinson', 'Alumni'],
+                ['Cirilo Russ', 'Quilmes'],
+                ['Alfredo Peel', 'Alumni'],
+                ['Maximiliano Susán', 'Alumni'],
+                ['Alfredo Brown', 'Alumni'],
+                ['Eliseo Brown', 'Alumni'],
+                ['Harry Hayes', 'Rosario Central'],
+                ['Elías Fernández', 'San Isidro'],
+            ],
+            'rival_formacion' => [
+                'Cayetano Saporiti', 'Carlos Ronzoni', 'Martín Aphesteguy', 'Jorge Pacheco',
+                'John Harley', 'Ramón Ríos', 'José Brachi', 'Felipe Canavessi',
+                'José Piendibene', 'Ángel Romano', 'Pascual Somma',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'argentina', 'autor' => 'Alfredo Brown', 'minuto' => 31, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Eliseo Brown', 'minuto' => 54, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'Felipe Canavessi', 'minuto' => 58, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'Ángel Romano', 'minuto' => 60, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Eliseo Brown', 'minuto' => 75, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1911-10-08-uruguay',
+            'fecha' => '1911-10-08',
+            'goles' => [1, 1],
+            'copia' => ['albicelestes/1911/1911_uruguay-argentina-2.html', '904abb94d0c3ec19acf58cd2201116b2093deb181813715f03634682582490b6'],
+            'cancha' => 'Parque Central', // la copia: «Parque Central, Montevideo»
+            'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Carlos Tomás Wilson', 'San Isidro'],
+                ['Jorge Brown', 'Alumni'],
+                ['Juan Domingo Brown', 'Alumni'],
+                ['Alfredo Peel', 'Alumni'],
+                ['Ernesto Brown', 'Alumni'],
+                ['Alfredo Lorenzo Dickinson', 'Alumni'],
+                ['Elías Fernández', 'San Isidro'],
+                ['Alfredo Brown', 'Alumni'],
+                ['Arnoldo Watson Hutton', 'Alumni'],
+                ['Harry Hayes', 'Rosario Central'],
+                ['Maximiliano Susán', 'Alumni'],
+            ],
+            'rival_formacion' => [
+                'Cayetano Saporiti', 'Carlos Ronzoni', 'Martín Aphesteguy', 'Jorge Pacheco',
+                'John Harley', 'Ramón Ríos', 'Vicente Módena', 'Pablo Dacal',
+                'José Piendibene', 'Felipe Canavessi', 'Ángel Romano',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'argentina', 'autor' => 'Arnoldo Watson Hutton', 'minuto' => 21, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'José Piendibene', 'minuto' => 68, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1911-10-22-uruguay',
+            'fecha' => '1911-10-22',
+            'goles' => [2, 0],
+            'copia' => ['albicelestes/1911/1911_argentina-uruguay-2.html', '1a6d31cc9a621c21cc7f4547f37d77a57e99d957055e888569cc025fddfaa76a'],
+            'cancha' => 'Gimnasia y Esgrima', // la copia: «Gimnasia y Esgrima, Buenos Aires»
+            'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Carlos Tomás Wilson', 'San Isidro'],
+                ['Jorge Brown', 'Alumni'],
+                ['Juan Domingo Brown', 'Alumni'],
+                ['Alfredo Peel', 'Alumni'],
+                ['Maximiliano Susán', 'Alumni'],
+                ['Alfredo Lorenzo Dickinson', 'Alumni'],
+                ['Elías Fernández', 'San Isidro'],
+                ['Antonio Piaggio', 'Porteño'],
+                ['Ernesto Brown', 'Alumni'],
+                ['Harry Hayes', 'Rosario Central'],
+                ['Arnoldo Watson Hutton', 'Alumni'],
+            ],
+            'rival_formacion' => [
+                'Cayetano Saporiti', 'Edmundo Novoa', 'Miguel Aphesteguy', 'Jorge Pacheco',
+                'John Harley', 'Ramón Ríos', 'Vicente Módena', 'Pablo Dacal',
+                'José Piendibene', 'Felipe Canavessi', 'Ángel Romano',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'argentina', 'autor' => 'Antonio Piaggio', 'minuto' => 30, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Antonio Piaggio', 'minuto' => 44, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1911-10-29-uruguay',
+            'fecha' => '1911-10-29',
+            'goles' => [0, 3],
+            'copia' => ['albicelestes/1911/1911_uruguay-argentina-3.html', 'bcfcefa05bda7c1f98d45122f13b2840e2dac36949a44389924cfd9b9f8ecd16'],
+            'cancha' => 'Parque Central', // la copia: «Parque Central, Montevideo»
+            'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Carlos Tomás Wilson', 'San Isidro'],
+                ['Jorge Brown', 'Alumni'],
+                ['Juan Domingo Brown', 'Alumni'],
+                ['Alfredo Peel', 'Alumni'],
+                ['Maximiliano Susán', 'Alumni'],
+                ['Alfredo Lorenzo Dickinson', 'Alumni'],
+                ['Elías Fernández', 'San Isidro'],
+                ['Arnoldo Watson Hutton', 'Alumni'],
+                ['Antonio Piaggio', 'Porteño'],
+                ['Harry Hayes', 'Rosario Central'],
+                ['Henry Lawrie', 'Alumni'],
+            ],
+            'rival_formacion' => [
+                'Cayetano Saporiti', 'Miguel Aphesteguy', 'Martín Aphesteguy', 'Jorge Pacheco',
+                'John Harley', 'Ramón Ríos', 'Vicente Módena', 'Pablo Dacal',
+                'José Piendibene', 'Felipe Canavessi', 'Ángel Romano',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'rival', 'autor' => 'José Piendibene', 'minuto' => 13, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'José Piendibene', 'minuto' => 74, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'Felipe Canavessi', 'minuto' => 81, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+
+        // ---------------------------------------------------------------- 1912
+        [
+            'clave' => '1912-08-15-uruguay',
+            'fecha' => '1912-08-15',
+            'goles' => [0, 2],
+            'copia' => ['albicelestes/1912/1912_uruguay-argentina.html', '9a6e38c1f96686a589f6059422910c2793fcae13c31f36ff6b42ffc7a6dbec68'],
+            'cancha' => 'Parque Central', // la copia: «Parque Central, Montevideo»
+            'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Carlos Tomás Wilson', 'San Isidro'],
+                ['Jorge Brown', 'Quilmes'],
+                ['Juan Domingo Brown', 'Quilmes'],
+                ['José Morroni', 'San Isidro'],
+                ['Maximiliano Susán', 'Estudiantes'],
+                ['Ernesto Brown', 'Quilmes'],
+                ['Alberto Ohaco', 'Racing Club'],
+                ['Antonio Ameal', 'River Plate'],
+                ['Guillermo Dannaher', 'Tiro Federal'],
+                ['Harry Hayes', 'Rosario Central'],
+                ['José Viale', 'Newell\'s'],
+            ],
+            'rival_formacion' => [
+                'Cayetano Saporiti', 'José Benincasa', 'Martín Aphesteguy', 'Jorge Pacheco',
+                'José María Durán', 'Alfredo Foglino', 'Vicente Módena', 'Pablo Dacal',
+                'José Piendibene', 'Carlos Scarone', 'Ángel Romano',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'rival', 'autor' => 'Pablo Dacal', 'minuto' => 24, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'Carlos Scarone', 'minuto' => 56, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1912-08-25-uruguay',
+            'fecha' => '1912-08-25',
+            'goles' => [0, 3],
+            'copia' => ['albicelestes/1912/1912_uruguay-argentina-2.html', 'ac0cc8c52aec734360c56d5b859878fc82ab37ab78a8d776bc51ba9ff443a06d'],
+            'cancha' => 'Parque Central', // la copia: «Parque Central, Montevideo»
+            'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Carlos Tomás Wilson', 'San Isidro'],
+                ['Jorge Brown', 'Quilmes'],
+                ['Juan Domingo Brown', 'Quilmes'],
+                ['Cirilo Russ', 'Quilmes'],
+                ['Maximiliano Susán', 'Estudiantes'],
+                ['Ernesto Brown', 'Quilmes'],
+                ['Manuel Paulino González', 'Newell\'s'],
+                ['Arnoldo Watson Hutton', 'Belgrano'],
+                ['Robert Sidney Buck', 'Quilmes'],
+                ['Harry Hayes', 'Rosario Central'],
+                ['José Viale', 'Newell\'s'],
+            ],
+            'rival_formacion' => [
+                'Cayetano Saporiti', 'José Benincasa', 'Martín Aphesteguy', 'Jorge Pacheco',
+                'José María Durán', 'Alfredo Foglino', 'Vicente Módena', 'Pablo Dacal',
+                'José Piendibene', 'Carlos Scarone', 'Ángel Romano',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'rival', 'autor' => 'Pablo Dacal', 'minuto' => 33, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'Carlos Scarone', 'minuto' => 43, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'Ángel Romano', 'minuto' => 77, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1912-09-22-uruguay',
+            'fecha' => '1912-09-22',
+            'goles' => [0, 1],
+            'copia' => ['albicelestes/1912/1912_argentina-uruguay.html', '3498a7a82b8ca489ed73e377cfa35dc19e9c50c9fefeef3dfc4be144bf895aa2'],
+            'cancha' => 'Gimnasia y Esgrima', // la copia: «Gimnasia y Esgrima, Buenos Aires»
+            'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Juan José Rithner', 'Porteño'],
+                ['Antonio Apraiz', 'Gimnasia y Esgrima BA'],
+                ['Arturo Reparaz', 'Gimnasia y Esgrima BA'],
+                ['Juan Johnston', 'Argentino de Quilmes'],
+                ['Ernesto Sande', 'Independiente'],
+                ['Gerónimo Badaracco', 'Argentino de Quilmes'],
+                ['Pedro Calomino', 'Argentino de Quilmes'],
+                ['Antonio Márquez', 'Porteño'],
+                ['Antonio Piaggio', 'Porteño'],
+                ['Santiago Sayanes', 'Gimnasia y Esgrima BA'],
+                ['Pascual Polimeni', 'Argentino de Quilmes'],
+            ],
+            'rival_formacion' => [
+                'Cayetano Saporiti', 'José Benincasa', 'Martín Aphesteguy', 'Jorge Pacheco',
+                'José María Durán', 'Alfredo Foglino', 'Vicente Módena', 'Pablo Dacal',
+                'José Piendibene', 'Carlos Scarone', 'Ángel Romano',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'rival', 'autor' => 'Arturo Reparaz', 'minuto' => 79, 'tipo' => 'gol_en_contra'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1912-10-06-uruguay',
+            'fecha' => '1912-10-06',
+            'goles' => [3, 3],
+            'copia' => ['albicelestes/1912/1912_argentina-uruguay-2.html', '7d15e5a44e58ea9ff8d82745b69c648f116fa89ba469116123ebabd46889dc36'],
+            'cancha' => 'Racing Club', // la copia: «Racing Club, Avellaneda, Buenos Aires»
+            'local' => 'argentina', // ✔ Nico: por la ciudad (Avellaneda)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Carlos Tomás Wilson', 'San Isidro'],
+                ['Jorge Brown', 'Quilmes'],
+                ['Juan Domingo Brown', 'Quilmes'],
+                ['Arturo Chiappe', 'River Plate'],
+                ['Cirilo Russ', 'Quilmes'],
+                ['Pablo Molina', 'Rosario Central'],
+                ['Arnoldo Watson Hutton', 'Belgrano'],
+                ['Maximiliano Susán', 'Estudiantes'],
+                ['Harry Hayes', 'Rosario Central'],
+                ['Manuel Paulino González', 'Newell\'s'],
+                ['José Viale', 'Newell\'s'],
+            ],
+            'rival_formacion' => [
+                'Cayetano Saporiti', 'José Benincasa', 'Martín Aphesteguy', 'Jorge Pacheco',
+                'José María Durán', 'Alfredo Foglino', 'Vicente Módena', 'Pablo Dacal',
+                'José Piendibene', 'Carlos Scarone', 'Ángel Romano',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'rival', 'autor' => 'Ángel Romano', 'minuto' => 17, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'Pablo Dacal', 'minuto' => 38, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Arnoldo Watson Hutton', 'minuto' => 44, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'José Viale', 'minuto' => 61, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'José Viale', 'minuto' => 69, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'Carlos Scarone', 'minuto' => 78, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1912-12-01-uruguay',
+            'fecha' => '1912-12-01',
+            'goles' => [3, 1],
+            'copia' => ['albicelestes/1912/1912_uruguay-argentina-3.html', 'd81e3fb755882cd3832753628b2a67f1f8a15364002e058a948c1f2c5964bfc5'],
+            'cancha' => 'Parque Central', // la copia: «Parque Central, Montevideo»
+            'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Carlos Pearson', 'Quilmes'],
+                ['Juan José Bello', 'San Isidro'],
+                ['Juan Domingo Brown', 'Quilmes'],
+                ['Arturo Chiappe', 'River Plate'],
+                ['Carlos González', 'Newell\'s'],
+                ['Alberto Olivari', 'San Isidro'],
+                ['Juan Hospital', 'Racing Club'],
+                ['Juan Manuel Rogers', 'Provincial'],
+                ['Alberto Marcovecchio', 'Racing Club'],
+                ['Manuel Paulino González', 'Newell\'s'],
+                ['José Viale', 'Newell\'s'],
+            ],
+            'rival_formacion' => [
+                'Cayetano Saporiti', 'Francisco Castellino', 'Martín Aphesteguy', 'Jorge Pacheco',
+                'José María Durán', 'Alfredo Foglino', 'Antonio Marques Castro', 'Pablo Dacal',
+                'Luis Quaglia', 'Carlos Scarone', 'Ángel Romano',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'rival', 'autor' => 'Carlos Scarone', 'minuto' => 25, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Manuel Paulino González', 'minuto' => 25, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Alberto Marcovecchio', 'minuto' => 92, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'José Viale', 'minuto' => 114, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+
+        // ---------------------------------------------------------------- 1913
+        [
+            'clave' => '1913-04-27-uruguay',
+            'fecha' => '1913-04-27',
+            'goles' => [0, 0],
+            'copia' => ['albicelestes/1913/1913_argentina-uruguay.html', 'df223255e4a262ab5904a8e06d267d2e8d817d59f0c209eb9382578d49519466'],
+            'cancha' => 'Gimnasia y Esgrima', // la copia: «Gimnasia y Esgrima, Buenos Aires»
+            'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Juan José Rithner', 'Porteño'],
+                ['Zenón Díaz', 'Rosario Central'],
+                ['Arturo Reparaz', 'Gimnasia y Esgrima BA'],
+                ['Juan Johnston', 'Argentino de Quilmes'],
+                ['Ernesto Sande', 'Independiente'],
+                ['Gerónimo Badaracco', 'Argentino de Quilmes'],
+                ['Conrado Grieshaber', 'Tiro Federal'],
+                ['Santiago Sayanes', 'Gimnasia y Esgrima BA'],
+                ['Guillermo Dannaher', 'Argentino de Quilmes'],
+                ['Harry Hayes', 'Rosario Central'],
+                ['Pascual Polimeni', 'Argentino de Quilmes'],
+            ],
+            'rival_formacion' => [
+                'Cayetano Saporiti', 'José Benincasa', 'Martín Aphesteguy', 'Jorge Pacheco',
+                'José María Durán', 'Alfredo Foglino', 'Vicente Módena', 'Pablo Dacal',
+                'Lucio Gorla', 'Ricardo Vallarino', 'Antonio Farinasso',
+            ],
+            'goles_detalle' => [
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1913-06-15-uruguay',
+            'fecha' => '1913-06-15',
+            'goles' => [1, 1],
+            'copia' => ['albicelestes/1913/1913_argentina-uruguay-2.html', 'bb3df8a1f0cb8a1ff8725e5eadb41b04d92412ee5f8f27d005c91ba464843317'],
+            'cancha' => 'Racing Club', // la copia: «Racing Club, Avellaneda, Buenos Aires»
+            'local' => 'argentina', // ✔ Nico: por la ciudad (Avellaneda)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Carlos Tomás Wilson', 'San Isidro'],
+                ['Arturo Chiappe', 'River Plate'],
+                ['Juan Domingo Brown', 'Quilmes'],
+                ['Ángel Mallen', 'Belgrano'],
+                ['José Morroni', 'San Isidro'],
+                ['Arturo Jacobs', 'Belgrano'],
+                ['Maximiliano Susán', 'Estudiantes'],
+                ['Manuel Paulino González', 'Newell\'s'],
+                ['Alberto Marcovecchio', 'Racing Club'],
+                ['Arnoldo Watson Hutton', 'Belgrano'],
+                ['Francisco Taggino', 'Boca Juniors'],
+            ],
+            'rival_formacion' => [
+                'Santiago Demarchi', 'Miguel Aphesteguy', 'Alfredo Granja', 'Jorge Pacheco',
+                'José María Durán', 'Savio', 'Ángel Romano', 'Pablo Dacal',
+                'Lucio Gorla', 'Pedro Seoane', 'Antonio Farinasso',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'rival', 'autor' => 'Lucio Gorla', 'minuto' => 31, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Manuel Paulino González', 'minuto' => 82, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [
+                'La copia: según El Gráfico el alargue duró 7 minutos y se suspendió por falta de luz; según el libro de Mantz, se paró a los 17 minutos del alargue. Pelayes: «addition of 7 minutes». ¿Qué dice la guía?',
+            ],
+        ],
+        [
+            'clave' => '1913-07-09-uruguay',
+            'fecha' => '1913-07-09',
+            'goles' => [2, 1],
+            'copia' => ['albicelestes/1913/1913_argentina-uruguay-3.html', '3ad6343a1c85edc094239d4ad063d4e06f1660ad0028ddfd9383c5eb2db56642'],
+            'cancha' => 'Racing Club', // la copia: «Racing Club, Avellaneda, Buenos Aires»
+            'local' => 'argentina', // ✔ Nico: por la ciudad (Avellaneda)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Carlos Tomás Wilson', 'San Isidro'],
+                ['Arturo Chiappe', 'River Plate'],
+                ['Juan Domingo Brown', 'Quilmes'],
+                ['Alberto Olivari', 'San Isidro'],
+                ['Ángel Mallen', 'Belgrano'],
+                ['Mario Luis Negri', 'Estudiantil Porteño'],
+                ['Horacio Vignoles', 'Belgrano'],
+                ['Arnoldo Watson Hutton', 'Belgrano'],
+                ['Juan Hospital', 'Racing Club'],
+                ['Manuel Paulino González', 'Rosario Central'],
+                ['Alfredo Meira', 'San Isidro'],
+            ],
+            'rival_formacion' => [
+                'Cayetano Saporiti', 'José Benincasa', 'Martín Aphesteguy', 'Jorge Pacheco',
+                'José María Durán', 'Savio (60\' Juan Delgado )', 'Vicente Módena', 'Carlos Bastos',
+                'José Piendibene (30\' Luis Altamirano )', 'Pedro Seoane', 'Antonio Farinasso',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'rival', 'autor' => 'Carlos Bastos', 'minuto' => 7, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Manuel Paulino González', 'minuto' => 23, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Manuel Paulino González', 'minuto' => 80, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1913-08-15-uruguay',
+            'fecha' => '1913-08-15',
+            'goles' => [4, 0],
+            'copia' => ['albicelestes/1913/1913_argentina-uruguay-4.html', 'a8490389d55e985c01129cb9d420ce4c32f0679a5f0e11a96aec66c479b0f3f5'],
+            'cancha' => 'Racing Club', // la copia: «Racing Club, Avellaneda, Buenos Aires»
+            'local' => 'argentina', // ✔ Nico: por la ciudad (Avellaneda)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Carlos Tomás Wilson', 'San Isidro'],
+                ['Arturo Chiappe', 'River Plate'],
+                ['Juan Domingo Brown', 'Quilmes'],
+                ['Ricardo Pepe', 'Racing Club'],
+                ['José Morroni', 'San Isidro'],
+                ['Alberto Olivari', 'San Isidro'],
+                ['Juan Manuel Rogers', 'Provincial'],
+                ['Alberto Ohaco', 'Racing Club'],
+                ['Maximiliano Susán', 'Estudiantes'],
+                ['Donato Abbatángelo', 'Boca Juniors'],
+                ['José Viale', 'Newell\'s'],
+            ],
+            'rival_formacion' => [
+                'Cayetano Saporiti', 'José Benincasa', 'Martín Aphesteguy', 'Jorge Pacheco',
+                'José María Durán', 'Savio', 'José Pérez', 'Pablo Dacal',
+                'José Piendibene', 'Ricardo Vallarino', 'Luis Altamirano',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'argentina', 'autor' => 'Maximiliano Susán', 'minuto' => 32, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Maximiliano Susán', 'minuto' => 45, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Maximiliano Susán', 'minuto' => 76, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Maximiliano Susán', 'minuto' => 87, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1913-08-31-uruguay',
+            'fecha' => '1913-08-31',
+            'goles' => [2, 0],
+            'copia' => ['albicelestes/1913/1913_argentina-uruguay-5.html', '6e937e994404af77dd440ee584be68a82339b42d40b47b9af697dbcd974452f5'],
+            'cancha' => 'Gimnasia y Esgrima', // la copia: «Gimnasia y Esgrima, Buenos Aires»
+            'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Juan José Rithner', 'Porteño'],
+                ['Zenón Díaz', 'Rosario Central'],
+                ['Arturo Reparaz', 'Gimnasia y Esgrima BA'],
+                ['Santiago Sayanes', 'Gimnasia y Esgrima BA'],
+                ['Ernesto Sande', 'Independiente'],
+                ['Gerónimo Badaracco', 'Argentino de Quilmes'],
+                ['Juan José Lamas', 'Estudiantes LP'],
+                ['Guillermo Dannaher', 'Argentino de Quilmes'],
+                ['Harry Hayes', 'Rosario Central'],
+                ['Carlos Guidi', 'Tiro Federal'],
+                ['Pascual Polimeni', 'Argentino de Quilmes'],
+            ],
+            'rival_formacion' => [
+                'Cayetano Saporiti', 'José Benincasa', 'Alfredo Granja', 'Jorge Pacheco',
+                'Juan Delgado', 'Alfredo Foglino', 'José Pérez', 'Lucio Gorla',
+                'José Tognola', 'Antonio Farinasso', 'Julio Landeira',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'argentina', 'autor' => 'Harry Hayes', 'minuto' => 76, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Pascual Polimeni', 'minuto' => 81, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1913-10-05-uruguay',
+            'fecha' => '1913-10-05',
+            'goles' => [0, 1],
+            'copia' => ['albicelestes/1913/1913_uruguay-argentina-2.html', 'a2afaaf81e781053ef0e5895c196dbca9f52eb657057f5c867c14dfe8cadef6f'],
+            'cancha' => 'Parque Central', // la copia: «Parque Central, Montevideo»
+            'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Carlos Tomás Wilson', 'San Isidro'],
+                ['Jorge Brown', 'Quilmes'],
+                ['Juan Domingo Brown', 'Quilmes'],
+                ['Arturo Chiappe', 'River Plate'],
+                ['Ángel Mallen', 'Belgrano'],
+                ['Alberto Olivari', 'San Isidro'],
+                ['Elías Fernández', 'San Isidro'],
+                ['Manuel Paulino González', 'Newell\'s'],
+                ['Maximiliano Susán', 'Estudiantes'],
+                ['Luis Povey', 'Newell\'s'],
+                ['José Viale', 'Newell\'s'],
+            ],
+            'rival_formacion' => [
+                'Cayetano Saporiti', 'José Benincasa', 'Martín Aphesteguy', 'Jorge Pacheco',
+                'John Harley', 'Alfredo Foglino', 'Agustín Reta', 'Lucio Gorla',
+                'Pablo Dacal', 'Ricardo Vallarino', 'Pedro Zibechi',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'rival', 'autor' => 'Ricardo Vallarino', 'minuto' => 80, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1913-10-26-uruguay',
+            'fecha' => '1913-10-26',
+            'goles' => [0, 1],
+            'copia' => ['albicelestes/1913/1913_uruguay-argentina-3.html', '15f7f0b6de2ede8d5db5fc5c4dabcf3b5a21c2268fd3bb3d34bcd907bdf98f14'],
+            'cancha' => 'Parque Central', // la copia: «Parque Central, Montevideo»
+            'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Carlos Muttoni', 'Racing Club'],
+                ['Arturo Chiappe', 'River Plate'],
+                ['Juan Domingo Brown', 'Quilmes'],
+                ['Heriberto Simmons', 'River Plate'],
+                ['Ángel Mallen', 'Belgrano'],
+                ['Alberto Olivari', 'San Isidro'],
+                ['Juan Manuel Rogers', 'Provincial'],
+                ['Juan Rossi', 'San Isidro'],
+                ['Maximiliano Susán', 'Estudiantes'],
+                ['Juan Hospital', 'Racing Club'],
+                ['Francisco Taggino', 'Boca Juniors'],
+            ],
+            'rival_formacion' => [
+                'Cayetano Saporiti', 'José Benincasa', 'Martín Aphesteguy', 'Jorge Pacheco',
+                'John Harley', 'Alfredo Foglino', 'Martín Lázaro', 'Lucio Gorla',
+                'Pablo Dacal', 'Ricardo Vallarino', 'Luis Altamirano',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'rival', 'autor' => 'Lucio Gorla', 'minuto' => 62, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+
+        // ---------------------------------------------------------------- 1914
+        [
+            'clave' => '1914-08-30-uruguay',
+            'fecha' => '1914-08-30',
+            'goles' => [2, 3],
+            'copia' => ['albicelestes/1914/1914_uruguay-argentina.html', 'aff589fa2425a88eb90a3645456c7f91edacec45a08956f0d09f964f77a42c3a'],
+            'cancha' => 'Parque Central', // la copia: «Parque Central, Montevideo»
+            'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Juan José Rithner', 'Porteño'],
+                ['Antonio Bruno', 'Gimnasia y Esgrima BA'],
+                ['Rodolfo Martínez', 'Argentino de Quilmes'],
+                ['Santiago Sayanes', 'Gimnasia y Esgrima BA'],
+                ['Ernesto Sande', 'Independiente'],
+                ['Gerónimo Badaracco', 'Argentino de Quilmes'],
+                ['Pedro Calomino', 'Argentino de Quilmes'],
+                ['Juan Cabano', 'Argentino de Quilmes'],
+                ['Pedro Gallardo', 'Independiente de Campana'],
+                ['Guillermo Dannaher', 'Argentino de Quilmes'],
+                ['Pascual Polimeni', 'Argentino de Quilmes'],
+            ],
+            'rival_formacion' => [
+                'Miguel Ángel Cavallotti', 'José Benincasa', 'Alfredo Granja', 'Fausto Broncini',
+                'John Harley', 'Alfredo Foglino', 'Carlos Bastos', 'Pablo Dacal',
+                'José Piendibene', 'Ricardo Vallarino', 'Martín Lázaro',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'argentina', 'autor' => 'Pedro Calomino', 'minuto' => 12, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'Ricardo Vallarino', 'minuto' => 29, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'Pablo Dacal', 'minuto' => 49, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'Antonio Bruno', 'minuto' => 53, 'tipo' => 'gol_en_contra'],
+                ['lado' => 'argentina', 'autor' => 'Guillermo Dannaher', 'minuto' => 81, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1914-09-13-uruguay',
+            'fecha' => '1914-09-13',
+            'goles' => [2, 1],
+            'copia' => ['albicelestes/1914/1914_argentina-uruguay.html', '0f8c66f9603d9bbca47bce709bb04469d1b554a1844b1e6ee41f42032a366a71'],
+            'cancha' => 'Gimnasia y Esgrima', // la copia: «Gimnasia y Esgrima, Buenos Aires»
+            'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Juan José Rithner', 'Porteño'],
+                ['Diómedes Bernasconi', 'Estudiantes LP'],
+                ['Carlos Galup Lanús', 'Estudiantes LP'],
+                ['Ricardo Naón', 'Estudiantes LP'],
+                ['Pedro Rithner', 'Baradero'],
+                ['Santiago Sayanes', 'Gimnasia y Esgrima BA'],
+                ['Juan José Lamas', 'Estudiantes LP'],
+                ['Delfin Lazcano', 'Estudiantes LP'],
+                ['Pedro Gallardo', 'Independiente de Campana'],
+                ['Carlos Izaguirre', 'Porteño'],
+                ['Francisco Crespo', 'Tigre'],
+            ],
+            'rival_formacion' => [
+                'Cayetano Saporiti', 'José Benincasa', 'Alfredo Granja', 'Fausto Broncini',
+                'John Harley', 'Alfredo Foglino', 'José Pérez', 'Pablo Dacal',
+                'José Piendibene', 'Ricardo Vallarino', 'Antonio Farinasso',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'argentina', 'autor' => 'Pedro Gallardo', 'minuto' => 40, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'Ricardo Vallarino', 'minuto' => 51, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Delfin Lazcano', 'minuto' => 72, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1914-09-20-brasil',
+            'fecha' => '1914-09-20',
+            'goles' => [3, 0],
+            'copia' => ['albicelestes/1914/1914_argentina-brazil.html', 'bf297d8be54987f193ffddb09cbf456be936b80e1275d2f29841ff4736a9b293'],
+            'cancha' => 'Gimnasia y Esgrima', // la copia: «Gimnasia y Esgrima, Buenos Aires»
+            'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Mariano Aldea', 'Hispano Argentino'],
+                ['Francisco Crespo', 'Tigre'],
+                ['Roberto González Escarrá', 'Porteño'],
+                ['Carlos Izaguirre', 'Porteño'],
+                ['Juan José Lamas', 'Estudiantes LP'],
+                ['Roberto Leonardi', 'Estudiantes LP'],
+                ['Aquiles H Molfino', 'Gimnasia y Esgrima BA'],
+                ['Carlos Muttoni', 'Independiente'],
+                ['Antonio Piaggio', 'Porteño'],
+                ['Arturo Reparaz', 'Gimnasia y Esgrima BA'],
+                ['Santiago Sayanes', 'Gimnasia y Esgrima BA'],
+            ],
+            'rival_formacion' => [
+                'Arthur Friedenreich', 'Silveyra Arnaldo', 'Barto', 'Silvio Lagreca',
+                'MARCOS', 'Millon', 'Gustavo Nery', 'Octavio Egydio',
+                'Oswaldo Gomes', 'Pernambuco', 'Pindaro',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'argentina', 'autor' => 'Carlos Izaguirre', 'minuto' => 41, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Aquiles H Molfino', 'minuto' => 57, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Carlos Izaguirre', 'minuto' => 65, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1914-09-27-brasil',
+            'fecha' => '1914-09-27',
+            'goles' => [0, 1],
+            'copia' => ['albicelestes/1914/1914_argentina-brazil-2.html', '425a7470b18da27171cdab543cac28b2efa4208777bca8a79f01df500535fb11'],
+            'cancha' => 'Gimnasia y Esgrima', // la copia: «Gimnasia y Esgrima, Buenos Aires»
+            'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Diómedes Bernasconi', 'Estudiantes LP'],
+                ['Francisco Crespo', 'Tigre'],
+                ['Carlos Izaguirre', 'Porteño'],
+                ['Juan José Lamas', 'Estudiantes LP'],
+                ['Carlos Galup Lanús', 'Estudiantes LP'],
+                ['Roberto Leonardi', 'Estudiantes LP'],
+                ['Ricardo Naón', 'Estudiantes LP'],
+                ['Antonio Piaggio', 'Porteño'],
+                ['Juan José Rithner', 'Porteño'],
+                ['Ernesto Sande', 'Independiente'],
+                ['Santiago Sayanes', 'Gimnasia y Esgrima BA'],
+            ],
+            'rival_formacion' => [
+                'Arthur Friedenreich', 'Silveyra Arnaldo', 'Barto', 'Silvio Lagreca',
+                'MARCOS', 'Millon', 'Gustavo Nery', 'Oswaldo Gomes',
+                'Pernambuco', 'Pindaro', 'Rubens Salles',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'rival', 'autor' => 'Rubens Salles', 'minuto' => null, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [
+                'La copia da el gol de Brasil (Rubens Salles) sin minuto y ninguno de Argentina.',
+            ],
+        ],
+
+        // ---------------------------------------------------------------- 1915
+        [
+            'clave' => '1915-07-18-uruguay',
+            'fecha' => '1915-07-18',
+            'goles' => [3, 2],
+            'copia' => ['albicelestes/1915/1915_uruguay-argentina.html', 'd9019b49db235c6b14f4f60fb5b5314d91b292fc057e680d03e3c1252f9a9866'],
+            'cancha' => 'Parque Central', // la copia: «Parque Central, Montevideo»
+            'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Carlos Tomás Wilson', 'San Isidro'],
+                ['Gerónimo Badaracco', 'San Isidro'],
+                ['Juan Domingo Brown', 'Quilmes'],
+                ['Arturo Chiappe', 'River Plate'],
+                ['Elías Fernández', 'San Isidro'],
+                ['Cándido García', 'River Plate'],
+                ['Ennis Hayes', 'Rosario Central'],
+                ['Harry Hayes', 'Rosario Central'],
+                ['Alberto Marcovecchio', 'Racing Club'],
+                ['Alberto Olivari', 'San Isidro'],
+                ['Juan Perinetti', 'Racing Club'],
+            ],
+            'rival_formacion' => [
+                'Cayetano Saporiti', 'José Pérez', 'Martín Aphesteguy', 'José Benincasa',
+                'Pablo Dacal', 'Isabelino Gradin', 'John Harley', 'Martín Lázaro',
+                'Savio', 'José Tognola', 'Manuel Varela',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'argentina', 'autor' => 'Alberto Marcovecchio', 'minuto' => 17, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'Pablo Dacal', 'minuto' => 59, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Alberto Marcovecchio', 'minuto' => 75, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'Martín Lázaro', 'minuto' => 79, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Harry Hayes', 'minuto' => 89, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1915-08-15-uruguay',
+            'fecha' => '1915-08-15',
+            'goles' => [2, 1],
+            'copia' => ['albicelestes/1915/1915_argentina-uruguay.html', '8204549a76efca90ae596ba72550570382321be4d99a676e5aa209cd545cfcec'],
+            'cancha' => 'Gimnasia y Esgrima', // la copia: «Gimnasia y Esgrima, Buenos Aires»
+            'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Gerónimo Badaracco', 'San Isidro'],
+                ['Juan Domingo Brown', 'Quilmes'],
+                ['Arturo Chiappe', 'River Plate'],
+                ['Cándido García', 'River Plate'],
+                ['Harry Hayes', 'Rosario Central'],
+                ['Alberto Marcovecchio', 'Racing Club'],
+                ['Alberto Ohaco', 'Racing Club'],
+                ['Alberto Olivari', 'San Isidro'],
+                ['Rodolfo Fraga Petrao', 'River Plate'],
+                ['Juan José Rithner', 'Porteño'],
+                ['José Viale', 'Newell\'s'],
+            ],
+            'rival_formacion' => [
+                'Cayetano Saporiti', 'José Pérez', 'José Piendibene', 'Ángel Romano',
+                'José Benincasa', 'Pablo Dacal', 'Martín Lázaro', 'Jorge Pacheco',
+                'Savio', 'José Vanzzino', 'Manuel Varela',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'rival', 'autor' => 'José Piendibene', 'minuto' => 25, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Alberto Marcovecchio', 'minuto' => 62, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Harry Hayes', 'minuto' => 75, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1915-09-12-uruguay',
+            'fecha' => '1915-09-12',
+            'goles' => [0, 2],
+            'copia' => ['albicelestes/1915/1915_uruguay-argentina-2.html', '6b1f97bf3c81dc131f7f89febf49a5384124dc7e0ab1ff2b566df307e1230383'],
+            'cancha' => 'Parque Central', // la copia: «Parque Central, Montevideo»
+            'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Gerónimo Badaracco', 'San Isidro'],
+                ['Ángel Betular', 'Racing Club'],
+                ['Juan Domingo Brown', 'Quilmes'],
+                ['Arturo Chiappe', 'River Plate'],
+                ['Cándido García', 'River Plate'],
+                ['Harry Hayes', 'Rosario Central'],
+                ['Juan Hospital', 'Racing Club'],
+                ['Juan José Lamas', 'Estudiantes LP'],
+                ['Alberto Ohaco', 'Racing Club'],
+                ['Pascual Polimeni', 'Argentino de Quilmes'],
+                ['Juan José Rithner', 'Porteño'],
+            ],
+            'rival_formacion' => [
+                'Alfredo Foglino', 'Alfredo Zibechi', 'José Pérez', 'José Piendibene',
+                'José Benincasa', 'José Brachi', 'Pablo Dacal', 'Dionisio Eguía',
+                'John Harley', 'Carlos Scarone', 'José Vanzzino',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'rival', 'autor' => 'José Piendibene', 'minuto' => 2, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'José Piendibene', 'minuto' => 62, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+
+        // ---------------------------------------------------------------- 1916
+        [
+            'clave' => '1916-07-06-chile',
+            'fecha' => '1916-07-06',
+            'goles' => [6, 1],
+            'copia' => ['albicelestes/1916/1916_argentina-chile.html', 'cfc13c7240bb20d8b1dc4c0d4056ac15634d39956053d359a955b1416b1e4e4a'],
+            'cancha' => 'Gimnasia y Esgrima', // la copia: «Gimnasia y Esgrima, Buenos Aires»
+            'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Carlos Tomás Wilson', 'San Isidro'],
+                ['Gerónimo Badaracco', 'San Isidro'],
+                ['Juan Domingo Brown', 'Quilmes'],
+                ['Carlos Guidi', 'Tiro Federal'],
+                ['Adolfo Heisinger', 'Tigre'],
+                ['Alberto Marcovecchio', 'Racing Club'],
+                ['Pedro Martínez', 'Huracán'],
+                ['Alberto Ohaco', 'Racing Club'],
+                ['Francisco Olázar', 'Racing Club'],
+                ['Juan Perinetti', 'Racing Club'],
+                ['Armando Reyes', 'Racing Club'],
+            ],
+            'rival_formacion' => [
+                'Enrique Abello', 'Ángel Báez', 'Luis Enrique Cardenas', 'Alfredo France',
+                'Eufemio Fuentes', 'Manuel Jeldes', 'Manuel Guerrero', 'Enrique Gutierrez',
+                'Enrique Teutsch', 'Ramon Unzaga', 'Marcos Wittke',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'argentina', 'autor' => 'Alberto Ohaco', 'minuto' => 2, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'Ángel Báez', 'minuto' => 44, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Juan Domingo Brown', 'minuto' => 60, 'tipo' => 'penal_convertido'],
+                ['lado' => 'argentina', 'autor' => 'Juan Domingo Brown', 'minuto' => 62, 'tipo' => 'penal_convertido'],
+                ['lado' => 'argentina', 'autor' => 'Alberto Marcovecchio', 'minuto' => 67, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Alberto Ohaco', 'minuto' => 75, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Alberto Marcovecchio', 'minuto' => 89, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1916-07-10-brasil',
+            'fecha' => '1916-07-10',
+            'goles' => [1, 1],
+            'copia' => ['albicelestes/1916/1916_argentina-brazil.html', '7fccd874b69e5744228bfd0075aaa9a0236233ae662cfb7c9bf962e7e5897ae7'],
+            'cancha' => 'Gimnasia y Esgrima', // la copia: «Gimnasia y Esgrima, Buenos Aires»
+            'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Gerónimo Badaracco', 'San Isidro'],
+                ['Claudio Bincaz', 'San Isidro'],
+                ['Juan Domingo Brown', 'Quilmes'],
+                ['Arturo Chiappe', 'River Plate'],
+                ['Carlos Guidi', 'Tiro Federal'],
+                ['Adolfo Heisinger', 'Tigre'],
+                ['José Laguna', 'Huracán'],
+                ['Alberto Marcovecchio', 'Racing Club'],
+                ['Pedro Martínez', 'Huracán'],
+                ['Francisco Olázar', 'Racing Club'],
+                ['Juan José Rithner', 'Porteño'],
+            ],
+            'rival_formacion' => [
+                'Arthur Friedenreich', 'Alencar', 'Amilcar', 'Silveyra Arnaldo',
+                'Casemiro', 'Galo', 'Silvio Lagreca', 'Luiz Menezes',
+                'Gustavo Nery', 'Orlando', 'Sidney',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'argentina', 'autor' => 'José Laguna', 'minuto' => 10, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'Alencar', 'minuto' => null, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1916-07-12-chile',
+            'fecha' => '1916-07-12',
+            'goles' => [1, 0],
+            'copia' => ['albicelestes/1916/1916_argentina-chile-2.html', 'dcd55a8c632e327dcb73612e3f71aaf0982ce63a2cdbeac10c7bf37a47afb129'],
+            'cancha' => 'Gimnasia y Esgrima', // la copia: «Gimnasia y Esgrima, Buenos Aires»
+            'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Gerónimo Badaracco', 'San Isidro'],
+                ['Marcos Croce', 'Racing Club'],
+                ['Adolfo Heisinger', 'Tigre'],
+                ['Juan Hospital', 'Racing Club'],
+                ['Oscar Ivanesevich', 'Estudiantes'],
+                ['Alberto Marcovecchio', 'Racing Club'],
+                ['Pedro Martínez', 'Huracán'],
+                ['Alberto Ohaco', 'Racing Club'],
+                ['Francisco Olázar', 'Racing Club'],
+                ['Juan Perinetti', 'Racing Club'],
+                ['Armando Reyes', 'Racing Club'],
+            ],
+            'rival_formacion' => [
+                'Enrique Abello', 'Ángel Báez', 'Luis Enrique Cardenas', 'Alfredo France',
+                'Eufemio Fuentes', 'Enrique González', 'Jorge Paredes', 'Enrique Teutsch',
+                'Ramon Unzaga', 'Erasmo Vásquez', 'Marcos Wittke',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'argentina', 'autor' => 'Adolfo Heisinger', 'minuto' => 44, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1916-07-17-uruguay',
+            'fecha' => '1916-07-17',
+            'goles' => [0, 0],
+            'copia' => ['albicelestes/1916/1916_argentina-uruguay.html', 'aae2f7f10c41589def2080263eb5b84f959986a8d52842fa653985910dfdf870'],
+            'cancha' => 'Racing Club', // la copia: «Racing Club, Avellaneda, Buenos Aires»
+            'local' => 'argentina', // ✔ Nico: por la ciudad (Avellaneda)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Gerónimo Badaracco', 'San Isidro'],
+                ['Zenón Díaz', 'Rosario Central'],
+                ['Ennis Hayes', 'Rosario Central'],
+                ['Harry Hayes', 'Rosario Central'],
+                ['Adolfo Heisinger', 'Tigre'],
+                ['Carlos Isola', 'River Plate'],
+                ['Pedro Martínez', 'Huracán'],
+                ['Alberto Ohaco', 'Racing Club'],
+                ['Francisco Olázar', 'Racing Club'],
+                ['Juan Perinetti', 'Racing Club'],
+                ['Armando Reyes', 'Racing Club'],
+            ],
+            'rival_formacion' => [
+                'Cayetano Saporiti', 'Alfredo Foglino', 'Alfredo Zibechi', 'Pascual Somma',
+                'José Piendibene', 'Miguel Benincasa', 'Juan Delgado', 'Isabelino Gradin',
+                'Rodolfo Maran', 'José Tognola', 'Manuel Varela',
+            ],
+            'goles_detalle' => [
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1916-08-15-uruguay-avellaneda',
+            'fecha' => '1916-08-15',
+            'goles' => [3, 1],
+            'copia' => ['albicelestes/1916/1916_argentina-uruguay-3.html', 'fea7bea49824a0635141becabdb8e5c293b8e0d7c6f4a27e39d3a73b6c2a8b07'],
+            'cancha' => 'Racing Club', // la copia: «Racing Club, Avellaneda, Buenos Aires»
+            'local' => 'argentina', // ✔ Nico: por la ciudad (Avellaneda)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Zoilo Canavery', 'Racing Club'],
+                ['Zenón Díaz', 'Rosario Central'],
+                ['Emilio Fernández', 'Gimnasia y Esgrima LP'],
+                ['Carlos Guidi', 'Tiro Federal'],
+                ['Marius Hiller', 'Gimnasia y Esgrima BA'],
+                ['Pedro Martínez', 'Huracán'],
+                ['Alberto Ohaco', 'Racing Club'],
+                ['Pascual Polimeni', 'Porteño'],
+                ['Armando Reyes', 'Racing Club'],
+                ['Ernesto Sande', 'Independiente'],
+                ['Santiago Sayanes', 'Ferro Carril Oeste'],
+            ],
+            'rival_formacion' => [
+                'Antonio Urdinaran', 'José Pérez', 'Miguel Benincasa', 'Antonio Brienza',
+                'Fausto Broncini', 'Antonio Marques Castro', 'Pablo Dacal', 'Antonio Farinasso',
+                'John Harley', 'Domingo Melogno', 'Carlos Scarone',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'rival', 'autor' => 'Antonio Farinasso', 'minuto' => 23, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Alberto Ohaco', 'minuto' => 48, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Alberto Ohaco', 'minuto' => 71, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Marius Hiller', 'minuto' => 87, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1916-08-15-uruguay-montevideo',
+            'fecha' => '1916-08-15',
+            'goles' => [2, 1],
+            'copia' => ['albicelestes/1916/1916_uruguay-argentina.html', '174686c60213458c0a45f9a70a119a854d29e80d7384180a728dea4b981feae1'],
+            'cancha' => 'Parque Central', // la copia: «Parque Central, Montevideo»
+            'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Antonio Blanco', 'Rosario Central'],
+                ['Juan Domingo Brown', 'Quilmes'],
+                ['Arturo Chiappe', 'River Plate'],
+                ['Alberto Felisari', 'Platense'],
+                ['Ennis Hayes', 'Rosario Central'],
+                ['Harry Hayes', 'Rosario Central'],
+                ['Carlos Isola', 'River Plate'],
+                ['José Laiolo', 'Rosario Central'],
+                ['Ernesto Matozzi', 'Estudiantil Porteño'],
+                ['Francisco Olázar', 'Racing Club'],
+                ['Juan Perinetti', 'Racing Club'],
+            ],
+            'rival_formacion' => [
+                'Cayetano Saporiti', 'Alfredo Foglino', 'Alfredo Zibechi', 'Pascual Somma',
+                'José Piendibene', 'Ángel Romano', 'Juan Delgado', 'Isabelino Gradin',
+                'Rodolfo Maran', 'Manuel Marenco', 'Pascual Pascuarielio',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'rival', 'autor' => 'Isabelino Gradin', 'minuto' => 28, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Ennis Hayes', 'minuto' => 35, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'José Laiolo', 'minuto' => 80, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1916-10-01-uruguay-avellaneda',
+            'fecha' => '1916-10-01',
+            'goles' => [7, 2],
+            'copia' => ['albicelestes/1916/1916_argentina-uruguay-4.html', '7b390faa3f678ef79688997e7b3cb6128997d630c95621c1cff9079da2c64c3a'],
+            'cancha' => 'Racing Club', // la copia: «Racing Club, Avellaneda, Buenos Aires»
+            'local' => 'argentina', // ✔ Nico: por la ciudad (Avellaneda)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Emilio Fernández', 'Gimnasia y Esgrima LP'],
+                ['Juan Domingo Brown', 'Quilmes'],
+                ['Juan Cabano', 'Argentino de Quilmes'],
+                ['Zoilo Canavery', 'Racing Club'],
+                ['Arturo Chiappe', 'River Plate'],
+                ['Cándido García', 'River Plate'],
+                ['Ennis Hayes', 'Rosario Central'],
+                ['Marius Hiller', 'Gimnasia y Esgrima BA'],
+                ['Pedro Martínez', 'Huracán'],
+                ['Heriberto Simmons', 'River Plate'],
+                ['Francisco Taggino', 'River Plate'],
+            ],
+            'rival_formacion' => [
+                'Antonio Urdinaran', 'José Pérez', 'José Benincasa', 'Felipe Buffoni',
+                'Santiago Demarchi', 'Antonio Farinasso', 'John Harley', 'Rodolfo Maran',
+                'Carlos Mongelar', 'Pascual Pascuarielio', 'Gregorio Rodriguez',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'argentina', 'autor' => 'Heriberto Simmons', 'minuto' => 7, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Marius Hiller', 'minuto' => 19, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Marius Hiller', 'minuto' => 48, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'Felipe Buffoni', 'minuto' => 51, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Juan Cabano', 'minuto' => 60, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Ennis Hayes', 'minuto' => 62, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Marius Hiller', 'minuto' => 68, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Ennis Hayes', 'minuto' => 72, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'Carlos Mongelar', 'minuto' => 75, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [
+                'La copia dice «Fernández saved a penalty» (sin minuto ni pateador): no se carga; ¿lo trae la guía?',
+            ],
+        ],
+        [
+            'clave' => '1916-10-01-uruguay-montevideo',
+            'fecha' => '1916-10-01',
+            'goles' => [1, 0],
+            'copia' => ['albicelestes/1916/1916_uruguay-argentina-2.html', '3b8b1f3f23bb03731a55038aecf93f49a8f8e61b4b18dfe8476d06e1f36dd311'],
+            'cancha' => 'Parque Belvedere', // la copia: «Parque Belvedere, Montevideo»
+            'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Atilio Badalini', 'Gimnasia y Esgrima Rosario'],
+                ['Pascual Garré', 'Independiente'],
+                ['Zenón Díaz', 'Rosario Central'],
+                ['Alberto Felisari', 'Platense'],
+                ['Carlos Guidi', 'Tiro Federal'],
+                ['Carlos Isola', 'River Plate'],
+                ['Alberto Marcovecchio', 'Racing Club'],
+                ['Ernesto Matozzi', 'Estudiantil Porteño'],
+                ['Francisco Olázar', 'Racing Club'],
+                ['Juan Perinetti', 'Racing Club'],
+                ['Armando Reyes', 'Racing Club'],
+            ],
+            'rival_formacion' => [
+                'Cayetano Saporiti', 'Alfredo Foglino', 'Pascual Somma', 'José Piendibene',
+                'Ángel Romano', 'Juan Delgado', 'Isabelino Gradin', 'Alfredo Granja',
+                'Pedro Oliveri', 'Savio', 'Carlos Scarone',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'argentina', 'autor' => 'Atilio Badalini', 'minuto' => 3, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [
+                'La copia dice «Isola saved a penalty at 75\'» (sin pateador): no se carga; ¿lo trae la guía?',
+            ],
+        ],
+        [
+            'clave' => '1916-10-29-uruguay',
+            'fecha' => '1916-10-29',
+            'goles' => [1, 3],
+            'copia' => ['albicelestes/1916/1916_uruguay-argentina-3.html', '99940367028e4ae377788ddd1ef33562912c83470599c252cf29112afe22d6cd'],
+            'cancha' => 'Parque Central', // la copia: «Parque Central, Montevideo»
+            'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
+            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'publico' => null, // la copia no lo da
+            'argentina' => [
+                ['Zenón Díaz', 'Rosario Central'],
+                ['Alberto Felisari', 'Platense'],
+                ['Elías Fernández', 'San Isidro'],
+                ['Carlos Guidi', 'Tiro Federal'],
+                ['Ennis Hayes', 'Rosario Central'],
+                ['Harry Hayes', 'Rosario Central'],
+                ['Carlos Isola', 'River Plate'],
+                ['Ernesto Matozzi', 'Estudiantil Porteño'],
+                ['Juan Perinetti', 'Racing Club'],
+                ['Armando Reyes', 'Racing Club'],
+                ['Ernesto Sande', 'Independiente'],
+            ],
+            'rival_formacion' => [
+                'Cayetano Saporiti', 'Alfredo Foglino', 'Pascual Somma', 'José Piendibene',
+                'Ángel Romano', 'José Benincasa', 'Isabelino Gradin', 'Carlos Mongelar',
+                'Pedro Oliveri', 'Savio', 'José Vanzzino',
+            ],
+            'goles_detalle' => [
+                ['lado' => 'rival', 'autor' => 'Isabelino Gradin', 'minuto' => 30, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Carlos Guidi', 'minuto' => 33, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'Carlos Mongelar', 'minuto' => 55, 'tipo' => 'gol'],
+                ['lado' => 'rival', 'autor' => 'Isabelino Gradin', 'minuto' => 65, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
+                'sa-lineups' => ['lineup_rival'],
+            ],
+            'dudas' => [],
+        ],
+    ],
+];

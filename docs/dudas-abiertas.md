@@ -255,3 +255,20 @@ re-descubren: se traen cuando se carguen esos partidos.
   - ✅ **Selección disidente** (✔ Nico): los 6 están en la guía, también los dos con Brasil de 1914.
   - ✅ **27/04/1913, Argentina 0-0 Uruguay** (✔ Nico: está en la guía): cargado como oficial, citado a
     la guía. La ciudad (Buenos Aires) sale de la copia: a cotejar.
+- **Detalle de los oficiales 1911-1916** (mapa armado el 2026-12-09, sin cargar). Para Nico:
+  - **Mismo nombre que alguien que ya está** (¿los mismos?): Alfredo Brown, Arnoldo Watson Hutton,
+    Arturo Jacobs, Carlos Lett, Carlos Tomás Wilson, Elías Fernández, Eliseo Brown, Ernesto Brown,
+    Haroldo Grant, Henry Lawrie, José Viale, Juan Domingo Brown, Juan Hospital (el del 1-2 con Wanderers
+    de 1910), Juan José Rithner, Juan Rossi, Manuel Paulino González, Maximiliano Susán y Zenón Díaz.
+  - **Mismo apellido, otro nombre** (van como personas nuevas salvo que Nico diga otra cosa): Manuel
+    Malbrán (ya está Ricardo), Alfredo Lorenzo Dickinson, Carlos González, Pedro Rithner, Ennis Hayes y
+    Emilio Fernández.
+  - **Canchas**: ¿«Parque Belvedere» (01/10/1916) es la «Belvedere» de 1909-1910? Nueva: Racing Club
+    (Avellaneda).
+  - **Clubes nuevos**, como los escribe la copia: Tiro Federal, Independiente, Provincial, Boca Juniors,
+    Estudiantil Porteño, Estudiantes LP, Independiente de Campana, Baradero, Tigre, Hispano Argentino,
+    Huracán, Gimnasia y Esgrima LP, Ferro Carril Oeste, Platense y Gimnasia y Esgrima Rosario. La copia
+    distingue «Estudiantes LP» de «Estudiantes» (que va a Estudiantes (BA), como Susán).
+  - **De la copia, sin cargar** (¿los trae la guía?): el alargue del 15/06/1913 (El Gráfico: 7 minutos;
+    Mantz: 17); los penales atajados del 01/10/1916 («Fernández saved a penalty» en Avellaneda; «Isola
+    saved a penalty at 75'» en Montevideo).
