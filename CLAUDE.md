@@ -187,8 +187,28 @@ tramos), `seleccion_20261209_202530_manual.sql.gz` (capitanes) y `seleccion_2026
 (árbitros: se recargaron los dos detalles). En `storage/app/imports/`:
 `partidos-1901-1904-20261209_202041.json`, `detalle-1902-1903-20261209_202042.json`,
 `partidos-1905-1910-20261209_202043.json`, `detalle-1905-1910-20261209_211611.json` y
-`detalle-no-oficiales-1905-1910-20261209_211613.json`. Los registros de las secciones de abajo ya no
-sirven. Base: 40 partidos (33 con formación), 94 personas, 18 fuentes.
+`detalle-no-oficiales-1905-1910-20261209_211613.json`; después, `partidos-1911-1916-20261209_212329.json`
+(backup automático `seleccion_20261209_212328_antes-de-cargar.sql.gz`). Los registros de las secciones
+de abajo ya no sirven. Base: 88 partidos (33 con formación), 94 personas, 18 fuentes.
+
+### 1911-1916 · ✅ cargado en la base (2026-12-09), sólo el resultado
+
+✔ Nico (2026-12-09): «podés continuar con los partidos hasta el último de 1916». Mapa
+`database/data/partidos-1911-1916.php`, generado desde los renglones literales de las dos listas de
+Pelayes (las mismas copias que 1905-1910).
+- **Trajo**: 48 partidos. 32 oficiales (n.º 21 a 52: Copa Lipton, Copa Newton, Copa Honor Argentino,
+  Copa Honor Uruguayo, Copa Montevideo, Copa Roque Sáenz Peña, Copa Julio Roca, Copa América 1916,
+  Trofeo Circular y amistosos con Brasil y Chile) y 16 no oficiales (5 con clubes: Swindon Town,
+  Paulistano, Americano, Exeter City y Torino; 11 con combinados de Uruguay, Brasil y Chile, en
+  castellano y con bandera). 10 equipos, 6 competencias y 29 ediciones nuevas.
+- **No trajo**: formaciones, goles, cancha, árbitro (van en los mapas de detalle, como en 1905-1910).
+- **Decisiones**: copas nuevas con el nombre de Albicelestes (la clave es el de RSSSF; la de 1916, que
+  RSSSF llama «Extra America Cup», va como «Copa América»); dos partidos con el mismo rival el mismo
+  día llevan la ciudad en la clave (`1916-08-15-uruguay-montevideo` y `-avellaneda`, ídem el 01/10).
+- **Sorprendió**: Pelayes marca 6 oficiales de 1912-1914 como de la «selección argentina disidente»,
+  «oficializado por FIFA» (nota pública); Albicelestes tiene un Argentina 0-0 Uruguay amistoso del
+  27/04/1913 que Pelayes no lista (no se cargó); el 30/08/1914 hubo dos selecciones argentinas
+  jugando (la disidente en Montevideo y otra contra Torino en Buenos Aires).
 
 ### Árbitros de los oficiales 1905-1910 · ✅ cargado (2026-12-09)
 
@@ -469,6 +489,8 @@ Copa América 1916-1923 pasó a la etapa 2.
   de selecciones y combinados (ver «Cargas»).
 - ✅ **Capitanes de los oficiales 1905-1910** (2026-12-09), de la guía (ver «Cargas»).
 - ✅ **Árbitros de los oficiales 1905-1910** (2026-12-09): 20 de 21 con árbitro (ver «Cargas»).
+- ✅ **1911-1916** (2026-12-09): 48 partidos con su resultado (ver «Cargas»). Sigue su detalle
+  (oficiales desde Albicelestes citado a la guía y al libro; no oficiales desde Ciullini; árbitros).
 - Sigue: la Copa América 1916 con tabla y planteles de Argentina, campeón y
   subcampeón (✔ Nico, 2026-12-02); después, las páginas. Antes: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
   pasar las fuentes de cada partido a un mapa) o seguir con las páginas (1.2 portada, 1.4 copas,

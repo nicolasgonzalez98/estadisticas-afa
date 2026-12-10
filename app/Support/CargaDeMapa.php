@@ -46,6 +46,15 @@ class CargaDeMapa
         // Nombre de la guía de El Gráfico donde corrige al de RSSSF (✔ Nico, 2026-12-08: el «Argentine
         // Honour Cup» de 1908 y 1909 es el «Gran Premio de Honor Argentino»; el de 1910 sigue como copa).
         'Gran Premio de Honor Argentino' => ['slug' => 'gran-premio-de-honor-argentino', 'name' => 'Gran Premio de Honor Argentino', 'type' => 'copa_bilateral'],
+        // 1911-1916 (2026-12-09), con el nombre de Albicelestes: Nico los coteja con la guía.
+        'Uruguayan Honour Cup' => ['slug' => 'copa-honor-uruguayo', 'name' => 'Copa Honor Uruguayo', 'type' => 'copa_bilateral'],
+        'Montevideo Cup' => ['slug' => 'copa-montevideo', 'name' => 'Copa Montevideo', 'type' => 'copa_bilateral'],
+        'Pres. R. S. Peña Cup' => ['slug' => 'copa-roque-saenz-pena', 'name' => 'Copa Roque Sáenz Peña', 'type' => 'copa_bilateral'],
+        'Roca Cup' => ['slug' => 'copa-julio-roca', 'name' => 'Copa Julio Roca', 'type' => 'copa_bilateral'],
+        'Press Circle Cup' => ['slug' => 'trofeo-circular', 'name' => 'Trofeo Circular', 'type' => 'copa_bilateral'],
+        // RSSSF llama «Extra America Cup» a la de 1916 (y a otras que no son la Copa América): la clave
+        // es el nombre castellano y el de RSSSF queda en el renglón literal.
+        'Copa América' => ['slug' => 'copa-america', 'name' => 'Copa América', 'type' => 'copa_america'],
     ];
 
     /** Lo que creó `escribir()`, por tabla: lo que lee `deshacer()`. */

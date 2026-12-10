@@ -248,3 +248,13 @@ re-descubren: se traen cuando se carguen esos partidos.
   clubes («Gimnasia y Esgrima La Plata»).
 - **Árbitros**: «León Peyrou» (AUF, Wikipedia) es «León Peyrou Imbert» en Partidos de la Roja; Wikipedia
   (en y es) escribe «Robert Rudd» / «Robert Whall Rudd» al Ruud de 1902. Quedan como están.
+- **1911-1916** (resultados cargados el 2026-12-09). Para cotejar con la guía:
+  - **Nombres de las copas nuevas** (los de Albicelestes): Copa Honor Uruguayo, Copa Montevideo, Copa
+    Roque Sáenz Peña, Copa Julio Roca, Copa América (RSSSF: «Extra America Cup») y **Trofeo Circular**
+    (RSSSF: «Press Circle Cup»; ¿no es la Copa Círculo de la Prensa?). La de Honor de 1911-1914 va como
+    «Copa Honor Argentino», como la de 1910.
+  - **Selección disidente**: Pelayes marca 6 oficiales (22/09/1912, 31/08/1913, 30/08/1914, 13/09/1914,
+    20/09/1914 y 27/09/1914) como de la «Dissident Argentine national team», «oficializado por FIFA».
+    ¿La guía los cuenta?
+  - **27/04/1913, Argentina 0-0 Uruguay** (amistoso): está en Albicelestes y no en Pelayes. ¿Está en la
+    guía? Si es oficial, cambia la numeración desde ahí.
