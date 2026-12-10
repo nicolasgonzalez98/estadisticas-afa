@@ -233,6 +233,10 @@ class CompletaPartidosTest extends TestCase
         $this->assertSame('Gimnasia y Esgrima (R)', Team::where('slug', 'gimnasia-y-esgrima-r')->value('name'));
         $this->assertSame('Gran Premio de Honor Uruguayo 1916', $montevideo->edition->label);
         $this->assertSame(1, Game::where('slug', '1914-09-27-brasil')->first()->events()->count());
+        // Árbitros y público con su fuente (AUF, RSSSF, Partidos de la Roja): 26 de los 33.
+        $this->assertSame(26, Game::whereYear('played_on', '>=', 1911)->where('official', true)->whereNotNull('referee_person_id')->count());
+        $this->assertSame('Álvaro Saralegui', Game::where('slug', '1911-09-17-uruguay')->first()->referee->fullName());
+        $this->assertSame(18000, (int) Game::where('slug', '1916-07-06-chile')->first()->attendance);
 
         // Copa América 1916: organizador, campeón, tabla y planteles de Argentina y del campeón (✔ Nico).
         $torneo = new \App\Support\CargaDeTorneo(require base_path('database/data/torneo-copa-america-1916.php'), $this->copias);

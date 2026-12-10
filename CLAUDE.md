@@ -215,6 +215,22 @@ En `storage/app/imports/`, en orden de carga: `partidos-1901-1904-20261209_20204
 `partidos-1911-1916-20261209_232927.json`. Los registros de las secciones de abajo ya no sirven.
 Base: 89 partidos (33 con formación), 94 personas, 18 fuentes, 30 partidos con árbitro.
 
+### Árbitros y público de los oficiales 1911-1916 · ✅ cargado (2026-12-10)
+
+✔ Nico (2026-12-10): «fijate que cargué árbitros nuevos». Su agente armó tablas de árbitros de 1902 a
+2026 en `D:\Nicolas\albiceleste\arbitros-*.md`, con las copias en `_fuentes-arbitros` y sus sha256 en
+`indice-auf.txt`, `indice-rsssf.txt` e `indice-albicelestes.txt`. Claude cotejó cada renglón en las
+copias, las pasó a `snapshots/` (`auf/` ×22, `rsssf/honoruru.html`, `rsssf/rocadet.html`,
+`partidosdelaroja/` ×2) y sumó en `detalle-1911-1916.php` el árbitro de **26 de los 33** oficiales y el
+público de 10 (AUF y RSSSF 1916), cada uno citado a su fuente. Se recargaron `detalle-1911-1916` y el
+torneo de 1916 (backup `seleccion_20261210_011112_manual.sql.gz`; registros
+`detalle-1911-1916-20261210_011119.json` y `torneo-copa-america-1916-20261210_011120.json`).
+- **Criterio**: el nombre completo, el de la fuente más completa (la AUF escribe «Álvaro Saralegui»
+  donde RSSSF pone «A.Saralegui»); el país, sólo si las fuentes coinciden (Gondra, Landoni, Boghert y
+  McCarthy van sin país). «J.Dall'Orto» de RSSSF es el mismo de 1909 (mismo renglón); la AUF lo escribe
+  «Juan Dall Orto».
+- **No trajo**: 7 oficiales sin árbitro: 5 con fuentes que no coinciden y 2 sin dato (dudas).
+
 ### Copa América 1916 (torneo) · ✅ cargado (2026-12-10)
 
 Mapa `database/data/torneo-copa-america-1916.php`, desde «South American Championship 1916» de

@@ -274,3 +274,18 @@ re-descubren: se traen cuando se carguen esos partidos.
     «Roland Lennie» (14/09/1912) ↔ Rolando Lennie. Nuevo: William Millward. Más 26 con el mismo nombre
     que alguien que ya está.
   - **Canchas nuevas**: Campo da Rua Guanabara (Río) y Ferro Carril Oeste (Buenos Aires).
+- **Árbitros que no coinciden entre fuentes** (tablas del agente de Nico, 2026-12-10):
+  - 25/08/1912 (Honor Uruguayo): RSSSF «A.Saralegui (URU)»; AUF «León Peyrou (URU)».
+  - 31/08/1913 (Honor Argentino): RSSSF «C.Aerst (ARG)»; AUF «D. A. Duchini (ARG)».
+  - 05/10/1913 (Honor Uruguayo): RSSSF «H.Gronda (URU)»; AUF «Hugo Gondra (ARG)». ¿Gronda y Gondra son el
+    mismo? (en 1916 RSSSF tiene a «Hugo Gronda ARG» y en Newton 1913 a «H.Gondra (URU)»).
+  - 18/07/1915 y 12/09/1915: RSSSF «C.Williams (URU)»; AUF «Charles Williams (ARG)» y «Carlos Williams
+    (ARG)». ¿Charles o Carlos? ¿Uruguayo o argentino?
+  - 15/08/1913 (Lipton): AUF «José Susán (ARG)». ¿Es el José Susán que jugó en 1907-1908?
+  - Sin dato: 20/09/1914 (Brasil) y ninguna fuente para el 27/05/1910 salvo Partidos de la Roja.
+  - 1902-1910 (agregados de la AUF): el 12/06/1910 la AUF dice **Carlos Fanta (CHI)** y Wikipedia
+    Armando Bergalli (el cargado); la AUF escribe «Robert Whall Rudd» al Ruud de 1902-1903 y «Juan H.
+    Dall Orto» al «J. Dall'Orto» de 1909. ¿Se cambia algo?
+- **Partidos que la AUF tiene y la base no** (aparecieron en la búsqueda del agente): Argentina-Uruguay
+  del 30/04/1911, 25/02/1912, 13/07/1913, 15/11/1914, 22/11/1914 y 28/03/1915. ¿Están en la guía?
+  ¿Oficiales?

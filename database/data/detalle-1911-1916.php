@@ -40,6 +40,465 @@ return [
             'notes' => 'Libro digitalizado en PDF por Nico; el cotejo de cada partido lo hace él.',
             'nota' => 'Cotejado por Nico en el PDF.',
         ],
+        // Árbitros y público (2026-12-10): los buscó el agente de árbitros de Nico; Claude cotejó cada renglón en
+        // estas copias. Nombre completo, el que da la fuente más completa (la AUF); el país, sólo si las fuentes coinciden.
+        'rsssf-newton-det' => [
+            'tipo' => 'sitio',
+            'title' => 'RSSSF — Copa Newton - Match Details',
+            'url' => 'https://www.rsssf.org/tablesn/newton-det.html',
+            'author' => 'Pablo Ciullini',
+            'attribution' => 'Pablo Ciullini (RSSSF)',
+            'tier' => 'secundaria',
+            'license_text' => '(C) Copyright Pablo Ciullini and RSSSF 2019/21. You are free to copy this document in whole or part provided that proper acknowledgement is given to the author. All rights reserved.',
+            'license_checked_on' => '2026-12-10',
+            'snapshot' => 'rsssf/newton-det.html',
+            'sha256' => '7beef2878a5ff07f880156508ede9bcb0c78842ac7514caf871a7d723c6dd3a3',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'rsssf-honorarg' => [
+            'tipo' => 'sitio',
+            'title' => 'RSSSF — Copa Premio Honor Argentino',
+            'url' => 'https://www.rsssf.org/tablesh/honorarg.html',
+            'author' => 'José Luis Pierrend',
+            'attribution' => 'José Luis Pierrend (RSSSF)',
+            'tier' => 'secundaria',
+            'license_text' => '(C) Copyright José Luis Pierrend and RSSSF 1998/2019. You are free to copy this document in whole or part provided that proper acknowledgement is given to the author. All rights reserved.',
+            'license_checked_on' => '2026-12-10',
+            'snapshot' => 'rsssf/honorarg.html',
+            'sha256' => '599adc4114ad4c633d979096520fb579260dc2ff5fbfb1e382e8bdbf9f29f0ea',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'rsssf-honoruru' => [
+            'tipo' => 'sitio',
+            'title' => 'RSSSF — Copa Premio Honor Uruguayo',
+            'url' => 'https://www.rsssf.org/tablesh/honoruru.html',
+            'author' => null,
+            'attribution' => 'RSSSF',
+            'tier' => 'secundaria',
+            'license_text' => 'You are free to copy this document in whole or part provided that proper acknowledgement is given to the author. All rights reserved.',
+            'license_checked_on' => '2026-12-10',
+            'snapshot' => 'rsssf/honoruru.html',
+            'sha256' => 'e7103e3452f6b641a51eb1083c9b0a3df698907c1c061eb3dbc745cc2ca9f00b',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'rsssf-rocadet' => [
+            'tipo' => 'sitio',
+            'title' => 'RSSSF — Copa Roca - Match Details',
+            'url' => 'https://www.rsssf.org/tablesr/rocadet.html',
+            'author' => null,
+            'attribution' => 'RSSSF',
+            'tier' => 'secundaria',
+            'license_text' => 'You are free to copy this document in whole or part provided that proper acknowledgement is given to the author. All rights reserved.',
+            'license_checked_on' => '2026-12-10',
+            'snapshot' => 'rsssf/rocadet.html',
+            'sha256' => '5f72a5d1fa686974ae933555bd49bf9f52ce23e0378fa9f51ac4e4c5ee8137cb',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'rsssf-16safull' => [
+            'tipo' => 'sitio',
+            'title' => 'RSSSF — South American Championship 1916',
+            'url' => 'https://www.rsssf.org/tables/16safull.html',
+            'author' => 'Martín Tabeira',
+            'attribution' => 'Martín Tabeira (RSSSF)',
+            'tier' => 'secundaria',
+            'license_text' => '(C) Copyright Martín Tabeira and RSSSF 2000/07. You are free to copy this document in whole or part provided that proper acknowledgement is given to the author. All rights reserved.',
+            'license_checked_on' => '2026-12-10',
+            'snapshot' => 'rsssf/16safull.html',
+            'sha256' => 'b7ef17ac64dd6effd4921d99bd4dd9ab4383fd0422460ef0000ec824549d7ce3',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'Guardada por Nico desde el navegador. Árbitros en la sección «Referees» y en el renglón de cada partido.',
+            'nota' => null,
+        ],
+        'partidosdelaroja-1916-07-06' => [
+            'tipo' => 'sitio',
+            'title' => 'Partidos de la Roja — [06/07/1916] Argentina-Chile | 6:1',
+            'url' => 'https://www.partidosdelaroja.com/1970/01/06071916-argentina-chile-61.html',
+            'author' => null,
+            'attribution' => 'Partidos de la Roja',
+            'tier' => 'secundaria',
+            'license_text' => 'Creative Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA 4.0). Según el pie de la página.',
+            'license_checked_on' => '2026-12-10',
+            'snapshot' => 'partidosdelaroja/06071916-argentina-chile-61.html',
+            'sha256' => '76966c7c5e363dca87c04619fd5c6f9856ceee0061160397eb90b5b62ff2087d',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'Bajada con curl.',
+            'nota' => null,
+        ],
+        'partidosdelaroja-1916-07-12' => [
+            'tipo' => 'sitio',
+            'title' => 'Partidos de la Roja — [12/07/1916] Argentina-Chile | 1:0',
+            'url' => 'https://www.partidosdelaroja.com/1970/01/12071916-argentina-chile-10.html',
+            'author' => null,
+            'attribution' => 'Partidos de la Roja',
+            'tier' => 'secundaria',
+            'license_text' => 'Creative Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA 4.0). Según el pie de la página.',
+            'license_checked_on' => '2026-12-10',
+            'snapshot' => 'partidosdelaroja/12071916-argentina-chile-10.html',
+            'sha256' => 'ed381987a1996c053e09cddc28583a46f41828eccaa5778edf89923346516dc4',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'Bajada con curl.',
+            'nota' => null,
+        ],
+        'auf-amistosoargentina-vs-uruguay1911-08-15' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Argentina vs Uruguay (amistosoargentina-vs-uruguay1911-08-15)',
+            'url' => 'https://www.auf.org.uy/amistosoargentina-vs-uruguay1911-08-15/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-10',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistosoargentina-vs-uruguay1911-08-15.html',
+            'sha256' => '643aaccc68b4a08c7e688e88dd8c073628aaa622a38fe849229a14f12df7894c',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-amistoso-uruguay-vs-argentina-19110917' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Uruguay vs Argentina (amistoso-uruguay-vs-argentina-19110917)',
+            'url' => 'https://www.auf.org.uy/amistoso-uruguay-vs-argentina-19110917/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-10',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistoso-uruguay-vs-argentina-19110917.html',
+            'sha256' => 'e40f004e2f60cafa729c59662a7e4efd9efd5c243c4f0f622baa43f80c34d733',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-amistoso-uruguay-vs-argentina-19111008' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Uruguay vs Argentina (amistoso-uruguay-vs-argentina-19111008)',
+            'url' => 'https://www.auf.org.uy/amistoso-uruguay-vs-argentina-19111008/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-10',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistoso-uruguay-vs-argentina-19111008.html',
+            'sha256' => '7cfbb32a503e028cffa98bb0970080b2e8b6a51b241f7577231607aa395fe45d',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-amistoso-argentina-vs-uruguay-19111022' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Argentina vs Uruguay (amistoso-argentina-vs-uruguay-19111022)',
+            'url' => 'https://www.auf.org.uy/amistoso-argentina-vs-uruguay-19111022/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-10',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistoso-argentina-vs-uruguay-19111022.html',
+            'sha256' => '0a2f2f820308e2f4c4ea242f72b4316ff31ecc25ce0a9388be30f2bb1685c19c',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-amistoso-uruguay-vs-argentina-19111029' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Uruguay vs Argentina (amistoso-uruguay-vs-argentina-19111029)',
+            'url' => 'https://www.auf.org.uy/amistoso-uruguay-vs-argentina-19111029/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-10',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistoso-uruguay-vs-argentina-19111029.html',
+            'sha256' => 'dbe3f133f6f154908b8b0ceb8c947c497cf22b5cd8f6c99cae33d4eecf8f0388',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-amistosouruguay-vs-argentina1912-08-15' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Uruguay vs Argentina (amistosouruguay-vs-argentina1912-08-15)',
+            'url' => 'https://www.auf.org.uy/amistosouruguay-vs-argentina1912-08-15/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-10',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistosouruguay-vs-argentina1912-08-15.html',
+            'sha256' => '156229de2c5f7e53815f9719b811993d62874e457f7c5146ce78431bfcf6c86f',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-amistoso-argentina-vs-uruguay-19120922' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Argentina vs Uruguay (amistoso-argentina-vs-uruguay-19120922)',
+            'url' => 'https://www.auf.org.uy/amistoso-argentina-vs-uruguay-19120922/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-10',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistoso-argentina-vs-uruguay-19120922.html',
+            'sha256' => '7a869455ad61d7ade9165692230fc2d7dd4b45429e5385ab1a5481cdf5f6afa1',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-amistoso-argentina-vs-uruguay-19121006' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Argentina vs Uruguay (amistoso-argentina-vs-uruguay-19121006)',
+            'url' => 'https://www.auf.org.uy/amistoso-argentina-vs-uruguay-19121006/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-10',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistoso-argentina-vs-uruguay-19121006.html',
+            'sha256' => 'e2b442ee86ece7f8ee3b1b5794dd7c59b7162eba958e8b4fb7001a3fe55477df',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-amistoso-uruguay-vs-argentina-19121201' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Uruguay vs Argentina (amistoso-uruguay-vs-argentina-19121201)',
+            'url' => 'https://www.auf.org.uy/amistoso-uruguay-vs-argentina-19121201/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-10',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistoso-uruguay-vs-argentina-19121201.html',
+            'sha256' => '77bead4b8e77d2d865a963d584807a1cbb450bc1ecb08832cb71c26126e3f8d8',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-amistosoargentina-vs-uruguay1913-04-27' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Argentina vs Uruguay (amistosoargentina-vs-uruguay1913-04-27)',
+            'url' => 'https://www.auf.org.uy/amistosoargentina-vs-uruguay1913-04-27/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-10',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistosoargentina-vs-uruguay1913-04-27.html',
+            'sha256' => '42116de1c605ab9ffe6b0a718ad958a16a4e80e90784db8ddc30bfc35137fcc4',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-amistoso-argentina-vs-uruguay-19130615' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Argentina vs Uruguay (amistoso-argentina-vs-uruguay-19130615)',
+            'url' => 'https://www.auf.org.uy/amistoso-argentina-vs-uruguay-19130615/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-10',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistoso-argentina-vs-uruguay-19130615.html',
+            'sha256' => '5b88f6fdfb1c463a827800d80250338210e9601c1795c57a74ac32a30a0fdbe5',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-amistoso-argentina-vs-uruguay-19130709' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Argentina vs Uruguay (amistoso-argentina-vs-uruguay-19130709)',
+            'url' => 'https://www.auf.org.uy/amistoso-argentina-vs-uruguay-19130709/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-10',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistoso-argentina-vs-uruguay-19130709.html',
+            'sha256' => '799384a3678cf46055cde0dbb07a914d2109d08cfcc526bc6a40336b8427fc24',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-amistoso-uruguay-vs-argentina-19131026' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Uruguay vs Argentina (amistoso-uruguay-vs-argentina-19131026)',
+            'url' => 'https://www.auf.org.uy/amistoso-uruguay-vs-argentina-19131026/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-10',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistoso-uruguay-vs-argentina-19131026.html',
+            'sha256' => 'bf2f4c545398470a07ec7e8add37114de2494858e13221216b5ccf3982428bad',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-amistoso-uruguay-vs-argentina-19140830' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Uruguay vs Argentina (amistoso-uruguay-vs-argentina-19140830)',
+            'url' => 'https://www.auf.org.uy/amistoso-uruguay-vs-argentina-19140830/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-10',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistoso-uruguay-vs-argentina-19140830.html',
+            'sha256' => '5f5755e9e08668c07a3941f260cd423a2971a044d55537c34764b6bea8252e61',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-amistoso-argentina-vs-uruguay-19140913' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Argentina vs Uruguay (amistoso-argentina-vs-uruguay-19140913)',
+            'url' => 'https://www.auf.org.uy/amistoso-argentina-vs-uruguay-19140913/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-10',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistoso-argentina-vs-uruguay-19140913.html',
+            'sha256' => 'cb805a4f04b0c56b9bb245f22bc2bea5fc384667e16ca9e8f9e7c233e13ae199',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-amistosoargentina-vs-uruguay1915-08-15' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Argentina vs Uruguay (amistosoargentina-vs-uruguay1915-08-15)',
+            'url' => 'https://www.auf.org.uy/amistosoargentina-vs-uruguay1915-08-15/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-10',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistosoargentina-vs-uruguay1915-08-15.html',
+            'sha256' => '5a50b3d41f1a404f5dd0b1de0a441fc11112860f53e29b839d0a43ee457a118c',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-copa-america-argentina-1916argentina-vs-uruguay1916-07-17' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Argentina vs Uruguay (copa-america-argentina-1916argentina-vs-uruguay1916-07-17)',
+            'url' => 'https://www.auf.org.uy/copa-america-argentina-1916argentina-vs-uruguay1916-07-17/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-10',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/copa-america-argentina-1916argentina-vs-uruguay1916-07-17.html',
+            'sha256' => '6306287cae80d38b82baa6289fcc0129d59754bceb300a3bb9e758e4a2a415da',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-amistosouruguay-vs-argentina1916-08-15' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Uruguay vs Argentina (amistosouruguay-vs-argentina1916-08-15)',
+            'url' => 'https://www.auf.org.uy/amistosouruguay-vs-argentina1916-08-15/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-10',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistosouruguay-vs-argentina1916-08-15.html',
+            'sha256' => '6c1f0315dc6d9575f7fe7e1a8c6503437922687454ce4b7caa873dc61838fa3d',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-amistoso-argentina-vs-uruguay-19160815' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Argentina vs Uruguay (amistoso-argentina-vs-uruguay-19160815)',
+            'url' => 'https://www.auf.org.uy/amistoso-argentina-vs-uruguay-19160815/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-10',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistoso-argentina-vs-uruguay-19160815.html',
+            'sha256' => '6b78b6926557ae970f007b7e2bec0e353f7d7761f41c5c179b65e8039df43136',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-amistoso-uruguay-vs-argentina-19161001' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Uruguay vs Argentina (amistoso-uruguay-vs-argentina-19161001)',
+            'url' => 'https://www.auf.org.uy/amistoso-uruguay-vs-argentina-19161001/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-10',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistoso-uruguay-vs-argentina-19161001.html',
+            'sha256' => '112b2dd13666f697019d8ff9b98fc81e7c93f0e4fcb3104369d7e0a8689c132c',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-amistoso-argentina-vs-uruguay-19161001' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Argentina vs Uruguay (amistoso-argentina-vs-uruguay-19161001)',
+            'url' => 'https://www.auf.org.uy/amistoso-argentina-vs-uruguay-19161001/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-10',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistoso-argentina-vs-uruguay-19161001.html',
+            'sha256' => 'b1d4ed11f04461ce9981422a99b08ada3016aacef8a7cb1a40ba74f2fefb6727',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'auf-amistoso-uruguay-vs-argentina-19161029' => [
+            'tipo' => 'sitio',
+            'title' => 'AUF — Uruguay vs Argentina (amistoso-uruguay-vs-argentina-19161029)',
+            'url' => 'https://www.auf.org.uy/amistoso-uruguay-vs-argentina-19161029/',
+            'author' => 'Asociación Uruguaya de Fútbol',
+            'attribution' => 'Asociación Uruguaya de Fútbol (auf.org.uy)',
+            'tier' => 'secundaria',
+            'license_text' => null,
+            'license_checked_on' => '2026-12-10',
+            'notes' => 'La ficha de la AUF dice «* Formulario no oficial» debajo del árbitro.',
+            'snapshot' => 'auf/amistoso-uruguay-vs-argentina-19161029.html',
+            'sha256' => '53b59e5e5fd3ddd2f879157f4642548053b1177127518d0287e2613887ad34f3',
+            'copiada_el' => '2026-12-10',
+            'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
     ],
 
     // Decisiones anteriores de Nico: «Jorge Brown» es Jorge Gibson Brown (2026-11-29) y «Harry Hayes»
@@ -85,8 +544,8 @@ return [
             'copia' => ['albicelestes/1911/1911_argentina-uruguay.html', '5f0f0bdb19d18fbfbd6995f206a72d9bdb5070bcb70368eaed167328eccb5f1a'],
             'cancha' => 'Gimnasia y Esgrima', // la copia: «Gimnasia y Esgrima, Buenos Aires»
             'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
-            'publico' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'Héctor', 'apellido' => 'Alfano', 'pais' => 'AR'], // «Árbitro: Héctor Alfano (ARG)»
+            'publico' => 15000, // auf-amistosoargentina-vs-uruguay1911-08-15
             'argentina' => [
                 ['Carlos Tomás Wilson', 'San Isidro'],
                 ['Jorge Brown', 'Alumni'],
@@ -110,6 +569,7 @@ return [
                 ['lado' => 'rival', 'autor' => 'Pablo Dacal', 'minuto' => 88, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-amistosoargentina-vs-uruguay1911-08-15' => ['referee', 'attendance'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -122,8 +582,8 @@ return [
             'copia' => ['albicelestes/1911/1911_uruguay-argentina.html', 'a9a56529db05035f176e1520a4317bf17cc4f6adb8757af3b5d299aed85c267a'],
             'cancha' => 'Parque Central', // la copia: «Parque Central, Montevideo»
             'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
-            'publico' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'Álvaro', 'apellido' => 'Saralegui', 'pais' => 'UY'], // «Árbitro: Alvaro Saralegui (URU)»
+            'publico' => 15000, // auf-amistoso-uruguay-vs-argentina-19110917
             'argentina' => [
                 ['Carlos Tomás Wilson', 'San Isidro'],
                 ['Jorge Brown', 'Alumni'],
@@ -150,6 +610,8 @@ return [
                 ['lado' => 'argentina', 'autor' => 'Eliseo Brown', 'minuto' => 75, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-amistoso-uruguay-vs-argentina-19110917' => ['referee', 'attendance'],
+                'rsssf-newton-det' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -162,8 +624,8 @@ return [
             'copia' => ['albicelestes/1911/1911_uruguay-argentina-2.html', '904abb94d0c3ec19acf58cd2201116b2093deb181813715f03634682582490b6'],
             'cancha' => 'Parque Central', // la copia: «Parque Central, Montevideo»
             'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
-            'publico' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'León', 'apellido' => 'Peyrou', 'pais' => 'UY'], // «Árbitro: León Peyrou (URU)»
+            'publico' => 12000, // auf-amistoso-uruguay-vs-argentina-19111008
             'argentina' => [
                 ['Carlos Tomás Wilson', 'San Isidro'],
                 ['Jorge Brown', 'Alumni'],
@@ -187,6 +649,8 @@ return [
                 ['lado' => 'rival', 'autor' => 'José Piendibene', 'minuto' => 68, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-amistoso-uruguay-vs-argentina-19111008' => ['referee', 'attendance'],
+                'rsssf-honoruru' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -199,8 +663,8 @@ return [
             'copia' => ['albicelestes/1911/1911_argentina-uruguay-2.html', '1a6d31cc9a621c21cc7f4547f37d77a57e99d957055e888569cc025fddfaa76a'],
             'cancha' => 'Gimnasia y Esgrima', // la copia: «Gimnasia y Esgrima, Buenos Aires»
             'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
-            'publico' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'Héctor', 'apellido' => 'Alfano', 'pais' => 'AR'], // «Árbitro: Héctor Alfano (ARG)»
+            'publico' => 18000, // auf-amistoso-argentina-vs-uruguay-19111022
             'argentina' => [
                 ['Carlos Tomás Wilson', 'San Isidro'],
                 ['Jorge Brown', 'Alumni'],
@@ -224,6 +688,8 @@ return [
                 ['lado' => 'argentina', 'autor' => 'Antonio Piaggio', 'minuto' => 44, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-amistoso-argentina-vs-uruguay-19111022' => ['referee', 'attendance'],
+                'rsssf-honorarg' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -236,7 +702,7 @@ return [
             'copia' => ['albicelestes/1911/1911_uruguay-argentina-3.html', 'bcfcefa05bda7c1f98d45122f13b2840e2dac36949a44389924cfd9b9f8ecd16'],
             'cancha' => 'Parque Central', // la copia: «Parque Central, Montevideo»
             'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'arbitro' => ['nombre' => 'J.', 'apellido' => 'Dall\'Orto', 'pais' => 'UY'], // «Árbitro: Juan Dall Orto (URU)»
             'publico' => null, // la copia no lo da
             'argentina' => [
                 ['Carlos Tomás Wilson', 'San Isidro'],
@@ -262,6 +728,8 @@ return [
                 ['lado' => 'rival', 'autor' => 'Felipe Canavessi', 'minuto' => 81, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-amistoso-uruguay-vs-argentina-19111029' => ['referee'],
+                'rsssf-honoruru' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -276,8 +744,8 @@ return [
             'copia' => ['albicelestes/1912/1912_uruguay-argentina.html', '9a6e38c1f96686a589f6059422910c2793fcae13c31f36ff6b42ffc7a6dbec68'],
             'cancha' => 'Parque Central', // la copia: «Parque Central, Montevideo»
             'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
-            'publico' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'Álvaro', 'apellido' => 'Saralegui', 'pais' => 'UY'], // «Árbitro: Álvaro Saralegui (URU)»
+            'publico' => 18000, // auf-amistosouruguay-vs-argentina1912-08-15
             'argentina' => [
                 ['Carlos Tomás Wilson', 'San Isidro'],
                 ['Jorge Brown', 'Quilmes'],
@@ -301,6 +769,7 @@ return [
                 ['lado' => 'rival', 'autor' => 'Carlos Scarone', 'minuto' => 56, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-amistosouruguay-vs-argentina1912-08-15' => ['referee', 'attendance'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -351,7 +820,7 @@ return [
             'copia' => ['albicelestes/1912/1912_argentina-uruguay.html', '3498a7a82b8ca489ed73e377cfa35dc19e9c50c9fefeef3dfc4be144bf895aa2'],
             'cancha' => 'Gimnasia y Esgrima', // la copia: «Gimnasia y Esgrima, Buenos Aires»
             'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'arbitro' => ['nombre' => 'Guillermo A.', 'apellido' => 'Jordan', 'pais' => 'AR'], // «Árbitro: Guillermo Jordán (ARG)»
             'publico' => null, // la copia no lo da
             'argentina' => [
                 ['Juan José Rithner', 'Porteño'],
@@ -375,6 +844,8 @@ return [
                 ['lado' => 'rival', 'autor' => 'Arturo Reparaz', 'minuto' => 79, 'tipo' => 'gol_en_contra'],
             ],
             'citas' => [
+                'auf-amistoso-argentina-vs-uruguay-19120922' => ['referee'],
+                'rsssf-honorarg' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -387,7 +858,7 @@ return [
             'copia' => ['albicelestes/1912/1912_argentina-uruguay-2.html', '7d15e5a44e58ea9ff8d82745b69c648f116fa89ba469116123ebabd46889dc36'],
             'cancha' => 'Racing Club', // la copia: «Racing Club, Avellaneda, Buenos Aires»
             'local' => 'argentina', // ✔ Nico: por la ciudad (Avellaneda)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'arbitro' => ['nombre' => 'Héctor', 'apellido' => 'Alfano', 'pais' => 'AR'], // «Árbitro: Héctor Alfano (ARG)»
             'publico' => null, // la copia no lo da
             'argentina' => [
                 ['Carlos Tomás Wilson', 'San Isidro'],
@@ -416,6 +887,8 @@ return [
                 ['lado' => 'rival', 'autor' => 'Carlos Scarone', 'minuto' => 78, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-amistoso-argentina-vs-uruguay-19121006' => ['referee'],
+                'rsssf-newton-det' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -428,7 +901,7 @@ return [
             'copia' => ['albicelestes/1912/1912_uruguay-argentina-3.html', 'd81e3fb755882cd3832753628b2a67f1f8a15364002e058a948c1f2c5964bfc5'],
             'cancha' => 'Parque Central', // la copia: «Parque Central, Montevideo»
             'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'arbitro' => ['nombre' => 'Juan', 'apellido' => 'Bartolazzi', 'pais' => 'AR'], // «Árbitro: Juan BARTOLAZZI (ARG)»
             'publico' => null, // la copia no lo da
             'argentina' => [
                 ['Carlos Pearson', 'Quilmes'],
@@ -455,6 +928,7 @@ return [
                 ['lado' => 'argentina', 'autor' => 'José Viale', 'minuto' => 114, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-amistoso-uruguay-vs-argentina-19121201' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -469,7 +943,7 @@ return [
             'copia' => ['albicelestes/1913/1913_argentina-uruguay.html', 'df223255e4a262ab5904a8e06d267d2e8d817d59f0c209eb9382578d49519466'],
             'cancha' => 'Gimnasia y Esgrima', // la copia: «Gimnasia y Esgrima, Buenos Aires»
             'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'arbitro' => ['nombre' => 'Guillermo A.', 'apellido' => 'Jordan', 'pais' => 'AR'], // «Árbitro: Guillermo JORDAN (ARG)»
             'publico' => null, // la copia no lo da
             'argentina' => [
                 ['Juan José Rithner', 'Porteño'],
@@ -492,6 +966,7 @@ return [
             'goles_detalle' => [
             ],
             'citas' => [
+                'auf-amistosoargentina-vs-uruguay1913-04-27' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -504,7 +979,7 @@ return [
             'copia' => ['albicelestes/1913/1913_argentina-uruguay-2.html', 'bb3df8a1f0cb8a1ff8725e5eadb41b04d92412ee5f8f27d005c91ba464843317'],
             'cancha' => 'Racing Club', // la copia: «Racing Club, Avellaneda, Buenos Aires»
             'local' => 'argentina', // ✔ Nico: por la ciudad (Avellaneda)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'arbitro' => ['nombre' => 'Héctor', 'apellido' => 'Alfano', 'pais' => 'AR'], // «Árbitro: Héctor Alfano (ARG)»
             'publico' => null, // la copia no lo da
             'argentina' => [
                 ['Carlos Tomás Wilson', 'San Isidro'],
@@ -529,6 +1004,7 @@ return [
                 ['lado' => 'argentina', 'autor' => 'Manuel Paulino González', 'minuto' => 82, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-amistoso-argentina-vs-uruguay-19130615' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -545,7 +1021,7 @@ return [
             'copia' => ['albicelestes/1913/1913_argentina-uruguay-3.html', '3ad6343a1c85edc094239d4ad063d4e06f1660ad0028ddfd9383c5eb2db56642'],
             'cancha' => 'Racing Club', // la copia: «Racing Club, Avellaneda, Buenos Aires»
             'local' => 'argentina', // ✔ Nico: por la ciudad (Avellaneda)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'arbitro' => ['nombre' => 'Héctor', 'apellido' => 'Alfano', 'pais' => 'AR'], // «Árbitro: Héctor Alfano (ARG)»
             'publico' => null, // la copia no lo da
             'argentina' => [
                 ['Carlos Tomás Wilson', 'San Isidro'],
@@ -571,6 +1047,7 @@ return [
                 ['lado' => 'argentina', 'autor' => 'Manuel Paulino González', 'minuto' => 80, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-amistoso-argentina-vs-uruguay-19130709' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -695,7 +1172,7 @@ return [
             'copia' => ['albicelestes/1913/1913_uruguay-argentina-3.html', '15f7f0b6de2ede8d5db5fc5c4dabcf3b5a21c2268fd3bb3d34bcd907bdf98f14'],
             'cancha' => 'Parque Central', // la copia: «Parque Central, Montevideo»
             'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'arbitro' => ['nombre' => 'Hugo', 'apellido' => 'Gondra'], // «Árbitro: Hugo Gondra (ARG)» (sin país: las fuentes no coinciden o no lo dan)
             'publico' => null, // la copia no lo da
             'argentina' => [
                 ['Carlos Muttoni', 'Racing Club'],
@@ -719,6 +1196,8 @@ return [
                 ['lado' => 'rival', 'autor' => 'Lucio Gorla', 'minuto' => 62, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-amistoso-uruguay-vs-argentina-19131026' => ['referee'],
+                'rsssf-newton-det' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -733,7 +1212,7 @@ return [
             'copia' => ['albicelestes/1914/1914_uruguay-argentina.html', 'aff589fa2425a88eb90a3645456c7f91edacec45a08956f0d09f964f77a42c3a'],
             'cancha' => 'Parque Central', // la copia: «Parque Central, Montevideo»
             'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'arbitro' => ['nombre' => 'Luis', 'apellido' => 'Farinasso', 'pais' => 'UY'], // «Árbitro: Luis Farinasso (URU)»
             'publico' => null, // la copia no lo da
             'argentina' => [
                 ['Juan José Rithner', 'Porteño'],
@@ -761,6 +1240,8 @@ return [
                 ['lado' => 'argentina', 'autor' => 'Guillermo Dannaher', 'minuto' => 81, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-amistoso-uruguay-vs-argentina-19140830' => ['referee'],
+                'rsssf-honoruru' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -773,7 +1254,7 @@ return [
             'copia' => ['albicelestes/1914/1914_argentina-uruguay.html', '0f8c66f9603d9bbca47bce709bb04469d1b554a1844b1e6ee41f42032a366a71'],
             'cancha' => 'Gimnasia y Esgrima', // la copia: «Gimnasia y Esgrima, Buenos Aires»
             'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'arbitro' => ['nombre' => 'Ángel', 'apellido' => 'Landoni'], // «Árbitro: Ángel Landoni (URU)» (sin país: las fuentes no coinciden o no lo dan)
             'publico' => null, // la copia no lo da
             'argentina' => [
                 ['Juan José Rithner', 'Porteño'],
@@ -799,6 +1280,8 @@ return [
                 ['lado' => 'argentina', 'autor' => 'Delfin Lazcano', 'minuto' => 72, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-amistoso-argentina-vs-uruguay-19140913' => ['referee'],
+                'rsssf-honorarg' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -849,7 +1332,7 @@ return [
             'copia' => ['albicelestes/1914/1914_argentina-brazil-2.html', '425a7470b18da27171cdab543cac28b2efa4208777bca8a79f01df500535fb11'],
             'cancha' => 'Gimnasia y Esgrima', // la copia: «Gimnasia y Esgrima, Buenos Aires»
             'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'arbitro' => ['nombre' => 'A.', 'apellido' => 'Boghert'], // «ver la fuente» (sin país: las fuentes no coinciden o no lo dan)
             'publico' => null, // la copia no lo da
             'argentina' => [
                 ['Diómedes Bernasconi', 'Estudiantes LP'],
@@ -873,6 +1356,7 @@ return [
                 ['lado' => 'rival', 'autor' => 'Rubens Salles', 'minuto' => null, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'rsssf-rocadet' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -929,7 +1413,7 @@ return [
             'copia' => ['albicelestes/1915/1915_argentina-uruguay.html', '8204549a76efca90ae596ba72550570382321be4d99a676e5aa209cd545cfcec'],
             'cancha' => 'Gimnasia y Esgrima', // la copia: «Gimnasia y Esgrima, Buenos Aires»
             'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'arbitro' => ['nombre' => 'Héctor', 'apellido' => 'Alfano', 'pais' => 'AR'], // «Árbitro: Héctor Alfano (ARG)»
             'publico' => null, // la copia no lo da
             'argentina' => [
                 ['Gerónimo Badaracco', 'San Isidro'],
@@ -955,6 +1439,7 @@ return [
                 ['lado' => 'argentina', 'autor' => 'Harry Hayes', 'minuto' => 75, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-amistosoargentina-vs-uruguay1915-08-15' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -1006,8 +1491,8 @@ return [
             'copia' => ['albicelestes/1916/1916_argentina-chile.html', 'cfc13c7240bb20d8b1dc4c0d4056ac15634d39956053d359a955b1416b1e4e4a'],
             'cancha' => 'Gimnasia y Esgrima', // la copia: «Gimnasia y Esgrima, Buenos Aires»
             'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
-            'publico' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'Sidney', 'apellido' => 'Pullen', 'pais' => 'BR'], // «ver la fuente»
+            'publico' => 18000, // rsssf-16safull
             'argentina' => [
                 ['Carlos Tomás Wilson', 'San Isidro'],
                 ['Gerónimo Badaracco', 'San Isidro'],
@@ -1036,6 +1521,8 @@ return [
                 ['lado' => 'argentina', 'autor' => 'Alberto Marcovecchio', 'minuto' => 89, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'rsssf-16safull' => ['referee', 'attendance'],
+                'partidosdelaroja-1916-07-06' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -1048,8 +1535,8 @@ return [
             'copia' => ['albicelestes/1916/1916_argentina-brazil.html', '7fccd874b69e5744228bfd0075aaa9a0236233ae662cfb7c9bf962e7e5897ae7'],
             'cancha' => 'Gimnasia y Esgrima', // la copia: «Gimnasia y Esgrima, Buenos Aires»
             'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
-            'publico' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'Carlos', 'apellido' => 'Fanta', 'pais' => 'CL'], // «ver la fuente»
+            'publico' => 16000, // rsssf-16safull
             'argentina' => [
                 ['Gerónimo Badaracco', 'San Isidro'],
                 ['Claudio Bincaz', 'San Isidro'],
@@ -1073,6 +1560,7 @@ return [
                 ['lado' => 'rival', 'autor' => 'Alencar', 'minuto' => null, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'rsssf-16safull' => ['referee', 'attendance'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -1085,7 +1573,7 @@ return [
             'copia' => ['albicelestes/1916/1916_argentina-chile-2.html', 'dcd55a8c632e327dcb73612e3f71aaf0982ce63a2cdbeac10c7bf37a47afb129'],
             'cancha' => 'Gimnasia y Esgrima', // la copia: «Gimnasia y Esgrima, Buenos Aires»
             'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'arbitro' => ['nombre' => 'Patrick', 'apellido' => 'McCarthy'], // «ver la fuente» (sin país: las fuentes no coinciden o no lo dan)
             'publico' => null, // la copia no lo da
             'argentina' => [
                 ['Gerónimo Badaracco', 'San Isidro'],
@@ -1109,6 +1597,7 @@ return [
                 ['lado' => 'argentina', 'autor' => 'Adolfo Heisinger', 'minuto' => 44, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'partidosdelaroja-1916-07-12' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -1121,8 +1610,8 @@ return [
             'copia' => ['albicelestes/1916/1916_argentina-uruguay.html', 'aae2f7f10c41589def2080263eb5b84f959986a8d52842fa653985910dfdf870'],
             'cancha' => 'Racing Club', // la copia: «Racing Club, Avellaneda, Buenos Aires»
             'local' => 'argentina', // ✔ Nico: por la ciudad (Avellaneda)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
-            'publico' => null, // la copia no lo da
+            'arbitro' => ['nombre' => 'Carlos', 'apellido' => 'Fanta', 'pais' => 'CL'], // «Árbitro: Carlos Fanta (CHI)»
+            'publico' => 17000, // rsssf-16safull
             'argentina' => [
                 ['Gerónimo Badaracco', 'San Isidro'],
                 ['Zenón Díaz', 'Rosario Central'],
@@ -1144,6 +1633,8 @@ return [
             'goles_detalle' => [
             ],
             'citas' => [
+                'auf-copa-america-argentina-1916argentina-vs-uruguay1916-07-17' => ['referee'],
+                'rsssf-16safull' => ['referee', 'attendance'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -1156,7 +1647,7 @@ return [
             'copia' => ['albicelestes/1916/1916_argentina-uruguay-3.html', 'fea7bea49824a0635141becabdb8e5c293b8e0d7c6f4a27e39d3a73b6c2a8b07'],
             'cancha' => 'Racing Club', // la copia: «Racing Club, Avellaneda, Buenos Aires»
             'local' => 'argentina', // ✔ Nico: por la ciudad (Avellaneda)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'arbitro' => ['nombre' => 'Luis', 'apellido' => 'Gil', 'pais' => 'AR'], // «Árbitro: Luis Gil (ARG)»
             'publico' => null, // la copia no lo da
             'argentina' => [
                 ['Zoilo Canavery', 'Racing Club'],
@@ -1183,6 +1674,8 @@ return [
                 ['lado' => 'argentina', 'autor' => 'Marius Hiller', 'minuto' => 87, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-amistoso-argentina-vs-uruguay-19160815' => ['referee'],
+                'rsssf-newton-det' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -1195,7 +1688,7 @@ return [
             'copia' => ['albicelestes/1916/1916_uruguay-argentina.html', '174686c60213458c0a45f9a70a119a854d29e80d7384180a728dea4b981feae1'],
             'cancha' => 'Parque Central', // la copia: «Parque Central, Montevideo»
             'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'arbitro' => ['nombre' => 'José', 'apellido' => 'Di Lucca', 'pais' => 'UY'], // «Árbitro: José Di Lucca (URU)»
             'publico' => null, // la copia no lo da
             'argentina' => [
                 ['Antonio Blanco', 'Rosario Central'],
@@ -1221,6 +1714,7 @@ return [
                 ['lado' => 'argentina', 'autor' => 'José Laiolo', 'minuto' => 80, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-amistosouruguay-vs-argentina1916-08-15' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -1233,7 +1727,7 @@ return [
             'copia' => ['albicelestes/1916/1916_argentina-uruguay-4.html', '7b390faa3f678ef79688997e7b3cb6128997d630c95621c1cff9079da2c64c3a'],
             'cancha' => 'Racing Club', // la copia: «Racing Club, Avellaneda, Buenos Aires»
             'local' => 'argentina', // ✔ Nico: por la ciudad (Avellaneda)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'arbitro' => ['nombre' => 'Guillermo A.', 'apellido' => 'Jordan', 'pais' => 'AR'], // «Árbitro: Guillermo Jordan (ARG)»
             'publico' => null, // la copia no lo da
             'argentina' => [
                 ['Emilio Fernández', 'Gimnasia y Esgrima LP'],
@@ -1265,6 +1759,7 @@ return [
                 ['lado' => 'rival', 'autor' => 'Carlos Mongelar', 'minuto' => 75, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-amistoso-argentina-vs-uruguay-19161001' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -1279,7 +1774,7 @@ return [
             'copia' => ['albicelestes/1916/1916_uruguay-argentina-2.html', '3b8b1f3f23bb03731a55038aecf93f49a8f8e61b4b18dfe8476d06e1f36dd311'],
             'cancha' => 'Parque Belvedere', // la copia: «Parque Belvedere, Montevideo»
             'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'arbitro' => ['nombre' => 'Ángel', 'apellido' => 'Minoli', 'pais' => 'UY'], // «Árbitro: Ángel Minoli (URU)»
             'publico' => null, // la copia no lo da
             'argentina' => [
                 ['Atilio Badalini', 'Gimnasia y Esgrima Rosario'],
@@ -1303,6 +1798,8 @@ return [
                 ['lado' => 'argentina', 'autor' => 'Atilio Badalini', 'minuto' => 3, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-amistoso-uruguay-vs-argentina-19161001' => ['referee'],
+                'rsssf-honoruru' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
@@ -1317,7 +1814,7 @@ return [
             'copia' => ['albicelestes/1916/1916_uruguay-argentina-3.html', '99940367028e4ae377788ddd1ef33562912c83470599c252cf29112afe22d6cd'],
             'cancha' => 'Parque Central', // la copia: «Parque Central, Montevideo»
             'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
-            'arbitro' => null, // la copia no lo da (van aparte, con su fuente)
+            'arbitro' => ['nombre' => 'Ricardo', 'apellido' => 'Vallarino', 'pais' => 'UY'], // «Árbitro: Ricardo Vallarino (URU)»
             'publico' => null, // la copia no lo da
             'argentina' => [
                 ['Zenón Díaz', 'Rosario Central'],
@@ -1344,6 +1841,7 @@ return [
                 ['lado' => 'rival', 'autor' => 'Isabelino Gradin', 'minuto' => 65, 'tipo' => 'gol'],
             ],
             'citas' => [
+                'auf-amistoso-uruguay-vs-argentina-19161029' => ['referee'],
                 'el-grafico-1997' => ['date', 'venue', 'lineup_argentina', 'events'],
                 'sa-lineups' => ['lineup_rival'],
             ],
