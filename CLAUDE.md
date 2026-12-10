@@ -209,7 +209,7 @@ rival). Backup `seleccion_20261209_234113_antes-de-completar.sql.gz`, registro
   personas.
 - **Decisiones de Nico**: los 18 que ya estaban con el mismo nombre son los mismos; los que sólo
   comparten apellido (Manuel Malbrán, Alfredo Lorenzo Dickinson, Carlos González, Pedro Rithner, Ennis
-  Hayes, Emilio Fernández) son personas nuevas; «Parque Belvedere» es Belvedere; **Tiro Federal (R)** y
+  Hayes, Emilio Fernández) son personas nuevas (✔ Nico: «son todas distintas personas»); «Parque Belvedere» es Belvedere; **Tiro Federal (R)** y
   **Gimnasia y Esgrima (R)**; «Estudiantes LP» aparte de «Estudiantes» (BA). Notas de la guía: el
   alargue del 15/06/1913 duró 7 minutos (falta de luz); el 01/10/1916 Emilio Fernández (Avellaneda) y
   Carlos Isola (Montevideo, 75') atajaron un penal.

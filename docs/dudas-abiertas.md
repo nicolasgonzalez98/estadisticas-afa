@@ -258,3 +258,7 @@ re-descubren: se traen cuando se carguen esos partidos.
 - ✅ **Detalle de los oficiales 1911-1916** (cargado el 2026-12-09 con las decisiones de Nico: mismas
   personas, Belvedere, clubes de Rosario con «(R)», notas de la guía del alargue de 1913 y los penales
   atajados de 1916).
+- **Páginas que faltan** (2026-12-09): artifact de Claude «Estadísticas Selección Argentina · páginas
+  que faltan» con dos opciones por pantalla, hechas con datos reales: ficha de jugador (A: cifras y
+  todos los partidos; B: resumen por competencia, rival y año) y edición de copa (Copa América 1916; A:
+  una página larga; B: resumen al costado y planteles en pestañas). Nico elige ahí.
