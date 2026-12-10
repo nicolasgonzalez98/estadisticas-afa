@@ -188,40 +188,24 @@ resultado o la fecha no coinciden con la base. Las personas que ya existen se en
 las nombra en `mismas_personas`; `renombrar` y `alias_de_clubes` aplican decisiones de Nico y se
 deshacen. `App\Support\CompletaPartidos`, probado en `CompletaPartidosTest`.
 
-### Registros vigentes (2026-12-09, 21:16) · para `--deshacer`, en orden inverso
+### Registros vigentes (2026-12-09, 23:29) · para `--deshacer`, en orden inverso
 
-Backups previos `storage/app/backups/seleccion_20261209_202036_manual.sql.gz` (recarga de los cinco
-tramos), `seleccion_20261209_202530_manual.sql.gz` (capitanes) y `seleccion_20261209_211606_manual.sql.gz`
-(árbitros: se recargaron los dos detalles). En `storage/app/imports/`:
-`partidos-1901-1904-20261209_202041.json`, `detalle-1902-1903-20261209_202042.json`,
-`partidos-1905-1910-20261209_202043.json`, `detalle-1905-1910-20261209_211611.json` y
-`detalle-no-oficiales-1905-1910-20261209_211613.json`; después, `partidos-1911-1916-20261209_212329.json`
-(backup automático `seleccion_20261209_212328_antes-de-cargar.sql.gz`) y `partidos-1911-1916-20261209_223646.json`
-(sólo el 27/04/1913; backup `seleccion_20261209_223646_antes-de-cargar.sql.gz`). Los registros de las
-secciones de abajo ya no sirven. Base: 89 partidos (33 con formación), 94 personas, 18 fuentes.
+Última recarga (nombres de las copas): backup `storage/app/backups/seleccion_20261209_232914_manual.sql.gz`.
+En `storage/app/imports/`, en orden de carga: `partidos-1901-1904-20261209_202041.json`,
+`detalle-1902-1903-20261209_202042.json`, `partidos-1905-1910-20261209_232920.json`,
+`detalle-1905-1910-20261209_232923.json`, `detalle-no-oficiales-1905-1910-20261209_232925.json` y
+`partidos-1911-1916-20261209_232927.json`. Los registros de las secciones de abajo ya no sirven.
+Base: 89 partidos (33 con formación), 94 personas, 18 fuentes, 30 partidos con árbitro.
 
-### 1911-1916 · ✅ cargado en la base (2026-12-09), sólo el resultado
+### Nombres de las copas · ✅ recargado (2026-12-09)
 
-✔ Nico (2026-12-09): «podés continuar con los partidos hasta el último de 1916». Mapa
-`database/data/partidos-1911-1916.php`, generado desde los renglones literales de las dos listas de
-Pelayes (las mismas copias que 1905-1910).
-- **Trajo**: 48 partidos. 32 oficiales (n.º 21 a 52: Copa Lipton, Copa Newton, Copa Honor Argentino,
-  Copa Honor Uruguayo, Copa Montevideo, Copa Roque Sáenz Peña, Copa Julio Roca, Copa América 1916,
-  Trofeo Circular y amistosos con Brasil y Chile) y 16 no oficiales (5 con clubes: Swindon Town,
-  Paulistano, Americano, Exeter City y Torino; 11 con combinados de Uruguay, Brasil y Chile, en
-  castellano y con bandera). 10 equipos, 6 competencias y 29 ediciones nuevas.
-- **No trajo**: formaciones, goles, cancha, árbitro (van en los mapas de detalle, como en 1905-1910).
-- **Decisiones**: copas nuevas con el nombre de Albicelestes (la clave es el de RSSSF; la de 1916, que
-  RSSSF llama «Extra America Cup», va como «Copa América»); dos partidos con el mismo rival el mismo
-  día llevan la ciudad en la clave (`1916-08-15-uruguay-montevideo` y `-avellaneda`, ídem el 01/10).
-- **Sorprendió**: Pelayes marca 6 oficiales de 1912-1914 como de la «selección argentina disidente»,
-  «oficializado por FIFA» (nota pública); Albicelestes tiene un Argentina 0-0 Uruguay amistoso del
-  27/04/1913 que Pelayes no lista; el 30/08/1914 hubo dos selecciones argentinas jugando (la
-  disidente en Montevideo y otra contra Torino en Buenos Aires).
-- **27/04/1913, Argentina 0-0 Uruguay** (✔ Nico, 2026-12-09: está en la guía): cargado como **oficial**
-  con la guía como fuente (impresa, sin renglón literal; RSSSF no lo lista, tampoco la lista de Uruguay
-  de Tabeira). La ciudad sale de la copia de trabajo, a cotejar. `CargaDeMapa` acepta ahora una fuente
-  `revista`/`libro` sin copia (`esImpresa()`): el partido va con `crudo` null y la nota de la fuente.
+✔ Nico, cotejando con la guía: **toda** «Copa Honor Argentino» es el **Gran Premio de Honor
+Argentino**, sin importar el año (1908-1914), y la «Copa Honor Uruguayo» es el **Gran Premio de Honor
+Uruguayo** (1911-1916); «Copa Roque Sáenz Peña» → **Copa Presidente Roque Sáenz Peña**; «Trofeo
+Circular» (RSSSF: «Press Circle Cup») → **Trofeo Círculo de la Prensa**. Copa Montevideo, Copa Julio
+Roca y Copa América quedan con el nombre de Albicelestes. Se cambió en `CargaDeMapa::COMPETENCIAS` y
+se recargaron partidos 1905-1910, sus dos detalles y partidos 1911-1916. Los dos con Brasil de 1914
+(de la selección disidente) están en la guía: son oficiales (✔ Nico).
 
 ### Árbitros de los oficiales 1905-1910 · ✅ cargado (2026-12-09)
 
@@ -305,7 +289,7 @@ tramos (detalle 1902-1903, partidos 1905-1910 y detalle 1905-1910). Backup previ
   fuente RSSSF «Copa Lipton» (Gorgazzi y Pierrend, copia `rsssf/lipton.html`), citada sólo para la
   nota de 1905.
 - **Competencias**: 1908 y 1909 «Argentine Honour Cup» pasan a **Gran Premio de Honor Argentino**
-  (competencia aparte; 1910 sigue como Copa Honor Argentino). 1910 con Chile, según la guía: el 27/05
+  (el 2026-12-09 se extendió a todos los años, 1910 incluido). 1910 con Chile, según la guía: el 27/05
   amistoso y el 05/06 Copa Centenario (RSSSF los da al revés).
 - **Fechas**: el de Montevideo de la Copa Newton 1909 pasa al **09/09/1909** (la guía; RSSSF y la copia
   dicen 19/09): slug `1909-09-09-uruguay`, con nota pública.

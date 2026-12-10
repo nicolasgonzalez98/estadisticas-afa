@@ -248,13 +248,10 @@ re-descubren: se traen cuando se carguen esos partidos.
   clubes («Gimnasia y Esgrima La Plata»).
 - **Árbitros**: «León Peyrou» (AUF, Wikipedia) es «León Peyrou Imbert» en Partidos de la Roja; Wikipedia
   (en y es) escribe «Robert Rudd» / «Robert Whall Rudd» al Ruud de 1902. Quedan como están.
-- **1911-1916** (resultados cargados el 2026-12-09). Para cotejar con la guía:
-  - **Nombres de las copas nuevas** (los de Albicelestes): Copa Honor Uruguayo, Copa Montevideo, Copa
-    Roque Sáenz Peña, Copa Julio Roca, Copa América (RSSSF: «Extra America Cup») y **Trofeo Circular**
-    (RSSSF: «Press Circle Cup»; ¿no es la Copa Círculo de la Prensa?). La de Honor de 1911-1914 va como
-    «Copa Honor Argentino», como la de 1910.
-  - **Selección disidente** (✔ Nico, 2026-12-09: «están todos» en la guía, salvo los de Brasil, que
-    busca): los de Brasil son el 20/09/1914 (amistoso, 3-0) y el 27/09/1914 (Copa Julio Roca, 0-1),
-    los dos en Buenos Aires.
+- **1911-1916** (resultados cargados el 2026-12-09):
+  - ✅ **Nombres de las copas** (✔ Nico): Gran Premio de Honor Argentino (todos los años) y Uruguayo,
+    Copa Presidente Roque Sáenz Peña, Trofeo Círculo de la Prensa; Copa Montevideo, Copa Julio Roca y
+    Copa América quedan.
+  - ✅ **Selección disidente** (✔ Nico): los 6 están en la guía, también los dos con Brasil de 1914.
   - ✅ **27/04/1913, Argentina 0-0 Uruguay** (✔ Nico: está en la guía): cargado como oficial, citado a
     la guía. La ciudad (Buenos Aires) sale de la copia: a cotejar.

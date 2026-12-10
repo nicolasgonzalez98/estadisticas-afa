@@ -41,17 +41,18 @@ class CargaDeMapa
         // Nombres en castellano como los escribe Albicelestes (que no se cita); el de RSSSF es la clave.
         'Lipton Cup' => ['slug' => 'copa-lipton', 'name' => 'Copa Lipton', 'type' => 'copa_bilateral'],
         'Newton Cup' => ['slug' => 'copa-newton', 'name' => 'Copa Newton', 'type' => 'copa_bilateral'],
-        'Argentine Honour Cup' => ['slug' => 'copa-honor-argentino', 'name' => 'Copa Honor Argentino', 'type' => 'copa_bilateral'],
         'South America Cup' => ['slug' => 'copa-centenario-revolucion-de-mayo', 'name' => 'Copa Centenario Revolución de Mayo', 'type' => 'torneo'],
-        // Nombre de la guía de El Gráfico donde corrige al de RSSSF (✔ Nico, 2026-12-08: el «Argentine
-        // Honour Cup» de 1908 y 1909 es el «Gran Premio de Honor Argentino»; el de 1910 sigue como copa).
+        // Nombres de la guía de El Gráfico donde corrige al de Albicelestes (✔ Nico, 2026-12-08 y
+        // 2026-12-09: «toda "Copa Honor Argentino" es Gran Premio de Honor Argentino sin importar el año»;
+        // lo mismo con el uruguayo). La clave «Gran Premio de Honor Argentino» queda por el mapa de 1905-1910.
+        'Argentine Honour Cup' => ['slug' => 'gran-premio-de-honor-argentino', 'name' => 'Gran Premio de Honor Argentino', 'type' => 'copa_bilateral'],
         'Gran Premio de Honor Argentino' => ['slug' => 'gran-premio-de-honor-argentino', 'name' => 'Gran Premio de Honor Argentino', 'type' => 'copa_bilateral'],
-        // 1911-1916 (2026-12-09), con el nombre de Albicelestes: Nico los coteja con la guía.
-        'Uruguayan Honour Cup' => ['slug' => 'copa-honor-uruguayo', 'name' => 'Copa Honor Uruguayo', 'type' => 'copa_bilateral'],
+        'Uruguayan Honour Cup' => ['slug' => 'gran-premio-de-honor-uruguayo', 'name' => 'Gran Premio de Honor Uruguayo', 'type' => 'copa_bilateral'],
+        'Pres. R. S. Peña Cup' => ['slug' => 'copa-presidente-roque-saenz-pena', 'name' => 'Copa Presidente Roque Sáenz Peña', 'type' => 'copa_bilateral'],
+        'Press Circle Cup' => ['slug' => 'trofeo-circulo-de-la-prensa', 'name' => 'Trofeo Círculo de la Prensa', 'type' => 'copa_bilateral'],
+        // 1911-1916 (2026-12-09), con el nombre de Albicelestes: Nico no los cambió al cotejarlos con la guía.
         'Montevideo Cup' => ['slug' => 'copa-montevideo', 'name' => 'Copa Montevideo', 'type' => 'copa_bilateral'],
-        'Pres. R. S. Peña Cup' => ['slug' => 'copa-roque-saenz-pena', 'name' => 'Copa Roque Sáenz Peña', 'type' => 'copa_bilateral'],
         'Roca Cup' => ['slug' => 'copa-julio-roca', 'name' => 'Copa Julio Roca', 'type' => 'copa_bilateral'],
-        'Press Circle Cup' => ['slug' => 'trofeo-circular', 'name' => 'Trofeo Circular', 'type' => 'copa_bilateral'],
         // RSSSF llama «Extra America Cup» a la de 1916 (y a otras que no son la Copa América): la clave
         // es el nombre castellano y el de RSSSF queda en el renglón literal.
         'Copa América' => ['slug' => 'copa-america', 'name' => 'Copa América', 'type' => 'copa_america'],
