@@ -294,3 +294,6 @@ re-descubren: se traen cuando se carguen esos partidos.
   «Club en sus partidos», con foto y ficha técnica (nacimiento, lugar y más); estilo más personal (si no
   convence, Nico busca una referencia). Copas: «invicta» sólo si Argentina salió campeón. Falta: de
   dónde salen nacimiento, fallecimiento, puesto y fotos (fuentes por definir).
+- **Páginas (2026-12-28)**: ✔ Nico eligió las opciones C de jugador y de copa; la de copa sin la tabla de
+  árbitros. En el artifact, nuevas para elegir: portada (tapa de diario, con las cifras del archivo,
+  goleadores, más partidos y rivales, índice al pie) y ficha de rival (Uruguay, con el estilo de las C).
