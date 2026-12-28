@@ -289,3 +289,8 @@ re-descubren: se traen cuando se carguen esos partidos.
 - **Partidos que la AUF tiene y la base no** (aparecieron en la búsqueda del agente): Argentina-Uruguay
   del 30/04/1911, 25/02/1912, 13/07/1913, 15/11/1914, 22/11/1914 y 28/03/1915. ¿Están en la guía?
   ¿Oficiales?
+- **Páginas, decisiones de Nico (2026-12-28)**: en las dos pantallas le gusta más la disposición B,
+  combinada con lo de A (opción C en el artifact). Ficha de jugador: «Representó a: {clubes}» en vez de
+  «Club en sus partidos», con foto y ficha técnica (nacimiento, lugar y más); estilo más personal (si no
+  convence, Nico busca una referencia). Copas: «invicta» sólo si Argentina salió campeón. Falta: de
+  dónde salen nacimiento, fallecimiento, puesto y fotos (fuentes por definir).
