@@ -1528,78 +1528,61 @@ html:not(.sa-js-nav) .sa-nav__grupo:focus-within > .sa-nav__menu {
 .sa-swatch--masthead-stripe { background: var(--sa-masthead-stripe); }
 
 /* ==========================================================================
-   Componente: indice del archivo  (<x-indice>)
+   Componente: las secciones de la portada  (<x-secciones>)
    ========================================================================== */
 
-/* ⭐ El índice en dos columnas (✔ Nico 2026-10-10, como el de lahistoriariver.com), al pie de la
-   portada: una sección por línea, separadas por una raya fina. Sin números ni secciones
-   «Próximamente» (R3 de la revisión UX, ✔ Nico 2026-10-22). */
-.sa-indice__grupo { margin: 0 0 var(--sa-6); }
-.sa-indice__grupo:last-child { margin-bottom: 0; }
-.sa-indice__titulo {
-    margin: 0 0 var(--sa-1);
-    font-family: var(--sa-serif); font-style: italic; font-size: 1.02rem; color: var(--sa-ink-2);
+/* ⭐ La portada es un directorio (✔ Nico, 2026-12-29: «Secciones con su cifra»; reemplaza la tapa de
+   diario y los top 5, que no le gustaron): cada sección, una tarjeta que entera es el enlace, con la
+   cifra grande en serif, el mismo lenguaje que las cifras de la cabecera de las fichas. Dos columnas
+   en el celular y la tableta, cuatro a lo ancho; la principal (Partidos) ocupa dos. Grilla y no
+   flex: todas las tarjetas quedan del mismo ancho. */
+.sa-secciones {
+    list-style: none; margin: 0 0 var(--sa-6); padding: 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sa-3);
 }
-.sa-indice { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 var(--sa-8); }
-@media (min-width: 720px) { .sa-indice { grid-template-columns: 1fr 1fr; } }
-.sa-indice__item { border-bottom: 1px solid var(--sa-rule-soft); }
-.sa-indice__enlace {
-    display: flex; align-items: center;
-    min-height: 44px; padding: var(--sa-2) 0;
+@media (min-width: 900px) { .sa-secciones { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.sa-secciones__item { display: flex; }
+.sa-secciones__item--principal { grid-column: span 2; }
+.sa-secciones__enlace {
+    flex: 1; display: flex; flex-direction: column; gap: var(--sa-1);
+    padding: var(--sa-4);
+    background: var(--sa-paper-2); border: 1px solid var(--sa-rule);
     color: var(--sa-ink); text-decoration: none;
+    transition: border-color .12s ease, background-color .12s ease;
 }
-.sa-indice__title {
-    font-size: .86rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+.sa-secciones__enlace:hover { border-color: var(--sa-accent); background: var(--sa-hover); color: var(--sa-ink); }
+.sa-secciones__enlace:focus-visible { outline: 2px solid var(--sa-accent); outline-offset: 2px; }
+.sa-secciones__nombre {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--sa-2);
+    margin-bottom: var(--sa-2);
+    font-family: var(--sa-serif); font-size: 1.15rem; font-weight: 700;
 }
-a.sa-indice__enlace:hover .sa-indice__title { color: var(--sa-accent-ink); }
-a.sa-indice__enlace:focus-visible { outline: 2px solid var(--sa-accent); outline-offset: 2px; }
+/* La flecha, como la de `.sa-enlaces`: dice que la tarjeta entera lleva a algún lado. */
+.sa-secciones__nombre::after {
+    content: ''; flex: none; width: 7px; height: 7px;
+    border-top: 2px solid var(--sa-accent); border-right: 2px solid var(--sa-accent);
+    transform: rotate(45deg);
+}
+.sa-secciones__cifra {
+    font-family: var(--sa-serif); font-size: 2.2rem; font-weight: 700; line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+.sa-secciones__rotulo { font-size: .86rem; color: var(--sa-ink-2); }
+.sa-secciones__detalle { font-size: .82rem; color: var(--sa-ink-soft); }
+@media (max-width: 479px) {
+    .sa-secciones { gap: var(--sa-2); }
+    .sa-secciones__enlace { padding: var(--sa-3); }
+    .sa-secciones__cifra { font-size: 1.8rem; }
+}
 
-/* ⭐ LA PORTADA (✔ Nico 2026-10-10, «tapa de diario con serif de titular, Quemero en rojo»,
-   elegida entre tres muestras): la cabecera de un diario. Doble filete arriba y abajo, la línea
-   de fecha con el año de fundación y el lugar, el nombre en --sa-titular con «Quemero» en rojo
-   y las cifras como un sumario en columnas (cada una lleva a su página). Sin lema (✔ Nico,
-   2026-10-21). Todo con tokens, así que de noche se invierte solo. */
-.sa-portada { margin: var(--sa-6) 0 var(--sa-8); border-top: 6px double var(--sa-rule-strong); border-bottom: 6px double var(--sa-rule-strong); }
-.sa-portada__linea {
-    display: flex; justify-content: space-between; gap: var(--sa-1) var(--sa-3); flex-wrap: wrap;
-    margin: 0; padding: var(--sa-2) 0; border-bottom: 1px solid var(--sa-rule-strong);
-    font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--sa-ink-2);
-}
-@media (max-width: 639px) { .sa-portada__lugar { display: none; } }
-.sa-portada__cabecera { display: flex; align-items: center; justify-content: center; gap: .3em; padding: var(--sa-6) var(--sa-2) var(--sa-4); }
+/* El titular: sólo el nombre del sitio, en Playfair Display SC (la muestra de /estilo). La tapa de
+   diario que lo usaba se sacó con la portada nueva (2026-12-29). */
 .sa-portada__nombre {
     margin: 0; text-align: center;
     font-family: var(--sa-titular); font-size: clamp(2.2rem, 8vw, 5.4rem); font-weight: 900; line-height: 1;
     letter-spacing: -.01em; color: var(--sa-ink);
 }
 .sa-portada__acento { color: var(--sa-accent-ink); }
-.sa-portada__cabecera .sa-logo { width: clamp(2rem, 6vw, 4.2rem); height: auto; color: var(--sa-accent); --sa-logo-fondo: var(--sa-paper); }
-.sa-portada__cifras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--sa-rule-strong); }
-@media (min-width: 720px) { .sa-portada__cifras { grid-template-columns: repeat(4, 1fr); } }
-.sa-portada__cifras li + li { border-left: 1px solid var(--sa-rule-strong); }
-@media (max-width: 719px) { .sa-portada__cifras li:nth-child(3) { border-left: 0; } .sa-portada__cifras li:nth-child(n+3) { border-top: 1px solid var(--sa-rule); } }
-.sa-portada__cifras a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: var(--sa-4) var(--sa-2); color: var(--sa-ink); text-decoration: none; }
-.sa-portada__cifras a:hover { background: var(--sa-paper-2); color: var(--sa-ink); }
-.sa-portada__cifras a:focus-visible { outline: 2px solid var(--sa-accent); outline-offset: -2px; }
-.sa-portada__cifra { font-family: var(--sa-serif); font-size: 2.2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-.sa-portada__cifras li:first-child .sa-portada__cifra { color: var(--sa-accent-ink); }
-.sa-portada__rotulo { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--sa-ink-soft); }
-
-/* La fila de partido en media columna (la portada): el torneo y la fecha en una línea arriba, y
-   el partido debajo. A lo ancho no entran al lado de dos nombres y un marcador. */
-.sa-fixtures--compacto .sa-fixture__todo { grid-template-columns: minmax(0, 1fr); gap: var(--sa-2); padding: var(--sa-3) var(--sa-4); }
-.sa-fixtures--compacto .sa-fixture__meta {
-    order: 0; display: flex; flex-direction: row-reverse; justify-content: space-between;
-    flex-wrap: wrap; gap: var(--sa-1) var(--sa-3);
-    padding-top: 0; border-top: 0; text-align: left;
-}
-.sa-fixtures--compacto .sa-fixture__fecha,
-.sa-fixtures--compacto .sa-fixture__torneo { display: block; margin-top: 0; font-size: .8rem; }
-.sa-fixtures--compacto .sa-fixture__fecha { white-space: nowrap; }
-.sa-fixtures--compacto .sa-fixture__torneo { flex: 1 1 0; min-width: 0; }
-.sa-fixtures--compacto .sa-fixture__torneo::before { content: none; }
-.sa-fixtures--compacto .sa-fixture__detalle { flex-basis: 100%; }
-.sa-fixtures--compacto .sa-fixture__equipos { order: 1; }
 /* Una lista de enlaces dentro de un recuadro: el recuadro ya tiene borde y fondo, no se duplican. */
 .sa-recuadro .sa-enlaces { border: 0; border-top: 1px solid var(--sa-rule-soft); background: transparent; }
 

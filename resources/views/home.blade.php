@@ -4,22 +4,27 @@
 
 @section('content')
 
-    {{-- LA PORTADA, primera versión: la «tapa de diario» de Archivo Quemero (línea de fecha, nombre
-         en titular entre dos reglas dobles) sin las cifras, porque todavía no hay datos. Las cifras
-         y los accesos a cada sección se suman en el chunk 1.2, cuando se boceta la portada. --}}
-    <header class="sa-portada">
-        <p class="sa-portada__linea">
-            <span>Archivo de las selecciones argentinas</span>
-            <span class="sa-portada__lugar">Cada dato, con su fuente</span>
-        </p>
-        <div class="sa-portada__cabecera">
-            <h1 class="sa-portada__nombre">Estadísticas <span class="sa-portada__acento">Selección Argentina</span></h1>
-        </div>
-    </header>
+    {{-- LA PORTADA (✔ Nico, 2026-12-29: «Secciones con su cifra»): el título, hasta dónde llega lo
+         cargado y un directorio de las secciones con lo que hay en cada una (`<x-secciones>`, contado
+         en PortadaController). Sin tapa de diario, sin top 5 y sin lema. --}}
+    <article class="sa-head">
+        <p class="sa-kicker">Selección mayor</p>
+        <h1 class="sa-score__club">Estadísticas Selección Argentina</h1>
+        @if ($periodo)
+            <div class="sa-prose">
+                <p>Por ahora, los partidos {{ $periodo }}, cada uno con su fuente.</p>
+            </div>
+        @endif
+    </article>
 
-    <x-vacio title="Todavía no hay partidos cargados">
-        El sitio se está armando: primero las páginas, después los partidos, que se cargan año por
-        año desde 1901, cada uno con la fuente de la que sale.
-    </x-vacio>
+    @if ($secciones)
+        <h2 class="sa-oculto">Secciones</h2>
+        <x-secciones :secciones="$secciones" />
+    @else
+        <x-vacio title="Todavía no hay partidos cargados">
+            El sitio se está armando: primero las páginas, después los partidos, que se cargan año por
+            año desde 1901, cada uno con la fuente de la que sale.
+        </x-vacio>
+    @endif
 
 @endsection

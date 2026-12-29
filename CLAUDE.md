@@ -653,6 +653,15 @@ Copa América 1916-1923 pasó a la etapa 2.
   ciudad que abre los países con resultados (✔ Nico); al pie, cuántos partidos no tienen
   cancha (23). `/estadio/{slug}`: como la del árbitro (club y capacidad, si se saben). La ficha del
   partido enlaza árbitro y cancha. `GoleadoresArbitrosEstadiosTest`.
+- ✅ **Tanda 4 del estilo: la portada** (2026-12-29, ✔ Nico: «commiteá»). ✔ Nico eligió «Secciones con
+  su cifra» (de la del artifact, «ya ni me acuerdo» qué no le gustó). `/` lleva la cabecera de siempre
+  (Selección mayor, el nombre y «Por ahora, los partidos de 1901 a 1916, cada uno con su fuente», con
+  los años de la base) y `<x-secciones>`: una tarjeta por sección que tiene página, que entera es el
+  enlace (Partidos ocupa dos columnas), con la cifra **contada igual que en su página**
+  (`PortadaController`: 89 partidos, 11 competencias, 159 jugadores, 3 rivales, 39 goleadores, 25
+  árbitros, 14 canchas). Las secciones sin página no aparecen; con la base vacía, el estado vacío. Sin
+  tapa de diario, top 5 ni lema. Se sacaron del CSS la tapa (`.sa-portada`, menos el titular que
+  muestra /estilo), `.sa-indice` y `.sa-fixtures--compacto`. `PortadaTest`.
 - ✅ **Bandera en el título del rival** (2026-12-29, ✔ Nico: «la bandera o el escudo al final del
   nombre del rival», sólo en el título de la ficha): `<x-cabecera-ficha>` acepta `escudo` (un Team) y
   pega la bandera a la última palabra (`.sa-cabecera__marca`, no se separa al partirse el título en el

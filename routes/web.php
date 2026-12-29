@@ -6,12 +6,13 @@ use App\Http\Controllers\EstadioController;
 use App\Http\Controllers\GoleadorController;
 use App\Http\Controllers\JugadorController;
 use App\Http\Controllers\PartidoController;
+use App\Http\Controllers\PortadaController;
 use App\Http\Controllers\RivalController;
 use App\Http\Controllers\StyleGuideController;
 use App\Http\Middleware\SoloEnDesarrollo;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'home')->name('home');
+Route::get('/', PortadaController::class)->name('home');
 
 /*
  * Los partidos (chunk 1.3). `/partidos/{año}` en plural y `/partido/{slug}` en singular, como en

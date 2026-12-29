@@ -390,17 +390,13 @@
     </x-seccion>
 
     {{-- ---------- Portada ---------- --}}
-    <x-seccion title="Componente: portada"
-               note="La «tapa de diario»: línea de arriba (el lado derecho se esconde en el celular), el nombre en titular y dos reglas dobles. Las cifras se suman cuando haya datos.">
-        <header class="sa-portada">
-            <p class="sa-portada__linea">
-                <span>Línea de la izquierda</span>
-                <span class="sa-portada__lugar">Línea de la derecha</span>
-            </p>
-            <div class="sa-portada__cabecera">
-                <p class="sa-portada__nombre">Estadísticas <span class="sa-portada__acento">Selección Argentina</span></p>
-            </div>
-        </header>
+    <x-seccion id="secciones" title="Componente: secciones de la portada"
+               note="La portada es un directorio (✔ Nico, 2026-12-29): cada sección es una tarjeta que entera es el enlace, con su cifra contada igual que en su página. Dos columnas en el celular, cuatro a lo ancho; la principal ocupa dos. Cifras de ejemplo.">
+        <x-secciones :secciones="[
+            ['nombre' => 'Sección principal', 'href' => route('styleguide'), 'cifra' => 1234, 'rotulo' => 'partidos', 'detalle' => 'el detalle va en gris', 'principal' => true],
+            ['nombre' => 'Otra sección', 'href' => route('styleguide'), 'cifra' => 12, 'rotulo' => 'rótulo de la cifra', 'detalle' => 'con detalle'],
+            ['nombre' => 'Sin detalle', 'href' => route('styleguide'), 'cifra' => 1, 'rotulo' => 'rótulo en partidos oficiales'],
+        ]" />
     </x-seccion>
 
     {{-- ---------- Partidos (chunk 1.3) ---------- --}}
