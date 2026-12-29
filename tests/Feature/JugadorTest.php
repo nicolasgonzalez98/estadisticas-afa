@@ -41,11 +41,18 @@ class JugadorTest extends TestCase
             ->assertSee('partidos oficiales')
             ->assertSee('1-1-0')            // ganados, empatados, perdidos (el no oficial no cuenta)
             ->assertSee('1910–1911')
-            ->assertSee('Sin dato')         // nacimiento: no se rellena
-            ->assertSee('Sin foto')
             ->assertSee('Copa de prueba')
-            ->assertSee('Además jugó 1 no oficiales')
-            ->assertSee('Ganó')->assertSee('Empató');
+            // ✔ Nico (2026-12-28): lo que falta va junto en una sola fila, y el fallecimiento cuenta
+            // como dato que falta porque jugó antes de 1930.
+            ->assertSee('Nacimiento, fallecimiento y puesto')
+            ->assertSee('Además jugó 1 no oficial, que no cuenta en las cifras.')
+            // Sus partidos, por año (2 años, cerrados), con su club y sus goles al pie de la fila.
+            ->assertSee('class="sa-anio"', false)
+            ->assertSee('Club de prueba · 1 gol')
+            // Sin foto, sin píldora y sin la fila «Total» que repetía las cifras.
+            ->assertDontSee('Sin foto')
+            ->assertDontSee('Ganó')
+            ->assertDontSee('Total');
     }
 
     public function test_quien_no_jugo_para_argentina_no_tiene_ficha(): void

@@ -14,10 +14,10 @@ use Illuminate\View\View;
 /**
  * /jugador/{slug}: LA FICHA DE UN JUGADOR (chunk 1.5; diseño elegido por Nico el 2026-12-28, la
  * opción C del artifact): cabecera con las cifras, ficha técnica al costado y, a la derecha, el
- * resumen por competencia y por rival y todos sus partidos oficiales.
+ * resumen por competencia y por rival y todos sus partidos oficiales, por año.
  *
  * Cuentan sólo los oficiales de la mayor; los no oficiales se dicen aparte. Lo que la base no tiene
- * (nacimiento, foto) se muestra como «Sin dato», nunca se rellena. Una persona que nunca jugó para
+ * (nacimiento, puesto) va junto en «Sin dato», nunca se rellena. Una persona que nunca jugó para
  * Argentina (un árbitro) no tiene ficha de jugador: 404.
  */
 class JugadorController extends Controller
@@ -96,7 +96,7 @@ class JugadorController extends Controller
         $persona = Person::where('slug', $slug)->with('aliases')->firstOrFail();
 
         $renglones = LineupEntry::where('person_id', $persona->id)
-            ->with(['game.edition.competition', 'game.rival', 'sourceClub'])
+            ->with(['game.edition.competition', 'game.rival', 'game.argentina', 'game.home', 'sourceClub'])
             ->get()
             ->filter(fn (LineupEntry $e) => $e->game && $e->team_id === $e->game->argentina_team_id)
             ->sortBy(fn (LineupEntry $e) => $e->game->played_on)
@@ -110,8 +110,10 @@ class JugadorController extends Controller
         $partidos = $oficiales->map(fn (LineupEntry $e) => (object) [
             'partido' => $e->game,
             'resultado' => $e->game->outcome(),
-            'goles' => $goles[$e->game_id] ?? 0,
-            'club' => $e->sourceClub?->name ?? $e->source_club,
+            'goles' => $n = $goles[$e->game_id] ?? 0,
+            'club' => $club = $e->sourceClub?->name ?? $e->source_club,
+            // El renglón al pie de su fila en «Partidos»: «Rosario Central · 1 gol».
+            'nota' => implode(' · ', array_filter([$club, $n ? $n.($n === 1 ? ' gol' : ' goles') : null])) ?: null,
             'competencia' => $e->game->edition?->competition?->name,
             'competenciaSlug' => $e->game->edition?->competition?->slug,
             'anio' => $e->game->edition?->year_start,

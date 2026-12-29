@@ -460,6 +460,14 @@
         </x-recuadro>
     </x-seccion>
 
+    <x-seccion id="partidos-por-anio" title="Componente: partidos por año"
+               note="Copiado de Archivo Quemero, para las fichas. Un acordeón nativo por año, todos cerrados al llegar; cada año como un renglón de /partidos, y adentro las filas de partido. `nota` suma un renglón al pie de la fila (en la ficha del jugador, su club y sus goles). Sin rótulo de resultado: se lee del marcador y de la barra.">
+        <x-recuadro titulo="Sus partidos oficiales" cifra="3 partidos">
+            <x-partidos-por-anio :partidos="collect([$partidoMinimo, $partidoSinMarcador, $partidoCompleto])"
+                                 :notas="[$partidoCompleto->id => 'Club de ejemplo · 2 goles']" />
+        </x-recuadro>
+    </x-seccion>
+
     <x-seccion id="ficha-de-partido" title="Componente: ficha de partido"
                note="El cuadro de /partido/{slug}: marcador, goleadores (una línea por autor) y datos. Lo que falta va junto en «Sin dato»; oficial o no, siempre con su criterio.">
         <header class="sa-ficha-intro">
@@ -486,15 +494,15 @@
     </x-seccion>
 
     <x-seccion id="fichas" title="Componentes de las fichas: cabecera, ficha técnica y resultado"
-               note="La opción C del artifact (✔ Nico, 2026-12-28). La cabecera va de lado a lado; lo que no tenemos dice «Sin foto» o «Sin dato».">
-        <x-cabecera-ficha titulo="Jugador de ejemplo" kicker="Jugadores · Selección mayor" :foto="true"
+               note="La opción C del artifact (✔ Nico, 2026-12-28), más liviana después de la revisión de Archivo Quemero: la cabecera va de lado a lado sin raya abajo ni lugar para la foto, y las cifras no se repiten más abajo. En la ficha técnica, lo que no tenemos va junto en una fila «Sin dato» (`juntar-faltantes`).">
+        <x-cabecera-ficha titulo="Jugador de ejemplo" kicker="Jugadores · Selección mayor"
                           :cifras="[[19, 'partidos oficiales'], [7, 'goles'], ['8-4-7', 'ganados, empatados, perdidos'], ['1910–1916', 'con la Selección']]">
             <x-slot:bajada>Representó a: Club de ejemplo</x-slot:bajada>
         </x-cabecera-ficha>
         <div class="sa-columnas">
             <div class="sa-columnas__costado sa-pila">
                 <div class="sa-campeon"><span class="sa-campeon__rotulo">Campeón</span><strong class="sa-campeon__nombre">Selección de ejemplo</strong><span class="sa-campeon__nota">Argentina: 2.º puesto</span></div>
-                <x-ficha-tecnica :datos="['Nombre completo' => 'Jugador de ejemplo', 'Apodo' => 'Ejemplo', 'Nacimiento' => null]">El pie: de dónde salen los datos.</x-ficha-tecnica>
+                <x-ficha-tecnica :datos="['Nombre completo' => 'Jugador de ejemplo', 'Apodo' => 'Ejemplo', 'Nacimiento' => null, 'Puesto' => null]" :juntar-faltantes="true">El pie: de dónde salen los datos.</x-ficha-tecnica>
             </div>
             <div class="sa-columnas__principal">
                 <p><x-resultado letra="g" /> <x-resultado letra="e" /> <x-resultado letra="p" /></p>

@@ -1,18 +1,18 @@
-@props(['titulo', 'kicker' => null, 'cifras' => [], 'foto' => false, 'textoFoto' => 'Sin foto'])
+@props(['titulo', 'kicker' => null, 'cifras' => []])
 
 {{--
-    LA CABECERA DE UNA FICHA (jugador, rival, club, técnico): la franja azul noche con la raya
-    celeste, de lado a lado (✔ Nico, 2026-12-28: la opción C del artifact).
+    LA CABECERA DE UNA FICHA (jugador, rival; después club y técnico): la franja azul noche de lado a
+    lado (✔ Nico, 2026-12-28: la opción C del artifact).
+
+    ✔ Nico (2026-12-28, con la revisión de Archivo Quemero): más liviana. Sin la raya celeste de abajo
+    (la única raya gruesa de la pantalla es la de la barra del sitio) y sin lugar para la foto: sin foto
+    no se dibuja nada («Sin foto», no). Las cifras van acá y no se repiten abajo (nada de fila «Total»).
 
     - `cifras`: lista de [valor, rótulo] («19», «partidos oficiales»). Van en línea, grandes.
-    - `foto`: deja el lugar de la foto. Sin foto cargada dice «Sin foto», nunca una silueta inventada.
     - slot `bajada`: una línea debajo del nombre («Representó a: …»).
 --}}
 <section {{ $attributes->merge(['class' => 'sa-cabecera']) }}>
     <div class="sa-cabecera__adentro">
-        @if ($foto)
-            <div class="sa-cabecera__foto">{{ $textoFoto }}</div>
-        @endif
         <div class="sa-cabecera__texto">
             @if ($kicker)
                 <p class="sa-cabecera__kicker">{{ $kicker }}</p>

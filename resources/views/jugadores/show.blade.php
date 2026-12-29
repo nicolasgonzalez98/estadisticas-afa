@@ -7,7 +7,9 @@
 
     - «Representó a»: los clubes que escribe la fuente en sus partidos (✔ Nico).
     - Cuentan sólo los oficiales; los no oficiales se dicen aparte.
-    - Lo que no tenemos (foto, nacimiento) dice «Sin foto» / «Sin dato».
+    - ✔ Nico (2026-12-28, con la revisión de Archivo Quemero): cabecera más liviana (sin foto, sin la
+      fila «Total» que repetía las cifras), lo que no tenemos va junto en «Sin dato» y los partidos van
+      por año, sin la píldora Ganó/Empató/Perdió.
 --}}
 
 @php
@@ -21,13 +23,26 @@
     $enlace = fn ($p) => new Illuminate\Support\HtmlString('<a href="'.e(route('partidos.show', $p->slug)).'">'.e($p->played_on->format('d/m/Y').', '.$p->argentina_goals.'-'.$p->rival_goals.' con '.$p->rival->name).'</a>');
     $nacimiento = collect([$persona->born_on?->format('d/m/Y') ?? $persona->born_year, $persona->birth_place])->filter()->implode(' · ');
     $fallecimiento = collect([$persona->died_on?->format('d/m/Y'), $persona->death_place])->filter()->implode(' · ');
+    // Que no sepamos cuándo murió es un dato que falta sólo si seguro murió: quien jugó antes de 1930
+    // nació antes de 1915. De uno más nuevo, sin fecha, no se dice nada (puede estar vivo).
+    $seguroMurio = $ultimo && $ultimo->played_on->year < 1930;
+    $datos = array_filter([
+        'Nombre completo' => $persona->fullName(),
+        'Apodo' => $persona->nickname ?: false,
+        'Nacimiento' => $nacimiento ?: null,
+        'Fallecimiento' => $fallecimiento ?: ($seguroMurio ? null : false),
+        'Puesto' => $persona->positions->pluck('position')->implode(', ') ?: null,
+        'Debut' => $primero ? $enlace($primero) : false,
+        'Último partido' => $ultimo ? $enlace($ultimo) : false,
+        'También figura como' => $persona->aliases->pluck('name')->implode(', ') ?: false,
+    ], fn ($v) => $v !== false);
 @endphp
 
 @section('title', $nombre.' — Estadísticas Selección Argentina')
 @section('description', $nombre.': sus partidos con la Selección Argentina, goles y clubes, con la fuente de cada dato.')
 
 @section('content')
-    <x-cabecera-ficha :titulo="$nombre" :kicker="$kicker" :foto="true" :cifras="[
+    <x-cabecera-ficha :titulo="$nombre" :kicker="$kicker" :cifras="[
         [$balance['pj'], $balance['pj'] === 1 ? 'partido oficial' : 'partidos oficiales'],
         [$balance['goles'], $balance['goles'] === 1 ? 'gol' : 'goles'],
         [$balance['g'].'-'.$balance['e'].'-'.$balance['p'], 'ganados, empatados, perdidos'],
@@ -39,15 +54,7 @@
     </x-cabecera-ficha>
 
     <div class="sa-columnas">
-        <x-ficha-tecnica class="sa-columnas__costado" :datos="[
-            'Nombre completo' => $persona->fullName(),
-            'Apodo' => $persona->nickname,
-            'Nacimiento' => $nacimiento,
-            'Fallecimiento' => $fallecimiento,
-            'Debut' => $primero ? $enlace($primero) : null,
-            'Último partido' => $ultimo ? $enlace($ultimo) : null,
-            'También figura como' => $persona->aliases->pluck('name')->implode(', '),
-        ]">Partidos oficiales de la selección mayor. Cada dato, con su fuente en la ficha del partido.</x-ficha-tecnica>
+        <x-ficha-tecnica class="sa-columnas__costado" :datos="$datos" :juntar-faltantes="true">Partidos oficiales de la selección mayor. Cada dato, con su fuente en la ficha del partido.</x-ficha-tecnica>
 
         <div class="sa-columnas__principal">
             @if ($partidos->isEmpty())
@@ -61,7 +68,6 @@
                                 <tr><th scope="row">@if ($fila['slug'])<a href="{{ route('copas.competencia', $fila['slug']) }}">{{ $fila['nombre'] }}</a>@else{{ $fila['nombre'] }}@endif</th><td>{{ $fila['pj'] }}</td><td>{{ $fila['g'] }}</td><td>{{ $fila['e'] }}</td><td>{{ $fila['p'] }}</td><td>{{ $fila['goles'] }}</td></tr>
                             @endforeach
                         </tbody>
-                        <tfoot><tr><th scope="row">Total</th><td>{{ $balance['pj'] }}</td><td>{{ $balance['g'] }}</td><td>{{ $balance['e'] }}</td><td>{{ $balance['p'] }}</td><td>{{ $balance['goles'] }}</td></tr></tfoot>
                     </x-tabla>
                 </x-seccion>
 
@@ -76,23 +82,13 @@
                     </x-tabla>
                 </x-seccion>
 
-                <x-seccion :title="'Sus '.$balance['pj'].' partidos'" :note="$noOficiales ? 'Además jugó '.$noOficiales.' no oficiales, que no cuentan en las cifras.' : null">
-                    <x-tabla>
-                        <thead><tr><th scope="col">Fecha</th><th scope="col">Partido</th><th scope="col">Resultado</th><th scope="col" class="sa-solo-ancho">Competencia</th><th scope="col" class="sa-solo-ancho">Club</th><th scope="col">Goles</th></tr></thead>
-                        <tbody>
-                            @foreach ($partidos as $fila)
-                                <tr>
-                                    <td>{{ $fila->partido->dateLabel() }}</td>
-                                    <th scope="row"><a href="{{ route('partidos.show', $fila->partido->slug) }}">Argentina {{ $fila->partido->argentina_goals }}-{{ $fila->partido->rival_goals }} {{ $fila->rival }}</a></th>
-                                    <td><x-resultado :letra="$fila->resultado" /></td>
-                                    <td class="sa-solo-ancho">@if ($fila->competenciaSlug && $fila->anio)<a href="{{ route('copas.edicion', [$fila->competenciaSlug, $fila->anio]) }}">{{ $fila->competencia }}</a>@else{{ $fila->competencia }}@endif</td>
-                                    <td class="sa-solo-ancho">{{ $fila->club }}</td>
-                                    <td>{{ $fila->goles ?: '' }}</td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </x-tabla>
-                </x-seccion>
+                <x-recuadro titulo="Sus partidos oficiales" :cifra="$balance['pj'].' '.($balance['pj'] === 1 ? 'partido' : 'partidos')">
+                    @if ($noOficiales)
+                        <x-slot:bajada>Además jugó {{ $noOficiales }} no {{ $noOficiales === 1 ? 'oficial, que no cuenta' : 'oficiales, que no cuentan' }} en las cifras.</x-slot:bajada>
+                    @endif
+                    <x-partidos-por-anio :partidos="$partidos->pluck('partido')"
+                                         :notas="$partidos->mapWithKeys(fn ($f) => [$f->partido->id => $f->nota])->all()" />
+                </x-recuadro>
             @endif
         </div>
     </div>

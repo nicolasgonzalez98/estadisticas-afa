@@ -1,4 +1,4 @@
-@props(['game', 'torneo' => true])
+@props(['game', 'torneo' => true, 'nota' => null])
 
 {{--
     UNA FILA DE PARTIDO (copiada de Archivo Quemero): la fecha y el torneo a la izquierda, los dos
@@ -11,6 +11,8 @@
     - La barra del costado es cómo le fue a Argentina. Sin resultado no se pinta: no saber no es
       empatar. Sin marcador se escribe «s/d», nunca un 0-0.
     - `:torneo="false"` deja sólo la ronda, para las páginas donde todos son del mismo torneo.
+    - `nota`: un renglón más al pie, para cuando la lista se mira desde alguien (en la ficha del
+      jugador, «Rosario Central · 1 gol»). Como en Archivo Quemero.
 --}}
 @php
     // Las clases de la barra son las de Archivo Quemero: is-victoria, is-empate, is-derrota.
@@ -41,6 +43,9 @@
             @endif
             @if ($detalle !== '')
                 <span class="sa-fixture__detalle">{{ $detalle }}</span>
+            @endif
+            @if ($nota)
+                <span class="sa-fixture__detalle">{{ $nota }}</span>
             @endif
         </span>
 

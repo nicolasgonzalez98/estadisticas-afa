@@ -606,6 +606,15 @@ Copa América 1916-1923 pasó a la etapa 2.
   desplegables por grupo (Torneos, Copas bilaterales, Amistosos; `CopaController::GRUPOS`). La barra de
   filtros va adentro del recuadro. `ListadosTest`. Quedan con `.sa-pestanas` como filtro el `?donde=`
   del rival y el `?plantel=` de la copa: van en la tanda de las fichas.
+- ✅ **Tanda 2a del estilo: la ficha del jugador** (2026-12-28, ✔ Nico: «me gustó»; pero no le gustan
+  «Por competencia» y «Por rival», que se rehacen en la 2b), con las
+  tres decisiones de Nico. `<x-cabecera-ficha>` sin la raya celeste de abajo ni lugar para foto (le
+  pega también al rival, como decidió Nico); sin la fila «Total». `<x-ficha-tecnica>` con
+  `juntar-faltantes` (sólo el jugador: el rival y la edición siguen con «Sin dato» por fila hasta su
+  tanda); «Sin dato» en gris y cursiva, como en la ficha del partido; el fallecimiento cuenta como
+  dato que falta sólo si jugó antes de 1930. Los partidos, en `<x-partidos-por-anio>` (copiado de
+  Archivo Quemero, años cerrados) y `<x-partido-fila>` con `nota` («Rosario Central · 1 gol»). Siguen
+  2b (rival) y 2c (copa).
 - Sigue: árbitros y capitanes de 1911-1916 (espera la guía de Nico), no oficiales 1912-1914 (Ciullini) y
   las páginas (artifact). Antes decía: la Copa América 1916 con tabla y planteles (regla de abajo); después, las páginas. Antes: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
   pasar las fuentes de cada partido a un mapa) o seguir con las páginas (1.2 portada, 1.4 copas,
