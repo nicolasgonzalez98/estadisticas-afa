@@ -530,7 +530,7 @@
     </x-seccion>
 
     <x-seccion id="planteles-y-goleadores" title="Componentes: plantel y goleadores"
-               note="El plantel se elige con `.sa-toggle` en la bajada del recuadro (enlaces `?plantel=`, sin JavaScript), y cada jugador con ficha es la fila entera. Los goleadores van como ranking; si la lista no llega al total de goles, se dice abajo por qué (en amarillo si faltan autores).">
+               note="El plantel se elige con `.sa-toggle` en la bajada del recuadro (enlaces `?plantel=`, sin JavaScript), y cada jugador con ficha es la fila entera. Los goleadores de una copa van como ranking (los empatados comparten puesto); /goleadores es una tabla en lista con la columna PJ. Si la lista no llega al total de goles, se dice abajo por qué (en amarillo si faltan autores).">
         <x-recuadro titulo="Planteles" cifra="2 jugadores">
             <x-slot:bajada>
                 <div class="sa-toggle" role="group" aria-label="Elegir plantel de ejemplo">
@@ -547,8 +547,18 @@
             </x-tabla>
         </x-recuadro>
         <x-recuadro titulo="Goleadores de Argentina" cifra="2 jugadores">
-            <x-goleadores :goleadores="[['nombre' => 'Jugador de ejemplo', 'slug' => null, 'goles' => 3], ['nombre' => 'Otro jugador', 'slug' => null, 'goles' => 1]]"
-                          :cobertura="['goles' => 6, 'conAutor' => 4, 'enContra' => 1]" />
+            <x-goleadores :goleadores="[['nombre' => 'Jugador de ejemplo', 'slug' => null, 'goles' => 3], ['nombre' => 'Otro jugador', 'slug' => null, 'goles' => 1], ['nombre' => 'Empatado con el anterior', 'slug' => null, 'goles' => 1]]"
+                          :cobertura="['goles' => 7, 'conAutor' => 5, 'enContra' => 1]" />
+        </x-recuadro>
+        <x-recuadro titulo="Goleadores en partidos oficiales" cifra="2 goleadores">
+            <x-tabla class="sa-historial__tabla sa-historial__tabla--lista">
+                <thead><tr><th scope="col"><abbr title="Puesto">#</abbr></th><th scope="col" class="sa-historial__col-rival">Jugador</th><th scope="col" class="is-centro"><abbr title="Partidos oficiales jugados">PJ</abbr></th><th scope="col">Goles</th></tr></thead>
+                <tbody>
+                    <tr><td>01</td><th scope="row" class="sa-historial__col-rival"><a class="sa-historial__rival" href="{{ route('styleguide') }}"><span class="sa-historial__nombre">Jugador de ejemplo</span></a></th><td class="is-centro">12</td><td><strong>3</strong></td></tr>
+                    <tr><td>02</td><th scope="row" class="sa-historial__col-rival">Jugador sin ficha</th><td class="is-centro">1</td><td><strong>1</strong></td></tr>
+                </tbody>
+            </x-tabla>
+            <x-cobertura-goles :cobertura="['goles' => 4, 'conAutor' => 4, 'enContra' => 0]" />
         </x-recuadro>
     </x-seccion>
 

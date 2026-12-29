@@ -629,7 +629,7 @@ Copa América 1916-1923 pasó a la etapa 2.
 - ✅ **Ficha técnica en banda** (2026-12-29, ✔ Nico): `<x-ficha-tecnica>` es una banda a lo ancho con
   los datos en columnas (de a dos en el celular) y un slot `destacado`; jugador y rival dejan de usar
   `.sa-columnas`, que se borró.
-- 🔨 **Tanda 2c del estilo: la copa** (2026-12-29, espera el OK de Nico). Edición: cabecera de las fichas
+- ✅ **Tanda 2c del estilo: la copa** (2026-12-29, ✔ Nico: «commiteá»). Edición: cabecera de las fichas
   con las cifras de Argentina (sólo oficiales) y la edición anterior y la siguiente; banda «La edición»
   con la tarjeta del campeón y lo que falta junto («Sin dato: campeón y organizador» en las copas de un
   partido; los amistosos, sin banda) → ✔ Nico: «borrá ese título» y «si no hay dato de campeón u
@@ -640,6 +640,19 @@ Copa América 1916-1923 pasó a la etapa 2.
   total («de 3 falta el autor», en amarillo). Competencia: cabecera con cifras y las ediciones en
   `<x-desglose>` (columna Campeón sólo si alguna lo tiene). Se borraron `<x-resultado>`, `.sa-pila`,
   `.sa-fila-propia` y el `aria-current` de `.sa-pestanas` (ya nadie las usa).
+- ✅ **Tanda 3 del estilo: goleadores, árbitros y estadios** (2026-12-29, ✔ Nico: «commiteá»). Se
+  encienden solos en «Más». `/goleadores`: tabla de los oficiales (#, Jugador, PJ simple y Goles; ✔ Nico:
+  «que sea una columna… PJ», no «en N partidos»; los empatados comparten puesto, también en la copa con
+  `<x-goleadores>`), filtro de competencia y buscador en vivo, de a 50, y la nota de cobertura
+  (`<x-cobertura-goles>`, la misma de la copa) (hoy: 98 de 104, 3 en contra y 3 sin autor, los del
+  27/05/1910). `/arbitros`: registro como /rivales con país (con bandera, ✔ Nico), PJ, G-E-P y período; los que dirigieron sólo
+  no oficiales, aparte. `/arbitro/{slug}`: cabecera, banda (nacionalidad, primer y último partido,
+  «También jugó» con enlace a su ficha si jugó para Argentina, como Mariano Reyna) y «Partidos dirigidos»
+  por año (✔ Nico: más neutral que «Sus partidos con Argentina»).
+  `/estadios`: por país en desplegables **cerrados** con bandera y un buscador en vivo por nombre o
+  ciudad que abre los países con resultados (✔ Nico); al pie, cuántos partidos no tienen
+  cancha (23). `/estadio/{slug}`: como la del árbitro (club y capacidad, si se saben). La ficha del
+  partido enlaza árbitro y cancha. `GoleadoresArbitrosEstadiosTest`.
 - ✅ **Bandera en el título del rival** (2026-12-29, ✔ Nico: «la bandera o el escudo al final del
   nombre del rival», sólo en el título de la ficha): `<x-cabecera-ficha>` acepta `escudo` (un Team) y
   pega la bandera a la última palabra (`.sa-cabecera__marca`, no se separa al partirse el título en el

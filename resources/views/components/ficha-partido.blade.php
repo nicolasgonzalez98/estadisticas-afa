@@ -126,7 +126,7 @@
             <div>
                 <dt>Estadio</dt>
                 <dd>
-                    {{ $game->venue->name }}
+                    @if ($game->venue->slug)<a href="{{ route('estadios.show', $game->venue->slug) }}">{{ $game->venue->name }}</a>@else{{ $game->venue->name }}@endif
                     @if ($game->venue->city ?? $game->city)
                         <span class="sa-event__meta">· {{ $game->venue->city ?? $game->city }}</span>
                     @endif
@@ -151,7 +151,7 @@
             <div>
                 <dt>Árbitro</dt>
                 <dd>
-                    {{ $game->referee->fullName() }}
+                    @if ($game->referee->slug)<a href="{{ route('arbitros.show', $game->referee->slug) }}">{{ $game->referee->fullName() }}</a>@else{{ $game->referee->fullName() }}@endif
                     @if ($paises = $game->referee->nationalities->map(fn ($n) => App\Support\Paises::nombre($n->country) ?? $n->country)->join(', '))
                         ({{ $paises }})
                     @endif

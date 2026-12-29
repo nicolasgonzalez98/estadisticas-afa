@@ -3178,6 +3178,11 @@ main.sa-shell[aria-busy="true"] { opacity: .55; transition: opacity .15s ease; }
 .sa-recuadro > .sa-goleadores-tabla { margin: 0; border: 0; border-top: 1px solid var(--sa-rule-soft); }
 .sa-recuadro > .sa-goleadores-tabla li { min-height: 0; }
 
+/* /estadios: los desplegables por país adentro del recuadro, debajo del buscador. El recuadro pone el
+   borde de afuera; entre países, una raya fina. */
+.sa-recuadro > .sa-desplegable { border: 0; border-bottom: 1px solid var(--sa-rule-soft); }
+.sa-recuadro > .sa-desplegable:last-of-type { border-bottom: 0; }
+
 /* Sin scroll horizontal (✔ Nico, 2026-12-28: «evitemos scrolls horizontales»). La página nunca corre
    al costado (`clip` no crea un contenedor de scroll, así que lo sticky sigue andando) y las tablas
    entran en el ancho: en pantalla angosta achican el aire y esconden las columnas secundarias. */

@@ -1,6 +1,9 @@
 <?php
 
+use App\Http\Controllers\ArbitroController;
 use App\Http\Controllers\CopaController;
+use App\Http\Controllers\EstadioController;
+use App\Http\Controllers\GoleadorController;
 use App\Http\Controllers\JugadorController;
 use App\Http\Controllers\PartidoController;
 use App\Http\Controllers\RivalController;
@@ -27,6 +30,11 @@ Route::get('/rival/{slug}', [RivalController::class, 'show'])->name('rivales.sho
 Route::get('/copas', [CopaController::class, 'index'])->name('copas.index');
 Route::get('/copa/{competencia}', [CopaController::class, 'competencia'])->name('copas.competencia');
 Route::get('/copa/{competencia}/{anio}', [CopaController::class, 'edicion'])->whereNumber('anio')->name('copas.edicion');
+Route::get('/goleadores', [GoleadorController::class, 'index'])->name('goleadores.index');
+Route::get('/arbitros', [ArbitroController::class, 'index'])->name('arbitros.index');
+Route::get('/arbitro/{slug}', [ArbitroController::class, 'show'])->name('arbitros.show');
+Route::get('/estadios', [EstadioController::class, 'index'])->name('estadios.index');
+Route::get('/estadio/{slug}', [EstadioController::class, 'show'])->name('estadios.show');
 
 // El Design System: página de trabajo, en producción da 404 (como en Archivo Quemero).
 Route::get('/estilo', [StyleGuideController::class, 'show'])->name('styleguide')->middleware(SoloEnDesarrollo::class);
