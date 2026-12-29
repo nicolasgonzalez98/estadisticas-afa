@@ -2821,6 +2821,8 @@ ul.sa-competencia__ediciones { list-style: none; padding: 0; }
 .sa-toggle__opcion:hover { background: var(--sa-hover); color: var(--sa-ink); }
 /* Lo elegido se tine de club, como todo lo seleccionado del sistema. */
 .sa-toggle__opcion.is-active { background: var(--sa-selected); color: var(--sa-accent-ink); }
+/* El control recorta lo que sale (`overflow: hidden`): el foco va por dentro para que se vea. */
+.sa-toggle__opcion:focus-visible { outline-offset: -3px; }
 .sa-toggle__flecha { display: inline-block; margin-left: var(--sa-1); font-size: .7em; }
 .sa-toggle__flecha.is-arriba { transform: rotate(180deg); }
 
@@ -3097,6 +3099,9 @@ main.sa-shell[aria-busy="true"] { opacity: .55; transition: opacity .15s ease; }
        De lado a lado aunque viva dentro de .sa-shell. */
     margin: calc(-1 * var(--sa-8)) calc(50% - 50vw) var(--sa-8);
 }
+/* Sube hasta la barra sólo cuando es lo primero de la página; después de otra cosa (los ejemplos de
+   /estilo) taparía lo de arriba. */
+.sa-cabecera:not(:first-child) { margin-top: 0; }
 .sa-cabecera__adentro {
     max-width: var(--sa-ancho); margin: 0 auto; padding: var(--sa-8) var(--sa-4);
     display: flex; flex-wrap: wrap; gap: var(--sa-6); align-items: center;
@@ -3117,33 +3122,37 @@ main.sa-shell[aria-busy="true"] { opacity: .55; transition: opacity .15s ease; }
 .sa-cabecera__n { margin: 0; font-size: 2.1rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .sa-cabecera__rotulo { font-size: .82rem; color: color-mix(in srgb, var(--sa-on-masthead) 80%, transparent); }
 
-.sa-columnas { display: flex; flex-wrap: wrap; gap: var(--sa-8); align-items: flex-start; }
-.sa-columnas__costado { flex: 1 1 280px; max-width: 340px; }
-.sa-columnas__principal { flex: 999 1 560px; min-width: 0; }
-
+/* La ficha técnica: una banda a lo ancho debajo de la cabecera, con los datos en columnas (✔ Nico,
+   2026-12-29: al costado dejaba un hueco enorme con muchos partidos). Las columnas se reparten el
+   ancho: cuatro datos en escritorio, de a dos en el celular. */
 .sa-ficha-tecnica {
     background: var(--sa-paper-2); border: 1px solid var(--sa-rule); border-top: 4px solid var(--sa-accent);
-    border-radius: var(--sa-radius); padding: var(--sa-4) var(--sa-6);
+    border-radius: var(--sa-radius); padding: var(--sa-4) var(--sa-6); margin: 0 0 var(--sa-6);
     display: flex; flex-direction: column; gap: var(--sa-4);
 }
 .sa-ficha-tecnica__titulo { margin: 0; font-family: var(--sa-titular); font-weight: 900; font-size: 1.35rem; }
-.sa-ficha-tecnica__datos { margin: 0; display: flex; flex-direction: column; gap: var(--sa-3); }
-.sa-ficha-tecnica__dato { display: flex; flex-direction: column; gap: 2px; }
+.sa-ficha-tecnica__cuerpo { display: flex; flex-wrap: wrap; gap: var(--sa-4) var(--sa-6); align-items: flex-start; }
+.sa-ficha-tecnica__cuerpo > .sa-campeon { flex: 0 1 300px; }
+.sa-ficha-tecnica__datos {
+    flex: 1 1 420px; margin: 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--sa-4) var(--sa-6);
+}
+.sa-ficha-tecnica__dato { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+@media (max-width: 640px) {
+    .sa-ficha-tecnica { padding: var(--sa-4); }
+    .sa-ficha-tecnica__datos { flex-basis: 100%; }
+}
 .sa-ficha-tecnica__rotulo { font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--sa-ink-soft); }
 .sa-ficha-tecnica__valor { margin: 0; }
 /* Lo que no sabemos: en gris y cursiva, como «Sin dato» en la ficha del partido. */
 .sa-ficha-tecnica__falta { margin: 0; color: var(--sa-ink-soft); font-style: italic; }
 .sa-ficha-tecnica__pie { margin: 0; padding-top: var(--sa-3); border-top: 1px solid var(--sa-rule-soft); font-size: .82rem; color: var(--sa-ink-soft); }
 
-.sa-resultado { display: inline-block; padding: 2px var(--sa-2); border-radius: var(--sa-radius-pill); font-size: .8rem; font-weight: 600; }
-.sa-resultado--g { background: var(--sa-win-soft); color: var(--sa-win); }
-.sa-resultado--e { background: var(--sa-draw-soft); color: var(--sa-ink); }
-.sa-resultado--p { background: var(--sa-loss-soft); color: var(--sa-loss); }
 
 .sa-table tfoot th, .sa-table tfoot td { padding: var(--sa-3); border-top: 2px solid var(--sa-rule-strong); font-weight: 700; text-align: left; }
 
-/* La edición de una copa y la ficha de rival (✔ Nico, 2026-12-28). */
-.sa-pila { display: flex; flex-direction: column; gap: var(--sa-4); }
+/* La tarjeta del campeón en la banda de la edición de una copa (✔ Nico, 2026-12-28: la eligió en el
+   mockup C). */
 .sa-campeon {
     background: var(--sa-masthead-bg); color: var(--sa-on-masthead); border-bottom: 4px solid var(--sa-masthead-stripe);
     border-radius: var(--sa-radius); padding: var(--sa-4) var(--sa-6); display: flex; flex-direction: column; gap: var(--sa-1);
@@ -3151,8 +3160,23 @@ main.sa-shell[aria-busy="true"] { opacity: .55; transition: opacity .15s ease; }
 .sa-campeon__rotulo { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: color-mix(in srgb, var(--sa-on-masthead) 80%, transparent); }
 .sa-campeon__nombre { font-family: var(--sa-titular); font-weight: 900; font-size: 1.9rem; line-height: 1.1; }
 .sa-campeon__nota { font-size: .9rem; }
-.sa-fila-propia th, .sa-fila-propia td { background: var(--sa-selected); font-weight: 700; }
-.sa-pestanas a[aria-current] { color: var(--sa-accent); border-bottom-color: var(--sa-accent); }
+
+/* La tabla de posiciones (`<x-tabla-posiciones>`, copiada de Archivo Quemero, variante D): el campeón
+   con ★ y la fila de Argentina con el fondo de lo elegido. La leyenda explica la ★. */
+.sa-table .sa-posicion--campeon .sa-historial__nombre::after { content: ' ★'; color: var(--sa-copa); }
+.sa-table .sa-posicion--propio > * { background: var(--sa-selected); }
+.sa-posiciones__leyenda {
+    display: flex; flex-wrap: wrap; gap: var(--sa-2) var(--sa-4); margin: 0; padding: 0; list-style: none;
+    font-size: .82rem; color: var(--sa-ink-soft);
+}
+.sa-posiciones__leyenda li { display: inline-flex; align-items: center; gap: var(--sa-2); }
+.sa-posiciones__muestra { display: inline-block; width: 1.25rem; text-align: center; }
+.sa-posiciones__muestra.sa-posicion--campeon::before { content: '★'; color: var(--sa-copa); }
+
+/* Los goleadores adentro de un recuadro (`<x-goleadores>`): el recuadro ya pone el borde, y sin foto
+   el renglón no necesita los 64 px de alto. */
+.sa-recuadro > .sa-goleadores-tabla { margin: 0; border: 0; border-top: 1px solid var(--sa-rule-soft); }
+.sa-recuadro > .sa-goleadores-tabla li { min-height: 0; }
 
 /* Sin scroll horizontal (✔ Nico, 2026-12-28: «evitemos scrolls horizontales»). La página nunca corre
    al costado (`clip` no crea un contenedor de scroll, así que lo sticky sigue andando) y las tablas

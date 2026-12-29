@@ -141,6 +141,9 @@ andan los filtros en vivo. Lo que Nico decidió sobre eso (2026-12-28):
   nacimiento, fallecimiento y puesto»).
 - **Sin la píldora** Ganó/Empató/Perdió (aunque estaba en el mockup C): los partidos van por año
   (`x-partidos-por-anio`), con el marcador teñido y la raya de color al costado.
+- **Ficha técnica en una banda** debajo de la cabecera, no al costado (✔ Nico, 2026-12-29: «queda un
+  hueco enorme al costado»; eligió la banda entre banda, adentro de la franja y fija al bajar). Vale
+  para jugador, rival y edición; el resto de la ficha va a lo ancho.
 - **Orden de las tandas**: 1) listados y filtros en vivo; 2) las fichas hechas (jugador, rival, copa);
   3) páginas nuevas con datos (árbitros, goleadores, canchas); 4) portada (antes, preguntarle qué no
   le gustó de la que se le mostró). Técnicos espera datos: no hay ningún DT cargado.
@@ -623,6 +626,20 @@ Copa América 1916-1923 pasó a la etapa 2.
   sólo la lista; partidos y no oficiales por año (`<x-partidos-por-anio>`); «mano a mano» no dibuja lo
   que no corresponde (Chile no tiene «peor derrota»). Queda `.sa-pestanas` como filtro sólo en
   `?plantel=` de la copa (2c), y `<x-resultado>` sólo en la copa.
+- ✅ **Ficha técnica en banda** (2026-12-29, ✔ Nico): `<x-ficha-tecnica>` es una banda a lo ancho con
+  los datos en columnas (de a dos en el celular) y un slot `destacado`; jugador y rival dejan de usar
+  `.sa-columnas`, que se borró.
+- 🔨 **Tanda 2c del estilo: la copa** (2026-12-29, espera el OK de Nico). Edición: cabecera de las fichas
+  con las cifras de Argentina (sólo oficiales) y la edición anterior y la siguiente; banda «La edición»
+  con la tarjeta del campeón y lo que falta junto («Sin dato: campeón y organizador» en las copas de un
+  partido; los amistosos, sin banda) → ✔ Nico: «borrá ese título» y «si no hay dato de campeón u
+  organizador, no muestres nada»: la banda va sin título y sin «Sin dato», y sin datos no aparece;
+  amistosos y `/copa/{competencia}`, «perfecto»; `<x-tabla-posiciones>` (copiada de Archivo Quemero: ★ del campeón,
+  fila de Argentina, bandera); partidos con `<x-partido-fila :torneo="false">` y los no oficiales
+  aparte; plantel con `.sa-toggle`; `<x-goleadores>` como ranking, con la nota si la lista no llega al
+  total («de 3 falta el autor», en amarillo). Competencia: cabecera con cifras y las ediciones en
+  `<x-desglose>` (columna Campeón sólo si alguna lo tiene). Se borraron `<x-resultado>`, `.sa-pila`,
+  `.sa-fila-propia` y el `aria-current` de `.sa-pestanas` (ya nadie las usa).
 - ✅ **Bandera en el título del rival** (2026-12-29, ✔ Nico: «la bandera o el escudo al final del
   nombre del rival», sólo en el título de la ficha): `<x-cabecera-ficha>` acepta `escudo` (un Team) y
   pega la bandera a la última palabra (`.sa-cabecera__marca`, no se separa al partirse el título en el

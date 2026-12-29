@@ -506,8 +506,8 @@
         </div>
     </x-seccion>
 
-    <x-seccion id="fichas" title="Componentes de las fichas: cabecera, ficha técnica y resultado"
-               note="La opción C del artifact (✔ Nico, 2026-12-28), más liviana después de la revisión de Archivo Quemero: la cabecera va de lado a lado sin raya abajo ni lugar para la foto, y las cifras no se repiten más abajo. En la ficha técnica, lo que no tenemos va junto en una fila «Sin dato» (`juntar-faltantes`).">
+    <x-seccion id="fichas" title="Componentes de las fichas: cabecera y ficha técnica"
+               note="La opción C del artifact (✔ Nico, 2026-12-28), más liviana después de la revisión de Archivo Quemero: la cabecera va de lado a lado sin raya abajo ni lugar para la foto, y las cifras no se repiten más abajo. La ficha técnica es una banda a lo ancho debajo de la cabecera (✔ Nico, 2026-12-29: al costado dejaba un hueco); lo que no tenemos va junto en «Sin dato» (`juntar-faltantes`). En la edición de una copa va sin título, con la tarjeta del campeón adelante (slot `destacado`) y sólo lo que sabemos.">
         <x-cabecera-ficha titulo="Jugador de ejemplo" kicker="Jugadores · Selección mayor"
                           :cifras="[[19, 'partidos oficiales'], [7, 'goles'], ['8-4-7', 'ganados, empatados, perdidos'], ['1910–1916', 'con la Selección']]">
             <x-slot:bajada>Representó a: Club de ejemplo</x-slot:bajada>
@@ -516,21 +516,40 @@
         <x-cabecera-ficha titulo="Argentina vs. Selección de ejemplo" kicker="Rivales"
                           :escudo="new App\Models\Team(['name' => 'Selección de ejemplo', 'kind' => App\Models\Team::SELECCION, 'country' => 'UY'])"
                           :cifras="[[12, 'partidos oficiales'], ['7-3-2', 'ganados, empatados, perdidos']]" />
-        <div class="sa-columnas">
-            <div class="sa-columnas__costado sa-pila">
+        <x-ficha-tecnica :datos="['Nombre completo' => 'Jugador de ejemplo', 'Apodo' => 'Ejemplo', 'Debut' => '15/08/1906', 'Nacimiento' => null, 'Puesto' => null]" :juntar-faltantes="true">El pie: de dónde salen los datos.</x-ficha-tecnica>
+        <x-ficha-tecnica titulo="" aria-label="Datos de la edición de ejemplo" :datos="['Organizador' => 'Argentina']">
+            <x-slot:destacado>
                 <div class="sa-campeon"><span class="sa-campeon__rotulo">Campeón</span><strong class="sa-campeon__nombre">Selección de ejemplo</strong><span class="sa-campeon__nota">Argentina: 2.º puesto</span></div>
-                <x-ficha-tecnica :datos="['Nombre completo' => 'Jugador de ejemplo', 'Apodo' => 'Ejemplo', 'Nacimiento' => null, 'Puesto' => null]" :juntar-faltantes="true">El pie: de dónde salen los datos.</x-ficha-tecnica>
-            </div>
-            <div class="sa-columnas__principal">
-                <p><x-resultado letra="g" /> <x-resultado letra="e" /> <x-resultado letra="p" /></p>
-                <nav class="sa-pestanas" aria-label="Pestañas de ejemplo"><a href="#" aria-current="true">Elegida</a><a href="#">Otra</a></nav>
-                <x-tabla>
-                    <thead><tr><th scope="col">Competencia</th><th scope="col">PJ</th><th scope="col" class="sa-solo-ancho">Goles (se esconde en pantalla angosta)</th></tr></thead>
-                    <tbody><tr><th scope="row">Competencia de ejemplo</th><td>3</td><td class="sa-solo-ancho">1</td></tr><tr class="sa-fila-propia"><th scope="row">Fila de Argentina</th><td>3</td><td class="sa-solo-ancho">2</td></tr></tbody>
-                    <tfoot><tr><th scope="row">Total</th><td>3</td><td class="sa-solo-ancho">1</td></tr></tfoot>
-                </x-tabla>
-            </div>
-        </div>
+            </x-slot:destacado>
+        </x-ficha-tecnica>
+    </x-seccion>
+
+    <x-seccion id="tabla-de-posiciones" title="Componente: tabla de posiciones"
+               note="La que publica la fuente, copiada de Archivo Quemero: el campeón con ★ (y la leyenda), la fila de Argentina con el fondo de lo elegido y la fila entera lleva a la ficha del rival. En pantalla angosta quedan #, Selección, PJ y Pts.">
+        <x-tabla-posiciones :posiciones="App\Support\EjemplosDeEstilo::posiciones()" :propio="1" :campeon="11" />
+    </x-seccion>
+
+    <x-seccion id="planteles-y-goleadores" title="Componentes: plantel y goleadores"
+               note="El plantel se elige con `.sa-toggle` en la bajada del recuadro (enlaces `?plantel=`, sin JavaScript), y cada jugador con ficha es la fila entera. Los goleadores van como ranking; si la lista no llega al total de goles, se dice abajo por qué (en amarillo si faltan autores).">
+        <x-recuadro titulo="Planteles" cifra="2 jugadores">
+            <x-slot:bajada>
+                <div class="sa-toggle" role="group" aria-label="Elegir plantel de ejemplo">
+                    <a class="sa-toggle__opcion is-active" aria-current="true" href="{{ route('styleguide') }}">Argentina</a>
+                    <a class="sa-toggle__opcion" href="{{ route('styleguide') }}">Selección de ejemplo, campeón</a>
+                </div>
+            </x-slot:bajada>
+            <x-tabla class="sa-historial__tabla">
+                <thead><tr><th scope="col" class="sa-historial__col-rival">Jugador</th><th scope="col">Club</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row" class="sa-historial__col-rival"><a class="sa-historial__rival" href="{{ route('styleguide') }}"><span class="sa-historial__nombre">Jugador con ficha</span></a></th><td>Club de ejemplo</td></tr>
+                    <tr><th scope="row" class="sa-historial__col-rival">Jugador del campeón, sin ficha</th><td>Otro club</td></tr>
+                </tbody>
+            </x-tabla>
+        </x-recuadro>
+        <x-recuadro titulo="Goleadores de Argentina" cifra="2 jugadores">
+            <x-goleadores :goleadores="[['nombre' => 'Jugador de ejemplo', 'slug' => null, 'goles' => 3], ['nombre' => 'Otro jugador', 'slug' => null, 'goles' => 1]]"
+                          :cobertura="['goles' => 6, 'conAutor' => 4, 'enContra' => 1]" />
+        </x-recuadro>
     </x-seccion>
 
     <x-seccion title="Componente: fuentes"

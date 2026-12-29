@@ -49,16 +49,44 @@ class CopaYRivalTest extends TestCase
         $this->edicion->squadEntries()->create(['team_id' => $this->argentina->id, 'person_id' => $jugador->id, 'raw_name' => 'Jugador De Prueba', 'source_club' => 'Club de prueba']);
         $this->edicion->squadEntries()->create(['team_id' => $this->rival->id, 'raw_name' => 'Rival Del Plantel', 'source_club' => 'Club rival']);
 
+        // Goleadores: 2 de un jugador, 1 en contra del rival y 3 sin autor (de los 6).
+        $p1 = Game::where('slug', 'p1')->first();
+        foreach ([['gol', $jugador->id], ['gol', $jugador->id], ['gol_en_contra', null]] as [$tipo, $persona]) {
+            $p1->events()->create(['team_id' => $this->argentina->id, 'person_id' => $persona, 'raw_name' => $persona ? 'Jugador De Prueba' : 'Rival En Contra', 'type' => $tipo]);
+        }
+        $this->partido('p2', '1916-07-20', 9, 0, false, null);
+
         $this->get('/copa/torneo-de-prueba/1916')->assertOk()
             ->assertSee('Torneo de prueba 1916')
             ->assertSee('Campeón')->assertSee('Argentina: 2.º puesto')
             ->assertDontSee('invicta')        // sólo si Argentina fue campeón (✔ Nico)
-            ->assertSee('La tabla de la fuente')
-            ->assertSee('Argentina 6-1 Rival de prueba')
-            ->assertSee('Jugador De Prueba')->assertDontSee('Rival Del Plantel');
+            ->assertSee('Organizador')->assertDontSee('Sin dato')    // la banda, sin título (✔ Nico)
+            ->assertDontSee('sa-ficha-tecnica__titulo', false)
+            ->assertSee('Tabla de posiciones')
+            ->assertSee('sa-posicion--campeon', false)->assertSee('sa-posicion--propio', false)
+            ->assertSee('Los partidos de Argentina')->assertSee('class="sa-fixture is-victoria"', false)
+            ->assertDontSee('Ganó')                                    // sin la píldora
+            ->assertSee('6-1')->assertSee('partido oficial')           // el 9-0 no oficial no cuenta
+            ->assertSee('No cuentan en las cifras.')
+            ->assertSee('class="sa-toggle"', false)
+            ->assertSee('Jugador De Prueba')->assertDontSee('Rival Del Plantel')
+            ->assertSee('Goleadores de Argentina')
+            ->assertSee('La lista suma 2 de los 6 goles de Argentina: 1 fue en contra y de 3 falta el autor.');
 
-        $this->get('/copa/torneo-de-prueba/1916?plantel=rival-de-prueba')->assertOk()->assertSee('Rival Del Plantel');
+        $html = $this->get('/copa/torneo-de-prueba/1916?plantel=rival-de-prueba')->assertOk()->assertSee('Rival Del Plantel')->getContent();
+        $this->assertMatchesRegularExpression('/is-active"\s+aria-current="true"\s*>Rival de prueba, campeón/u', $html);
         $this->get('/copa/torneo-de-prueba/1917')->assertNotFound();
+    }
+
+    public function test_sin_campeon_ni_organizador_no_hay_banda(): void
+    {
+        $this->edicion->update(['champion_team_id' => null]);
+        $this->partido('p1', '1916-07-06', 1, 1, true, null);
+
+        // ✔ Nico (2026-12-29): «si no hay dato de campeón u organizador, no muestres nada».
+        $this->get('/copa/torneo-de-prueba/1916')->assertOk()
+            ->assertDontSee('sa-ficha-tecnica', false)->assertDontSee('Sin dato')
+            ->assertSee('Los partidos de Argentina');
     }
 
     public function test_campeon_invicto_lo_dice(): void

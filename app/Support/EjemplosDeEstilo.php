@@ -138,6 +138,30 @@ class EjemplosDeEstilo
         ]);
     }
 
+    /**
+     * Una tabla de posiciones de tres para `<x-tabla-posiciones>`: el campeón (id 11) arriba y
+     * Argentina (id 1) segunda.
+     *
+     * @return \Illuminate\Support\Collection<int, \App\Models\Standing>
+     */
+    public static function posiciones(): \Illuminate\Support\Collection
+    {
+        $fila = function (int $id, string $nombre, string $pais, array $datos) {
+            $equipo = new Team(['name' => $nombre, 'slug' => \Illuminate\Support\Str::slug($nombre), 'kind' => Team::SELECCION, 'country' => $pais]);
+            $equipo->id = $id;
+            $standing = new \App\Models\Standing($datos + ['team_id' => $id]);
+            $standing->setRelation('team', $equipo);
+
+            return $standing;
+        };
+
+        return collect([
+            $fila(11, 'Selección de ejemplo', 'UY', ['position' => 1, 'played' => 3, 'won' => 2, 'drawn' => 1, 'lost' => 0, 'goals_for' => 6, 'goals_against' => 1, 'points' => 5]),
+            $fila(1, 'Argentina', 'AR', ['position' => 2, 'played' => 3, 'won' => 1, 'drawn' => 2, 'lost' => 0, 'goals_for' => 7, 'goals_against' => 2, 'points' => 4]),
+            $fila(12, 'Otra selección', 'CL', ['position' => 3, 'played' => 3, 'won' => 0, 'drawn' => 0, 'lost' => 3, 'goals_for' => 1, 'goals_against' => 11, 'points' => 0]),
+        ]);
+    }
+
     /** @return array{0: Team, 1: Team} Argentina (con bandera) y un club rival (sin bandera). */
     private static function equipos(): array
     {

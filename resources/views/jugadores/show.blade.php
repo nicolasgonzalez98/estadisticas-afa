@@ -2,8 +2,8 @@
 
 {{--
     /jugador/{slug}: LA FICHA DE UN JUGADOR (chunk 1.5; ✔ Nico, 2026-12-28: la opción C del artifact
-    «páginas que faltan»). Cabecera con las cifras, ficha técnica al costado y, a la derecha, el
-    resumen por competencia y por rival y todos sus partidos oficiales.
+    «páginas que faltan»). Cabecera con las cifras, la ficha técnica en una banda debajo (✔ Nico,
+    2026-12-29: al costado dejaba un hueco) y, a lo ancho, el desglose y todos sus partidos oficiales.
 
     - «Representó a»: los clubes que escribe la fuente en sus partidos (✔ Nico).
     - Cuentan sólo los oficiales; los no oficiales se dicen aparte.
@@ -58,28 +58,24 @@
         @endif
     </x-cabecera-ficha>
 
-    <div class="sa-columnas">
-        <x-ficha-tecnica class="sa-columnas__costado" :datos="$datos" :juntar-faltantes="true">Partidos oficiales de la selección mayor. Cada dato, con su fuente en la ficha del partido.</x-ficha-tecnica>
+    <x-ficha-tecnica :datos="$datos" :juntar-faltantes="true">Partidos oficiales de la selección mayor. Cada dato, con su fuente en la ficha del partido.</x-ficha-tecnica>
 
-        <div class="sa-columnas__principal">
-            @if ($partidos->isEmpty())
-                <x-vacio>Jugó sólo partidos no oficiales ({{ $noOficiales }}).</x-vacio>
-            @else
-                {{-- ✔ Nico (2026-12-28): no le gustaron las dos tablas sueltas; van en un desglose, como en
-                     Archivo Quemero. --}}
-                <x-desglose :tablas="[
-                    $tablaDe($porCompetencia, 'Competencia', 'copas.competencia'),
-                    $tablaDe($porRival, 'Rival', 'rivales.show'),
-                ]" :extras="[['Goles', 'Goles convertidos', 'goles', false]]" />
+    @if ($partidos->isEmpty())
+        <x-vacio>Jugó sólo partidos no oficiales ({{ $noOficiales }}).</x-vacio>
+    @else
+        {{-- ✔ Nico (2026-12-28): no le gustaron las dos tablas sueltas; van en un desglose, como en
+             Archivo Quemero. --}}
+        <x-desglose :tablas="[
+            $tablaDe($porCompetencia, 'Competencia', 'copas.competencia'),
+            $tablaDe($porRival, 'Rival', 'rivales.show'),
+        ]" :extras="[['Goles', 'Goles convertidos', 'goles', false]]" />
 
-                <x-recuadro titulo="Sus partidos oficiales" :cifra="$balance['pj'].' '.($balance['pj'] === 1 ? 'partido' : 'partidos')">
-                    @if ($noOficiales)
-                        <x-slot:bajada>Además jugó {{ $noOficiales }} no {{ $noOficiales === 1 ? 'oficial, que no cuenta' : 'oficiales, que no cuentan' }} en las cifras.</x-slot:bajada>
-                    @endif
-                    <x-partidos-por-anio :partidos="$partidos->pluck('partido')"
-                                         :notas="$partidos->mapWithKeys(fn ($f) => [$f->partido->id => $f->nota])->all()" />
-                </x-recuadro>
+        <x-recuadro titulo="Sus partidos oficiales" :cifra="$balance['pj'].' '.($balance['pj'] === 1 ? 'partido' : 'partidos')">
+            @if ($noOficiales)
+                <x-slot:bajada>Además jugó {{ $noOficiales }} no {{ $noOficiales === 1 ? 'oficial, que no cuenta' : 'oficiales, que no cuentan' }} en las cifras.</x-slot:bajada>
             @endif
-        </div>
-    </div>
+            <x-partidos-por-anio :partidos="$partidos->pluck('partido')"
+                                 :notas="$partidos->mapWithKeys(fn ($f) => [$f->partido->id => $f->nota])->all()" />
+        </x-recuadro>
+    @endif
 @endsection

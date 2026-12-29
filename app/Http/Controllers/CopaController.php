@@ -4,22 +4,25 @@ namespace App\Http\Controllers;
 
 use App\Models\Competition;
 use App\Models\CompetitionEdition;
-use App\Support\Balance;
-use Illuminate\Support\Collection;
 use App\Models\GameEvent;
+use App\Support\Balance;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\View\View;
 
 /**
- * /copa/{competencia}/{año}: UNA EDICIÓN (chunk 1.4; ✔ Nico, 2026-12-28: la opción C del artifact,
- * sin la tabla de árbitros). Campeón, organizador y la tabla de la fuente al costado; a la derecha los
- * partidos de Argentina, los planteles (Argentina y el campeón) en pestañas y los goleadores de
- * Argentina.
+ * /copas, /copa/{competencia} y /copa/{competencia}/{año}.
  *
+ * La edición (chunk 1.4; ✔ Nico, 2026-12-28: la opción C del artifact, sin la tabla de árbitros;
+ * tanda 2c del estilo, 2026-12-29): cabecera con las cifras de Argentina, una banda con el campeón y
+ * los datos de la edición, la tabla de la fuente, los partidos de Argentina, los planteles (Argentina
+ * y el campeón) y los goleadores de Argentina.
+ *
+ * - Las cifras y los goleadores cuentan sólo los oficiales; los no oficiales van aparte.
  * - «Invicta» no se dice salvo que Argentina haya salido campeón (✔ Nico).
  * - La tabla es la de la fuente, no una cuenta del sitio. Los partidos entre terceros no están
  *   cargados (sólo aparecen en la tabla): se dice.
- * - Las pestañas son enlaces (`?plantel=`): andan sin JavaScript.
+ * - El plantel se elige con enlaces (`?plantel=`): anda sin JavaScript.
  */
 class CopaController extends Controller
 {
@@ -66,18 +69,27 @@ class CopaController extends Controller
         ]);
     }
 
-    /** /copa/{competencia}: sus ediciones, con organizador, campeón y cómo le fue a Argentina. */
+    /**
+     * /copa/{competencia}: cómo le fue a Argentina en cada edición (tanda 2c: cabecera con las cifras y
+     * las ediciones en un `<x-desglose>`). Cuentan sólo los oficiales.
+     */
     public function competencia(string $competencia): View
     {
-        $c = Competition::where('slug', $competencia)->with(['editions.champion', 'editions.hosts', 'editions.games'])->firstOrFail();
-        $ediciones = $c->editions->sortByDesc('year_start')->map(fn (CompetitionEdition $e) => (object) [
-            'edicion' => $e,
-            'balance' => Balance::de($e->games->where('official', true)),
-            'noOficiales' => $e->games->where('official', false)->count(),
-            'organizador' => $e->hosts->sortBy('sort_order')->map(fn ($h) => \App\Support\Paises::nombre($h->country) ?? $h->country)->implode(', '),
-        ])->values();
+        $c = Competition::where('slug', $competencia)->with(['editions.champion', 'editions.games'])->firstOrFail();
+        $ediciones = $c->editions->sortByDesc('year_start')->values();
+        $oficiales = $ediciones->flatMap(fn (CompetitionEdition $e) => $e->games->where('official', true));
 
-        return view('copas.competencia', ['competencia' => $c, 'ediciones' => $ediciones]);
+        return view('copas.competencia', [
+            'competencia' => $c,
+            'ediciones' => $ediciones->map(fn (CompetitionEdition $e) => Balance::de($e->games->where('official', true)) + [
+                'nombre' => $e->year_start ? (string) $e->year_start : $e->label,
+                'url' => $e->year_start ? route('copas.edicion', [$c->slug, $e->year_start]) : null,
+                'campeon' => $e->champion?->name ?? '',
+            ])->all(),
+            'balance' => Balance::de($oficiales),
+            'noOficiales' => $ediciones->sum(fn (CompetitionEdition $e) => $e->games->where('official', false)->count()),
+            'periodo' => $this->periodo($ediciones),
+        ]);
     }
 
     private function periodo(Collection $ediciones): ?string
@@ -96,8 +108,9 @@ class CopaController extends Controller
             ->with(['competition', 'champion', 'hosts', 'standings.team', 'squadEntries.person', 'squadEntries.sourceClub', 'squadEntries.team'])
             ->firstOrFail();
 
-        $partidos = $edicion->games()->with(['argentina', 'rival', 'venue', 'referee', 'edition'])
+        $partidos = $edicion->games()->with(['argentina', 'rival', 'home', 'edition'])
             ->orderBy('played_on')->orderBy('id')->get();
+        $oficiales = $partidos->where('official', true)->values();
         $argentinaId = $partidos->first()?->argentina_team_id;
 
         $planteles = $edicion->squadEntries->groupBy('team_id')
@@ -105,22 +118,41 @@ class CopaController extends Controller
             ->map(fn ($grupo) => (object) ['equipo' => $grupo->first()->team, 'jugadores' => $grupo->sortBy('raw_name')->values()]);
         $elegido = $planteles->first(fn ($p) => $p->equipo->slug === $request->query('plantel')) ?? $planteles->first();
 
-        $goleadores = GameEvent::whereIn('game_id', $partidos->pluck('id'))->where('team_id', $argentinaId)
-            ->whereIn('type', ['gol', 'penal_convertido'])->with('person')->get()
+        // Los goles de Argentina en los oficiales: los de sus jugadores hacen la lista; los en contra
+        // del rival suman al total pero no tienen goleador argentino.
+        $goles = GameEvent::whereIn('game_id', $oficiales->pluck('id'))->where('team_id', $argentinaId)
+            ->whereIn('type', GameEvent::GOLES)->with('person')->get();
+        $deJugadores = $goles->where('type', '!=', 'gol_en_contra');
+        $goleadores = $deJugadores
             ->groupBy(fn ($e) => $e->person_id ? 'p'.$e->person_id : 'r'.$e->raw_name)
-            ->map(fn ($goles) => (object) ['persona' => $goles->first()->person, 'nombre' => $goles->first()->person?->fullName() ?? $goles->first()->raw_name, 'goles' => $goles->count()])
-            ->sortByDesc('goles')->values();
+            ->map(fn ($g) => ['nombre' => $g->first()->displayName(), 'slug' => $g->first()->person?->slug, 'goles' => $g->count()])
+            ->sortBy([['goles', 'desc'], ['nombre', 'asc']])->values()->all();
+
+        // La edición anterior y la siguiente de la misma competencia.
+        $hermanas = CompetitionEdition::where('competition_id', $edicion->competition_id)
+            ->whereNotNull('year_start')->orderBy('year_start')->get(['id', 'year_start', 'label']);
+        $lugar = $hermanas->search(fn ($e) => $e->id === $edicion->id);
 
         $citas = $edicion->factSources()->with('source')->get()->filter(fn ($c) => $c->source)->groupBy('source_id');
 
         return view('copas.edicion', [
             'edicion' => $edicion,
-            'partidos' => $partidos,
+            'oficiales' => $oficiales,
+            'noOficiales' => $partidos->where('official', false)->values(),
+            'balance' => Balance::de($oficiales),
+            'argentinaId' => $argentinaId,
             'puesto' => $edicion->standings->firstWhere('team_id', $argentinaId)?->position,
             'campeonArgentina' => $argentinaId !== null && $edicion->champion_team_id === $argentinaId,
             'planteles' => $planteles,
             'elegido' => $elegido,
             'goleadores' => $goleadores,
+            'cobertura' => [
+                'goles' => (int) $oficiales->sum('argentina_goals'),
+                'conAutor' => $deJugadores->count(),
+                'enContra' => $goles->count() - $deJugadores->count(),
+            ],
+            'anterior' => $lugar !== false && $lugar > 0 ? $hermanas[$lugar - 1] : null,
+            'siguiente' => $lugar !== false ? $hermanas->get($lugar + 1) : null,
             'fuentes' => $citas,
         ]);
     }
