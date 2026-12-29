@@ -2,8 +2,13 @@
 
 {{--
     /rival/{slug}: LA FICHA DE UN RIVAL (chunk 1.6; ✔ Nico, 2026-12-28: la del artifact). Cabecera con
-    el historial, «mano a mano» al costado y, a la derecha, por competencia y todos los partidos.
-    Cuentan sólo los oficiales; los no oficiales van aparte.
+    el historial, «mano a mano» al costado y, a la derecha, el desglose por competencia y todos los
+    partidos. Cuentan sólo los oficiales; los no oficiales van aparte.
+
+    Tanda 2b del estilo (2026-12-28, con la revisión de Archivo Quemero): la cabecera más liviana, el
+    desglose en un recuadro (`<x-desglose>`), los partidos por año sin la píldora y los filtros como
+    formulario que filtra en vivo, adentro del recuadro de los partidos. En «mano a mano» no se dibuja
+    lo que no corresponde (contra quien nunca le ganó a Argentina no hay «peor derrota»).
 --}}
 
 @php
@@ -15,7 +20,24 @@
     $dif = $balance['g'] - $balance['p'];
     $enlace = fn ($g) => $g ? new Illuminate\Support\HtmlString('<a href="'.e(route('partidos.show', $g->slug)).'">'.e($g->argentina_goals.'-'.$g->rival_goals.', '.$g->dateLabel().' en '.$g->city).'</a>') : null;
     $fecha = fn ($g) => $g ? new Illuminate\Support\HtmlString('<a href="'.e(route('partidos.show', $g->slug)).'">'.e($g->dateLabel()).'</a>') : null;
-    $resumen = fn ($b) => $b['pj'] ? $b['pj'].' · '.$b['g'].'-'.$b['e'].'-'.$b['p'] : null;
+    $resumen = fn ($b) => $b['pj'] ? $b['pj'].' '.($b['pj'] === 1 ? 'partido' : 'partidos').' · '.$b['g'].'-'.$b['e'].'-'.$b['p'] : null;
+    $mano = array_filter([
+        'Mayor victoria' => $enlace($mayorVictoria),
+        'Peor derrota' => $enlace($peorDerrota),
+        'En Argentina' => $resumen($enArgentina),
+        'Afuera' => $resumen($afuera),
+        'Primer partido' => $fecha($primero),
+        'Último partido' => $fecha($ultimo),
+    ]);
+
+    // Los filtros ofrecen sólo lo que tiene partidos.
+    $opcionesDonde = array_filter([
+        'argentina' => $enArgentina['pj'] ? 'En Argentina ('.$enArgentina['pj'].')' : null,
+        'afuera' => $afuera['pj'] ? 'Afuera ('.$afuera['pj'].')' : null,
+    ]);
+    $porCompetenciaPj = $porCompetencia->pluck('pj', 'slug');
+    $hayFiltros = $filtros['donde'] || $filtros['competencia'];
+    $n = $filtrados->count();
 @endphp
 
 @section('title', $titulo.' — Estadísticas Selección Argentina')
@@ -34,75 +56,69 @@
     </x-cabecera-ficha>
 
     <div class="sa-columnas">
-        <x-ficha-tecnica class="sa-columnas__costado" titulo="Mano a mano" :datos="[
-            'Mayor victoria' => $enlace($mayorVictoria),
-            'Peor derrota' => $enlace($peorDerrota),
-            'En Argentina' => $resumen($enArgentina),
-            'Afuera' => $resumen($afuera),
-            'Primer partido' => $fecha($primero),
-            'Último partido' => $fecha($ultimo),
-        ]">Cuentan sólo los oficiales. «En Argentina» y «afuera» según quién fue local.</x-ficha-tecnica>
+        @if ($mano !== [])
+            <x-ficha-tecnica class="sa-columnas__costado" titulo="Mano a mano" :datos="$mano">Cuentan sólo los oficiales. «En Argentina» y «afuera» según quién fue local.</x-ficha-tecnica>
+        @endif
 
         <div class="sa-columnas__principal">
+            @if ($porCompetencia->count() > 1)
+                <x-desglose :tablas="[[
+                    'columna' => 'Competencia',
+                    'filas' => $porCompetencia->map(fn ($f) => $f + ['url' => $f['slug'] ? route('copas.competencia', $f['slug']) : null])->all(),
+                ]]" :extras="[['GF', 'Goles a favor', 'gf', true], ['GC', 'Goles en contra', 'gc', true]]" />
+            @endif
+
             @if ($oficiales->isNotEmpty())
-                <nav class="sa-pestanas" aria-label="Dónde se jugó">
-                    <a href="{{ request()->fullUrlWithQuery(['donde' => null]) }}" @if (! $donde) aria-current="true" @endif>Todos</a>
-                    @foreach (App\Http\Controllers\RivalController::DONDE as $clave => $rotulo)
-                        <a href="{{ request()->fullUrlWithQuery(['donde' => $clave]) }}" @if ($donde === $clave) aria-current="true" @endif>{{ $rotulo }}</a>
-                    @endforeach
-                </nav>
-
-                <x-seccion title="Por competencia">
-                    @if ($filtrados->isEmpty())
-                        <x-vacio>No hay partidos oficiales con este filtro.</x-vacio>
-                    @else
-                        <x-tabla>
-                            <thead><tr><th scope="col">Competencia</th><th scope="col">PJ</th><th scope="col">G</th><th scope="col">E</th><th scope="col">P</th><th scope="col">Goles</th></tr></thead>
-                            <tbody>
-                                @foreach ($porCompetencia as $fila)
-                                    <tr><th scope="row">@if ($fila['slug'])<a href="{{ route('copas.competencia', $fila['slug']) }}">{{ $fila['nombre'] }}</a>@else{{ $fila['nombre'] }}@endif</th><td>{{ $fila['pj'] }}</td><td>{{ $fila['g'] }}</td><td>{{ $fila['e'] }}</td><td>{{ $fila['p'] }}</td><td>{{ $fila['gf'] }}-{{ $fila['gc'] }}</td></tr>
-                                @endforeach
-                            </tbody>
-                            <tfoot><tr><th scope="row">Total</th><td>{{ $balanceFiltrado['pj'] }}</td><td>{{ $balanceFiltrado['g'] }}</td><td>{{ $balanceFiltrado['e'] }}</td><td>{{ $balanceFiltrado['p'] }}</td><td>{{ $balanceFiltrado['gf'] }}-{{ $balanceFiltrado['gc'] }}</td></tr></tfoot>
-                        </x-tabla>
+                <x-recuadro id="partidos" :titulo="$hayFiltros ? 'Los partidos que cumplen' : 'Historial de partidos'"
+                            :cifra="$n.' '.($n === 1 ? 'partido' : 'partidos')">
+                    @if ($opcionesDonde !== [] || $competencias->count() > 1)
+                        <form class="sa-form sa-form--filtros sa-form--barra" method="get" action="{{ route('rivales.show', $rival->slug) }}">
+                            @if ($opcionesDonde !== [])
+                                <div class="sa-campo">
+                                    <label class="sa-label" for="sa-rival-donde">Dónde</label>
+                                    <select class="sa-select" name="donde" id="sa-rival-donde">
+                                        <option value="">En todas partes</option>
+                                        @foreach ($opcionesDonde as $clave => $rotulo)
+                                            <option value="{{ $clave }}" @selected($filtros['donde'] === $clave)>{{ $rotulo }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            @endif
+                            @if ($competencias->count() > 1)
+                                <div class="sa-campo">
+                                    <label class="sa-label" for="sa-rival-competencia">Competencia</label>
+                                    <select class="sa-select" name="competencia" id="sa-rival-competencia">
+                                        <option value="">Todas las competencias</option>
+                                        @foreach ($competencias as $c)
+                                            <option value="{{ $c->slug }}" @selected($filtros['competencia'] === $c->slug)>{{ $c->name }} ({{ $porCompetenciaPj[$c->slug] ?? 0 }})</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            @endif
+                            <button class="sa-boton" type="submit">Filtrar</button>
+                            @if ($hayFiltros)
+                                <a class="sa-boton is-suave" href="{{ route('rivales.show', $rival->slug) }}">Limpiar</a>
+                            @endif
+                        </form>
                     @endif
-                </x-seccion>
 
-                @if ($filtrados->isNotEmpty())
-                    <x-seccion :title="'Los '.$filtrados->count().' partidos'">
-                        <x-tabla>
-                            <thead><tr><th scope="col">Fecha</th><th scope="col">Partido</th><th scope="col">Resultado</th><th scope="col" class="sa-solo-ancho">Competencia</th><th scope="col" class="sa-solo-ancho">Ciudad</th></tr></thead>
-                            <tbody>
-                                @foreach ($filtrados->reverse() as $g)
-                                    <tr>
-                                        <td>{{ $g->dateLabel() }}</td>
-                                        <th scope="row"><a href="{{ route('partidos.show', $g->slug) }}">Argentina {{ $g->argentina_goals }}-{{ $g->rival_goals }} {{ $rival->name }}</a></th>
-                                        <td><x-resultado :letra="$g->outcome()" /></td>
-                                        <td class="sa-solo-ancho">@if ($g->edition?->competition)<a href="{{ route('copas.edicion', [$g->edition->competition->slug, $g->edition->year_start]) }}">{{ $g->edition->competition->name }}</a>@endif</td>
-                                        <td class="sa-solo-ancho">{{ $g->city }}</td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </x-tabla>
-                    </x-seccion>
-                @endif
+                    @if ($filtrados->isEmpty())
+                        <div class="sa-recuadro__margen">
+                            <x-vacio title="Ningún partido cumple con eso">
+                                Probá <a href="{{ route('rivales.show', $rival->slug) }}">sacando los filtros</a>.
+                            </x-vacio>
+                        </div>
+                    @else
+                        <x-partidos-por-anio :partidos="$filtrados" />
+                    @endif
+                </x-recuadro>
             @endif
 
             @if ($noOficiales->isNotEmpty())
-                <x-seccion :title="'No oficiales ('.$noOficiales->count().')'" note="No cuentan en el historial.">
-                    <x-tabla>
-                        <thead><tr><th scope="col">Fecha</th><th scope="col">Partido</th><th scope="col" class="sa-solo-ancho">Ciudad</th></tr></thead>
-                        <tbody>
-                            @foreach ($noOficiales as $g)
-                                <tr>
-                                    <td>{{ $g->dateLabel() }}</td>
-                                    <th scope="row"><a href="{{ route('partidos.show', $g->slug) }}">Argentina {{ $g->argentina_goals }}-{{ $g->rival_goals }} {{ $rival->name }}</a></th>
-                                    <td class="sa-solo-ancho">{{ $g->city }}</td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </x-tabla>
-                </x-seccion>
+                <x-recuadro titulo="No oficiales" :cifra="$noOficiales->count().' '.($noOficiales->count() === 1 ? 'partido' : 'partidos')">
+                    <x-slot:bajada>No cuentan en el historial.</x-slot:bajada>
+                    <x-partidos-por-anio :partidos="$noOficiales" />
+                </x-recuadro>
             @endif
         </div>
     </div>

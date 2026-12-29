@@ -1341,6 +1341,9 @@ html:not(.sa-js-nav) .sa-nav__grupo:focus-within > .sa-nav__menu {
 /* ✔ 2026-10-22: las tablas del desglose de un rival, una debajo de otra, con las columnas alineadas. */
 .sa-desglose table { table-layout: fixed; }
 .sa-desglose th:first-child { width: 34%; }
+/* Los nombres del desglose (competencias largas) bajan de renglón en vez de cortarse con «…». */
+.sa-desglose .sa-historial__nombre { white-space: normal; }
+@media (max-width: 640px) { .sa-desglose th:first-child { width: 44%; } }
 /* ✔ Nico (2026-10-23, revisión UX): las cifras en tinta y negrita; el rojo marca, no cuenta. */
 .sa-historial__pj { color: var(--sa-ink); font-weight: 700; }
 /* Los encabezados que ordenan: el activo, en rojo con su flecha. */

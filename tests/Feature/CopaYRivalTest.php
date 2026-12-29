@@ -81,9 +81,17 @@ class CopaYRivalTest extends TestCase
             ->assertSee('1-1-1')->assertSee('9-7')
             ->assertSee('6-0, 01/01/1910')   // mayor victoria (el 9-0 no oficial no cuenta)
             ->assertSee('2-6, 01/01/1911')
-            ->assertSee('No oficiales (1)');
+            ->assertSee('Historial de partidos')
+            ->assertSee('class="sa-anio"', false)              // por año, sin la píldora
+            ->assertDontSee('Ganó')
+            ->assertSee('No oficiales')->assertSee('No cuentan en el historial.');
 
-        $this->get('/rival/rival-de-prueba?donde=afuera')->assertOk()->assertSee('Los 2 partidos');
+        // Los filtros son un formulario (filtra en vivo) y recortan sólo la lista: las cifras quedan.
+        $this->get('/rival/rival-de-prueba?donde=afuera')->assertOk()
+            ->assertSee('class="sa-form sa-form--filtros sa-form--barra"', false)
+            ->assertSee('Los partidos que cumplen')->assertSee('2 partidos')
+            ->assertSee('1-1-1')
+            ->assertSee('Limpiar');
         $this->get('/rival/no-existe')->assertNotFound();
     }
 }

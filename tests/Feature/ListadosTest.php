@@ -89,6 +89,8 @@ class ListadosTest extends TestCase
             ->assertSee('Rival A')->assertDontSee('Rival B')->assertDontSee('Sólo en partidos no oficiales')
             ->assertSee('Limpiar');
         $this->get('/rivales?competencia=no-existe')->assertOk()->assertSee('Rival B')->assertDontSee('Limpiar');
+        // En la ficha, «mano a mano» no dibuja lo que no corresponde: Rival A nunca le ganó a Argentina.
+        $this->get('/rival/rival-a')->assertOk()->assertSee('Mayor victoria')->assertDontSee('Peor derrota')->assertDontSee('Sin dato');
 
         // /jugadores: 51 jugadores en el partido de la copa, más uno con alias y acento en un amistoso.
         foreach (range(1, 51) as $n) {

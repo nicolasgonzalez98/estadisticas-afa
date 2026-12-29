@@ -615,6 +615,14 @@ Copa América 1916-1923 pasó a la etapa 2.
   dato que falta sólo si jugó antes de 1930. Los partidos, en `<x-partidos-por-anio>` (copiado de
   Archivo Quemero, años cerrados) y `<x-partido-fila>` con `nota` («Rosario Central · 1 gol»). Siguen
   2b (rival) y 2c (copa).
+- ✅ **Tanda 2b del estilo: la ficha del rival y el desglose** (2026-12-28, ✔ Nico: «bárbaro»). `<x-desglose>` nuevo (copiado del desglose de Archivo Quemero): un recuadro con una tabla
+  por corte, columnas alineadas, fila entera como enlace y nombres en tinta. Reemplaza «Por
+  competencia» y «Por rival» del jugador (a Nico no le gustaron) y «Por competencia» del rival (sólo
+  con más de una competencia). En el rival: los filtros «Dónde» y «Competencia» son un formulario que
+  filtra en vivo adentro del recuadro de los partidos, ofrecen sólo lo que tiene partidos y recortan
+  sólo la lista; partidos y no oficiales por año (`<x-partidos-por-anio>`); «mano a mano» no dibuja lo
+  que no corresponde (Chile no tiene «peor derrota»). Queda `.sa-pestanas` como filtro sólo en
+  `?plantel=` de la copa (2c), y `<x-resultado>` sólo en la copa.
 - Sigue: árbitros y capitanes de 1911-1916 (espera la guía de Nico), no oficiales 1912-1914 (Ciullini) y
   las páginas (artifact). Antes decía: la Copa América 1916 con tabla y planteles (regla de abajo); después, las páginas. Antes: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
   pasar las fuentes de cada partido a un mapa) o seguir con las páginas (1.2 portada, 1.4 copas,

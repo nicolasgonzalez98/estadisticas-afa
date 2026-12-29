@@ -12,11 +12,13 @@ use Illuminate\View\View;
 
 /**
  * /rival/{slug}: LA FICHA DE UN RIVAL (chunk 1.6; ✔ Nico, 2026-12-28: la del artifact). Cabecera con
- * el historial, «mano a mano» al costado y, a la derecha, el resumen por competencia y todos los
- * partidos. Cuentan sólo los oficiales; los no oficiales van aparte.
+ * el historial, «mano a mano» al costado y, a la derecha, el desglose por competencia y todos los
+ * partidos por año. Cuentan sólo los oficiales; los no oficiales van aparte.
  *
- * El filtro «dónde» (`?donde=argentina|afuera`) es un enlace: anda sin JavaScript. Se apoya en el
- * local que tiene cada partido (por la ciudad, ✔ Nico); un partido sin local no entra en ninguno.
+ * Los filtros (`?donde=argentina|afuera`, `?competencia=`) son un formulario GET que filtra en vivo
+ * (filtros-vivos.js) y recortan sólo la lista de partidos: las cifras y el desglose son del historial
+ * entero. «Dónde» se apoya en el local de cada partido (por la ciudad, ✔ Nico); un partido sin local
+ * no entra en ninguno.
  */
 class RivalController extends Controller
 {
@@ -81,13 +83,21 @@ class RivalController extends Controller
     public function show(Request $request, string $slug): View
     {
         $rival = Team::where('slug', $slug)->firstOrFail();
-        $todos = Game::where('rival_team_id', $rival->id)->with(['edition.competition', 'venue'])
+        $todos = Game::where('rival_team_id', $rival->id)->with(['edition.competition', 'venue', 'argentina', 'rival', 'home'])
             ->orderBy('played_on')->orderBy('id')->get();
         abort_if($todos->isEmpty(), 404);
 
         $oficiales = $todos->where('official', true)->values();
+
+        // Las competencias del filtro: sólo las que tienen partidos oficiales con este rival.
+        $competencias = $oficiales->map(fn (Game $g) => $g->edition?->competition)->filter()
+            ->unique('id')->sortBy(fn ($c) => Str::ascii($c->name))->values();
         $donde = array_key_exists($request->query('donde'), self::DONDE) ? $request->query('donde') : null;
-        $filtrados = $donde ? $oficiales->filter(fn (Game $g) => $this->donde($g) === $donde)->values() : $oficiales;
+        $competencia = $competencias->firstWhere('slug', $request->query('competencia'))?->slug;
+        $filtrados = $oficiales
+            ->filter(fn (Game $g) => ! $donde || $this->donde($g) === $donde)
+            ->filter(fn (Game $g) => ! $competencia || $g->edition?->competition?->slug === $competencia)
+            ->values();
 
         $diferencia = fn (Game $g) => $g->argentina_goals - $g->rival_goals;
         $conMarcador = $oficiales->filter->hasScore();
@@ -97,14 +107,14 @@ class RivalController extends Controller
             'oficiales' => $oficiales,
             'filtrados' => $filtrados,
             'noOficiales' => $todos->where('official', false)->values(),
-            'donde' => $donde,
+            'competencias' => $competencias,
+            'filtros' => ['donde' => $donde, 'competencia' => $competencia],
             'balance' => $this->balance($oficiales),
-            'balanceFiltrado' => $this->balance($filtrados),
             'enArgentina' => $this->balance($oficiales->filter(fn (Game $g) => $this->donde($g) === 'argentina')),
             'afuera' => $this->balance($oficiales->filter(fn (Game $g) => $this->donde($g) === 'afuera')),
             'mayorVictoria' => $conMarcador->filter(fn (Game $g) => $diferencia($g) > 0)->sortByDesc($diferencia)->first(),
             'peorDerrota' => $conMarcador->filter(fn (Game $g) => $diferencia($g) < 0)->sortBy($diferencia)->first(),
-            'porCompetencia' => $filtrados->groupBy(fn (Game $g) => $g->edition?->competition?->name ?? 'Sin competencia')
+            'porCompetencia' => $oficiales->groupBy(fn (Game $g) => $g->edition?->competition?->name ?? 'Sin competencia')
                 ->map(fn (Collection $grupo, string $nombre) => ['nombre' => $nombre, 'slug' => $grupo->first()->edition?->competition?->slug] + $this->balance($grupo))
                 ->sortByDesc('pj')->values(),
         ]);

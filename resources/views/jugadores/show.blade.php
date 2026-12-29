@@ -36,6 +36,11 @@
         'Último partido' => $ultimo ? $enlace($ultimo) : false,
         'También figura como' => $persona->aliases->pluck('name')->implode(', ') ?: false,
     ], fn ($v) => $v !== false);
+    // Una tabla del desglose: cada fila lleva a la página de la competencia o del rival.
+    $tablaDe = fn ($filas, string $columna, string $ruta) => [
+        'columna' => $columna,
+        'filas' => $filas->map(fn ($f) => $f + ['url' => $f['slug'] ? route($ruta, $f['slug']) : null])->all(),
+    ];
 @endphp
 
 @section('title', $nombre.' — Estadísticas Selección Argentina')
@@ -60,27 +65,12 @@
             @if ($partidos->isEmpty())
                 <x-vacio>Jugó sólo partidos no oficiales ({{ $noOficiales }}).</x-vacio>
             @else
-                <x-seccion title="Por competencia">
-                    <x-tabla>
-                        <thead><tr><th scope="col">Competencia</th><th scope="col">PJ</th><th scope="col">G</th><th scope="col">E</th><th scope="col">P</th><th scope="col">Goles</th></tr></thead>
-                        <tbody>
-                            @foreach ($porCompetencia as $fila)
-                                <tr><th scope="row">@if ($fila['slug'])<a href="{{ route('copas.competencia', $fila['slug']) }}">{{ $fila['nombre'] }}</a>@else{{ $fila['nombre'] }}@endif</th><td>{{ $fila['pj'] }}</td><td>{{ $fila['g'] }}</td><td>{{ $fila['e'] }}</td><td>{{ $fila['p'] }}</td><td>{{ $fila['goles'] }}</td></tr>
-                            @endforeach
-                        </tbody>
-                    </x-tabla>
-                </x-seccion>
-
-                <x-seccion title="Por rival">
-                    <x-tabla>
-                        <thead><tr><th scope="col">Rival</th><th scope="col">PJ</th><th scope="col">G</th><th scope="col">E</th><th scope="col">P</th><th scope="col">Goles</th></tr></thead>
-                        <tbody>
-                            @foreach ($porRival as $fila)
-                                <tr><th scope="row">@if ($fila['slug'])<a href="{{ route('rivales.show', $fila['slug']) }}">{{ $fila['nombre'] }}</a>@else{{ $fila['nombre'] }}@endif</th><td>{{ $fila['pj'] }}</td><td>{{ $fila['g'] }}</td><td>{{ $fila['e'] }}</td><td>{{ $fila['p'] }}</td><td>{{ $fila['goles'] }}</td></tr>
-                            @endforeach
-                        </tbody>
-                    </x-tabla>
-                </x-seccion>
+                {{-- ✔ Nico (2026-12-28): no le gustaron las dos tablas sueltas; van en un desglose, como en
+                     Archivo Quemero. --}}
+                <x-desglose :tablas="[
+                    $tablaDe($porCompetencia, 'Competencia', 'copas.competencia'),
+                    $tablaDe($porRival, 'Rival', 'rivales.show'),
+                ]" :extras="[['Goles', 'Goles convertidos', 'goles', false]]" />
 
                 <x-recuadro titulo="Sus partidos oficiales" :cifra="$balance['pj'].' '.($balance['pj'] === 1 ? 'partido' : 'partidos')">
                     @if ($noOficiales)

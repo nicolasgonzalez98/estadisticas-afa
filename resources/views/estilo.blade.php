@@ -468,6 +468,19 @@
         </x-recuadro>
     </x-seccion>
 
+    <x-seccion id="desglose" title="Componente: desglose"
+               note="Copiado de Archivo Quemero: el balance por competencia, por rival o por dónde, en un recuadro con una tabla por corte y las columnas alineadas. Si la fila tiene página, toda la fila es el enlace y el nombre va en tinta. Las columnas extra pueden esconderse en pantalla angosta. Sin fila de total: las cifras ya están en la cabecera. Cifras de ejemplo.">
+        <x-desglose :tablas="[
+            ['columna' => 'Competencia', 'filas' => [
+                ['nombre' => 'Competencia de ejemplo', 'url' => route('styleguide'), 'pj' => 5, 'g' => 2, 'e' => 1, 'p' => 2, 'gf' => 7, 'gc' => 6],
+                ['nombre' => 'Otra competencia, con un nombre largo que baja de renglón', 'pj' => 1, 'g' => 0, 'e' => 0, 'p' => 1, 'gf' => 0, 'gc' => 2],
+            ]],
+            ['columna' => 'Rival', 'filas' => [
+                ['nombre' => 'Selección de ejemplo', 'url' => route('styleguide'), 'pj' => 6, 'g' => 2, 'e' => 1, 'p' => 3, 'gf' => 7, 'gc' => 8],
+            ]],
+        ]" :extras="[['GF', 'Goles a favor', 'gf', true], ['GC', 'Goles en contra', 'gc', true]]" />
+    </x-seccion>
+
     <x-seccion id="ficha-de-partido" title="Componente: ficha de partido"
                note="El cuadro de /partido/{slug}: marcador, goleadores (una línea por autor) y datos. Lo que falta va junto en «Sin dato»; oficial o no, siempre con su criterio.">
         <header class="sa-ficha-intro">
