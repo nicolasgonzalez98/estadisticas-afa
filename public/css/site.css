@@ -561,6 +561,68 @@ html:not(.sa-js-nav) .sa-nav__grupo:focus-within > .sa-nav__menu {
     }
 }
 
+/* ----- El buscador de la barra (`.sa-buscador`, 1.8 del plan) -----
+   ✔ Nico (2026-12-29): «Campo en la barra». A la derecha del menú, antes del botón del tema, fijo
+   con la barra al bajar. Las sugerencias (`buscador.js`, HTML de `buscar._sugerencias`) caen debajo
+   como el desplegable de «Más», con los mismos rótulos de grupo que el menú del celular. La opción
+   marcada con las flechas lleva el contorno del foco: el foco real se queda en el campo. En el
+   celular va arriba de todo adentro del menú, y las sugerencias en el flujo. */
+/* Base chica y crece hasta 240 px: el corte de renglón de la barra se calcula con la base. */
+.sa-buscador { position: relative; align-self: center; flex: 1 1 150px; max-width: 240px; margin-left: auto; }
+.sa-js-tema .sa-buscador + .sa-tema--barra { margin-left: var(--sa-2); }
+/* La lupa se centra contra el campo, no contra el formulario (en el celular, las sugerencias van
+   en el flujo y lo agrandan). */
+.sa-buscador__campo { position: relative; display: block; }
+/* Con el buscador, el nombre del sitio en la barra fija (`is-pegada`) ya no entra al lado del menú
+   por debajo de 1100 px y la barra se partía en dos renglones: ahí no aparece (la banda ya lo dice). */
+@media (max-width: 1099px) {
+    .sa-masthead.is-pegada .sa-nav > .sa-navbar__marca { display: none; }
+}
+.sa-buscador__icono {
+    position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+    width: 16px; height: 16px; color: var(--sa-ink-soft); pointer-events: none;
+}
+.sa-buscador__input {
+    width: 100%; height: 34px; padding: 0 var(--sa-3) 0 33px;
+    font: inherit; font-size: .88rem; color: var(--sa-ink);
+    background: var(--sa-paper); border: 1px solid var(--sa-rule); border-radius: 999px;
+    transition: border-color .12s ease;
+}
+.sa-buscador__input::placeholder { color: var(--sa-ink-3); }
+.sa-buscador__input:hover { border-color: var(--sa-ink-soft); }
+.sa-buscador__input:focus-visible { outline: 2px solid var(--sa-accent); outline-offset: 1px; border-color: var(--sa-accent); }
+.sa-buscador__sugerencias {
+    position: absolute; top: calc(100% + 6px); right: 0; z-index: 30;
+    width: min(380px, calc(100vw - 2 * var(--sa-4))); max-height: min(70vh, 520px); overflow-y: auto;
+    background: var(--sa-paper-2); border: 1px solid var(--sa-rule); border-radius: 8px;
+    box-shadow: var(--sa-sombra-flotante); padding: 6px;
+}
+.sa-buscador__sugerencias[hidden] { display: none; }
+/* La muestra de /estilo: la misma caja, en el flujo de la página. */
+.sa-buscador__sugerencias--fija { position: static; width: auto; max-width: 380px; }
+.sa-buscador__grupo + .sa-buscador__grupo { margin-top: var(--sa-1); }
+.sa-buscador__rotulo {
+    margin: 0; padding: var(--sa-2) 10px var(--sa-1);
+    font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--sa-ink-soft);
+}
+.sa-buscador__opcion {
+    display: flex; align-items: baseline; gap: var(--sa-3);
+    padding: var(--sa-2) 10px; border-radius: 5px;
+    color: var(--sa-ink); text-decoration: none; font-size: .88rem;
+}
+.sa-buscador__opcion:hover { background: var(--sa-hover); }
+.sa-buscador__opcion[aria-selected="true"],
+.sa-buscador__opcion:focus-visible { background: var(--sa-hover); outline: 2px solid var(--sa-accent); outline-offset: -2px; }
+.sa-buscador__nombre { min-width: 0; display: inline-flex; align-items: center; gap: var(--sa-2); font-weight: 600; overflow-wrap: anywhere; }
+.sa-buscador__detalle { margin-left: auto; flex: none; font-size: .8rem; color: var(--sa-ink-soft); white-space: nowrap; }
+.sa-buscador__todos { margin-top: var(--sa-1); color: var(--sa-accent); font-weight: 600; }
+.sa-buscador__vacio { margin: 0; padding: var(--sa-2) 10px; font-size: .88rem; color: var(--sa-ink-soft); }
+@media (max-width: 720px) {
+    .sa-js-nav .sa-nav > .sa-buscador { order: -1; flex: none; width: 100%; max-width: none; margin: 0 0 var(--sa-2); }
+    .sa-js-nav .sa-buscador__input { height: 44px; font-size: 1rem; }
+    .sa-js-nav .sa-buscador__sugerencias { position: static; width: auto; max-height: none; margin-top: var(--sa-2); box-shadow: none; }
+}
+
 /* Sin JS en pantalla chica no hay hover de verdad ni botón: los paneles quedan siempre
    abiertos, aplanados en el flujo normal de la barra. Es el respaldo, no el caso normal. */
 @media (max-width: 560px) {

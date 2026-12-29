@@ -26,3 +26,4 @@ Para sumar uno: bajarlo con el mismo nombre de archivo que usa Tabler y agregarl
 | `brand-github.svg` | outline | GitHub del autor, en el pie |
 | `user.svg` | outline | goleador sin foto, en las tablas de goleadores |
 | `moon.svg` · `sun.svg` | outline | botón del tema: pasar a oscuro / a claro |
+| `search.svg` | outline | el buscador de la barra |

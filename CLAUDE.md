@@ -721,6 +721,19 @@ Copa América 1916-1923 pasó a la etapa 2.
   fuente no se muestran. Al pie, los partidos sin fuente, sólo si hay (hoy, ninguno: 89 de 89). Kicker
   «Créditos»; sin tarjeta en la portada; se enciende sola en el menú y en el pie. Clases nuevas
   `.sa-fuentes*` en `/estilo` (las etiquetas reusan `.sa-sources`). `FuentesTest`.
+- ✅ **Buscador** (1.8 del plan, 2026-12-29, ✔ Nico: «Campo en la barra» y «commiteá»). Un campo en la
+  barra del menú, a la derecha, en todas las páginas (en el celular, arriba de todo adentro de «Menú»):
+  desde 2 letras, `public/js/buscador.js` pide `/buscar/sugerencias?q=` y muestra hasta 4 por grupo
+  (patrón combobox: flechas, Enter y Escape; el foco se queda en el campo) y «Ver los N resultados».
+  `/buscar?q=` muestra todo, agrupado en desplegables, filtra en vivo y no se indexa. Busca jugadores
+  (con formación de Argentina), rivales, copas, clubes (de las formaciones), árbitros y estadios (por
+  nombre o ciudad): sólo lo que tiene página. Cada palabra tiene que estar en el nombre o en un alias;
+  sin acentos ni mayúsculas lo resuelve la colación de MariaDB (en SQL, no en PHP). Primero lo que
+  empieza con lo buscado, también entre grupos («uru»: Uruguay antes que Buruca); después, más
+  partidos. El detalle es el período, la ciudad o las ediciones. `App\Support\Buscador`,
+  `BuscadorController`, `buscar.index` y `buscar._sugerencias`. Ícono `search.svg` de Tabler. Para que
+  la barra fija no se parta en dos renglones, el nombre del sitio en la barra al bajar (`is-pegada`)
+  ya no aparece por debajo de 1100 px. Clases nuevas `.sa-buscador*` en `/estilo`. `BuscadorTest`.
 - Sigue: árbitros y capitanes de 1911-1916 (espera la guía de Nico), no oficiales 1912-1914 (Ciullini) y
   las páginas (artifact). Antes decía: la Copa América 1916 con tabla y planteles (regla de abajo); después, las páginas. Antes: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
   pasar las fuentes de cada partido a un mapa) o seguir con las páginas (1.2 portada, 1.4 copas,

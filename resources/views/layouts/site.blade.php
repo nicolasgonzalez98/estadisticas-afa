@@ -86,6 +86,20 @@
                         <span class="sa-nav__item is-apagado" aria-disabled="true" title="{{ $grupo['note'] }}">{{ $grupo['title'] }}</span>
                     @endif
                 @endforeach
+                {{-- El buscador (1.8 del plan, ✔ Nico 2026-12-29: «Campo en la barra»). Sin JS, Enter lleva
+                     a /buscar; con JS (`buscador.js`), las sugerencias caen debajo mientras se escribe. En el
+                     celular va arriba de todo adentro del menú. --}}
+                <form class="sa-buscador" role="search" method="get" action="{{ route('buscar') }}" data-sugerencias="{{ route('buscar.sugerencias') }}">
+                    <label class="sa-oculto" for="sa-buscador-q">Buscar jugadores, rivales, copas, clubes, árbitros y estadios</label>
+                    <span class="sa-buscador__campo">
+                        <x-icono nombre="search" class="sa-buscador__icono" />
+                        <input class="sa-buscador__input" type="search" id="sa-buscador-q" name="q" placeholder="Buscar…"
+                               maxlength="{{ \App\Support\Buscador::MAXIMO }}" autocomplete="off" spellcheck="false"
+                               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sa-buscador-lista">
+                    </span>
+                    <div class="sa-buscador__sugerencias" hidden></div>
+                    <p class="sa-oculto" aria-live="polite" data-buscador-estado></p>
+                </form>
                 <button type="button" class="sa-tema sa-tema--barra" aria-label="Cambiar entre el tema claro y el oscuro">
                     <x-icono nombre="moon" class="sa-tema__luna" />
                     <x-icono nombre="sun" class="sa-tema__sol" />
@@ -102,6 +116,8 @@
     <script src="{{ \App\Support\Recurso::url('js/nav.js') }}" defer></script>
     {{-- Los formularios de filtros (`.sa-form--filtros`) filtran sin recargar; sin JS andan con su botón. --}}
     <script src="{{ \App\Support\Recurso::url('js/filtros-vivos.js') }}" defer></script>
+    {{-- Las sugerencias del buscador de la barra; sin JS, el campo lleva a /buscar con Enter. --}}
+    <script src="{{ \App\Support\Recurso::url('js/buscador.js') }}" defer></script>
     @stack('scripts')
 </body>
 </html>

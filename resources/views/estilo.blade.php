@@ -554,6 +554,28 @@
         </x-recuadro>
     </x-seccion>
 
+    @php
+        $sugerenciasDeEjemplo = collect([
+            (object) ['clave' => 'rivales', 'titulo' => 'Rivales', 'total' => 1, 'items' => collect([
+                (object) ['nombre' => 'Selección de ejemplo', 'detalle' => '1902–1916', 'url' => '#buscador', 'bandera' => 'UY']])],
+            (object) ['clave' => 'jugadores', 'titulo' => 'Jugadores', 'total' => 2, 'items' => collect([
+                (object) ['nombre' => 'Jugador de ejemplo', 'detalle' => '1902–1913', 'url' => '#buscador', 'bandera' => null],
+                (object) ['nombre' => 'Otro jugador de ejemplo', 'detalle' => '1910', 'url' => '#buscador', 'bandera' => null]])],
+        ]);
+    @endphp
+    <x-seccion id="buscador" title="Componente: buscador"
+               note="El campo de la barra (✔ Nico, 2026-12-29: «Campo en la barra»), arriba en esta misma página, y sus sugerencias: buscador.js las pide mientras se escribe y las pone debajo del campo, agrupadas por tipo, primero lo que empieza con lo buscado; la última opción lleva a /buscar con todos. Las flechas marcan una opción con el contorno del foco; Enter la abre y Escape cierra. En el celular el campo va arriba de todo adentro del menú. Datos de ejemplo.">
+        <div class="sa-buscador__sugerencias sa-buscador__sugerencias--fija">
+            @include('buscar._sugerencias', ['q' => 'ejemplo', 'grupos' => $sugerenciasDeEjemplo, 'total' => 3, 'prefijo' => 'sa-sug-ejemplo'])
+        </div>
+        <div class="sa-spec">
+            <p class="sa-spec__label">Sin resultados</p>
+            <div class="sa-buscador__sugerencias sa-buscador__sugerencias--fija">
+                @include('buscar._sugerencias', ['q' => 'xyz', 'grupos' => collect(), 'total' => 0, 'prefijo' => 'sa-sug-vacia'])
+            </div>
+        </div>
+    </x-seccion>
+
     <x-seccion id="ficha-de-partido" title="Componente: ficha de partido"
                note="La cabecera de /partido/{slug} (✔ Nico, 2026-12-29: el marcador en la franja azul): el año y la competencia arriba, el marcador con los goleadores debajo de cada equipo (una línea por autor), la fecha, el lugar y «No oficial» si corresponde. Debajo, la banda con sólo los datos que hay y la nota al pie.">
         <x-ficha-partido :game="$partidoCompleto" kicker="Partidos de 1900 · Competencia de ejemplo" />

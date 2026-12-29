@@ -41,7 +41,7 @@ entra nada hasta la etapa 2. Así no se inventa un dato para «ver cómo queda»
 | 1.5 | **Jugadores y técnicos**: registros y fichas (cifras por categoría, sin sumar) | — | Ídem; un jugador de prueba en dos categorías las muestra separadas |
 | 1.6 | **Clubes y rivales**: registros y fichas | — | Ídem |
 | 1.7 | **Goleadores, árbitros, estadios y récords** | — | Ídem; cada cifra de récords sale de una consulta anotada |
-| 1.8 | **Buscador** en la barra y `/buscar` | Encontrar cualquier cosa | Una búsqueda sin resultados lo dice; en el test, un jugador de prueba aparece |
+| 1.8 ✅ 2026-12-29 | **Buscador** en la barra y `/buscar` | Encontrar cualquier cosa | Una búsqueda sin resultados lo dice; en el test, un jugador de prueba aparece |
 
 ## Etapa 2 · Subir partidos: Copa América 1916-1923
 
