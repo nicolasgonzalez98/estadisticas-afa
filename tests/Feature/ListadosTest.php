@@ -60,7 +60,7 @@ class ListadosTest extends TestCase
     public function test_los_listados_filtran_ordenan_y_paginan(): void
     {
         $argentina = Team::create(['slug' => 'argentina-de-prueba', 'name' => 'Argentina de prueba', 'kind' => 'seleccion', 'country' => 'AR', 'category' => 'mayor']);
-        $rivalA = Team::create(['slug' => 'rival-a', 'name' => 'Rival A', 'kind' => 'seleccion', 'category' => 'mayor']);
+        $rivalA = Team::create(['slug' => 'rival-a', 'name' => 'Rival A', 'kind' => 'seleccion', 'country' => 'UY', 'category' => 'mayor']);
         $rivalB = Team::create(['slug' => 'rival-b', 'name' => 'Rival B', 'kind' => 'seleccion', 'category' => 'mayor']);
         $club = Team::create(['slug' => 'club-de-prueba', 'name' => 'Club de prueba', 'kind' => 'club']);
         $copa = Competition::create(['slug' => 'copa-de-prueba', 'name' => 'Copa de prueba', 'type' => 'copa_bilateral']);
@@ -90,7 +90,11 @@ class ListadosTest extends TestCase
             ->assertSee('Limpiar');
         $this->get('/rivales?competencia=no-existe')->assertOk()->assertSee('Rival B')->assertDontSee('Limpiar');
         // En la ficha, «mano a mano» no dibuja lo que no corresponde: Rival A nunca le ganó a Argentina.
-        $this->get('/rival/rival-a')->assertOk()->assertSee('Mayor victoria')->assertDontSee('Peor derrota')->assertDontSee('Sin dato');
+        $this->get('/rival/rival-a')->assertOk()->assertSee('Mayor victoria')->assertDontSee('Peor derrota')->assertDontSee('Sin dato')
+            // La bandera al final del título, pegada a la última palabra (✔ Nico, 2026-12-29).
+            ->assertSee('<span class="sa-cabecera__marca">A <img', false);
+        // Un rival sin bandera (sin país) tiene el título sin marca.
+        $this->get('/rival/rival-b')->assertOk()->assertDontSee('sa-cabecera__marca');
 
         // /jugadores: 51 jugadores en el partido de la copa, más uno con alias y acento en un amistoso.
         foreach (range(1, 51) as $n) {

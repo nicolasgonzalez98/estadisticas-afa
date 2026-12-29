@@ -3108,6 +3108,10 @@ main.sa-shell[aria-busy="true"] { opacity: .55; transition: opacity .15s ease; }
 }
 .sa-cabecera__titulo { margin: 0; font-family: var(--sa-titular); font-weight: 900; font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.05; }
 .sa-cabecera__bajada { margin: 0; font-size: 1rem; }
+/* La bandera al final del título (la ficha del rival), del alto de las mayúsculas y pegada a la
+   última palabra. */
+.sa-cabecera__marca { white-space: nowrap; }
+.sa-cabecera__titulo .sa-escudo { width: .95em; margin-left: .2em; vertical-align: -.05em; }
 .sa-cabecera__cifras { margin: var(--sa-2) 0 0; display: flex; flex-wrap: wrap; gap: var(--sa-3) var(--sa-8); }
 .sa-cabecera__cifra { display: flex; flex-direction: column-reverse; }
 .sa-cabecera__n { margin: 0; font-size: 2.1rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }

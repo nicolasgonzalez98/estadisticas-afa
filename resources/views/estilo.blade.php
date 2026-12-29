@@ -512,6 +512,10 @@
                           :cifras="[[19, 'partidos oficiales'], [7, 'goles'], ['8-4-7', 'ganados, empatados, perdidos'], ['1910–1916', 'con la Selección']]">
             <x-slot:bajada>Representó a: Club de ejemplo</x-slot:bajada>
         </x-cabecera-ficha>
+        {{-- La del rival, con la bandera al final del título (`escudo`). --}}
+        <x-cabecera-ficha titulo="Argentina vs. Selección de ejemplo" kicker="Rivales"
+                          :escudo="new App\Models\Team(['name' => 'Selección de ejemplo', 'kind' => App\Models\Team::SELECCION, 'country' => 'UY'])"
+                          :cifras="[[12, 'partidos oficiales'], ['7-3-2', 'ganados, empatados, perdidos']]" />
         <div class="sa-columnas">
             <div class="sa-columnas__costado sa-pila">
                 <div class="sa-campeon"><span class="sa-campeon__rotulo">Campeón</span><strong class="sa-campeon__nombre">Selección de ejemplo</strong><span class="sa-campeon__nota">Argentina: 2.º puesto</span></div>

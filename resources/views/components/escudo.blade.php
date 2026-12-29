@@ -13,9 +13,7 @@
     `aria-hidden`: el nombre va escrito al lado.
 --}}
 @php
-    $bandera = in_array($team?->kind, [App\Models\Team::SELECCION, App\Models\Team::COMBINADO], true)
-        ? App\Support\Banderas::de($team->country)
-        : null;
+    $bandera = $team?->bandera();
 @endphp
 
 @if ($bandera)

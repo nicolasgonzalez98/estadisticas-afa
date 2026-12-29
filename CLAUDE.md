@@ -623,6 +623,11 @@ Copa América 1916-1923 pasó a la etapa 2.
   sólo la lista; partidos y no oficiales por año (`<x-partidos-por-anio>`); «mano a mano» no dibuja lo
   que no corresponde (Chile no tiene «peor derrota»). Queda `.sa-pestanas` como filtro sólo en
   `?plantel=` de la copa (2c), y `<x-resultado>` sólo en la copa.
+- ✅ **Bandera en el título del rival** (2026-12-29, ✔ Nico: «la bandera o el escudo al final del
+  nombre del rival», sólo en el título de la ficha): `<x-cabecera-ficha>` acepta `escudo` (un Team) y
+  pega la bandera a la última palabra (`.sa-cabecera__marca`, no se separa al partirse el título en el
+  celular). Clubes y equipos sin país, como siempre. La regla de quién lleva bandera pasó a
+  `Team::bandera()`, que usa también `<x-escudo>` (sin cambio de comportamiento).
 - Sigue: árbitros y capitanes de 1911-1916 (espera la guía de Nico), no oficiales 1912-1914 (Ciullini) y
   las páginas (artifact). Antes decía: la Copa América 1916 con tabla y planteles (regla de abajo); después, las páginas. Antes: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
   pasar las fuentes de cada partido a un mapa) o seguir con las páginas (1.2 portada, 1.4 copas,

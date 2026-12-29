@@ -34,6 +34,17 @@ class Team extends Model
         return $this->kind === self::SELECCION && $this->country === 'AR';
     }
 
+    /**
+     * La bandera que se dibuja al lado del nombre, o null. Una selección o un combinado lleva la de su
+     * país si la tenemos; un club no lleva nada (dudas §6). La usan `<x-escudo>` y `<x-cabecera-ficha>`.
+     */
+    public function bandera(): ?string
+    {
+        return in_array($this->kind, [self::SELECCION, self::COMBINADO], true)
+            ? \App\Support\Banderas::de($this->country)
+            : null;
+    }
+
     public function aliases(): HasMany
     {
         return $this->hasMany(TeamAlias::class);

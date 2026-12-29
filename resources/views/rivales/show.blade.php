@@ -44,7 +44,7 @@
 @section('description', 'El historial de Argentina contra '.$rival->name.': partidos, resultados y goles, con la fuente de cada dato.')
 
 @section('content')
-    <x-cabecera-ficha :titulo="$titulo" :kicker="$kicker" :cifras="$balance['pj'] ? [
+    <x-cabecera-ficha :titulo="$titulo" :kicker="$kicker" :escudo="$rival" :cifras="$balance['pj'] ? [
         [$balance['pj'], $balance['pj'] === 1 ? 'partido oficial' : 'partidos oficiales'],
         [$balance['g'].'-'.$balance['e'].'-'.$balance['p'], 'ganados, empatados, perdidos'],
         [$balance['gf'].'-'.$balance['gc'], 'goles a favor y en contra'],
