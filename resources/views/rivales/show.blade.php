@@ -7,6 +7,7 @@
 --}}
 
 @php
+    $kicker = new Illuminate\Support\HtmlString('<a href="'.e(route('rivales.index')).'">Rivales</a>');
     $titulo = 'Argentina vs. '.$rival->name;
     $primero = $oficiales->first();
     $ultimo = $oficiales->last();
@@ -21,7 +22,7 @@
 @section('description', 'El historial de Argentina contra '.$rival->name.': partidos, resultados y goles, con la fuente de cada dato.')
 
 @section('content')
-    <x-cabecera-ficha :titulo="$titulo" kicker="Rivales" :cifras="$balance['pj'] ? [
+    <x-cabecera-ficha :titulo="$titulo" :kicker="$kicker" :cifras="$balance['pj'] ? [
         [$balance['pj'], $balance['pj'] === 1 ? 'partido oficial' : 'partidos oficiales'],
         [$balance['g'].'-'.$balance['e'].'-'.$balance['p'], 'ganados, empatados, perdidos'],
         [$balance['gf'].'-'.$balance['gc'], 'goles a favor y en contra'],
@@ -59,7 +60,7 @@
                             <thead><tr><th scope="col">Competencia</th><th scope="col">PJ</th><th scope="col">G</th><th scope="col">E</th><th scope="col">P</th><th scope="col">Goles</th></tr></thead>
                             <tbody>
                                 @foreach ($porCompetencia as $fila)
-                                    <tr><th scope="row">{{ $fila['nombre'] }}</th><td>{{ $fila['pj'] }}</td><td>{{ $fila['g'] }}</td><td>{{ $fila['e'] }}</td><td>{{ $fila['p'] }}</td><td>{{ $fila['gf'] }}-{{ $fila['gc'] }}</td></tr>
+                                    <tr><th scope="row">@if ($fila['slug'])<a href="{{ route('copas.competencia', $fila['slug']) }}">{{ $fila['nombre'] }}</a>@else{{ $fila['nombre'] }}@endif</th><td>{{ $fila['pj'] }}</td><td>{{ $fila['g'] }}</td><td>{{ $fila['e'] }}</td><td>{{ $fila['p'] }}</td><td>{{ $fila['gf'] }}-{{ $fila['gc'] }}</td></tr>
                                 @endforeach
                             </tbody>
                             <tfoot><tr><th scope="row">Total</th><td>{{ $balanceFiltrado['pj'] }}</td><td>{{ $balanceFiltrado['g'] }}</td><td>{{ $balanceFiltrado['e'] }}</td><td>{{ $balanceFiltrado['p'] }}</td><td>{{ $balanceFiltrado['gf'] }}-{{ $balanceFiltrado['gc'] }}</td></tr></tfoot>
@@ -70,15 +71,15 @@
                 @if ($filtrados->isNotEmpty())
                     <x-seccion :title="'Los '.$filtrados->count().' partidos'">
                         <x-tabla>
-                            <thead><tr><th scope="col">Fecha</th><th scope="col">Partido</th><th scope="col">Resultado</th><th scope="col">Competencia</th><th scope="col">Ciudad</th></tr></thead>
+                            <thead><tr><th scope="col">Fecha</th><th scope="col">Partido</th><th scope="col">Resultado</th><th scope="col" class="sa-solo-ancho">Competencia</th><th scope="col" class="sa-solo-ancho">Ciudad</th></tr></thead>
                             <tbody>
                                 @foreach ($filtrados->reverse() as $g)
                                     <tr>
                                         <td>{{ $g->dateLabel() }}</td>
                                         <th scope="row"><a href="{{ route('partidos.show', $g->slug) }}">Argentina {{ $g->argentina_goals }}-{{ $g->rival_goals }} {{ $rival->name }}</a></th>
                                         <td><x-resultado :letra="$g->outcome()" /></td>
-                                        <td>{{ $g->edition?->competition?->name }}</td>
-                                        <td>{{ $g->city }}</td>
+                                        <td class="sa-solo-ancho">@if ($g->edition?->competition)<a href="{{ route('copas.edicion', [$g->edition->competition->slug, $g->edition->year_start]) }}">{{ $g->edition->competition->name }}</a>@endif</td>
+                                        <td class="sa-solo-ancho">{{ $g->city }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -90,13 +91,13 @@
             @if ($noOficiales->isNotEmpty())
                 <x-seccion :title="'No oficiales ('.$noOficiales->count().')'" note="No cuentan en el historial.">
                     <x-tabla>
-                        <thead><tr><th scope="col">Fecha</th><th scope="col">Partido</th><th scope="col">Ciudad</th></tr></thead>
+                        <thead><tr><th scope="col">Fecha</th><th scope="col">Partido</th><th scope="col" class="sa-solo-ancho">Ciudad</th></tr></thead>
                         <tbody>
                             @foreach ($noOficiales as $g)
                                 <tr>
                                     <td>{{ $g->dateLabel() }}</td>
                                     <th scope="row"><a href="{{ route('partidos.show', $g->slug) }}">Argentina {{ $g->argentina_goals }}-{{ $g->rival_goals }} {{ $rival->name }}</a></th>
-                                    <td>{{ $g->city }}</td>
+                                    <td class="sa-solo-ancho">{{ $g->city }}</td>
                                 </tr>
                             @endforeach
                         </tbody>

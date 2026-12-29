@@ -474,9 +474,9 @@
                 <p><x-resultado letra="g" /> <x-resultado letra="e" /> <x-resultado letra="p" /></p>
                 <nav class="sa-pestanas" aria-label="Pestañas de ejemplo"><a href="#" aria-current="true">Elegida</a><a href="#">Otra</a></nav>
                 <x-tabla>
-                    <thead><tr><th scope="col">Competencia</th><th scope="col">PJ</th><th scope="col">Goles</th></tr></thead>
-                    <tbody><tr><th scope="row">Competencia de ejemplo</th><td>3</td><td>1</td></tr><tr class="sa-fila-propia"><th scope="row">Fila de Argentina</th><td>3</td><td>2</td></tr></tbody>
-                    <tfoot><tr><th scope="row">Total</th><td>3</td><td>1</td></tr></tfoot>
+                    <thead><tr><th scope="col">Competencia</th><th scope="col">PJ</th><th scope="col" class="sa-solo-ancho">Goles (se esconde en pantalla angosta)</th></tr></thead>
+                    <tbody><tr><th scope="row">Competencia de ejemplo</th><td>3</td><td class="sa-solo-ancho">1</td></tr><tr class="sa-fila-propia"><th scope="row">Fila de Argentina</th><td>3</td><td class="sa-solo-ancho">2</td></tr></tbody>
+                    <tfoot><tr><th scope="row">Total</th><td>3</td><td class="sa-solo-ancho">1</td></tr></tfoot>
                 </x-tabla>
             </div>
         </div>

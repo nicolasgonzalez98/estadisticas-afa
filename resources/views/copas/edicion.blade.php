@@ -23,7 +23,7 @@
 
 @section('content')
     <article class="sa-head">
-        <p class="sa-kicker">Copas · {{ $edicion->competition->name }}</p>
+        <p class="sa-kicker"><a href="{{ route('copas.index') }}">Copas</a> · <a href="{{ route('copas.competencia', $edicion->competition->slug) }}">{{ $edicion->competition->name }}</a></p>
         <h1 class="sa-score__club">{{ $titulo }}</h1>
     </article>
 
@@ -54,7 +54,7 @@
                             @php $dg = $fila->goals_for - $fila->goals_against; @endphp
                             <tr @class(['sa-fila-propia' => $fila->team_id === $argentina?->id])>
                                 <td>{{ $fila->position }}</td>
-                                <th scope="row">{{ $fila->team->name }}</th>
+                                <th scope="row">@if ($fila->team_id !== $argentina?->id)<a href="{{ route('rivales.show', $fila->team->slug) }}">{{ $fila->team->name }}</a>@else{{ $fila->team->name }}@endif</th>
                                 <td>{{ $fila->played }}</td>
                                 <td>{{ $dg > 0 ? '+'.$dg : ($dg < 0 ? '−'.abs($dg) : '0') }}</td>
                                 <td>{{ $fila->points }}</td>
@@ -71,14 +71,14 @@
                     <x-vacio>Todavía no hay partidos de Argentina cargados en esta edición.</x-vacio>
                 @else
                     <x-tabla>
-                        <thead><tr><th scope="col">Fecha</th><th scope="col">Partido</th><th scope="col">Resultado</th><th scope="col">Cancha</th></tr></thead>
+                        <thead><tr><th scope="col">Fecha</th><th scope="col">Partido</th><th scope="col">Resultado</th><th scope="col" class="sa-solo-ancho">Cancha</th></tr></thead>
                         <tbody>
                             @foreach ($partidos as $p)
                                 <tr>
                                     <td>{{ $p->dateLabel() }}</td>
                                     <th scope="row"><a href="{{ route('partidos.show', $p->slug) }}">Argentina {{ $p->argentina_goals }}-{{ $p->rival_goals }} {{ $p->rival->name }}</a></th>
                                     <td><x-resultado :letra="$p->outcome()" /></td>
-                                    <td>{{ $p->venue?->name ?? $p->city }}</td>
+                                    <td class="sa-solo-ancho">{{ $p->venue?->name ?? $p->city }}</td>
                                 </tr>
                             @endforeach
                         </tbody>

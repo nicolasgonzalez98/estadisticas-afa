@@ -20,8 +20,12 @@ Route::get('/partidos/{anio}', [PartidoController::class, 'anio'])->whereNumber(
 Route::get('/partido/{slug}', [PartidoController::class, 'show'])->name('partidos.show');
 
 // Las fichas (chunk 1.5): la de jugador, con el diseño que eligió Nico el 2026-12-28.
+Route::get('/jugadores', [JugadorController::class, 'index'])->name('jugadores.index');
 Route::get('/jugador/{slug}', [JugadorController::class, 'show'])->name('jugadores.show');
+Route::get('/rivales', [RivalController::class, 'index'])->name('rivales.index');
 Route::get('/rival/{slug}', [RivalController::class, 'show'])->name('rivales.show');
+Route::get('/copas', [CopaController::class, 'index'])->name('copas.index');
+Route::get('/copa/{competencia}', [CopaController::class, 'competencia'])->name('copas.competencia');
 Route::get('/copa/{competencia}/{anio}', [CopaController::class, 'edicion'])->whereNumber('anio')->name('copas.edicion');
 
 // El Design System: página de trabajo, en producción da 404 (como en Archivo Quemero).

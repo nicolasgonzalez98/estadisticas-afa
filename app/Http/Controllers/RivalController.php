@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Game;
 use App\Models\Team;
+use App\Support\Balance;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\View\View;
@@ -19,6 +20,35 @@ use Illuminate\View\View;
 class RivalController extends Controller
 {
     public const DONDE = ['argentina' => 'En Argentina', 'afuera' => 'Afuera'];
+
+    /**
+     * /rivales: cada rival con su balance en los oficiales; los que sólo jugaron no oficiales van
+     * aparte (clubes y combinados, sobre todo).
+     */
+    public function index(): View
+    {
+        $filas = Game::with('rival')->get()->groupBy('rival_team_id')->map(fn (Collection $gs) => (object) [
+            'equipo' => $gs->first()->rival,
+            'balance' => Balance::de($gs->where('official', true)),
+            'noOficiales' => $gs->where('official', false)->count(),
+            'periodo' => $this->periodo($gs),
+        ]);
+
+        return view('rivales.index', [
+            'conOficiales' => $filas->filter(fn ($f) => $f->balance['pj'] > 0)->sortByDesc(fn ($f) => $f->balance['pj'])->values(),
+            'soloNoOficiales' => $filas->filter(fn ($f) => $f->balance['pj'] === 0)->sortBy('periodo')->values(),
+        ]);
+    }
+
+    private function periodo(Collection $partidos): ?string
+    {
+        $anios = $partidos->map(fn (Game $g) => $g->played_on?->format('Y'))->filter();
+        if ($anios->isEmpty()) {
+            return null;
+        }
+
+        return $anios->min() === $anios->max() ? $anios->min() : $anios->min().'–'.$anios->max();
+    }
 
     public function show(Request $request, string $slug): View
     {
@@ -47,7 +77,7 @@ class RivalController extends Controller
             'mayorVictoria' => $conMarcador->filter(fn (Game $g) => $diferencia($g) > 0)->sortByDesc($diferencia)->first(),
             'peorDerrota' => $conMarcador->filter(fn (Game $g) => $diferencia($g) < 0)->sortBy($diferencia)->first(),
             'porCompetencia' => $filtrados->groupBy(fn (Game $g) => $g->edition?->competition?->name ?? 'Sin competencia')
-                ->map(fn (Collection $grupo, string $nombre) => ['nombre' => $nombre] + $this->balance($grupo))
+                ->map(fn (Collection $grupo, string $nombre) => ['nombre' => $nombre, 'slug' => $grupo->first()->edition?->competition?->slug] + $this->balance($grupo))
                 ->sortByDesc('pj')->values(),
         ]);
     }

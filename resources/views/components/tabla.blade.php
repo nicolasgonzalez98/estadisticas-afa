@@ -4,8 +4,8 @@
     TABLA DENSA (posiciones, plantel, historial).
 
     Dos reglas que no se negocian:
-      - La tabla scrollea DENTRO de su contenedor. El body de la pagina nunca scrollea al
-        costado: eso rompe la lectura en mobile.
+      - Sin scroll horizontal (✔ Nico, 2026-12-28): la tabla entra en el ancho. Las columnas que
+        sobran en pantalla angosta llevan `.sa-solo-ancho` en su <th> y en cada <td>, y se esconden.
       - `sticky` fija la primera columna, que en pantalla chica es lo unico que te dice de
         que fila estas leyendo. Los numeros van con `tabular-nums` desde el CSS.
 --}}

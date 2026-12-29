@@ -1073,7 +1073,7 @@ html:not(.sa-js-nav) .sa-nav__grupo:focus-within > .sa-nav__menu {
 
 /* La tabla scrollea DENTRO de su contenedor. El body de la pagina nunca scrollea al costado. */
 .sa-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.sa-table { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 520px; }
+.sa-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .sa-table caption { text-align: left; color: var(--sa-ink-soft); font-size: .82rem; padding-bottom: var(--sa-2); }
 /* ✔ Nico (2026-10-11): el encabezado de las tablas nuevas pasó a la BASE, así toda tabla del sitio
    sale igual: una franja gris (`--sa-paper`, que adentro de un recuadro blanco se lee como banda)
@@ -3150,3 +3150,17 @@ main.sa-shell[aria-busy="true"] { opacity: .55; transition: opacity .15s ease; }
 .sa-campeon__nota { font-size: .9rem; }
 .sa-fila-propia th, .sa-fila-propia td { background: var(--sa-selected); font-weight: 700; }
 .sa-pestanas a[aria-current] { color: var(--sa-accent); border-bottom-color: var(--sa-accent); }
+
+/* Sin scroll horizontal (✔ Nico, 2026-12-28: «evitemos scrolls horizontales»). La página nunca corre
+   al costado (`clip` no crea un contenedor de scroll, así que lo sticky sigue andando) y las tablas
+   entran en el ancho: en pantalla angosta achican el aire y esconden las columnas secundarias. */
+html { overflow-x: clip; }
+@media (max-width: 640px) {
+    .sa-table th, .sa-table td { padding: var(--sa-2); }
+    .sa-table .sa-solo-ancho { display: none; }
+}
+/* Los enlaces sobre el azul noche van en el color del texto, con la raya celeste: el azul de los
+   enlaces no se lee sobre la banda. */
+.sa-cabecera a { color: inherit; text-decoration-color: var(--sa-masthead-stripe); text-underline-offset: 3px; }
+.sa-cabecera a:hover { text-decoration-thickness: 2px; }
+.sa-cabecera a:focus-visible { outline: 2px solid var(--sa-masthead-stripe); outline-offset: 2px; }

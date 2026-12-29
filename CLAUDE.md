@@ -572,8 +572,16 @@ Copa América 1916-1923 pasó a la etapa 2.
   cabecera con el historial, «mano a mano» (mayor victoria, peor derrota, en Argentina y afuera según
   el local), por competencia y todos los partidos, filtro `?donde=argentina|afuera`; los no oficiales
   aparte. Clases nuevas en `/estilo`: `.sa-campeon`, `.sa-pila`, `.sa-fila-propia`, `.sa-pestanas` con
-  `aria-current`. `CopaYRivalTest`. Falta: enlazar a estas páginas desde las demás (no hay `/copas` ni
-  `/rivales` todavía). La portada del artifact no le gustó; club y técnico, en el artifact.
+  `aria-current`. `CopaYRivalTest`. La portada del artifact no le gustó; club y técnico, en el artifact.
+- ✅ **Listados y enlaces** (2026-12-28, ✔ Nico: «seguí por esos enlaces»): `/jugadores` (orden por
+  partidos, goles o apellido con `?orden=`), `/rivales` (oficiales y, aparte, los que sólo jugaron no
+  oficiales), `/copas` y `/copa/{competencia}` (ediciones con campeón, G-E-P y organizador). Se
+  encienden solos en el menú. Enlaces: rival y edición en la ficha del partido, competencia y rival en
+  la del jugador, competencia en la del rival, tabla y migas en la de la copa. `App\Support\Balance`
+  arma el G-E-P. `ListadosTest`.
+- ✅ **Sin scroll horizontal** (✔ Nico, 2026-12-28): `html { overflow-x: clip }` y las tablas entran en
+  el ancho (sin `min-width`); en pantalla angosta las columnas secundarias llevan `.sa-solo-ancho` y se
+  esconden. Los enlaces sobre la cabecera azul van en el color del texto con raya celeste.
 - Sigue: árbitros y capitanes de 1911-1916 (espera la guía de Nico), no oficiales 1912-1914 (Ciullini) y
   las páginas (artifact). Antes decía: la Copa América 1916 con tabla y planteles (regla de abajo); después, las páginas. Antes: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
   pasar las fuentes de cada partido a un mapa) o seguir con las páginas (1.2 portada, 1.4 copas,

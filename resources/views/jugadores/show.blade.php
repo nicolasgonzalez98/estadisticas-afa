@@ -11,6 +11,7 @@
 --}}
 
 @php
+    $kicker = new Illuminate\Support\HtmlString('<a href="'.e(route('jugadores.index')).'">Jugadores</a> · Selección mayor');
     $nombre = $persona->nickname
         ? trim(($persona->first_name ? $persona->first_name.' ' : '').'«'.$persona->nickname.'» '.$persona->last_name)
         : $persona->fullName();
@@ -26,7 +27,7 @@
 @section('description', $nombre.': sus partidos con la Selección Argentina, goles y clubes, con la fuente de cada dato.')
 
 @section('content')
-    <x-cabecera-ficha :titulo="$nombre" kicker="Jugadores · Selección mayor" :foto="true" :cifras="[
+    <x-cabecera-ficha :titulo="$nombre" :kicker="$kicker" :foto="true" :cifras="[
         [$balance['pj'], $balance['pj'] === 1 ? 'partido oficial' : 'partidos oficiales'],
         [$balance['goles'], $balance['goles'] === 1 ? 'gol' : 'goles'],
         [$balance['g'].'-'.$balance['e'].'-'.$balance['p'], 'ganados, empatados, perdidos'],
@@ -57,7 +58,7 @@
                         <thead><tr><th scope="col">Competencia</th><th scope="col">PJ</th><th scope="col">G</th><th scope="col">E</th><th scope="col">P</th><th scope="col">Goles</th></tr></thead>
                         <tbody>
                             @foreach ($porCompetencia as $fila)
-                                <tr><th scope="row">{{ $fila['nombre'] }}</th><td>{{ $fila['pj'] }}</td><td>{{ $fila['g'] }}</td><td>{{ $fila['e'] }}</td><td>{{ $fila['p'] }}</td><td>{{ $fila['goles'] }}</td></tr>
+                                <tr><th scope="row">@if ($fila['slug'])<a href="{{ route('copas.competencia', $fila['slug']) }}">{{ $fila['nombre'] }}</a>@else{{ $fila['nombre'] }}@endif</th><td>{{ $fila['pj'] }}</td><td>{{ $fila['g'] }}</td><td>{{ $fila['e'] }}</td><td>{{ $fila['p'] }}</td><td>{{ $fila['goles'] }}</td></tr>
                             @endforeach
                         </tbody>
                         <tfoot><tr><th scope="row">Total</th><td>{{ $balance['pj'] }}</td><td>{{ $balance['g'] }}</td><td>{{ $balance['e'] }}</td><td>{{ $balance['p'] }}</td><td>{{ $balance['goles'] }}</td></tr></tfoot>
@@ -69,7 +70,7 @@
                         <thead><tr><th scope="col">Rival</th><th scope="col">PJ</th><th scope="col">G</th><th scope="col">E</th><th scope="col">P</th><th scope="col">Goles</th></tr></thead>
                         <tbody>
                             @foreach ($porRival as $fila)
-                                <tr><th scope="row">{{ $fila['nombre'] }}</th><td>{{ $fila['pj'] }}</td><td>{{ $fila['g'] }}</td><td>{{ $fila['e'] }}</td><td>{{ $fila['p'] }}</td><td>{{ $fila['goles'] }}</td></tr>
+                                <tr><th scope="row">@if ($fila['slug'])<a href="{{ route('rivales.show', $fila['slug']) }}">{{ $fila['nombre'] }}</a>@else{{ $fila['nombre'] }}@endif</th><td>{{ $fila['pj'] }}</td><td>{{ $fila['g'] }}</td><td>{{ $fila['e'] }}</td><td>{{ $fila['p'] }}</td><td>{{ $fila['goles'] }}</td></tr>
                             @endforeach
                         </tbody>
                     </x-tabla>
@@ -77,15 +78,15 @@
 
                 <x-seccion :title="'Sus '.$balance['pj'].' partidos'" :note="$noOficiales ? 'Además jugó '.$noOficiales.' no oficiales, que no cuentan en las cifras.' : null">
                     <x-tabla>
-                        <thead><tr><th scope="col">Fecha</th><th scope="col">Partido</th><th scope="col">Resultado</th><th scope="col">Competencia</th><th scope="col">Club</th><th scope="col">Goles</th></tr></thead>
+                        <thead><tr><th scope="col">Fecha</th><th scope="col">Partido</th><th scope="col">Resultado</th><th scope="col" class="sa-solo-ancho">Competencia</th><th scope="col" class="sa-solo-ancho">Club</th><th scope="col">Goles</th></tr></thead>
                         <tbody>
                             @foreach ($partidos as $fila)
                                 <tr>
                                     <td>{{ $fila->partido->dateLabel() }}</td>
                                     <th scope="row"><a href="{{ route('partidos.show', $fila->partido->slug) }}">Argentina {{ $fila->partido->argentina_goals }}-{{ $fila->partido->rival_goals }} {{ $fila->rival }}</a></th>
                                     <td><x-resultado :letra="$fila->resultado" /></td>
-                                    <td>{{ $fila->competencia }}</td>
-                                    <td>{{ $fila->club }}</td>
+                                    <td class="sa-solo-ancho">@if ($fila->competenciaSlug && $fila->anio)<a href="{{ route('copas.edicion', [$fila->competenciaSlug, $fila->anio]) }}">{{ $fila->competencia }}</a>@else{{ $fila->competencia }}@endif</td>
+                                    <td class="sa-solo-ancho">{{ $fila->club }}</td>
                                     <td>{{ $fila->goles ?: '' }}</td>
                                 </tr>
                             @endforeach

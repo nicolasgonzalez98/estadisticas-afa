@@ -64,7 +64,13 @@
 
         <div class="sa-ficha__equipo">
             <x-escudo :team="$rival" />
-            <p class="sa-ficha__nombre">{{ $rival->name }}</p>
+            <p class="sa-ficha__nombre">
+                @if ($rival->slug)
+                    <a href="{{ route('rivales.show', $rival->slug) }}">{{ $rival->name }}</a>
+                @else
+                    {{ $rival->name }}
+                @endif
+            </p>
         </div>
     </div>
 
@@ -106,7 +112,11 @@
         <div>
             <dt>Competencia</dt>
             <dd>
-                {{ $game->edition?->label }}
+                @if ($game->edition?->competition && $game->edition->year_start)
+                    <a href="{{ route('copas.edicion', [$game->edition->competition->slug, $game->edition->year_start]) }}">{{ $game->edition->label }}</a>
+                @else
+                    {{ $game->edition?->label }}
+                @endif
                 @if ($game->round_label)
                     <span class="sa-event__meta">· {{ $game->round_label }}</span>
                 @endif

@@ -2,7 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Competition;
 use App\Models\CompetitionEdition;
+use App\Models\Game;
+use App\Support\Balance;
+use Illuminate\Support\Collection;
 use App\Models\GameEvent;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -20,6 +24,49 @@ use Illuminate\View\View;
  */
 class CopaController extends Controller
 {
+    /** /copas: cada competencia con sus ediciones, los partidos oficiales y los títulos de Argentina. */
+    public function index(): View
+    {
+        $argentinas = Game::distinct()->pluck('argentina_team_id');
+        $filas = Competition::with(['editions.games'])->get()->map(function (Competition $c) use ($argentinas) {
+            $partidos = $c->editions->flatMap->games;
+
+            return (object) [
+                'competencia' => $c,
+                'ediciones' => $c->editions->count(),
+                'balance' => Balance::de($partidos->where('official', true)),
+                'titulos' => $c->editions->whereIn('champion_team_id', $argentinas)->count(),
+                'periodo' => $this->periodo($c->editions),
+            ];
+        })->filter(fn ($f) => $f->ediciones > 0)->sortBy('periodo')->values();
+
+        return view('copas.index', ['filas' => $filas]);
+    }
+
+    /** /copa/{competencia}: sus ediciones, con organizador, campeón y cómo le fue a Argentina. */
+    public function competencia(string $competencia): View
+    {
+        $c = Competition::where('slug', $competencia)->with(['editions.champion', 'editions.hosts', 'editions.games'])->firstOrFail();
+        $ediciones = $c->editions->sortByDesc('year_start')->map(fn (CompetitionEdition $e) => (object) [
+            'edicion' => $e,
+            'balance' => Balance::de($e->games->where('official', true)),
+            'noOficiales' => $e->games->where('official', false)->count(),
+            'organizador' => $e->hosts->sortBy('sort_order')->map(fn ($h) => \App\Support\Paises::nombre($h->country) ?? $h->country)->implode(', '),
+        ])->values();
+
+        return view('copas.competencia', ['competencia' => $c, 'ediciones' => $ediciones]);
+    }
+
+    private function periodo(Collection $ediciones): ?string
+    {
+        $anios = $ediciones->pluck('year_start')->filter();
+        if ($anios->isEmpty()) {
+            return null;
+        }
+
+        return $anios->min() === $anios->max() ? (string) $anios->min() : $anios->min().'–'.$anios->max();
+    }
+
     public function edicion(Request $request, string $competencia, int $anio): View
     {
         $edicion = CompetitionEdition::where('slug', "{$competencia}-{$anio}")
