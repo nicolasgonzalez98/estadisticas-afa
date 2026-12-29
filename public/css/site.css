@@ -3138,3 +3138,15 @@ main.sa-shell[aria-busy="true"] { opacity: .55; transition: opacity .15s ease; }
 .sa-resultado--p { background: var(--sa-loss-soft); color: var(--sa-loss); }
 
 .sa-table tfoot th, .sa-table tfoot td { padding: var(--sa-3); border-top: 2px solid var(--sa-rule-strong); font-weight: 700; text-align: left; }
+
+/* La edición de una copa y la ficha de rival (✔ Nico, 2026-12-28). */
+.sa-pila { display: flex; flex-direction: column; gap: var(--sa-4); }
+.sa-campeon {
+    background: var(--sa-masthead-bg); color: var(--sa-on-masthead); border-bottom: 4px solid var(--sa-masthead-stripe);
+    border-radius: var(--sa-radius); padding: var(--sa-4) var(--sa-6); display: flex; flex-direction: column; gap: var(--sa-1);
+}
+.sa-campeon__rotulo { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: color-mix(in srgb, var(--sa-on-masthead) 80%, transparent); }
+.sa-campeon__nombre { font-family: var(--sa-titular); font-weight: 900; font-size: 1.9rem; line-height: 1.1; }
+.sa-campeon__nota { font-size: .9rem; }
+.sa-fila-propia th, .sa-fila-propia td { background: var(--sa-selected); font-weight: 700; }
+.sa-pestanas a[aria-current] { color: var(--sa-accent); border-bottom-color: var(--sa-accent); }

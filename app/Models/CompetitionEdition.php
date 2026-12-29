@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 /** Una edición de una competencia («Copa América 1916», «Amistosos 1902»). */
 class CompetitionEdition extends Model
@@ -45,5 +46,11 @@ class CompetitionEdition extends Model
     public function squadEntries(): HasMany
     {
         return $this->hasMany(SquadEntry::class);
+    }
+
+    /** Las fuentes de la edición (campeón, organizador, tabla, planteles). */
+    public function factSources(): MorphMany
+    {
+        return $this->morphMany(FactSource::class, 'subject');
     }
 }

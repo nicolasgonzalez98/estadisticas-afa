@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\CopaController;
 use App\Http\Controllers\JugadorController;
 use App\Http\Controllers\PartidoController;
+use App\Http\Controllers\RivalController;
 use App\Http\Controllers\StyleGuideController;
 use App\Http\Middleware\SoloEnDesarrollo;
 use Illuminate\Support\Facades\Route;
@@ -19,6 +21,8 @@ Route::get('/partido/{slug}', [PartidoController::class, 'show'])->name('partido
 
 // Las fichas (chunk 1.5): la de jugador, con el diseño que eligió Nico el 2026-12-28.
 Route::get('/jugador/{slug}', [JugadorController::class, 'show'])->name('jugadores.show');
+Route::get('/rival/{slug}', [RivalController::class, 'show'])->name('rivales.show');
+Route::get('/copa/{competencia}/{anio}', [CopaController::class, 'edicion'])->whereNumber('anio')->name('copas.edicion');
 
 // El Design System: página de trabajo, en producción da 404 (como en Archivo Quemero).
 Route::get('/estilo', [StyleGuideController::class, 'show'])->name('styleguide')->middleware(SoloEnDesarrollo::class);

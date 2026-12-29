@@ -8,7 +8,8 @@
     - El club de cada jugador es el que escribe la fuente al lado del nombre, en ese partido, con el
       nombre que tiene el club en el archivo («Belgrano» → Belgrano Athletic, ✔ Nico 2026-11-29). Lo
       que escribe la fuente queda en el `title`.
-    - Los jugadores rivales no tienen ficha (dudas §8): van con el nombre que da la fuente.
+    - Los jugadores rivales no tienen ficha (dudas §8): van con el nombre que da la fuente. Los de
+      Argentina enlazan a su ficha (✔ Nico, 2026-12-28).
     - Al lado de cada uno, sus goles y tarjetas de ESTE partido (por persona, o por el nombre que da
       la fuente). Un gol que la fuente escribe distinto que la formación («T.Bluff» y «E.Bluff») no
       se pega a nadie: no se adivina.
@@ -54,7 +55,11 @@
                             <li>
                                 <span class="sa-shirt"><x-dato :value="$renglon->shirt_number" empty="–" /></span>
                                 <span class="sa-player__name">
-                                    {{ $renglon->displayName() }}
+                                    @if ($renglon->person && $renglon->team_id === $game->argentina_team_id)
+                                        <a href="{{ route('jugadores.show', $renglon->person->slug) }}">{{ $renglon->displayName() }}</a>
+                                    @else
+                                        {{ $renglon->displayName() }}
+                                    @endif
                                     @if ($renglon->captain)
                                         <abbr class="sa-cap" title="Capitán">C</abbr>
                                     @endif

@@ -466,12 +466,16 @@
             <x-slot:bajada>Representó a: Club de ejemplo</x-slot:bajada>
         </x-cabecera-ficha>
         <div class="sa-columnas">
-            <x-ficha-tecnica class="sa-columnas__costado" :datos="['Nombre completo' => 'Jugador de ejemplo', 'Apodo' => 'Ejemplo', 'Nacimiento' => null]">El pie: de dónde salen los datos.</x-ficha-tecnica>
+            <div class="sa-columnas__costado sa-pila">
+                <div class="sa-campeon"><span class="sa-campeon__rotulo">Campeón</span><strong class="sa-campeon__nombre">Selección de ejemplo</strong><span class="sa-campeon__nota">Argentina: 2.º puesto</span></div>
+                <x-ficha-tecnica :datos="['Nombre completo' => 'Jugador de ejemplo', 'Apodo' => 'Ejemplo', 'Nacimiento' => null]">El pie: de dónde salen los datos.</x-ficha-tecnica>
+            </div>
             <div class="sa-columnas__principal">
                 <p><x-resultado letra="g" /> <x-resultado letra="e" /> <x-resultado letra="p" /></p>
+                <nav class="sa-pestanas" aria-label="Pestañas de ejemplo"><a href="#" aria-current="true">Elegida</a><a href="#">Otra</a></nav>
                 <x-tabla>
                     <thead><tr><th scope="col">Competencia</th><th scope="col">PJ</th><th scope="col">Goles</th></tr></thead>
-                    <tbody><tr><th scope="row">Competencia de ejemplo</th><td>3</td><td>1</td></tr></tbody>
+                    <tbody><tr><th scope="row">Competencia de ejemplo</th><td>3</td><td>1</td></tr><tr class="sa-fila-propia"><th scope="row">Fila de Argentina</th><td>3</td><td>2</td></tr></tbody>
                     <tfoot><tr><th scope="row">Total</th><td>3</td><td>1</td></tr></tfoot>
                 </x-tabla>
             </div>
