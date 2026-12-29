@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ArbitroController;
+use App\Http\Controllers\ClubController;
 use App\Http\Controllers\CopaController;
 use App\Http\Controllers\EstadioController;
 use App\Http\Controllers\GoleadorController;
@@ -26,6 +27,8 @@ Route::get('/partido/{slug}', [PartidoController::class, 'show'])->name('partido
 // Las fichas (chunk 1.5): la de jugador, con el diseño que eligió Nico el 2026-12-28.
 Route::get('/jugadores', [JugadorController::class, 'index'])->name('jugadores.index');
 Route::get('/jugador/{slug}', [JugadorController::class, 'show'])->name('jugadores.show');
+Route::get('/clubes', [ClubController::class, 'index'])->name('clubes.index');
+Route::get('/club/{slug}', [ClubController::class, 'show'])->name('clubes.show');
 Route::get('/rivales', [RivalController::class, 'index'])->name('rivales.index');
 Route::get('/rival/{slug}', [RivalController::class, 'show'])->name('rivales.show');
 Route::get('/copas', [CopaController::class, 'index'])->name('copas.index');

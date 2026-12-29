@@ -40,7 +40,8 @@ class PortadaTest extends TestCase
         $oficial = Game::create($comun + ['slug' => 'p1', 'played_on' => '1902-07-20', 'rival_team_id' => $uruguay->id, 'argentina_goals' => 1, 'rival_goals' => 0,
             'official' => true, 'venue_id' => $cancha->id, 'referee_person_id' => $arbitro->id]);
         Game::create($comun + ['slug' => 'p2', 'played_on' => '1904-07-09', 'rival_team_id' => $club->id, 'argentina_goals' => 0, 'rival_goals' => 8, 'official' => false]);
-        $oficial->lineupEntries()->create(['team_id' => $argentina->id, 'person_id' => $jugador->id, 'raw_name' => 'Jugador De Prueba', 'role' => 'titular']);
+        $oficial->lineupEntries()->create(['team_id' => $argentina->id, 'person_id' => $jugador->id, 'raw_name' => 'Jugador De Prueba', 'role' => 'titular',
+            'source_club' => 'Club de prueba', 'source_club_team_id' => $club->id]);
         $oficial->events()->create(['team_id' => $argentina->id, 'person_id' => $jugador->id, 'raw_name' => 'Jugador De Prueba', 'type' => 'gol']);
 
         $html = $this->get('/')->assertOk()
@@ -58,11 +59,13 @@ class PortadaTest extends TestCase
         $tarjeta('Partidos', '2', 'partidos', '1 oficial y 1 no oficial');
         $tarjeta('Copas', '1', 'competencia', '1 edición');
         $tarjeta('Jugadores', '1', 'jugador', 'que jugaron para Argentina');
+        $tarjeta('Clubes', '1', 'club en partidos oficiales');
         $tarjeta('Rivales', '1', 'rival en partidos oficiales', 'y 1 sólo en no oficiales');
         $tarjeta('Goleadores', '1', 'goleador en partidos oficiales');
         $tarjeta('Árbitros', '1', 'árbitro en partidos oficiales');
         $tarjeta('Estadios', '1', 'cancha', 'en 1 país');
-        $this->assertStringContainsString('sa-secciones__item--principal', $tarjetas);   // Partidos ocupa dos columnas
+        // Con 8 secciones entran justas en dos filas de 4: Partidos no se estira (con 7, ocupaba dos columnas).
+        $this->assertStringNotContainsString('sa-secciones__item--principal', $tarjetas);
         $this->assertStringContainsString('href="'.route('partidos.index').'"', $tarjetas);
         // Una sección sin página no tiene tarjeta (el menú ya la muestra apagada).
         $this->assertStringNotContainsString('Técnicos', $tarjetas);
@@ -78,14 +81,14 @@ class PortadaTest extends TestCase
         // Mientras no exista la página, la entrada se ve apagada y no es un enlace.
         $html = $this->get('/')->getContent();
 
-        foreach (['Técnicos', 'Clubes', 'Récords y curiosidades', 'Fuentes'] as $seccion) {
+        foreach (['Técnicos', 'Récords y curiosidades', 'Fuentes'] as $seccion) {
             $this->assertMatchesRegularExpression('/is-apagado"[^>]*>\s*'.preg_quote($seccion, '/').'\s*</u', $html, $seccion);
         }
 
         // Las que ya tienen página se encienden solas: Partidos (1.3), Copas, Jugadores y Rivales (2026-12-28),
         // Goleadores, Árbitros y Estadios (2026-12-29).
         foreach (['partidos.index' => 'Partidos', 'copas.index' => 'Copas', 'jugadores.index' => 'Jugadores', 'rivales.index' => 'Rivales',
-            'goleadores.index' => 'Goleadores', 'arbitros.index' => 'Árbitros', 'estadios.index' => 'Estadios'] as $ruta => $seccion) {
+            'goleadores.index' => 'Goleadores', 'arbitros.index' => 'Árbitros', 'estadios.index' => 'Estadios', 'clubes.index' => 'Clubes'] as $ruta => $seccion) {
             $this->assertStringContainsString('href="'.route($ruta).'"', $html);
             $this->assertDoesNotMatchRegularExpression('/is-apagado"[^>]*>\s*'.$seccion.'\s*</u', $html);
         }

@@ -54,7 +54,7 @@
         ...($anios ? [[$anios, 'con la Selección']] : []),
     ]">
         @if ($clubes->isNotEmpty())
-            <x-slot:bajada>Representó a: {{ $clubes->implode(', ') }}</x-slot:bajada>
+            <x-slot:bajada>Representó a: @foreach ($clubes as $c)@if ($c['slug'])<a href="{{ route('clubes.show', $c['slug']) }}">{{ $c['nombre'] }}</a>@else{{ $c['nombre'] }}@endif{{ $loop->last ? '' : ', ' }}@endforeach</x-slot:bajada>
         @endif
     </x-cabecera-ficha>
 

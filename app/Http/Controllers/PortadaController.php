@@ -57,6 +57,15 @@ class PortadaController extends Controller
             ->get(['person_id', 'raw_name'])
             ->map(fn (GameEvent $e) => $e->person_id ? 'p'.$e->person_id : 'r'.$e->raw_name)->unique()->count();
 
+        // Clubes: los de origen de los jugadores de Argentina; aparte, los que sólo dieron en no oficiales (como /clubes).
+        $deClubes = LineupEntry::query()->whereNotNull('source_club_team_id')->whereNotNull('person_id')
+            ->join('games', 'games.id', '=', 'lineup_entries.game_id')
+            ->whereColumn('games.argentina_team_id', 'lineup_entries.team_id')
+            ->get(['lineup_entries.source_club_team_id', 'games.official']);
+        $clubesOficiales = $deClubes->filter(fn ($r) => (bool) $r->official)->pluck('source_club_team_id')->unique();
+        $clubes = $clubesOficiales->count();
+        $clubesNoOficiales = $deClubes->pluck('source_club_team_id')->unique()->diff($clubesOficiales)->count();
+
         $canchas = Venue::whereIn('id', $partidos->pluck('venue_id')->filter()->unique())->get(['id', 'country']);
         $paises = $canchas->pluck('country')->filter()->unique()->count();
 
@@ -70,6 +79,9 @@ class PortadaController extends Controller
                 'detalle' => $plural(CompetitionEdition::count(), 'edición', 'ediciones')],
             ['ruta' => 'jugadores.index', 'nombre' => 'Jugadores', 'cifra' => $jugadores,
                 'rotulo' => $jugadores === 1 ? 'jugador' : 'jugadores', 'detalle' => 'que jugaron para Argentina'],
+            ['ruta' => 'clubes.index', 'nombre' => 'Clubes', 'cifra' => $clubes,
+                'rotulo' => ($clubes === 1 ? 'club' : 'clubes').' en partidos oficiales',
+                'detalle' => $clubesNoOficiales ? 'y '.$clubesNoOficiales.' sólo en no oficiales' : null],
             ['ruta' => 'rivales.index', 'nombre' => 'Rivales', 'cifra' => $rivales,
                 'rotulo' => ($rivales === 1 ? 'rival' : 'rivales').' en partidos oficiales',
                 'detalle' => $rivalesNoOficiales ? 'y '.$rivalesNoOficiales.' sólo en no oficiales' : null],
@@ -83,10 +95,13 @@ class PortadaController extends Controller
                 'detalle' => $paises ? 'en '.$plural($paises, 'país', 'países') : null],
         ];
 
-        return view('home', [
-            'secciones' => collect($secciones)->filter(fn (array $s) => Route::has($s['ruta']))
-                ->map(fn (array $s) => $s + ['href' => route($s['ruta'])])->values()->all(),
-            'periodo' => $periodo,
-        ]);
+        $secciones = collect($secciones)->filter(fn (array $s) => Route::has($s['ruta']))
+            ->map(fn (array $s) => $s + ['href' => route($s['ruta'])])->values();
+        // Partidos ocupa dos columnas sólo si así se completan las filas de 4 (con 7 secciones, sí; con 8,
+        // entran justas sin estirarla): una tarjeta sola en la última fila queda como un hueco.
+        $principal = ($secciones->count() + 1) % 4 === 0;
+        $secciones = $secciones->map(fn (array $s) => ['principal' => $principal && ($s['principal'] ?? false)] + $s);
+
+        return view('home', ['secciones' => $secciones->all(), 'periodo' => $periodo]);
     }
 }

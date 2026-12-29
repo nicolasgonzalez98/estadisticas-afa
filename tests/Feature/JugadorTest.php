@@ -37,7 +37,7 @@ class JugadorTest extends TestCase
 
         $this->get('/jugador/jugador-de-prueba')->assertOk()
             ->assertSee('Jugador «Pruebita» De Prueba')
-            ->assertSee('Representó a: Club de prueba')
+            ->assertSee('Representó a: <a href="'.route('clubes.show', 'club-de-prueba').'">Club de prueba</a>', false)   // a la ficha del club
             ->assertSee('partidos oficiales')
             ->assertSee('1-1-0')            // ganados, empatados, perdidos (el no oficial no cuenta)
             ->assertSee('1910–1911')

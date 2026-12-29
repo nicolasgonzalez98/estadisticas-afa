@@ -680,6 +680,18 @@ Copa América 1916-1923 pasó a la etapa 2.
   pega la bandera a la última palabra (`.sa-cabecera__marca`, no se separa al partirse el título en el
   celular). Clubes y equipos sin país, como siempre. La regla de quién lleva bandera pasó a
   `Team::bandera()`, que usa también `<x-escudo>` (sin cambio de comportamiento).
+- ✅ **Clubes** (2026-12-29, ✔ Nico: «seguí con clubes» y «commiteá»). Se encienden solos en el menú.
+  Sale de las formaciones de Argentina: el club de cada renglón es el que da la fuente
+  (`source_club_team_id`); las convocatorias sin formación (`squad_entries`) no cuentan. `/clubes`:
+  tabla con Club, Jugadores (distintos, en oficiales), Presencias, Goles (sin goles en contra) y
+  Período; aparte, los que sólo aparecen en no oficiales (hoy: 29 clubes y 2, Rosario Athletic y
+  Banfield). Cotejo: las presencias suman 583 (todos los renglones oficiales de Argentina tienen club)
+  y los goles, 98 (los mismos de /goleadores). `/club/{slug}`: cabecera con las tres cifras, banda con
+  primer y último partido (de cualquier jugador del club, no oficiales incluidos) y «También figura
+  como» (los alias), y la tabla de jugadores (PJ, goles y período en oficiales) con los de sólo no
+  oficiales aparte. La ficha del jugador enlaza los clubes de «Representó a:». Portada: tarjeta
+  Clubes, y Partidos ocupa dos columnas sólo si así completa filas de 4 (con 8 tarjetas ya no).
+  Sin escudos (dudas §6). `ClubesTest`.
 - Sigue: árbitros y capitanes de 1911-1916 (espera la guía de Nico), no oficiales 1912-1914 (Ciullini) y
   las páginas (artifact). Antes decía: la Copa América 1916 con tabla y planteles (regla de abajo); después, las páginas. Antes: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
   pasar las fuentes de cada partido a un mapa) o seguir con las páginas (1.2 portada, 1.4 copas,

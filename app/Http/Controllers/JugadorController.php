@@ -125,7 +125,9 @@ class JugadorController extends Controller
             'persona' => $persona,
             'partidos' => $partidos,
             'noOficiales' => $renglones->count() - $oficiales->count(),
-            'clubes' => $partidos->pluck('club')->filter()->unique()->values(),
+            // «Representó a»: cada club con su ficha (/club/{slug}), si la fuente lo enlazó a uno.
+            'clubes' => $oficiales->map(fn (LineupEntry $e) => ['nombre' => $e->sourceClub?->name ?? $e->source_club, 'slug' => $e->sourceClub?->slug])
+                ->filter(fn ($c) => $c['nombre'])->unique('nombre')->values(),
             'balance' => $this->balance($partidos),
             'porCompetencia' => $this->agrupar($partidos, 'competencia'),
             'porRival' => $this->agrupar($partidos, 'rival'),
