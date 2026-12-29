@@ -653,6 +653,19 @@ Copa América 1916-1923 pasó a la etapa 2.
   ciudad que abre los países con resultados (✔ Nico); al pie, cuántos partidos no tienen
   cancha (23). `/estadio/{slug}`: como la del árbitro (club y capacidad, si se saben). La ficha del
   partido enlaza árbitro y cancha. `GoleadoresArbitrosEstadiosTest`.
+- ✅ **Tanda 5 del estilo: /partidos, /partidos/{año} y la ficha del partido** (2026-12-29, ✔ Nico:
+  «commiteá»; ✔ Nico: «seguí con lo que falte de diseño»). `/partidos`: el índice de años en un `<x-recuadro>` «Año por año» con su
+  cifra («89 partidos en 16 años»), kicker «Selección mayor» como los otros listados y la nota de qué
+  cuenta, corta y al pie, con el crédito a Pelayes. `/partidos/{año}`: la cabecera de las fichas como la
+  edición de una copa (cifras de los oficiales del año y ← año anterior · año siguiente →; sin oficiales,
+  sin cifras); los no oficiales dicen «No cuentan en las cifras.». `/partido/{slug}` (✔ Nico: «Marcador
+  en la franja azul», entre tres opciones): `<x-ficha-partido>` es ahora la franja de las fichas con el
+  año y la competencia arriba (centrados), el marcador (Argentina a la izquierda, banderas, resultado
+  grande), los goleadores debajo de cada equipo sin cajas (los íconos en espejo, junto al marcador) y
+  la fecha, la ciudad y «No oficial» si corresponde; debajo, la banda de datos (cancha, árbitro, local,
+  hora, público: sólo los que hay, sin «Sin dato» ni «Tipo: Oficial») con la nota del partido al pie;
+  las formaciones, en un recuadro. Se borraron `.sa-ficha*` y `.sa-ficha-intro*`. `<x-ficha-tecnica>`:
+  sin datos, la banda es sólo el pie (le pega a todas las fichas sólo si no tienen datos). `PartidosTest`.
 - ✅ **Tanda 4 del estilo: la portada** (2026-12-29, ✔ Nico: «commiteá»). ✔ Nico eligió «Secciones con
   su cifra» (de la del artifact, «ya ni me acuerdo» qué no le gustó). `/` lleva la cabecera de siempre
   (Selección mayor, el nombre y «Por ahora, los partidos de 1901 a 1916, cada uno con su fuente», con

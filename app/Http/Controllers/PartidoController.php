@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\Category;
 use App\Models\Game;
+use App\Support\Balance;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -73,6 +74,7 @@ class PartidoController extends Controller
             'categorias' => $this->categoriasConPartidos($anio),
             'oficiales' => $partidos->where('official', true)->values(),
             'noOficiales' => $partidos->where('official', false)->values(),
+            'balance' => Balance::de($partidos->where('official', true)),
             'anterior' => $anterior ? (int) substr($anterior, 0, 4) : null,
             'siguiente' => $siguiente ? (int) substr($siguiente, 0, 4) : null,
         ]);

@@ -52,12 +52,16 @@ class PartidosTest extends TestCase
         $partido->events()->create(['team_id' => $partido->argentina_team_id, 'person_id' => $jugador->id, 'raw_name' => 'J.De Prueba', 'type' => 'gol']);
         $partido->events()->create(['team_id' => $partido->rival_team_id, 'raw_name' => 'Goleador Rival de prueba', 'type' => 'gol']);
 
+        // Tanda 5 del estilo: el índice, en un recuadro con su cifra; el año, con la cabecera de las fichas.
         $this->get('/partidos')->assertOk()
             ->assertSee('1950')
             ->assertSee('1 victoria')
+            ->assertSee('1 partido en 1 año')
             ->assertSee(route('partidos.anio', 1950), false);
 
         $this->get('/partidos/1950')->assertOk()
+            ->assertSee('class="sa-cabecera"', false)
+            ->assertSeeInOrder(['partido oficial', '>1<', 'ganados, empatados, perdidos', '>1-0-0<', 'goles a favor y en contra', '>2-1<'], false)
             ->assertSee('Partidos oficiales')
             ->assertDontSee('Partidos no oficiales')
             ->assertSee('Rival de prueba')
@@ -73,9 +77,12 @@ class PartidosTest extends TestCase
             // La formación, con el club que da la fuente; la del rival, que falta.
             ->assertSee('· Club de prueba')
             ->assertSee('Formación sin cargar')
-            ->assertSee('Ciudad de prueba')
-            ->assertSee('Sin dato')
-            ->assertSee('Oficial')
+            // La cabecera con el marcador (✔ Nico, 2026-12-29): la ciudad en la línea de la fecha; lo que
+            // no se sabe no se dibuja, y un oficial no lo aclara.
+            ->assertSee('class="sa-marcador"', false)
+            ->assertSee('20/07/1950 · Ciudad de prueba')
+            ->assertDontSee('Sin dato')
+            ->assertDontSee('No oficial')
             ->assertDontSee('Criterio de prueba')
             // La fuente con su autor visible y lo que respalda.
             ->assertSee('Fuente de prueba')
@@ -89,8 +96,8 @@ class PartidosTest extends TestCase
         $conLocal = $this->partido(['slug' => 'con-local-de-prueba', 'played_on' => '1950-02-10']);
         $conLocal->update(['home_team_id' => $conLocal->rival_team_id]);
 
-        $this->get('/partido/sin-local-de-prueba')->assertOk()->assertSee('quién fue local')->assertDontSee('<dt>Local</dt>', false);
-        $this->get('/partido/con-local-de-prueba')->assertOk()->assertSee('<dt>Local</dt>', false);
+        $this->get('/partido/sin-local-de-prueba')->assertOk()->assertDontSee('>Local</dt>', false);
+        $this->get('/partido/con-local-de-prueba')->assertOk()->assertSee('>Local</dt>', false);
         $this->get('/partidos/1950')->assertSee('Rival de prueba, de local');
     }
 
@@ -125,7 +132,8 @@ class PartidosTest extends TestCase
         $this->partido(['slug' => 'a-de-prueba', 'played_on' => '1950-03-01']);
         $this->partido(['slug' => 'b-de-prueba', 'played_on' => '1953-03-01']);
 
-        $this->get('/partidos/1950')->assertSee(route('partidos.anio', 1953), false)->assertDontSee('rel="prev"', false);
+        $this->get('/partidos/1950')->assertSee(route('partidos.anio', 1953), false)->assertSee('aria-label="Año siguiente: 1953"', false)
+            ->assertDontSee('rel="prev"', false);
         $this->get('/partidos/1953')->assertSee(route('partidos.anio', 1950), false)->assertDontSee('rel="next"', false);
     }
 

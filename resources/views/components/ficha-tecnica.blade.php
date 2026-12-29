@@ -15,7 +15,8 @@
       Sin la prop, cada fila vacía dice «Sin dato».
     - slot `destacado`: algo que va adelante de los datos, en la misma banda (la tarjeta del campeón
       en la edición de una copa).
-    - slot: el pie (una línea chica: de dónde salen los datos).
+    - slot: el pie (una línea chica: de dónde salen los datos, o la nota de un partido). Sin datos, la
+      banda es sólo el pie.
 --}}
 @php
     $vacio = fn ($v) => $v === null || $v === '';
@@ -26,6 +27,7 @@
     @if (filled($titulo))
         <h2 class="sa-ficha-tecnica__titulo">{{ $titulo }}</h2>
     @endif
+    @if ($filas->isNotEmpty() || $faltan->isNotEmpty() || isset($destacado))
     <div class="sa-ficha-tecnica__cuerpo">
         @isset($destacado)
             {{ $destacado }}
@@ -49,6 +51,7 @@
             @endif
         </dl>
     </div>
+    @endif
     @if ($slot->isNotEmpty())
         <p class="sa-ficha-tecnica__pie">{{ $slot }}</p>
     @endif

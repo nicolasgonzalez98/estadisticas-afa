@@ -478,15 +478,8 @@
     </x-seccion>
 
     <x-seccion id="ficha-de-partido" title="Componente: ficha de partido"
-               note="El cuadro de /partido/{slug}: marcador, goleadores (una línea por autor) y datos. Lo que falta va junto en «Sin dato»; oficial o no, siempre con su criterio.">
-        <header class="sa-ficha-intro">
-            <div>
-                <p class="sa-kicker"><a href="#">Partidos de 1900</a></p>
-                <h1 class="sa-ficha-intro__titulo">Argentina <span>vs.</span> Club de ejemplo</h1>
-            </div>
-            <p class="sa-ficha-intro__fecha">09/07/1900</p>
-        </header>
-        <x-ficha-partido :game="$partidoCompleto" />
+               note="La cabecera de /partido/{slug} (✔ Nico, 2026-12-29: el marcador en la franja azul): el año y la competencia arriba, el marcador con los goleadores debajo de cada equipo (una línea por autor), la fecha, el lugar y «No oficial» si corresponde. Debajo, la banda con sólo los datos que hay y la nota al pie.">
+        <x-ficha-partido :game="$partidoCompleto" kicker="Partidos de 1900 · Competencia de ejemplo" />
         <div class="sa-spec">
             <p class="sa-spec__label">Del que sólo se sabe el año: sin marcador, no oficial, con nota</p>
             <x-ficha-partido :game="$partidoMinimo" />

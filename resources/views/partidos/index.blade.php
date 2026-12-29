@@ -3,6 +3,8 @@
 {{--
     /partidos: EL ÍNDICE DE AÑOS (chunk 1.3). Un renglón por año con cuántos partidos hay; de ahí
     se entra a la lista de ese año. Copiado del índice de Archivo Quemero.
+    Tanda 5 del estilo (2026-12-29): como los otros listados, en un recuadro con su cifra, y la nota
+    sobre qué cuenta, corta y al pie.
 --}}
 
 @php
@@ -15,7 +17,7 @@
 @section('content')
 
     <article class="sa-head">
-        <p class="sa-kicker">Archivo de partidos</p>
+        <p class="sa-kicker">Selección {{ Str::lower($categoria->label()) }}</p>
         <h1 class="sa-score__club">{{ $titulo }}</h1>
     </article>
 
@@ -33,8 +35,8 @@
             @endif
         </x-vacio>
     @else
-        <x-seccion title="Año por año"
-                   :note="number_format($total, 0, ',', '.').' '.($total === 1 ? 'partido cargado' : 'partidos cargados').' en '.$anios->count().' '.($anios->count() === 1 ? 'año' : 'años').'.'">
+        <x-recuadro titulo="Año por año"
+                    :cifra="number_format($total, 0, ',', '.').' '.($total === 1 ? 'partido' : 'partidos').' en '.$anios->count().' '.($anios->count() === 1 ? 'año' : 'años')">
             <ul class="sa-ledger sa-ledger--recuadro">
                 @foreach ($anios as $fila)
                     <li>
@@ -66,12 +68,13 @@
                     </li>
                 @endforeach
             </ul>
-            <p class="sa-footnote">
-                Victorias, empates y derrotas cuentan sólo los partidos oficiales: los de la lista de
-                partidos internacionales de la selección que publica RSSSF (Héctor Darío Pelayes). Los
-                no oficiales —contra clubes y combinados— se listan aparte en cada año.
-            </p>
-        </x-seccion>
+            <div class="sa-recuadro__margen">
+                <p class="sa-footnote">
+                    Victorias, empates y derrotas cuentan sólo los oficiales: los de la lista de RSSSF
+                    (Héctor Darío Pelayes). Los no oficiales van aparte en cada año.
+                </p>
+            </div>
+        </x-recuadro>
     @endif
 
 @endsection

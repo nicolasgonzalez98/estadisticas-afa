@@ -991,6 +991,8 @@ html:not(.sa-js-nav) .sa-nav__grupo:focus-within > .sa-nav__menu {
     background: var(--sa-paper);
 }
 .sa-duelo__col + .sa-duelo__col { border-top: 1px solid var(--sa-rule-strong); }
+/* Adentro de `x-recuadro` (la ficha del partido, 2026-12-29): el recuadro ya pone borde y fondo. */
+.sa-recuadro > .sa-duelo { border: 0; border-top: 1px solid var(--sa-rule-soft); background: transparent; }
 @media (min-width: 720px) {
     .sa-duelo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .sa-duelo__col + .sa-duelo__col { border-top: 0; border-left: 1px solid var(--sa-rule-soft); }
@@ -1862,95 +1864,64 @@ html:not(.sa-js-nav) .sa-nav__grupo:focus-within > .sa-nav__menu {
 .sa-meta--alerta dt, .sa-meta--alerta dd { color: var(--sa-accent); font-weight: 600; }
 
 /* ==========================================================================
-   Ficha de partido: el cuadro (✔ Nico, 2026-09-30, estructura de la ficha de
-   lahistoriariver.com — sólo diseño). Arriba el torneo, el cruce y la fecha; adentro del
-   cuadro el marcador con los escudos, los goleadores y los datos del partido.
+   Ficha de partido: el marcador en la franja azul (✔ Nico, 2026-12-29: «Marcador en la franja
+   azul»; reemplaza el cuadro blanco). Es `.sa-cabecera`, la franja de las otras fichas: los dos
+   equipos en espejo, el resultado en el medio y los goleadores debajo de cada uno, sin cajas (un
+   lado sin goles queda en blanco). La fecha y el lugar, centrados debajo, como en un tablero.
    ========================================================================== */
-
-.sa-ficha-intro {
-    display: grid; gap: var(--sa-3) var(--sa-6); align-items: end;
-    border-bottom: 3px double var(--sa-rule-strong);
-    padding-bottom: var(--sa-4); margin-bottom: var(--sa-6);
+.sa-cabecera--partido .sa-cabecera__texto { gap: var(--sa-3); }
+/* El renglón de arriba, centrado como el marcador: es un tablero, no un título. */
+.sa-cabecera--partido .sa-cabecera__kicker { text-align: center; }
+/* El marcador y los goleadores comparten las columnas, así cada lista cae debajo de su equipo. */
+.sa-marcador,
+.sa-marcador__goleadores {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(8rem, auto) minmax(0, 1fr);
+    gap: var(--sa-2) var(--sa-4);
 }
-@media (min-width: 720px) { .sa-ficha-intro { grid-template-columns: 1fr auto; } }
-.sa-ficha-intro__titulo {
-    font-family: var(--sa-serif); font-weight: 700; margin: 0;
-    font-size: clamp(1.6rem, 5vw, 2.6rem); line-height: 1.05; letter-spacing: -.02em;
+.sa-marcador { margin: var(--sa-3) 0 0; align-items: center; font-weight: 400; }
+.sa-marcador__equipo {
+    display: flex; align-items: center; justify-content: flex-end; gap: var(--sa-3); min-width: 0;
+    text-align: right;
+    font-family: var(--sa-titular); font-weight: 900; font-size: clamp(1.3rem, 3vw, 2rem); line-height: 1.1;
 }
-.sa-ficha-intro__titulo span { font-size: .55em; font-weight: 400; font-style: italic; color: var(--sa-ink-soft); }
-.sa-ficha-intro__fecha {
-    margin: 0; color: var(--sa-ink-soft); font-style: italic; font-variant-numeric: tabular-nums;
+.sa-marcador__equipo.is-rival { justify-content: flex-start; text-align: left; }
+.sa-marcador__equipo .sa-escudo { flex: none; width: 1.5em; height: auto; }
+.sa-marcador__nombre { min-width: 0; overflow-wrap: anywhere; }
+.sa-marcador__resultado {
+    text-align: center; white-space: nowrap;
+    font-family: var(--sa-serif); font-weight: 700; font-size: clamp(2.6rem, 7vw, 4.2rem); line-height: 1;
+    font-variant-numeric: tabular-nums;
 }
-@media (min-width: 720px) { .sa-ficha-intro__fecha { text-align: right; } }
-
-.sa-ficha {
-    background: var(--sa-paper-2); border: 1px solid var(--sa-rule-soft);
-    border-radius: var(--sa-radius);
-    margin-bottom: var(--sa-8);
+.sa-marcador__sep { margin: 0 .08em; font-weight: 400; color: color-mix(in srgb, var(--sa-on-masthead) 60%, transparent); }
+.sa-marcador__sin-resultado { font-size: 1rem; font-style: italic; font-weight: 400; }
+.sa-marcador__nota,
+.sa-marcador__linea { margin: 0; text-align: center; }
+.sa-marcador__nota { font-size: .9rem; font-style: italic; color: color-mix(in srgb, var(--sa-on-masthead) 80%, transparent); }
+.sa-marcador__lado {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: var(--sa-1); align-content: start; justify-items: end; text-align: right;
+    font-size: .92rem;
 }
-
-/* El marcador: dos equipos en espejo y el resultado en una columna propia, en el medio. */
-.sa-ficha__marcador {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(7.5rem, .7fr) minmax(0, 1fr);
-    border-bottom: 1px solid var(--sa-rule-soft);
-}
-.sa-ficha__equipo {
-    display: grid; justify-items: center; align-content: center; gap: var(--sa-2);
-    text-align: center; padding: var(--sa-6) var(--sa-3); min-width: 0;
-}
-.sa-ficha__equipo .sa-escudo { width: 72px; height: 72px; }
-.sa-ficha__nombre {
-    margin: 0; font-family: var(--sa-serif); font-weight: 700; line-height: 1.1;
-    font-size: clamp(1rem, 2vw, 1.35rem); overflow-wrap: anywhere;
-}
-.sa-ficha__resultado {
-    display: grid; justify-items: center; align-content: center; gap: var(--sa-1);
-    padding: var(--sa-4) var(--sa-2); text-align: center;
-    background: var(--sa-paper); border-inline: 1px solid var(--sa-rule-soft);
-}
-.sa-ficha__goles {
-    margin: 0; font-family: var(--sa-serif); font-weight: 700; line-height: 1;
-    font-size: clamp(2.6rem, 8vw, 4.2rem); color: var(--sa-accent);
-    white-space: nowrap; font-variant-numeric: tabular-nums;
-}
-.sa-ficha__sep { color: var(--sa-ink-3); font-weight: 400; margin: 0 .08em; }
-.sa-ficha__sin-resultado { margin: 0; font-style: italic; color: var(--sa-ink-soft); }
-.sa-ficha__desempate { margin: 0; font-size: .85rem; font-style: italic; color: var(--sa-ink-soft); }
-
-/* Los goleadores, cada uno debajo de su equipo. */
-.sa-ficha__goleadores {
-    display: grid; grid-template-columns: 1fr 1fr;
-    border-bottom: 1px solid var(--sa-rule-soft);
-}
-.sa-ficha__goleadores-lado { list-style: none; margin: 0; padding: var(--sa-3) var(--sa-4); display: grid; gap: var(--sa-1); align-content: start; }
-.sa-ficha__goleadores-lado + .sa-ficha__goleadores-lado { border-left: 1px solid var(--sa-rule-soft); }
-.sa-ficha__goleadores-lado li { display: flex; align-items: flex-start; gap: var(--sa-2); font-size: .92rem; }
-.sa-ficha__goleadores-lado .sa-icono-evento { width: 18px; height: 18px; font-size: 15px; margin-top: 1px; }
-
-/* Los datos del partido, en una grilla de dos columnas de celdas con filete. */
-.sa-ficha__datos { margin: 0; display: grid; grid-template-columns: 1fr 1fr; }
-.sa-ficha__datos > div { padding: var(--sa-3) var(--sa-4); border-bottom: 1px solid var(--sa-rule-soft); min-width: 0; }
-.sa-ficha__datos > div:nth-child(odd) { border-right: 1px solid var(--sa-rule-soft); }
-/* Una celda que queda sola en la última fila ocupa el ancho entero: sin un hueco vacío al lado. */
-.sa-ficha__datos > div.is-ancho,
-.sa-ficha__datos > div:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; }
-.sa-ficha__datos > div:last-child { border-bottom: 0; }
-.sa-ficha__datos > div:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
-.sa-ficha__datos dt {
-    color: var(--sa-ink-soft); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
-}
-.sa-ficha__datos dd { margin: var(--sa-1) 0 0; font-size: .95rem; }
-.sa-ficha__datos .is-alerta dt, .sa-ficha__datos .is-alerta dd { color: var(--sa-accent); font-weight: 600; }
-.sa-ficha__datos .is-sin-dato dd { color: var(--sa-ink-soft); font-style: italic; }
-
+.sa-marcador__lado.is-rival { grid-column: 3; justify-items: start; text-align: left; }
+.sa-marcador__lado li { display: flex; align-items: flex-start; gap: var(--sa-2); }
+/* En espejo: del lado de Argentina el ícono va al final, así los íconos quedan en columna junto al
+   marcador y no desparejos al principio de cada nombre. */
+.sa-marcador__lado:not(.is-rival) li { flex-direction: row-reverse; }
+/* Sobre el azul, los grises del sitio no se leen: todo en el color del texto de la franja. */
+.sa-marcador__lado .sa-icono-evento { width: 18px; height: 18px; font-size: 15px; margin-top: 1px; color: inherit; }
+.sa-marcador__lado .sa-goleadores__minutos,
+.sa-marcador__lado .sa-minute,
+.sa-marcador__lado .sa-event__meta { color: color-mix(in srgb, var(--sa-on-masthead) 80%, transparent); }
+.sa-marcador__lado .sa-marca { color: inherit; border-color: color-mix(in srgb, var(--sa-on-masthead) 50%, transparent); }
 @media (max-width: 559px) {
-    .sa-ficha__equipo { padding: var(--sa-4) var(--sa-1); }
-    .sa-ficha__equipo .sa-escudo { width: 52px; height: 52px; }
-    .sa-ficha__nombre { font-size: .9rem; }
-    .sa-ficha__marcador { grid-template-columns: minmax(0, 1fr) minmax(6rem, .8fr) minmax(0, 1fr); }
-    .sa-ficha__goleadores-lado { padding: var(--sa-3) var(--sa-2); }
-    .sa-ficha__goleadores-lado li { font-size: .85rem; }
-    .sa-ficha__datos > div { padding: var(--sa-3); }
+    /* En el celular, la bandera arriba del nombre y todo centrado, como las filas de partido. */
+    .sa-marcador { grid-template-columns: minmax(0, 1fr) minmax(5rem, auto) minmax(0, 1fr); gap: var(--sa-2); }
+    .sa-marcador__equipo,
+    .sa-marcador__equipo.is-rival { flex-direction: column; justify-content: center; text-align: center; gap: var(--sa-2); font-size: 1.05rem; }
+    .sa-marcador__equipo:not(.is-rival) { flex-direction: column-reverse; }
+    .sa-marcador__goleadores { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .sa-marcador__lado.is-rival { grid-column: 2; }
+    .sa-marcador__lado { font-size: .82rem; }
 }
 
 
@@ -2847,6 +2818,8 @@ ul.sa-competencia__ediciones { list-style: none; padding: 0; }
 }
 .sa-ledger--recuadro > li:last-child { border-bottom: 0; }
 .sa-ledger--recuadro a { margin: 0; padding: var(--sa-4); }
+/* Adentro de `x-recuadro` (/partidos, 2026-12-29): el recuadro ya pone borde y fondo. */
+.sa-recuadro > .sa-ledger--recuadro { border: 0; border-top: 1px solid var(--sa-rule-soft); background: transparent; }
 
 @media (max-width: 700px) {
     /* En mobile el balance no entra al lado: pasa abajo, alineado bajo el periodo. La regla
@@ -3130,6 +3103,8 @@ main.sa-shell[aria-busy="true"] { opacity: .55; transition: opacity .15s ease; }
 /* Lo que no sabemos: en gris y cursiva, como «Sin dato» en la ficha del partido. */
 .sa-ficha-tecnica__falta { margin: 0; color: var(--sa-ink-soft); font-style: italic; }
 .sa-ficha-tecnica__pie { margin: 0; padding-top: var(--sa-3); border-top: 1px solid var(--sa-rule-soft); font-size: .82rem; color: var(--sa-ink-soft); }
+/* Una banda que es sólo el pie (un partido sin datos, pero con nota): sin la raya de arriba. */
+.sa-ficha-tecnica__pie:first-child { padding-top: 0; border-top: 0; }
 
 
 .sa-table tfoot th, .sa-table tfoot td { padding: var(--sa-3); border-top: 2px solid var(--sa-rule-strong); font-weight: 700; text-align: left; }

@@ -2,7 +2,10 @@
 
 {{--
     /partido/{slug}: LA FICHA DE UN PARTIDO (chunk 1.3), con la estructura de la de Archivo Quemero:
-    el cuadro (marcador, goleadores, datos), las formaciones y el bloque de fuentes con el autor.
+    el marcador con los goleadores, los datos, las formaciones y el bloque de fuentes con el autor.
+    Tanda 5 del estilo (✔ Nico, 2026-12-29: «Marcador en la franja azul»): el marcador va en la franja
+    de las fichas, con el año y la competencia arriba; los datos, en la banda; las formaciones, en un
+    recuadro.
 
     - Argentina va siempre a la izquierda (dudas §13).
     - El club de cada jugador es el que escribe la fuente al lado del nombre, en ese partido.
@@ -15,6 +18,16 @@
     $rival = $partido->rival;
     $categoria = $argentina->category;
     $titulo = $argentina->name.' vs. '.$rival->name;
+    $anio = $partido->played_on?->format('Y');
+    $edicion = $partido->edition;
+    $kicker = new Illuminate\Support\HtmlString(implode(' · ', array_filter([
+        $anio ? '<a href="'.e(route('partidos.anio', ['anio' => $anio] + ($categoria && $categoria !== App\Enums\Category::Mayor ? ['categoria' => $categoria->slug()] : []))).'">Partidos de '.e($anio).'</a>' : null,
+        $categoria && $categoria !== App\Enums\Category::Mayor ? e($categoria->label()) : null,
+        $edicion ? ($edicion->competition && $edicion->year_start
+            ? '<a href="'.e(route('copas.edicion', [$edicion->competition->slug, $edicion->year_start])).'">'.e($edicion->label).'</a>'
+            : e($edicion->label)) : null,
+        $partido->round_label ? e($partido->round_label) : null,
+    ])));
 
     // Las fuentes del partido entero y de cada renglón, una vez cada una, con lo que respaldan.
     $citas = collect()
@@ -38,22 +51,11 @@
 
 @section('content')
 
-    <header class="sa-ficha-intro">
-        <div>
-            <p class="sa-kicker">
-                <a href="{{ route('partidos.anio', ['anio' => $partido->played_on?->format('Y') ?? now()->format('Y')] + ($categoria && $categoria !== App\Enums\Category::Mayor ? ['categoria' => $categoria->slug()] : [])) }}">Partidos de {{ $partido->played_on?->format('Y') }}</a>
-                @if ($categoria && $categoria !== App\Enums\Category::Mayor) · {{ $categoria->label() }} @endif
-            </p>
-            <h1 class="sa-ficha-intro__titulo">{{ $argentina->name }} <span>vs.</span> {{ $rival->name }}</h1>
-        </div>
-        <p class="sa-ficha-intro__fecha">{{ $partido->dateLabel() }}</p>
-    </header>
+    <x-ficha-partido :game="$partido" :kicker="$kicker" />
 
-    <x-ficha-partido :game="$partido" />
-
-    <x-seccion title="Formaciones">
+    <x-recuadro titulo="Formaciones">
         <x-formaciones :game="$partido" />
-    </x-seccion>
+    </x-recuadro>
 
     {{-- ---------- Fuentes ----------
          Cada fuente una vez, con su autor visible (lo pide la licencia de RSSSF) y lo que respalda. --}}
