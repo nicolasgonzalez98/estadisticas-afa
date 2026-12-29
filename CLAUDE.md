@@ -559,6 +559,13 @@ Copa América 1916-1923 pasó a la etapa 2.
 - ✅ **1911-1916** (2026-12-09): 48 partidos con su resultado (ver «Cargas»). Sigue su detalle
   (oficiales desde Albicelestes citado a la guía y al libro; no oficiales desde Ciullini; árbitros).
 - ✅ **Copa América 1916** (2026-12-10): tabla, campeón, organizador y planteles (ver «Cargas»).
+- ✅ **1.5 Ficha de jugador** `/jugador/{slug}` (2026-12-28, la opción C del artifact que eligió Nico):
+  cabecera azul noche de lado a lado con las cifras y «Representó a: {clubes}», ficha técnica al costado
+  (nacimiento y foto dicen «Sin dato»/«Sin foto» hasta tener fuente) y, a la derecha, por competencia,
+  por rival y sus partidos oficiales (los no oficiales se dicen aparte). Componentes nuevos en `/estilo`:
+  `<x-cabecera-ficha>`, `<x-ficha-tecnica>`, `<x-resultado>` y el par `.sa-columnas`. `JugadorTest`.
+  Elegidos también (sin pasar al sitio todavía): copa (C, sin tabla de árbitros, «invicta» sólo si fue
+  campeón) y rival. La portada del artifact no le gustó. Club y técnico, en el artifact para elegir.
 - Sigue: árbitros y capitanes de 1911-1916 (espera la guía de Nico), no oficiales 1912-1914 (Ciullini) y
   las páginas (artifact). Antes decía: la Copa América 1916 con tabla y planteles (regla de abajo); después, las páginas. Antes: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
   pasar las fuentes de cada partido a un mapa) o seguir con las páginas (1.2 portada, 1.4 copas,

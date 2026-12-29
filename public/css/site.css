@@ -3083,3 +3083,58 @@ main.sa-shell[aria-busy="true"] { opacity: .55; transition: opacity .15s ease; }
   .sa-pie__der { justify-items: start; }
   .sa-pie__links { justify-content: flex-start; gap: var(--sa-1) var(--sa-4); }
 }
+
+/* ==========================================================================
+   FICHAS (jugador, rival, club, técnico) — ✔ Nico, 2026-12-28: la opción C del artifact.
+   Cabecera azul noche de lado a lado, ficha técnica al costado y el contenido a la derecha.
+   ========================================================================== */
+.sa-cabecera {
+    background: var(--sa-masthead-bg); color: var(--sa-on-masthead);
+    border-bottom: 4px solid var(--sa-masthead-stripe);
+    /* De lado a lado aunque viva dentro de .sa-shell. */
+    margin: calc(-1 * var(--sa-8)) calc(50% - 50vw) var(--sa-8);
+}
+.sa-cabecera__adentro {
+    max-width: var(--sa-ancho); margin: 0 auto; padding: var(--sa-8) var(--sa-4);
+    display: flex; flex-wrap: wrap; gap: var(--sa-6); align-items: center;
+}
+.sa-cabecera__foto {
+    width: 140px; aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--sa-masthead-stripe); border-radius: var(--sa-radius);
+    font-size: .82rem; color: color-mix(in srgb, var(--sa-on-masthead) 80%, transparent);
+}
+.sa-cabecera__texto { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: var(--sa-2); }
+.sa-cabecera__kicker {
+    margin: 0; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase;
+    color: color-mix(in srgb, var(--sa-on-masthead) 80%, transparent);
+}
+.sa-cabecera__titulo { margin: 0; font-family: var(--sa-titular); font-weight: 900; font-size: clamp(2rem, 5vw, 2.9rem); line-height: 1.05; }
+.sa-cabecera__bajada { margin: 0; font-size: 1rem; }
+.sa-cabecera__cifras { margin: var(--sa-2) 0 0; display: flex; flex-wrap: wrap; gap: var(--sa-3) var(--sa-8); }
+.sa-cabecera__cifra { display: flex; flex-direction: column-reverse; }
+.sa-cabecera__n { margin: 0; font-size: 2.1rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.sa-cabecera__rotulo { font-size: .82rem; color: color-mix(in srgb, var(--sa-on-masthead) 80%, transparent); }
+
+.sa-columnas { display: flex; flex-wrap: wrap; gap: var(--sa-8); align-items: flex-start; }
+.sa-columnas__costado { flex: 1 1 280px; max-width: 340px; }
+.sa-columnas__principal { flex: 999 1 560px; min-width: 0; }
+
+.sa-ficha-tecnica {
+    background: var(--sa-paper-2); border: 1px solid var(--sa-rule); border-top: 4px solid var(--sa-accent);
+    border-radius: var(--sa-radius); padding: var(--sa-4) var(--sa-6);
+    display: flex; flex-direction: column; gap: var(--sa-4);
+}
+.sa-ficha-tecnica__titulo { margin: 0; font-family: var(--sa-titular); font-weight: 900; font-size: 1.35rem; }
+.sa-ficha-tecnica__datos { margin: 0; display: flex; flex-direction: column; gap: var(--sa-3); }
+.sa-ficha-tecnica__dato { display: flex; flex-direction: column; gap: 2px; }
+.sa-ficha-tecnica__rotulo { font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--sa-ink-soft); }
+.sa-ficha-tecnica__valor { margin: 0; }
+.sa-ficha-tecnica__falta { margin: 0; color: var(--sa-doubt); }
+.sa-ficha-tecnica__pie { margin: 0; padding-top: var(--sa-3); border-top: 1px solid var(--sa-rule-soft); font-size: .82rem; color: var(--sa-ink-soft); }
+
+.sa-resultado { display: inline-block; padding: 2px var(--sa-2); border-radius: var(--sa-radius-pill); font-size: .8rem; font-weight: 600; }
+.sa-resultado--g { background: var(--sa-win-soft); color: var(--sa-win); }
+.sa-resultado--e { background: var(--sa-draw-soft); color: var(--sa-ink); }
+.sa-resultado--p { background: var(--sa-loss-soft); color: var(--sa-loss); }
+
+.sa-table tfoot th, .sa-table tfoot td { padding: var(--sa-3); border-top: 2px solid var(--sa-rule-strong); font-weight: 700; text-align: left; }

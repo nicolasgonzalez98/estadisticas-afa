@@ -459,6 +459,25 @@
         </div>
     </x-seccion>
 
+    <x-seccion id="fichas" title="Componentes de las fichas: cabecera, ficha técnica y resultado"
+               note="La opción C del artifact (✔ Nico, 2026-12-28). La cabecera va de lado a lado; lo que no tenemos dice «Sin foto» o «Sin dato».">
+        <x-cabecera-ficha titulo="Jugador de ejemplo" kicker="Jugadores · Selección mayor" :foto="true"
+                          :cifras="[[19, 'partidos oficiales'], [7, 'goles'], ['8-4-7', 'ganados, empatados, perdidos'], ['1910–1916', 'con la Selección']]">
+            <x-slot:bajada>Representó a: Club de ejemplo</x-slot:bajada>
+        </x-cabecera-ficha>
+        <div class="sa-columnas">
+            <x-ficha-tecnica class="sa-columnas__costado" :datos="['Nombre completo' => 'Jugador de ejemplo', 'Apodo' => 'Ejemplo', 'Nacimiento' => null]">El pie: de dónde salen los datos.</x-ficha-tecnica>
+            <div class="sa-columnas__principal">
+                <p><x-resultado letra="g" /> <x-resultado letra="e" /> <x-resultado letra="p" /></p>
+                <x-tabla>
+                    <thead><tr><th scope="col">Competencia</th><th scope="col">PJ</th><th scope="col">Goles</th></tr></thead>
+                    <tbody><tr><th scope="row">Competencia de ejemplo</th><td>3</td><td>1</td></tr></tbody>
+                    <tfoot><tr><th scope="row">Total</th><td>3</td><td>1</td></tr></tfoot>
+                </x-tabla>
+            </div>
+        </div>
+    </x-seccion>
+
     <x-seccion title="Componente: fuentes"
                note="Cada fuente una vez, con el autor visible (lo pide la licencia de RSSSF) y, si respalda sólo una parte, cuál.">
         <ul class="sa-sources">

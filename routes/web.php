@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\JugadorController;
 use App\Http\Controllers\PartidoController;
 use App\Http\Controllers\StyleGuideController;
 use App\Http\Middleware\SoloEnDesarrollo;
@@ -15,6 +16,9 @@ Route::view('/', 'home')->name('home');
 Route::get('/partidos', [PartidoController::class, 'index'])->name('partidos.index');
 Route::get('/partidos/{anio}', [PartidoController::class, 'anio'])->whereNumber('anio')->name('partidos.anio');
 Route::get('/partido/{slug}', [PartidoController::class, 'show'])->name('partidos.show');
+
+// Las fichas (chunk 1.5): la de jugador, con el diseño que eligió Nico el 2026-12-28.
+Route::get('/jugador/{slug}', [JugadorController::class, 'show'])->name('jugadores.show');
 
 // El Design System: página de trabajo, en producción da 404 (como en Archivo Quemero).
 Route::get('/estilo', [StyleGuideController::class, 'show'])->name('styleguide')->middleware(SoloEnDesarrollo::class);
