@@ -477,6 +477,59 @@
         ]" :extras="[['GF', 'Goles a favor', 'gf', true], ['GC', 'Goles en contra', 'gc', true]]" />
     </x-seccion>
 
+    @php
+        $filaDeRecord = fn (int $puesto, string $nombre, ?string $sub, string $cifra, ?string $extra = null) => [
+            'puesto' => $puesto, 'nombre' => $nombre, 'url' => route('styleguide'), 'sub' => $sub,
+            'extra' => $extra, 'extraUrl' => $extra ? route('styleguide') : null, 'cifra' => $cifra,
+        ];
+        $recordSinExtra = new Illuminate\Pagination\LengthAwarePaginator(collect([
+            $filaDeRecord(1, 'Jugador de ejemplo', '1900–1912', '12 años y 3 meses'),
+            $filaDeRecord(2, 'Otro jugador', '1901–1908', '7 años'),
+        ]), 2, 25, 1);
+        $recordConExtra = new Illuminate\Pagination\LengthAwarePaginator(collect([
+            $filaDeRecord(1, 'Jugador de ejemplo', null, '4', '20/07/1900, 6-0 con Selección de ejemplo'),
+            $filaDeRecord(2, 'Otro jugador', null, '3', '13/09/1901, 2-3 con Selección de ejemplo'),
+        ]), 2, 25, 1);
+    @endphp
+    <x-seccion id="records" title="Componente: récords"
+               note="Copiado de Archivo Quemero (/records). Desde 900 px, el índice de rankings al costado, agrupado, con el elegido teñido y fijo al bajar; debajo de 900 px el índice se esconde y aparece el selector de ranking. Cada ranking en un recuadro con la misma fila: puesto, nombre con una línea gris, la columna extra si la hay (en el celular, debajo del nombre) y la cifra; una duración va en dos renglones. Sin columna extra la fila entera es el enlace. Lo que falta para que el ranking esté completo va al pie. Datos de ejemplo.">
+        <div class="sa-records__marco">
+            <nav class="sa-records__indice" aria-label="Rankings de ejemplo">
+                <p class="sa-records__grupo">Equipo</p>
+                <ul>
+                    <li><a href="#records" class="is-activo" aria-current="page">Ranking elegido</a></li>
+                    <li><a href="#records">Otro ranking</a></li>
+                </ul>
+                <p class="sa-records__grupo">Jugadores</p>
+                <ul>
+                    <li><a href="#records">Un ranking de jugadores</a></li>
+                </ul>
+            </nav>
+            <div class="sa-records__contenido">
+                <div class="sa-recuadro sa-records__selector sa-records__solo-movil">
+                    <form class="sa-form" method="get" action="{{ route('styleguide') }}">
+                        <div class="sa-campo">
+                            <label class="sa-label" for="sa-records-ranking-ejemplo">Ranking</label>
+                            <select class="sa-select" id="sa-records-ranking-ejemplo">
+                                <optgroup label="Equipo"><option selected>Ranking elegido</option><option>Otro ranking</option></optgroup>
+                                <optgroup label="Jugadores"><option>Un ranking de jugadores</option></optgroup>
+                            </select>
+                        </div>
+                        <button class="sa-boton" type="button">Ver</button>
+                    </form>
+                </div>
+                @include('records._tabla', [
+                    'ranking' => ['titulo' => 'Ranking sin columna extra', 'bajada' => 'La bajada dice qué cuenta.', 'columna' => 'Jugador', 'extra' => null, 'cifra' => 'Tiempo'],
+                    'filas' => $recordSinExtra, 'total' => 2, 'nota' => null,
+                ])
+                @include('records._tabla', [
+                    'ranking' => ['titulo' => 'Ranking con columna extra', 'bajada' => 'El jugador y el partido son dos enlaces.', 'columna' => 'Jugador', 'extra' => 'Partido', 'cifra' => 'Goles'],
+                    'filas' => $recordConExtra, 'total' => 2, 'nota' => 'Sólo los partidos con el dato cargado: 2 de 3.',
+                ])
+            </div>
+        </div>
+    </x-seccion>
+
     <x-seccion id="ficha-de-partido" title="Componente: ficha de partido"
                note="La cabecera de /partido/{slug} (✔ Nico, 2026-12-29: el marcador en la franja azul): el año y la competencia arriba, el marcador con los goleadores debajo de cada equipo (una línea por autor), la fecha, el lugar y «No oficial» si corresponde. Debajo, la banda con sólo los datos que hay y la nota al pie.">
         <x-ficha-partido :game="$partidoCompleto" kicker="Partidos de 1900 · Competencia de ejemplo" />

@@ -1383,17 +1383,18 @@ html:not(.sa-js-nav) .sa-nav__grupo:focus-within > .sa-nav__menu {
 .sa-records__indice a:focus-visible { outline: 2px solid var(--sa-accent); outline-offset: -2px; }
 @media (min-width: 900px) { .sa-records__solo-movil { display: none !important; } }
 @media (max-width: 899px) { .sa-records__indice { display: none; } }
-.sa-records__estadio { padding: var(--sa-3) var(--sa-4); margin-bottom: var(--sa-4); }
-.sa-records__estadio .sa-form { margin: 0; }
-.sa-records__estadio .sa-form .sa-campo { flex: 1 1 260px; }
-.sa-records__ficha { margin-left: auto; white-space: nowrap; }
-@media (max-width: 640px) { .sa-records__estadio .sa-form .sa-campo { flex-basis: 100%; } .sa-records__ficha { margin-left: 0; } }
+/* El selector de ranking del celular, en un recuadro arriba de la tabla. */
+.sa-records__selector { padding: var(--sa-3) var(--sa-4); margin-bottom: var(--sa-4); }
+.sa-records__selector .sa-form { margin: 0; }
+.sa-records__selector .sa-form .sa-campo { flex: 1 1 100%; }
 
 /* Una línea gris debajo del nombre, siempre visible (/records: «1998 – 2013», «45 partidos dirigidos»). */
 /* La cifra de un récord que es una duración («21 años»): en una sola línea; lo que sigue al «y»
    va debajo con `.sa-records__sub`. */
 .sa-records__cifra { white-space: nowrap; }
 .sa-records__sub { display: block; margin-top: 2px; font-size: .8rem; font-weight: 400; color: var(--sa-ink-soft); white-space: normal; }
+/* La columna extra de un ranking («Partido», «Debut»): en una línea, y el nombre toma el resto. */
+.sa-records__tabla .sa-table .sa-historial__det { white-space: nowrap; padding-right: var(--sa-4); }
 
 /* MOBILE: quedan Rival, PJ y Dif. V-D, sin scroll al costado; el nombre largo se corta con «…». */
 @media (max-width: 640px) {

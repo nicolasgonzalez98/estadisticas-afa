@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ArbitroController;
 use App\Http\Controllers\ClubController;
+use App\Http\Controllers\RecordController;
 use App\Http\Controllers\CopaController;
 use App\Http\Controllers\EstadioController;
 use App\Http\Controllers\GoleadorController;
@@ -29,6 +30,8 @@ Route::get('/jugadores', [JugadorController::class, 'index'])->name('jugadores.i
 Route::get('/jugador/{slug}', [JugadorController::class, 'show'])->name('jugadores.show');
 Route::get('/clubes', [ClubController::class, 'index'])->name('clubes.index');
 Route::get('/club/{slug}', [ClubController::class, 'show'])->name('clubes.show');
+Route::get('/records', [RecordController::class, 'index'])->name('records.index');
+Route::get('/records/racha/{ranking}/{partido}', [RecordController::class, 'racha'])->name('records.racha');
 Route::get('/rivales', [RivalController::class, 'index'])->name('rivales.index');
 Route::get('/rival/{slug}', [RivalController::class, 'show'])->name('rivales.show');
 Route::get('/copas', [CopaController::class, 'index'])->name('copas.index');

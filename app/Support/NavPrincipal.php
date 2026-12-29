@@ -34,7 +34,7 @@ class NavPrincipal
                 ['title' => 'Goleadores', 'route' => 'goleadores.index'],
                 ['title' => 'Árbitros', 'route' => 'arbitros.index', 'activa_en' => ['arbitros.index', 'arbitros.show']],
                 ['title' => 'Estadios', 'route' => 'estadios.index', 'activa_en' => ['estadios.index', 'estadios.show']],
-                ['title' => 'Récords y curiosidades', 'route' => 'records.index'],
+                ['title' => 'Récords y curiosidades', 'route' => 'records.index', 'activa_en' => ['records.index', 'records.racha']],
                 ['title' => 'Fuentes', 'route' => 'fuentes.index'],
             ],
         ],

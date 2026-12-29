@@ -692,6 +692,23 @@ Copa América 1916-1923 pasó a la etapa 2.
   oficiales aparte. La ficha del jugador enlaza los clubes de «Representó a:». Portada: tarjeta
   Clubes, y Partidos ocupa dos columnas sólo si así completa filas de 4 (con 8 tarjetas ya no).
   Sin escudos (dudas §6). `ClubesTest`.
+- ✅ **Récords** `/records` (2026-12-29, ✔ Nico: «seguí con récords» y «commiteá»). Copiado de Archivo
+  Quemero (`App\Support\RegistroDeRecords`): el índice de rankings al costado desde 900 px (en el
+  celular, un selector que cambia en vivo) y la tabla del elegido, de a 25, con puesto compartido en los
+  empates. Cuentan los oficiales. 12 rankings: Equipo (mayores goleadas, peores derrotas, partidos con
+  más goles, invictos, victorias seguidas, sin ganar, derrotas seguidas) y Jugadores (trayectorias, gol
+  en el debut, 3+ goles en un partido, goles más rápidos, más veces capitán). Cada racha tiene su página
+  `/records/racha/{ranking}/{primer-partido}` con sus partidos («Invicto de 8 partidos»). Lo que falta
+  va al pie, contado: partidos sin formación (53 de 54), goles sin autor (los 3 del 27/05/1910) y
+  capitanes (20 de 54). Cotejo con Pelayes: las 4 derrotas seguidas de 1911-1912 coinciden; invicto y
+  victorias seguidas dan uno más porque cuentan Río 1908 (oficial por decisión de Nico). Afuera, por
+  falta de datos: tarjetas, cambios, edades, jugadores por DT; «más partidos» y «más goles» ya son
+  /jugadores y /goleadores. Sin tarjeta en la portada. Clase nueva `.sa-records__tabla` (la columna
+  extra en una línea); `.sa-records__estadio` pasó a `.sa-records__selector` y se borró
+  `.sa-records__ficha`. `RecordsTest`.
+- ⏳ **Técnicos espera a 1924** (✔ Nico, 2026-12-29: «Esperar a 1924»): Pelayes pone «-» como DT en
+  todos los oficiales hasta 1923; el primero es Ángel Vázquez (1924-25). La página se diseña cuando haya
+  DTs cargados; mientras, sigue apagada en el menú.
 - Sigue: árbitros y capitanes de 1911-1916 (espera la guía de Nico), no oficiales 1912-1914 (Ciullini) y
   las páginas (artifact). Antes decía: la Copa América 1916 con tabla y planteles (regla de abajo); después, las páginas. Antes: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
   pasar las fuentes de cada partido a un mapa) o seguir con las páginas (1.2 portada, 1.4 copas,
