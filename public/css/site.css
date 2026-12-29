@@ -1499,6 +1499,36 @@ html:not(.sa-js-nav) .sa-nav__grupo:focus-within > .sa-nav__menu {
 .sa-source__title { font-weight: 600; }
 .sa-source__note { font-size: .85rem; color: var(--sa-ink-soft); }
 
+/* ----- /fuentes: un renglón por fuente (`.sa-fuentes`, 2026-12-29) -----
+   Adentro de un `.sa-desplegable` por sitio. El título (enlace afuera) con el autor al lado, a la
+   vista; la cifra de partidos a la derecha; debajo, qué respalda, las fichas sueltas como etiquetas
+   (`.sa-sources`) y la licencia en chico. No es un renglón-enlace: lleva varios enlaces. */
+.sa-fuentes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--sa-rule-soft); }
+.sa-fuentes__fila { padding: var(--sa-3) var(--sa-4) var(--sa-3) calc(var(--sa-4) + 22px); }
+.sa-fuentes__fila + .sa-fuentes__fila { border-top: 1px solid var(--sa-rule-soft); }
+.sa-fuentes__cabeza { display: flex; align-items: baseline; gap: var(--sa-3); }
+.sa-fuentes__nombre { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.sa-fuentes__titulo { font-weight: 600; }
+/* El subrayado va sólo en el texto (`__texto`): `<x-icono>` deja un salto de línea detrás y, con el
+   subrayado en el enlace, ese espacio se veía subrayado después del ícono. Inline (no flex) para que,
+   si el título se parte, el ícono quede pegado a la última palabra. */
+a.sa-fuentes__titulo { text-decoration: none; }
+.sa-fuentes__texto { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a.sa-fuentes__titulo:hover .sa-fuentes__texto { text-decoration-thickness: 2px; }
+a.sa-fuentes__titulo .sa-icono { margin-left: 4px; font-size: .85em; color: var(--sa-ink-soft); }
+.sa-fuentes__autor { font-size: .85rem; color: var(--sa-ink-soft); }
+.sa-fuentes__cifra { margin-left: auto; flex: none; font-size: .85rem; color: var(--sa-ink-soft); white-space: nowrap; }
+.sa-fuentes__cifra strong { color: var(--sa-ink); }
+.sa-fuentes__detalle { margin: 2px 0 0; font-size: .85rem; color: var(--sa-ink-2); }
+.sa-fuentes__fichas { margin-top: var(--sa-2); }
+.sa-fuentes__licencia { margin: var(--sa-1) 0 0; max-width: var(--sa-measure); font-size: .8rem; color: var(--sa-ink-soft); overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+    .sa-fuentes__fila { padding-left: var(--sa-4); }
+    /* La cifra baja debajo del título, a la izquierda: sola a la derecha dejaba un renglón vacío. */
+    .sa-fuentes__cabeza { flex-wrap: wrap; row-gap: 2px; }
+    .sa-fuentes__cifra { flex-basis: 100%; margin-left: 0; }
+}
+
 /* ==========================================================================
    /estilo — la pagina del Design System
    ========================================================================== */

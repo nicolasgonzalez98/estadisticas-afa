@@ -530,6 +530,30 @@
         </div>
     </x-seccion>
 
+    @php
+        $grupoDeFuentes = (object) [
+            'nombre' => 'Sitio de ejemplo', 'completo' => 'El nombre completo del sitio', 'unidad' => ['página', 'páginas'],
+            'fuentes' => 3, 'partidos' => 5,
+            'filas' => collect([
+                (object) ['titulo' => 'Página de ejemplo', 'url' => '#', 'autor' => 'Autor de ejemplo', 'partidos' => 3,
+                    'ediciones' => collect(), 'campos' => 'Fecha, lugar, goles y árbitro',
+                    'licencia' => 'You are free to copy this document in whole or part provided that proper acknowledgement is given to the author.',
+                    'revisada' => 'el 14/11/2026', 'fichas' => null],
+                (object) ['titulo' => 'Fichas de los partidos', 'url' => null, 'autor' => 'Asociación de ejemplo', 'partidos' => 2,
+                    'ediciones' => collect(), 'campos' => 'Árbitro', 'licencia' => null,
+                    'revisada' => 'entre el 09/12/2026 y el 10/12/2026',
+                    'fichas' => collect([(object) ['fecha' => '15/08/1905', 'url' => '#', 'titulo' => 'Ficha de ejemplo'],
+                        (object) ['fecha' => '15/08/1906', 'url' => '#', 'titulo' => 'Otra ficha de ejemplo']])],
+            ]),
+        ];
+    @endphp
+    <x-seccion id="fuentes" title="Componente: fuentes"
+               note="La lista de /fuentes: un desplegable por sitio (como /copas) con un renglón por fuente. El título va afuera, con el autor a la vista al lado (lo pide la licencia de RSSSF); la cifra de partidos a la derecha (en el celular, debajo); qué respalda; y la licencia en chico, con la fecha en que se leyó. Las fichas sueltas de un solo partido con el mismo autor y la misma licencia van juntas, como etiquetas con la fecha de cada partido. Datos de ejemplo.">
+        <x-recuadro titulo="Todas las fuentes" cifra="3 fuentes">
+            @include('fuentes._grupo', ['grupo' => $grupoDeFuentes])
+        </x-recuadro>
+    </x-seccion>
+
     <x-seccion id="ficha-de-partido" title="Componente: ficha de partido"
                note="La cabecera de /partido/{slug} (✔ Nico, 2026-12-29: el marcador en la franja azul): el año y la competencia arriba, el marcador con los goleadores debajo de cada equipo (una línea por autor), la fecha, el lugar y «No oficial» si corresponde. Debajo, la banda con sólo los datos que hay y la nota al pie.">
         <x-ficha-partido :game="$partidoCompleto" kicker="Partidos de 1900 · Competencia de ejemplo" />

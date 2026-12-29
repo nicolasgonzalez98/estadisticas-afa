@@ -5,6 +5,7 @@ use App\Http\Controllers\ClubController;
 use App\Http\Controllers\RecordController;
 use App\Http\Controllers\CopaController;
 use App\Http\Controllers\EstadioController;
+use App\Http\Controllers\FuenteController;
 use App\Http\Controllers\GoleadorController;
 use App\Http\Controllers\JugadorController;
 use App\Http\Controllers\PartidoController;
@@ -42,6 +43,7 @@ Route::get('/arbitros', [ArbitroController::class, 'index'])->name('arbitros.ind
 Route::get('/arbitro/{slug}', [ArbitroController::class, 'show'])->name('arbitros.show');
 Route::get('/estadios', [EstadioController::class, 'index'])->name('estadios.index');
 Route::get('/estadio/{slug}', [EstadioController::class, 'show'])->name('estadios.show');
+Route::get('/fuentes', [FuenteController::class, 'index'])->name('fuentes.index');
 
 // El Design System: página de trabajo, en producción da 404 (como en Archivo Quemero).
 Route::get('/estilo', [StyleGuideController::class, 'show'])->name('styleguide')->middleware(SoloEnDesarrollo::class);

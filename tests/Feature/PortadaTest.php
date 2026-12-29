@@ -81,15 +81,15 @@ class PortadaTest extends TestCase
         // Mientras no exista la página, la entrada se ve apagada y no es un enlace.
         $html = $this->get('/')->getContent();
 
-        foreach (['Técnicos', 'Fuentes'] as $seccion) {
+        foreach (['Técnicos'] as $seccion) {
             $this->assertMatchesRegularExpression('/is-apagado"[^>]*>\s*'.preg_quote($seccion, '/').'\s*</u', $html, $seccion);
         }
 
         // Las que ya tienen página se encienden solas: Partidos (1.3), Copas, Jugadores y Rivales (2026-12-28),
-        // Goleadores, Árbitros, Estadios, Clubes y Récords (2026-12-29).
+        // Goleadores, Árbitros, Estadios, Clubes, Récords y Fuentes (2026-12-29).
         foreach (['partidos.index' => 'Partidos', 'copas.index' => 'Copas', 'jugadores.index' => 'Jugadores', 'rivales.index' => 'Rivales',
             'goleadores.index' => 'Goleadores', 'arbitros.index' => 'Árbitros', 'estadios.index' => 'Estadios', 'clubes.index' => 'Clubes',
-            'records.index' => 'Récords y curiosidades'] as $ruta => $seccion) {
+            'records.index' => 'Récords y curiosidades', 'fuentes.index' => 'Fuentes'] as $ruta => $seccion) {
             $this->assertStringContainsString('href="'.route($ruta).'"', $html);
             $this->assertDoesNotMatchRegularExpression('/is-apagado"[^>]*>\s*'.$seccion.'\s*</u', $html);
         }

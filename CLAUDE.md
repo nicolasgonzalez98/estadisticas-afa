@@ -709,6 +709,18 @@ Copa América 1916-1923 pasó a la etapa 2.
 - ⏳ **Técnicos espera a 1924** (✔ Nico, 2026-12-29: «Esperar a 1924»): Pelayes pone «-» como DT en
   todos los oficiales hasta 1923; el primero es Ángel Vázquez (1924-25). La página se diseña cuando haya
   DTs cargados; mientras, sigue apagada en el menú.
+- ✅ **Fuentes** `/fuentes` (2026-12-29, ✔ Nico: «seguí con fuentes» y «commiteá»). Es como se cumple
+  la licencia de RSSSF: cada fuente de `sources` con su autor a la vista, qué respalda, cuántos
+  partidos y su licencia con la fecha en que se leyó (`App\Support\RegistroDeFuentes`). Agrupadas por
+  sitio en desplegables abiertos, como /copas (RSSSF, Asociación Uruguaya de Fútbol, Wikipedia,
+  Partidos de la Roja; sin dirección, «Libros y revistas»), del que respalda más partidos al que menos.
+  El título va sin el nombre del sitio adelante («RSSSF — Copa Newton» → «Copa Newton»). Las fichas
+  sueltas de un solo partido con el mismo autor y la misma licencia van en un renglón, como etiquetas
+  con la fecha (las 28 de la AUF: «No publican aviso de licencia»). La licencia va como está guardada,
+  sin comillas (las de Wikipedia y Partidos de la Roja no son textuales). Las notas internas de cada
+  fuente no se muestran. Al pie, los partidos sin fuente, sólo si hay (hoy, ninguno: 89 de 89). Kicker
+  «Créditos»; sin tarjeta en la portada; se enciende sola en el menú y en el pie. Clases nuevas
+  `.sa-fuentes*` en `/estilo` (las etiquetas reusan `.sa-sources`). `FuentesTest`.
 - Sigue: árbitros y capitanes de 1911-1916 (espera la guía de Nico), no oficiales 1912-1914 (Ciullini) y
   las páginas (artifact). Antes decía: la Copa América 1916 con tabla y planteles (regla de abajo); después, las páginas. Antes: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
   pasar las fuentes de cada partido a un mapa) o seguir con las páginas (1.2 portada, 1.4 copas,
