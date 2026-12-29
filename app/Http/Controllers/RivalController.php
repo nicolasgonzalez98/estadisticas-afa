@@ -7,6 +7,7 @@ use App\Models\Team;
 use App\Support\Balance;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 /**
@@ -21,33 +22,60 @@ class RivalController extends Controller
 {
     public const DONDE = ['argentina' => 'En Argentina', 'afuera' => 'Afuera'];
 
+    /** Los órdenes de /rivales, que se eligen desde los encabezados de la tabla. */
+    public const ORDENES = ['partidos', 'nombre', 'ganados', 'diferencia'];
+
     /**
      * /rivales: cada rival con su balance en los oficiales; los que sólo jugaron no oficiales van
-     * aparte (clubes y combinados, sobre todo).
+     * aparte (clubes y combinados, sobre todo), con su balance en esos partidos.
+     *
+     * `?competencia=` recorta el historial a esa competencia (ofrece sólo las que tienen partidos
+     * oficiales); `?orden=` sale de los encabezados. Con una competencia elegida no se muestran los
+     * no oficiales: son todos amistosos y no responden al filtro.
      */
-    public function index(): View
+    public function index(Request $request): View
     {
-        $filas = Game::with('rival')->get()->groupBy('rival_team_id')->map(fn (Collection $gs) => (object) [
-            'equipo' => $gs->first()->rival,
-            'balance' => Balance::de($gs->where('official', true)),
-            'noOficiales' => $gs->where('official', false)->count(),
-            'periodo' => $this->periodo($gs),
-        ]);
+        $partidos = Game::with(['rival', 'edition.competition'])->get();
+        $oficiales = $partidos->where('official', true);
+
+        $competencias = $oficiales->filter(fn (Game $g) => $g->edition?->competition)
+            ->groupBy(fn (Game $g) => $g->edition->competition->slug)
+            ->map(fn (Collection $gs) => (object) ['competencia' => $gs->first()->edition->competition, 'partidos' => $gs->count()])
+            ->sortBy(fn ($c) => Str::ascii($c->competencia->name))->values();
+
+        $competencia = $competencias->firstWhere('competencia.slug', $request->query('competencia'))?->competencia->slug;
+        $orden = in_array($request->query('orden'), self::ORDENES, true) ? $request->query('orden') : 'partidos';
+
+        $porRival = fn (Collection $gs) => $gs->groupBy('rival_team_id')
+            ->map(fn (Collection $deUno) => (object) ['equipo' => $deUno->first()->rival, 'balance' => Balance::de($deUno)]);
+
+        $conOficiales = $porRival($competencia
+            ? $oficiales->filter(fn (Game $g) => $g->edition?->competition?->slug === $competencia)
+            : $oficiales);
+        $soloNoOficiales = $competencia ? collect() : $porRival(
+            $partidos->where('official', false)->whereNotIn('rival_team_id', $oficiales->pluck('rival_team_id')->unique())
+        );
 
         return view('rivales.index', [
-            'conOficiales' => $filas->filter(fn ($f) => $f->balance['pj'] > 0)->sortByDesc(fn ($f) => $f->balance['pj'])->values(),
-            'soloNoOficiales' => $filas->filter(fn ($f) => $f->balance['pj'] === 0)->sortBy('periodo')->values(),
+            'conOficiales' => $this->ordenar($conOficiales, $orden),
+            'soloNoOficiales' => $this->ordenar($soloNoOficiales, $orden),
+            'competencias' => $competencias,
+            'filtros' => ['competencia' => $competencia, 'orden' => $orden],
         ]);
     }
 
-    private function periodo(Collection $partidos): ?string
+    /** Ordena las filas de /rivales; a igualdad, más partidos primero y después por nombre. */
+    private function ordenar(Collection $filas, string $orden): Collection
     {
-        $anios = $partidos->map(fn (Game $g) => $g->played_on?->format('Y'))->filter();
-        if ($anios->isEmpty()) {
-            return null;
-        }
+        $nombre = fn ($a, $b) => strcmp(Str::ascii($a->equipo->name), Str::ascii($b->equipo->name));
+        $pj = fn ($a, $b) => $b->balance['pj'] <=> $a->balance['pj'];
 
-        return $anios->min() === $anios->max() ? $anios->min() : $anios->min().'–'.$anios->max();
+        return $filas->sortBy(match ($orden) {
+            'nombre' => [$nombre],
+            'ganados' => [fn ($a, $b) => $b->balance['g'] <=> $a->balance['g'], $pj, $nombre],
+            'diferencia' => [fn ($a, $b) => ($b->balance['g'] - $b->balance['p']) <=> ($a->balance['g'] - $a->balance['p']), $pj, $nombre],
+            default => [$pj, $nombre],
+        })->values();
     }
 
     public function show(Request $request, string $slug): View

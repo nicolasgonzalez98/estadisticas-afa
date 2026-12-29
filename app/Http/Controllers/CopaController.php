@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Competition;
 use App\Models\CompetitionEdition;
-use App\Models\Game;
 use App\Support\Balance;
 use Illuminate\Support\Collection;
 use App\Models\GameEvent;
@@ -24,23 +23,47 @@ use Illuminate\View\View;
  */
 class CopaController extends Controller
 {
-    /** /copas: cada competencia con sus ediciones, los partidos oficiales y los títulos de Argentina. */
+    /**
+     * Los grupos de /copas en el orden en que se muestran, cada uno con los `competitions.type` que
+     * junta. Un tipo que no esté acá cae en «Otras competencias»; un grupo vacío no se dibuja.
+     */
+    public const GRUPOS = [
+        'Torneos' => ['copa_america', 'torneo'],
+        'Copas bilaterales' => ['copa_bilateral'],
+        'Amistosos' => ['amistoso'],
+    ];
+
+    /**
+     * /copas: las competencias agrupadas por tipo, cada una con sus ediciones, sus partidos y el
+     * período (como /competencias de Archivo Quemero, 2026-12-28: el balance vive en la ficha).
+     */
     public function index(): View
     {
-        $argentinas = Game::distinct()->pluck('argentina_team_id');
-        $filas = Competition::with(['editions.games'])->get()->map(function (Competition $c) use ($argentinas) {
-            $partidos = $c->editions->flatMap->games;
+        $filas = Competition::with(['editions.games'])->get()
+            ->filter(fn (Competition $c) => $c->editions->isNotEmpty())
+            ->map(function (Competition $c) {
+                $partidos = $c->editions->flatMap->games;
 
-            return (object) [
-                'competencia' => $c,
-                'ediciones' => $c->editions->count(),
-                'balance' => Balance::de($partidos->where('official', true)),
-                'titulos' => $c->editions->whereIn('champion_team_id', $argentinas)->count(),
-                'periodo' => $this->periodo($c->editions),
-            ];
-        })->filter(fn ($f) => $f->ediciones > 0)->sortBy('periodo')->values();
+                return (object) [
+                    'competencia' => $c,
+                    'ediciones' => $c->editions->count(),
+                    'partidos' => $partidos->count(),
+                    'noOficiales' => $partidos->where('official', false)->count(),
+                    'desde' => $c->editions->min('year_start'),
+                    'periodo' => $this->periodo($c->editions),
+                ];
+            })
+            ->sortBy([['desde', 'asc'], fn ($a, $b) => strcmp($a->competencia->name, $b->competencia->name)]);
 
-        return view('copas.index', ['filas' => $filas]);
+        $grupoDe = fn ($f) => collect(self::GRUPOS)->search(fn ($tipos) => in_array($f->competencia->type, $tipos, true)) ?: 'Otras competencias';
+        $grupos = $filas->groupBy($grupoDe);
+
+        return view('copas.index', [
+            'grupos' => collect([...array_keys(self::GRUPOS), 'Otras competencias'])
+                ->filter(fn ($titulo) => $grupos->has($titulo))
+                ->map(fn ($titulo) => (object) ['titulo' => $titulo, 'filas' => $grupos[$titulo]->values()])
+                ->values(),
+        ]);
     }
 
     /** /copa/{competencia}: sus ediciones, con organizador, campeón y cómo le fue a Argentina. */

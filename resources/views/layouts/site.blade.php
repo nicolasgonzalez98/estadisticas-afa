@@ -100,6 +100,8 @@
     <x-pie />
 
     <script src="{{ \App\Support\Recurso::url('js/nav.js') }}" defer></script>
+    {{-- Los formularios de filtros (`.sa-form--filtros`) filtran sin recargar; sin JS andan con su botón. --}}
+    <script src="{{ \App\Support\Recurso::url('js/filtros-vivos.js') }}" defer></script>
     @stack('scripts')
 </body>
 </html>

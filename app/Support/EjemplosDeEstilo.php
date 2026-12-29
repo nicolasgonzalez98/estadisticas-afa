@@ -119,6 +119,25 @@ class EjemplosDeEstilo
         return new Source(['title' => 'Fuente de ejemplo', 'author' => 'Autor de ejemplo', 'url' => '#']);
     }
 
+    /**
+     * Tres renglones de `<x-historial-tabla>`: con diferencia a favor, en contra y pareja.
+     *
+     * @return \Illuminate\Support\Collection<int, object>
+     */
+    public static function historial(): \Illuminate\Support\Collection
+    {
+        $fila = fn (string $nombre, string $slug, array $b) => (object) [
+            'equipo' => new Team(['name' => $nombre, 'slug' => $slug, 'kind' => Team::SELECCION]),
+            'balance' => $b,
+        ];
+
+        return collect([
+            $fila('Selección de ejemplo', 'seleccion-de-ejemplo', ['pj' => 12, 'g' => 7, 'e' => 3, 'p' => 2, 'gf' => 25, 'gc' => 11]),
+            $fila('Otra selección', 'otra-seleccion', ['pj' => 5, 'g' => 1, 'e' => 1, 'p' => 3, 'gf' => 4, 'gc' => 9]),
+            $fila('Combinado con un nombre largo para ver cómo se corta', 'combinado-de-ejemplo', ['pj' => 2, 'g' => 1, 'e' => 0, 'p' => 1, 'gf' => 3, 'gc' => 3]),
+        ]);
+    }
+
     /** @return array{0: Team, 1: Team} Argentina (con bandera) y un club rival (sin bandera). */
     private static function equipos(): array
     {

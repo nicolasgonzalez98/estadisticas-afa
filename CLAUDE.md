@@ -130,6 +130,22 @@ sólo estaba en la memoria de ese proyecto, y vale acá:
   celular. Lo elegido: filtros en vivo sin recargar, un bloque de cifras por ficha, menos textos
   aclaratorios, índice al costado en récords.
 
+### Cómo seguir estilando (respuesta de Archivo Quemero, 2026-12-28)
+
+La guía página por página está en **[`docs/estilo-desde-archivo-quemero.md`](docs/estilo-desde-archivo-quemero.md)**:
+qué componentes de Blade faltan copiar, qué choca con el Design System, qué rechazó Nico allá y cómo
+andan los filtros en vivo. Lo que Nico decidió sobre eso (2026-12-28):
+- **Cabecera de las fichas**: queda la franja azul con las cifras, **más liviana**: sin la raya celeste
+  de abajo, sin la fila «Total» que repite las cifras y, sin foto, sin dibujar nada («Sin foto», no).
+- **Ficha técnica**: sólo las filas con dato; lo que falta, en **una sola línea** al final («Sin dato:
+  nacimiento, fallecimiento y puesto»).
+- **Sin la píldora** Ganó/Empató/Perdió (aunque estaba en el mockup C): los partidos van por año
+  (`x-partidos-por-anio`), con el marcador teñido y la raya de color al costado.
+- **Orden de las tandas**: 1) listados y filtros en vivo; 2) las fichas hechas (jugador, rival, copa);
+  3) páginas nuevas con datos (árbitros, goleadores, canchas); 4) portada (antes, preguntarle qué no
+  le gustó de la que se le mostró). Técnicos espera datos: no hay ningún DT cargado.
+- Lo que sí eligió en los mockups C y queda: la tarjeta del campeón y las pestañas de los planteles.
+
 ### 🎨 Revisión de diseño
 
 El Design System **se copia del de Archivo Quemero** (Nico, 2026-11-12): tokens, componentes, la
@@ -582,6 +598,14 @@ Copa América 1916-1923 pasó a la etapa 2.
 - ✅ **Sin scroll horizontal** (✔ Nico, 2026-12-28): `html { overflow-x: clip }` y las tablas entran en
   el ancho (sin `min-width`); en pantalla angosta las columnas secundarias llevan `.sa-solo-ancho` y se
   esconden. Los enlaces sobre la cabecera azul van en el color del texto con raya celeste.
+- ✅ **Tanda 1 del estilo: listados y filtros** (2026-12-28, ✔ Nico: «me gustó»). Filtros en
+  vivo copiados de Archivo Quemero (`public/js/filtros-vivos.js`, en el layout: sólo actúa sobre
+  `form.sa-form--filtros`). `/rivales` con `<x-historial-tabla>` (orden desde los encabezados:
+  Rival, PJ, G, Dif. G-P; filtro de competencia, que esconde los no oficiales). `/jugadores` con las
+  mismas clases, buscador (sin acentos, también por alias), competencia y de a 50. `/copas` en
+  desplegables por grupo (Torneos, Copas bilaterales, Amistosos; `CopaController::GRUPOS`). La barra de
+  filtros va adentro del recuadro. `ListadosTest`. Quedan con `.sa-pestanas` como filtro el `?donde=`
+  del rival y el `?plantel=` de la copa: van en la tanda de las fichas.
 - Sigue: árbitros y capitanes de 1911-1916 (espera la guía de Nico), no oficiales 1912-1914 (Ciullini) y
   las páginas (artifact). Antes decía: la Copa América 1916 con tabla y planteles (regla de abajo); después, las páginas. Antes: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
   pasar las fuentes de cada partido a un mapa) o seguir con las páginas (1.2 portada, 1.4 copas,

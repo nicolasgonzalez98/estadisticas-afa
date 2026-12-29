@@ -226,6 +226,32 @@
         </x-recuadro>
     </x-seccion>
 
+    {{-- ---------- x-historial-tabla + barra de filtros ---------- --}}
+    <x-seccion id="registro-ordenable" title="Componente: registro ordenable y barra de filtros"
+               note="Copiados de Archivo Quemero. La barra (`.sa-form--filtros.sa-form--barra`) va adentro del recuadro, de borde a borde, y filtra sin recargar con public/js/filtros-vivos.js; sin JavaScript anda con su botón. Los encabezados de la tabla ordenan (el activo, con su flecha y `aria-sort`). En pantalla angosta quedan el nombre, PJ y Dif. G-P, y lo demás baja debajo del nombre (`.sa-historial__sub`). /rivales usa `<x-historial-tabla>`; /jugadores, las mismas clases. Cifras de ejemplo.">
+        <x-historial-tabla :filas="App\Support\EjemplosDeEstilo::historial()" :filtros="['orden' => 'partidos']" titulo="Registro de ejemplo">
+            Una línea opcional que dice sobre qué está contada la tabla.
+            <x-slot:barra>
+                <form class="sa-form sa-form--filtros sa-form--barra" method="get" action="{{ route('styleguide') }}">
+                    <div class="sa-campo">
+                        <label class="sa-label" for="sa-demo-barra-competencia">Competencia</label>
+                        <select class="sa-select" id="sa-demo-barra-competencia">
+                            <option>Todas las competencias</option>
+                            <option>Competencia de ejemplo (12)</option>
+                        </select>
+                    </div>
+                    <div class="sa-campo">
+                        <label class="sa-label" for="sa-demo-barra-busqueda">Buscar jugador</label>
+                        <input class="sa-select sa-input" type="search" id="sa-demo-barra-busqueda" placeholder="Nombre o apellido…">
+                    </div>
+                    <button class="sa-boton" type="button">Buscar</button>
+                    <a class="sa-boton is-suave" href="{{ route('styleguide') }}">Limpiar</a>
+                </form>
+            </x-slot:barra>
+        </x-historial-tabla>
+        <x-historial-tabla :filas="collect()" titulo="Sin resultados" />
+    </x-seccion>
+
     {{-- ---------- .sa-enlaces + .sa-desplegable ---------- --}}
     <x-seccion title="Lista de enlaces y desplegable"
                note="`.sa-enlaces`: un renglón por destino con detalle gris y chevron (todo el renglón es el enlace). `.sa-desplegable`: un <details> nativo con título, cifra y chevron que gira. Lo va a usar /copas.">

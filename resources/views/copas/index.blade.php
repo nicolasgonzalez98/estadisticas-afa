@@ -1,6 +1,10 @@
 @extends('layouts.site')
 
-{{-- /copas: cada competencia con sus ediciones, los partidos oficiales y los títulos de Argentina. --}}
+{{--
+    /copas: las competencias agrupadas por tipo, en desplegables, como /competencias de Archivo
+    Quemero (2026-12-28). Cada renglón lleva a la ficha de la competencia, donde está el balance.
+    Los grupos arrancan abiertos: son pocas competencias y así se ven todas de una.
+--}}
 
 @section('title', 'Copas — Estadísticas Selección Argentina')
 @section('description', 'Las competencias que jugó la Selección Argentina, con sus ediciones.')
@@ -11,21 +15,39 @@
         <h1 class="sa-score__club">Copas</h1>
     </article>
 
-    <x-seccion title="Competencias" :cifra="$filas->count()" cifra-rotulo="competencias" note="Partidos oficiales de Argentina en cada una. Los títulos cuentan sólo las ediciones con campeón cargado.">
-        <x-tabla>
-            <thead><tr><th scope="col">Competencia</th><th scope="col">Ediciones</th><th scope="col">PJ</th><th scope="col" class="sa-solo-ancho">G-E-P</th><th scope="col">Títulos</th><th scope="col" class="sa-solo-ancho">Período</th></tr></thead>
-            <tbody>
-                @foreach ($filas as $f)
-                    <tr>
-                        <th scope="row"><a href="{{ route('copas.competencia', $f->competencia->slug) }}">{{ $f->competencia->name }}</a></th>
-                        <td>{{ $f->ediciones }}</td>
-                        <td>{{ $f->balance['pj'] }}</td>
-                        <td class="sa-solo-ancho">{{ App\Support\Balance::gep($f->balance) }}</td>
-                        <td>{{ $f->titulos ?: '' }}</td>
-                        <td class="sa-solo-ancho">{{ $f->periodo }}</td>
-                    </tr>
-                @endforeach
-            </tbody>
-        </x-tabla>
-    </x-seccion>
+    @if ($grupos->isEmpty())
+        <x-seccion title="Todavía no hay competencias cargadas">
+            <x-vacio title="El archivo no tiene ningún partido">
+                Una competencia aparece acá cuando tiene al menos un partido cargado.
+            </x-vacio>
+        </x-seccion>
+    @else
+        <x-seccion title="Todas las competencias">
+            @foreach ($grupos as $grupo)
+                @php $n = $grupo->filas->count(); @endphp
+                <details class="sa-desplegable" open>
+                    <summary class="sa-desplegable__head">
+                        <span class="sa-desplegable__chevron" aria-hidden="true"></span>
+                        <h2 class="sa-desplegable__titulo">{{ $grupo->titulo }}</h2>
+                        <span class="sa-desplegable__cifra"><strong>{{ $n }}</strong> {{ $n === 1 ? 'competencia' : 'competencias' }}</span>
+                    </summary>
+                    <ul class="sa-enlaces">
+                        @foreach ($grupo->filas as $f)
+                            <li>
+                                <a href="{{ route('copas.competencia', $f->competencia->slug) }}">
+                                    <span class="sa-enlaces__nombre">{{ $f->competencia->name }}</span>
+                                    <span class="sa-enlaces__detalle">
+                                        {{ $f->ediciones }} {{ $f->ediciones === 1 ? 'edición' : 'ediciones' }}
+                                        · {{ $f->partidos }} {{ $f->partidos === 1 ? 'partido' : 'partidos' }}@if ($f->noOficiales) ({{ $f->noOficiales }} no {{ $f->noOficiales === 1 ? 'oficial' : 'oficiales' }})@endif
+                                        @if ($f->periodo) · {{ $f->periodo }} @endif
+                                    </span>
+                                    <span class="sa-enlaces__chevron" aria-hidden="true"></span>
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </details>
+            @endforeach
+        </x-seccion>
+    @endif
 @endsection

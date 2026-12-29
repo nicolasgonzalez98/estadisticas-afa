@@ -5,7 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\GameEvent;
 use App\Models\LineupEntry;
 use App\Models\Person;
+use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 /**
@@ -19,15 +22,36 @@ use Illuminate\View\View;
  */
 class JugadorController extends Controller
 {
-    public const ORDEN = ['pj' => 'Más partidos', 'goles' => 'Más goles', 'apellido' => 'Por apellido'];
+    /** Los órdenes de /jugadores, que se eligen desde los encabezados de la tabla. */
+    public const ORDENES = ['pj', 'goles', 'apellido'];
 
-    /** /jugadores: todos los que jugaron para Argentina, con partidos oficiales, goles y período. */
-    public function index(\Illuminate\Http\Request $request): View
+    public const POR_PAGINA = 50;
+
+    /**
+     * /jugadores: todos los que jugaron para Argentina, con partidos oficiales, goles y período.
+     *
+     * Filtros (formulario GET, en vivo con filtros-vivos.js): `?competencia=` cuenta sólo los partidos
+     * de esa competencia (ofrece las que tienen formaciones de Argentina), `?busqueda=` busca en el
+     * nombre y en los otros nombres con que figura (sin acentos ni mayúsculas). `?orden=` sale de los
+     * encabezados. De a 50 por página.
+     */
+    public function index(Request $request): View
     {
-        $renglones = LineupEntry::whereNotNull('person_id')->with(['game', 'person'])->get()
+        $renglones = LineupEntry::whereNotNull('person_id')->with(['game.edition.competition', 'person.aliases'])->get()
             ->filter(fn (LineupEntry $e) => $e->game && $e->team_id === $e->game->argentina_team_id);
+
+        $competencias = $renglones->map(fn (LineupEntry $e) => $e->game->edition?->competition)->filter()
+            ->unique('id')->sortBy(fn ($c) => Str::ascii($c->name))->values();
+        $competencia = $competencias->firstWhere('slug', $request->query('competencia'))?->slug;
+        $busqueda = Str::limit(trim((string) $request->query('busqueda')), 60, '') ?: null;
+        $orden = in_array($request->query('orden'), self::ORDENES, true) ? $request->query('orden') : 'pj';
+
+        if ($competencia) {
+            $renglones = $renglones->filter(fn (LineupEntry $e) => $e->game->edition?->competition?->slug === $competencia);
+        }
         $goles = GameEvent::whereNotNull('person_id')->whereIn('type', ['gol', 'penal_convertido'])
-            ->whereHas('game', fn ($q) => $q->where('official', true))->get()->countBy('person_id');
+            ->whereIn('game_id', $renglones->filter(fn ($e) => $e->game->official)->pluck('game_id')->unique())
+            ->get()->countBy('person_id');
 
         $filas = $renglones->groupBy('person_id')->map(function (Collection $es, int $id) use ($goles) {
             $anios = $es->map(fn ($e) => $e->game->played_on?->format('Y'))->filter();
@@ -41,14 +65,30 @@ class JugadorController extends Controller
             ];
         });
 
-        $orden = array_key_exists($request->query('orden'), self::ORDEN) ? $request->query('orden') : 'pj';
-        $filas = match ($orden) {
-            'goles' => $filas->sortBy([['goles', 'desc'], ['pj', 'desc']]),
-            'apellido' => $filas->sortBy(fn ($f) => \Illuminate\Support\Str::ascii($f->persona->last_name.' '.$f->persona->first_name)),
-            default => $filas->sortBy([['pj', 'desc'], ['goles', 'desc']]),
-        };
+        if ($busqueda) {
+            $normal = fn (?string $s) => Str::lower(Str::ascii((string) $s));
+            $buscado = $normal($busqueda);
+            $filas = $filas->filter(fn ($f) => collect([$f->persona->fullName(), $f->persona->first_name.' '.$f->persona->last_name])
+                ->merge($f->persona->aliases->pluck('name'))
+                ->contains(fn ($nombre) => str_contains($normal($nombre), $buscado)));
+        }
 
-        return view('jugadores.index', ['filas' => $filas->values(), 'orden' => $orden]);
+        $apellido = fn ($a, $b) => strcmp(Str::ascii($a->persona->last_name.' '.$a->persona->first_name), Str::ascii($b->persona->last_name.' '.$b->persona->first_name));
+        $filas = $filas->sortBy(match ($orden) {
+            'goles' => [fn ($a, $b) => $b->goles <=> $a->goles, fn ($a, $b) => $b->pj <=> $a->pj, $apellido],
+            'apellido' => [$apellido],
+            default => [fn ($a, $b) => $b->pj <=> $a->pj, fn ($a, $b) => $b->goles <=> $a->goles, $apellido],
+        })->values();
+
+        $pagina = LengthAwarePaginator::resolveCurrentPage();
+        $jugadores = new LengthAwarePaginator($filas->forPage($pagina, self::POR_PAGINA)->values(), $filas->count(),
+            self::POR_PAGINA, $pagina, ['path' => $request->url(), 'query' => $request->query()]);
+
+        return view('jugadores.index', [
+            'jugadores' => $jugadores,
+            'competencias' => $competencias,
+            'filtros' => ['competencia' => $competencia, 'busqueda' => $busqueda, 'orden' => $orden],
+        ]);
     }
 
     public function show(string $slug): View
