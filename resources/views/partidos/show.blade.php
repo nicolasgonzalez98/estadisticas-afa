@@ -51,7 +51,7 @@
 
 @section('content')
 
-    <x-ficha-partido :game="$partido" :kicker="$kicker" />
+    <x-ficha-partido :game="$partido" :kicker="$kicker" :anterior="$anterior" :siguiente="$siguiente" />
 
     <x-recuadro titulo="Formaciones">
         <x-formaciones :game="$partido" />

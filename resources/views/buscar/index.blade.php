@@ -2,7 +2,7 @@
 
 {{--
     /buscar (1.8 del plan, 2026-12-29): todos los resultados, agrupados por tipo en desplegables
-    abiertos (como /fuentes). El formulario de acá filtra en vivo (`.sa-form--filtros`) y hace falta
+    cerrados (como /copas; ✔ Nico, 2026-12-29: cerrados en toda la app). El formulario de acá filtra en vivo (`.sa-form--filtros`) y hace falta
     también en el celular, donde el campo de la barra queda adentro del menú. No se indexa: cada
     búsqueda es una URL distinta. Ver `App\Support\Buscador`.
 --}}
@@ -41,7 +41,7 @@
             </div>
         @else
             @foreach ($grupos as $grupo)
-                <details class="sa-desplegable" open>
+                <details class="sa-desplegable">
                     <summary class="sa-desplegable__head">
                         <span class="sa-desplegable__chevron" aria-hidden="true"></span>
                         <h2 class="sa-desplegable__titulo">{{ $grupo->titulo }}</h2>

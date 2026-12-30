@@ -1,4 +1,4 @@
-@props(['game', 'kicker' => null])
+@props(['game', 'kicker' => null, 'anterior' => null, 'siguiente' => null])
 
 {{--
     LA CABECERA DE UNA FICHA DE PARTIDO (✔ Nico, 2026-12-29: «Marcador en la franja azul»; reemplaza el
@@ -15,6 +15,9 @@
       muestra (✔ Nico, 2026-11-29: «esta aclaración no hace falta»).
     - Lo que no se sabe no se dibuja (como en la edición de una copa).
     - `kicker`: el renglón de arriba (el año y la competencia, con sus enlaces).
+    - `anterior` y `siguiente`: el partido de antes y el de después, del mismo tipo (✔ Nico, 2026-12-29:
+      «arriba, en la franja», y «sólo los del mismo tipo»). Van a los costados del renglón de arriba,
+      con la fecha y el rival; en el celular, debajo de él, uno a cada lado.
 --}}
 @php
     $argentina = $game->argentina;
@@ -64,7 +67,25 @@
 <section class="sa-cabecera sa-cabecera--partido">
     <div class="sa-cabecera__adentro">
         <div class="sa-cabecera__texto">
-            @if ($kicker)
+            @if ($anterior || $siguiente)
+                <nav class="sa-cabecera__vecinos" aria-label="Partido anterior y siguiente">
+                    <span class="sa-cabecera__vecino">
+                        @if ($anterior)
+                            <a href="{{ route('partidos.show', $anterior->slug) }}" rel="prev"
+                               aria-label="Partido anterior: {{ $anterior->rival->name }}, {{ $anterior->dateLabel() }}">← {{ $anterior->dateLabel() }} · {{ $anterior->rival->name }}</a>
+                        @endif
+                    </span>
+                    @if ($kicker)
+                        <p class="sa-cabecera__kicker">{{ $kicker }}</p>
+                    @endif
+                    <span class="sa-cabecera__vecino sa-cabecera__vecino--siguiente">
+                        @if ($siguiente)
+                            <a href="{{ route('partidos.show', $siguiente->slug) }}" rel="next"
+                               aria-label="Partido siguiente: {{ $siguiente->rival->name }}, {{ $siguiente->dateLabel() }}">{{ $siguiente->rival->name }} · {{ $siguiente->dateLabel() }} →</a>
+                        @endif
+                    </span>
+                </nav>
+            @elseif ($kicker)
                 <p class="sa-cabecera__kicker">{{ $kicker }}</p>
             @endif
 

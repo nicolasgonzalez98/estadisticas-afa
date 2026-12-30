@@ -37,6 +37,8 @@ class ListadosTest extends TestCase
             ->assertSee('Sólo en partidos no oficiales')->assertSee('Club de prueba');
 
         $this->get('/copas')->assertOk()->assertSee(route('copas.competencia', 'copa-de-prueba'), false);
+        // ✔ Nico, 2026-12-29: los desplegables arrancan cerrados en toda la app.
+        $this->get('/copas')->assertSee('<details class="sa-desplegable">', false)->assertDontSee('sa-desplegable" open', false);
         $this->get('/copa/copa-de-prueba')->assertOk()
             ->assertSee(route('copas.edicion', ['copa-de-prueba', 1910]), false)
             ->assertSee('Argentina de prueba');   // campeón

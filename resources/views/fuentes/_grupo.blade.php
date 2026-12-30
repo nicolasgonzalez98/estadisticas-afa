@@ -8,7 +8,7 @@
     Las fichas sueltas de un solo partido (la AUF) van juntas, con la fecha de cada partido.
 --}}
 @php [$una, $varias] = $grupo->unidad; @endphp
-<details class="sa-desplegable" open>
+<details class="sa-desplegable">
     <summary class="sa-desplegable__head">
         <span class="sa-desplegable__chevron" aria-hidden="true"></span>
         <h2 class="sa-desplegable__titulo">@if ($grupo->completo)<abbr title="{{ $grupo->completo }}">{{ $grupo->nombre }}</abbr>@else{{ $grupo->nombre }}@endif</h2>

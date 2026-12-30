@@ -254,7 +254,7 @@
 
     {{-- ---------- .sa-enlaces + .sa-desplegable ---------- --}}
     <x-seccion title="Lista de enlaces y desplegable"
-               note="`.sa-enlaces`: un renglón por destino con detalle gris y chevron (todo el renglón es el enlace). `.sa-desplegable`: un <details> nativo con título, cifra y chevron que gira. Lo va a usar /copas.">
+               note="`.sa-enlaces`: un renglón por destino con detalle gris y chevron (todo el renglón es el enlace). `.sa-desplegable`: un <details> nativo con título, cifra y chevron que gira. Arranca cerrado en toda la app (✔ Nico, 2026-12-29); sólo /estadios abre los países con resultados cuando se busca.">
         <div class="sa-spec">
             <p class="sa-spec__label">Lista de enlaces</p>
             <ul class="sa-enlaces">
@@ -263,8 +263,8 @@
             </ul>
         </div>
         <div class="sa-spec">
-            <p class="sa-spec__label">Desplegables (el primero abierto)</p>
-            <details class="sa-desplegable" open>
+            <p class="sa-spec__label">Desplegables (arrancan cerrados en toda la app)</p>
+            <details class="sa-desplegable">
                 <summary class="sa-desplegable__head">
                     <span class="sa-desplegable__chevron" aria-hidden="true"></span>
                     <h2 class="sa-desplegable__titulo">Grupo de ejemplo</h2>
@@ -577,8 +577,9 @@
     </x-seccion>
 
     <x-seccion id="ficha-de-partido" title="Componente: ficha de partido"
-               note="La cabecera de /partido/{slug} (✔ Nico, 2026-12-29: el marcador en la franja azul): el año y la competencia arriba, el marcador con los goleadores debajo de cada equipo (una línea por autor), la fecha, el lugar y «No oficial» si corresponde. Debajo, la banda con sólo los datos que hay y la nota al pie.">
-        <x-ficha-partido :game="$partidoCompleto" kicker="Partidos de 1900 · Competencia de ejemplo" />
+               note="La cabecera de /partido/{slug} (✔ Nico, 2026-12-29: el marcador en la franja azul): el año y la competencia arriba, el marcador con los goleadores debajo de cada equipo (una línea por autor), la fecha, el lugar y «No oficial» si corresponde; a los costados del renglón de arriba, el partido anterior y el siguiente del mismo tipo. Debajo, la banda con sólo los datos que hay y la nota al pie.">
+        <x-ficha-partido :game="$partidoCompleto" kicker="Partidos de 1900 · Competencia de ejemplo"
+                         :anterior="$partidoMinimo" :siguiente="$partidoSinMarcador" />
         <div class="sa-spec">
             <p class="sa-spec__label">Del que sólo se sabe el año: sin marcador, no oficial, con nota</p>
             <x-ficha-partido :game="$partidoMinimo" />

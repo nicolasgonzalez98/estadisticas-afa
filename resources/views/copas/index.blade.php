@@ -3,7 +3,7 @@
 {{--
     /copas: las competencias agrupadas por tipo, en desplegables, como /competencias de Archivo
     Quemero (2026-12-28). Cada renglón lleva a la ficha de la competencia, donde está el balance.
-    Los grupos arrancan abiertos: son pocas competencias y así se ven todas de una.
+    Los grupos arrancan cerrados (✔ Nico, 2026-12-29: «que todo aparezca contraído», en toda la app).
 --}}
 
 @section('title', 'Copas — Estadísticas Selección Argentina')
@@ -25,7 +25,7 @@
         <x-seccion title="Todas las competencias">
             @foreach ($grupos as $grupo)
                 @php $n = $grupo->filas->count(); @endphp
-                <details class="sa-desplegable" open>
+                <details class="sa-desplegable">
                     <summary class="sa-desplegable__head">
                         <span class="sa-desplegable__chevron" aria-hidden="true"></span>
                         <h2 class="sa-desplegable__titulo">{{ $grupo->titulo }}</h2>

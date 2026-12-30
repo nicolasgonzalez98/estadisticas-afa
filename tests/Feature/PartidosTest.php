@@ -137,6 +137,24 @@ class PartidosTest extends TestCase
         $this->get('/partidos/1953')->assertSee(route('partidos.anio', 1950), false)->assertDontSee('rel="next"', false);
     }
 
+    public function test_la_ficha_lleva_al_partido_anterior_y_al_siguiente_del_mismo_tipo(): void
+    {
+        $this->partido(['slug' => 'oficial-1-de-prueba', 'played_on' => '1950-03-01']);
+        $this->partido(['slug' => 'no-oficial-de-prueba', 'played_on' => '1950-04-01', 'official' => false, 'official_basis' => 'No oficial']);
+        $this->partido(['slug' => 'oficial-2-de-prueba', 'played_on' => '1950-05-01']);
+        $this->partido(['slug' => 'oficial-3-de-prueba', 'played_on' => '1950-05-01']); // el mismo día: va después
+
+        // ✔ Nico, 2026-12-29: de un oficial al oficial de antes y al de después, salteando el no oficial.
+        $this->get('/partido/oficial-2-de-prueba')->assertOk()
+            ->assertSee(route('partidos.show', 'oficial-1-de-prueba'), false)
+            ->assertSee(route('partidos.show', 'oficial-3-de-prueba'), false)
+            ->assertDontSee(route('partidos.show', 'no-oficial-de-prueba'), false)
+            ->assertSee('Partido anterior: Rival de prueba, 01/03/1950');
+        $this->get('/partido/oficial-1-de-prueba')->assertDontSee('rel="prev"', false)->assertSee('rel="next"', false);
+        // El no oficial no tiene otro no oficial: sin flechas.
+        $this->get('/partido/no-oficial-de-prueba')->assertDontSee('sa-cabecera__vecinos', false);
+    }
+
     public function test_el_selector_de_categoria_aparece_solo_con_mas_de_una_y_filtra(): void
     {
         $this->partido(['slug' => 'mayor-de-prueba', 'played_on' => '1950-03-01']);

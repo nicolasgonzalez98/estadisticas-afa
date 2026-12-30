@@ -3,7 +3,7 @@
 {{--
     /fuentes (2026-12-29): de dónde sale cada dato. Es como se cumple la licencia de RSSSF
     (docs/mapa-del-sitio.md): cada fuente con su autor a la vista, su licencia y cuándo se leyó,
-    agrupadas por sitio en desplegables abiertos (como /copas). Ver `App\Support\RegistroDeFuentes`.
+    agrupadas por sitio en desplegables cerrados (como /copas). Ver `App\Support\RegistroDeFuentes`.
     Al pie, cuántos partidos no tienen fuente, sólo si hay alguno.
 --}}
 

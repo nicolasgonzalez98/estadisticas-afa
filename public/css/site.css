@@ -1965,6 +1965,18 @@ a.sa-fuentes__titulo .sa-icono { margin-left: 4px; font-size: .85em; color: var(
 .sa-cabecera--partido .sa-cabecera__texto { gap: var(--sa-3); }
 /* El renglón de arriba, centrado como el marcador: es un tablero, no un título. */
 .sa-cabecera--partido .sa-cabecera__kicker { text-align: center; }
+/* El partido anterior y el siguiente, a los costados del renglón de arriba (✔ Nico, 2026-12-29). En el
+   celular, el renglón arriba y las dos flechas debajo, una a cada lado. */
+.sa-cabecera__vecinos {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: baseline; gap: var(--sa-2) var(--sa-4);
+}
+.sa-cabecera__vecino { font-size: .85rem; }
+.sa-cabecera__vecino--siguiente { text-align: right; }
+@media (max-width: 720px) {
+    .sa-cabecera__vecinos { grid-template-columns: 1fr 1fr; }
+    .sa-cabecera__vecinos .sa-cabecera__kicker { grid-column: 1 / -1; order: -1; }
+}
 /* El marcador y los goleadores comparten las columnas, así cada lista cae debajo de su equipo. */
 .sa-marcador,
 .sa-marcador__goleadores {

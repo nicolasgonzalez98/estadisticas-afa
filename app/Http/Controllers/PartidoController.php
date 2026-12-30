@@ -91,7 +91,40 @@ class PartidoController extends Controller
             ])
             ->firstOrFail();
 
-        return view('partidos.show', ['partido' => $partido]);
+        [$anterior, $siguiente] = $this->vecinos($partido);
+
+        return view('partidos.show', ['partido' => $partido, 'anterior' => $anterior, 'siguiente' => $siguiente]);
+    }
+
+    /**
+     * El partido anterior y el siguiente para las flechas de la ficha (✔ Nico, 2026-12-29): de la misma
+     * categoría y del mismo tipo (de un oficial a otro oficial; de un no oficial a otro no oficial), en
+     * el orden de /partidos/{año} (fecha y, el mismo día, el orden de carga).
+     *
+     * @return array{0: ?Game, 1: ?Game}
+     */
+    private function vecinos(Game $partido): array
+    {
+        if ($partido->played_on === null) {
+            return [null, null];
+        }
+        $fecha = $partido->played_on->format('Y-m-d');
+        $base = fn () => Game::query()->with('rival')
+            ->whereNotNull('played_on')
+            ->where('official', $partido->official)
+            ->where('id', '!=', $partido->id)
+            ->when($partido->argentina?->category, fn (Builder $q, Category $c) => $q->ofCategory($c));
+
+        $anterior = $base()
+            ->where(fn (Builder $q) => $q->where('played_on', '<', $fecha)
+                ->orWhere(fn (Builder $q) => $q->where('played_on', $fecha)->where('id', '<', $partido->id)))
+            ->orderByDesc('played_on')->orderByDesc('id')->first();
+        $siguiente = $base()
+            ->where(fn (Builder $q) => $q->where('played_on', '>', $fecha)
+                ->orWhere(fn (Builder $q) => $q->where('played_on', $fecha)->where('id', '>', $partido->id)))
+            ->orderBy('played_on')->orderBy('id')->first();
+
+        return [$anterior, $siguiente];
     }
 
     /** La categoría del `?categoria=`; una que no existe es un 404, no la Mayor en silencio. */
