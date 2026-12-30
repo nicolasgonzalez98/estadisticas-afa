@@ -232,10 +232,63 @@ En `storage/app/imports/`, en orden de carga: `partidos-1901-1904-20261209_20204
 `detalle-1902-1903-20261209_202042.json`, `partidos-1905-1910-20261209_232920.json` y, recargados el
 2026-12-29 por los árbitros (backup previo `seleccion_20261229_193422_antes-de-deshacer.sql.gz`),
 `detalle-1905-1910-20261229_193438.json`, `detalle-no-oficiales-1905-1910-20261229_193440.json`,
-`partidos-1911-1916-20261229_193442.json`, `detalle-1911-1916-20261229_193448.json`,
-`torneo-copa-america-1916-20261229_193449.json` y `detalle-no-oficiales-1911-1916-20261229_193451.json`.
+`partidos-1911-1916-20261229_193442.json`, `partidos-1917-20261229_211649.json` y, recargados el
+2026-12-29 por el orden de las formaciones (backup previo `seleccion_20261229_220405_antes-de-deshacer.sql.gz`),
+`detalle-1911-1916-20261229_220414.json`, `torneo-copa-america-1916-20261229_220415.json`,
+`detalle-no-oficiales-1911-1916-20261229_220417.json`, `detalle-1917-20261229_220602.json` y
+`torneo-copa-america-1917-20261229_220603.json` (recargados por los capitanes).
 Los registros que nombran las secciones de abajo y no están en esta lista ya no sirven.
-Base: 89 partidos (79 con formación), 193 personas, 50 fuentes, 75 partidos con árbitro, 16 canchas.
+Base: 96 partidos (86 con formación), 203 personas, 56 fuentes, 82 partidos con árbitro, 17 canchas.
+
+### Orden en cancha de las formaciones de 1914-1917 · ✅ recargado (2026-12-29)
+
+Nico vio que las formaciones de 1917 estaban en orden alfabético: desde el 20/09/1914 las fichas de
+Albicelestes listan a los jugadores **por apellido**, no por posición, y se copiaron así (también en el
+detalle de 1911-1916). ⚠️ **Al armar un detalle desde Albicelestes, el orden NO se toma de la copia**:
+se toma de una fuente con el orden en cancha (la guía, la AUF, RSSSF, Partidos de la Roja). ✔ Nico: «con
+el orden de AUF/RSSSF». Se reordenaron 20 partidos en `detalle-1911-1916.php` y `detalle-1917.php` (los
+mismos 11, sólo el orden; cada lista lo comprobó y cada partido anota de dónde sale su orden): la AUF
+(1915, los de Uruguay de 1916 y cuatro de 1917), RSSSF (Copa Roca 1914, Copa América 1916 y 1917),
+Partidos de la Roja (los de Chile de 1916; RSSSF pone a Rithner de arquero el 06/07/1916, la guía y Partidos
+de la Roja a Wilson) y la guía (20/09/1914, foto de Nico). Capitanes de la guía: Aquiles Molfino
+(20/09/1914) y Francisco Olazar (los seis oficiales de 1917 que están en la guía). Se recargó la cadena desde el detalle de 1911-1916.
+- **Quedan por apellido** (esperan foto de la guía): Argentina del 01/10/1916 en Avellaneda (la AUF trae a
+  Ernesto Sande donde la guía, según Albicelestes, trae a Cándido García) y Brasil del 20/09/1914 (ninguna
+  fuente copiada da su orden).
+
+### 1917 (partidos, detalle y Copa América) · ✅ cargado (2026-12-29)
+
+✔ Nico (2026-12-29): «vamos con 1917». Tres mapas, en orden: `partidos-1917.php` (los 7 oficiales de
+la lista de Pelayes, n.º 53 a 59; no hay no oficiales entre 1915 y 1920), `detalle-1917.php` y
+`torneo-copa-america-1917.php`. Backups `seleccion_20261229_211648_antes-de-cargar.sql.gz` y
+`seleccion_20261229_213233_antes-de-completar.sql.gz` (la primera carga del detalle, `…_213233`, se
+deshizo para que los nombres largos quedaran como alias). Las fechas y los resultados coinciden con
+Albicelestes.
+- **Trajo**: los 7 con las dos formaciones (154 renglones), 14 goles (12 con minuto; un penal de Lagreca
+  y un gol en contra de Luis Alberto García), los 7 árbitros (Saralegui ×2, Germán Guassone ×2, Vallarino,
+  Carlos Fanta y Juan Livingstone, todos con país) y el público de los tres de la Copa (RSSSF; el 14/10,
+  también la AUF). Cancha nueva: **Parque Pereira** (Montevideo). 10 personas nuevas. Copa América:
+  campeón y organizador Uruguay, la tabla de 4 y los planteles de Argentina (21) y Uruguay (28).
+- **Mismo método que 1911-1916**: Albicelestes como copia de trabajo (no se cita), la guía y el libro de
+  Mantz citados; árbitros de RSSSF (Copa Newton, Honor Uruguayo, `17safull`) y de la AUF (4 copias nuevas
+  en `snapshots/auf/`, mismo sha256 que el índice del agente).
+- **Decisiones de Nico**: los 16 que ya estaban con el mismo nombre son los mismos; los minutos de los
+  goles de Brasil del 03/10 (Neco 8', Lagreca 39' de penal), de RSSSF; la atajada de Isola del 02/09 está
+  en la guía (nota); el **21/10/1917 con Chile no está en la guía** y va entero desde Partidos de la Roja
+  (✔ Nico: «subí lo que diga esa página»), como el 27/05/1910: formaciones, goles sin minuto, cancha
+  (Racing), árbitro Guassone y el penal que erró Olazar (nota). Sigue oficial por Pelayes.
+- **Nombres**: los largos de Partidos de la Roja (Bleo Pedro Fournol, Juan Nelusco Perinetti, Alberto
+  Bernardino Ohaco, Francisco Carlos Olazar, Ernesto Mattozzi) quedan como alias de los que ya estaban;
+  «Juan Alejandro Elordi» va como **Alejandro Elordi** (la AUF y Albicelestes) y «Nicolas Rofrano» como
+  **Nicolás Rofrano** (la AUF). **Juan Madero**, como RSSSF, la AUF y Partidos de la Roja (Albicelestes
+  escribe «Miguel»).
+- **No trajo**: el minuto del gol de Ohaco y el de Bartolo Muñoz del 21/10 (Albicelestes pone 49' a
+  Ohaco, pero no se cita), el descanso, capitanes, el DT de Uruguay (Ramón Platero) y de Brasil (Sylvio
+  Lagreca) y los partidos entre terceros (sólo en la tabla).
+- **Sorprendió**: RSSSF da a Calomino como «Bleo Pedro Fournol»; cuatro convocados de la Copa nunca
+  jugaron (Eduardo Blanco, Edwin Clarcke, Marcos Crocce, Jaime Chavín).
+- **Importador**: `CargaDeTorneo` acepta en el plantel de Argentina un convocado sin ficha (`null`): va por
+  nombre, con su club enlazado.
 
 ### Árbitros que faltaban y el 27/05/1910 · ✅ recargado (2026-12-29)
 
@@ -797,6 +850,19 @@ Copa América 1916-1923 pasó a la etapa 2.
   Ver «Cargas».
 - ✅ **Árbitros que faltaban y el 27/05/1910** (2026-12-29, ✔ Nico con la guía): todos los oficiales con
   árbitro menos el 31/08/1913; el 27/05/1910 entero desde Partidos de la Roja. Ver «Cargas».
-- Sigue: el árbitro del 31/08/1913, capitanes de 1911-1916 (espera la guía de Nico) y el próximo tramo de partidos
-  (1917-1923, con las Copas América de esos años: etapa 2.4 del plan). Pendiente de Nico: renombrar la
+- ✅ **1917** (2026-12-29): los 7 oficiales con detalle y la Copa América (tabla, campeón y planteles);
+  el 21/10 con Chile, desde Partidos de la Roja. Ver «Cargas».
+- ✅ **Flechas en la ficha del partido** (2026-12-29, ✔ Nico: «arriba, en la franja» y «sólo los del mismo
+  tipo»): `/partido/{slug}` lleva al partido anterior y al siguiente de la misma categoría y del mismo tipo
+  (oficial con oficial, no oficial con no oficial), en el orden de `/partidos/{año}`, a los costados del
+  renglón del año y la competencia («← 02/09/1917 · Uruguay», «Chile · 06/10/1917 →»); en el celular,
+  debajo de ese renglón. `<x-ficha-partido>` acepta `anterior` y `siguiente`; clase nueva
+  `.sa-cabecera__vecinos` en `/estilo`. `PartidosTest`.
+- ✅ **Desplegables cerrados** (2026-12-29, ✔ Nico: «que todo aparezca contraído… cerrado en toda la app»):
+  `.sa-desplegable` arranca cerrado en /copas, /fuentes, /buscar y /estilo; /estadios ya lo hacía (abre los
+  países con resultados sólo cuando se busca). `ListadosTest`.
+- ✅ **Orden en cancha de 1914-1917** (2026-12-29): las formaciones copiadas por apellido de Albicelestes,
+  reordenadas con la AUF, RSSSF, Partidos de la Roja y la guía. Ver «Cargas».
+- Sigue: 1918 (y de ahí hasta 1923, con las Copas América de esos años: etapa 2.4 del plan); el árbitro
+  del 31/08/1913 y los capitanes de 1911-1917 (esperan la guía de Nico). Pendiente de Nico: renombrar la
   carpeta.

@@ -1370,18 +1370,20 @@ return [
             'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
             'arbitro' => ['nombre' => 'León', 'apellido' => 'Peyrou', 'pais' => 'UY'], // la guía (✔ Nico, 2026-12-29: «León Peyrou, uruguayo»)
             'publico' => null, // la copia no lo da
+            // Orden en cancha: guía (foto de Nico) (✔ Nico, 2026-12-29; la copia de trabajo los lista por apellido).
+            'capitan' => 'Aquiles H Molfino', // ✔ Nico, 2026-12-29: la guía («(c)»)
             'argentina' => [
-                ['Mariano Aldea', 'Hispano Argentino'],
-                ['Francisco Crespo', 'Tigre'],
+                ['Carlos Muttoni', 'Independiente'],
                 ['Roberto González Escarrá', 'Porteño'],
-                ['Carlos Izaguirre', 'Porteño'],
+                ['Arturo Reparaz', 'Gimnasia y Esgrima BA'],
+                ['Mariano Aldea', 'Hispano Argentino'],
+                ['Aquiles H Molfino', 'Gimnasia y Esgrima BA'],
+                ['Santiago Sayanes', 'Gimnasia y Esgrima BA'],
                 ['Juan José Lamas', 'Estudiantes LP'],
                 ['Roberto Leonardi', 'Estudiantes LP'],
-                ['Aquiles H Molfino', 'Gimnasia y Esgrima BA'],
-                ['Carlos Muttoni', 'Independiente'],
                 ['Antonio Piaggio', 'Porteño'],
-                ['Arturo Reparaz', 'Gimnasia y Esgrima BA'],
-                ['Santiago Sayanes', 'Gimnasia y Esgrima BA'],
+                ['Carlos Izaguirre', 'Porteño'],
+                ['Francisco Crespo', 'Tigre'],
             ],
             'rival_formacion' => [
                 'Arthur Friedenreich', 'Silveyra Arnaldo', 'Barto', 'Silvio Lagreca',
@@ -1408,23 +1410,24 @@ return [
             'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
             'arbitro' => ['nombre' => 'A.', 'apellido' => 'Boghert'], // «ver la fuente» (sin país: las fuentes no coinciden o no lo dan)
             'publico' => null, // la copia no lo da
+            // Orden en cancha: RSSSF Copa Roca (✔ Nico, 2026-12-29; la copia de trabajo los lista por apellido).
             'argentina' => [
-                ['Diómedes Bernasconi', 'Estudiantes LP'],
-                ['Francisco Crespo', 'Tigre'],
-                ['Carlos Izaguirre', 'Porteño'],
-                ['Juan José Lamas', 'Estudiantes LP'],
-                ['Carlos Galup Lanús', 'Estudiantes LP'],
-                ['Roberto Leonardi', 'Estudiantes LP'],
-                ['Ricardo Naón', 'Estudiantes LP'],
-                ['Antonio Piaggio', 'Porteño'],
                 ['Juan José Rithner', 'Porteño'],
+                ['Diómedes Bernasconi', 'Estudiantes LP'],
+                ['Carlos Galup Lanús', 'Estudiantes LP'],
+                ['Ricardo Naón', 'Estudiantes LP'],
                 ['Ernesto Sande', 'Independiente'],
                 ['Santiago Sayanes', 'Gimnasia y Esgrima BA'],
+                ['Juan José Lamas', 'Estudiantes LP'],
+                ['Roberto Leonardi', 'Estudiantes LP'],
+                ['Antonio Piaggio', 'Porteño'],
+                ['Carlos Izaguirre', 'Porteño'],
+                ['Francisco Crespo', 'Tigre'],
             ],
-            'rival_formacion' => [
-                'Arthur Friedenreich', 'Silveyra Arnaldo', 'Barto', 'Silvio Lagreca',
-                'MARCOS', 'Millon', 'Gustavo Nery', 'Oswaldo Gomes',
-                'Pernambuco', 'Pindaro', 'Rubens Salles',
+            'rival_formacion' => [ // orden en cancha: RSSSF Copa Roca
+                'MARCOS', 'Pindaro', 'Gustavo Nery', 'Silvio Lagreca',
+                'Rubens Salles', 'Pernambuco', 'Millon', 'Oswaldo Gomes',
+                'Barto', 'Arthur Friedenreich', 'Silveyra Arnaldo',
             ],
             'goles_detalle' => [
                 ['lado' => 'rival', 'autor' => 'Rubens Salles', 'minuto' => null, 'tipo' => 'gol'],
@@ -1449,23 +1452,24 @@ return [
             'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
             'arbitro' => ['nombre' => 'Charles', 'apellido' => 'Williams', 'pais' => 'AR'], // la guía y la AUF: «Charles Williams (ARG)»; RSSSF: «C.Williams (URU)» (✔ Nico, 2026-12-29)
             'publico' => null, // la copia no lo da
+            // Orden en cancha: AUF (✔ Nico, 2026-12-29; la copia de trabajo los lista por apellido).
             'argentina' => [
                 ['Carlos Tomás Wilson', 'San Isidro'],
-                ['Gerónimo Badaracco', 'San Isidro'],
-                ['Juan Domingo Brown', 'Quilmes'],
                 ['Arturo Chiappe', 'River Plate'],
-                ['Elías Fernández', 'San Isidro'],
+                ['Juan Domingo Brown', 'Quilmes'],
+                ['Alberto Olivari', 'San Isidro'],
                 ['Cándido García', 'River Plate'],
-                ['Ennis Hayes', 'Rosario Central'],
+                ['Gerónimo Badaracco', 'San Isidro'],
+                ['Elías Fernández', 'San Isidro'],
                 ['Harry Hayes', 'Rosario Central'],
                 ['Alberto Marcovecchio', 'Racing Club'],
-                ['Alberto Olivari', 'San Isidro'],
+                ['Ennis Hayes', 'Rosario Central'],
                 ['Juan Perinetti', 'Racing Club'],
             ],
-            'rival_formacion' => [
-                'Cayetano Saporiti', 'José Pérez', 'Martín Aphesteguy', 'José Benincasa',
-                'Pablo Dacal', 'Isabelino Gradin', 'John Harley', 'Martín Lázaro',
-                'Savio', 'José Tognola', 'Manuel Varela',
+            'rival_formacion' => [ // orden en cancha: AUF
+                'Cayetano Saporiti', 'José Benincasa', 'Martín Aphesteguy', 'Savio',
+                'John Harley', 'Manuel Varela', 'José Pérez', 'Pablo Dacal',
+                'José Tognola', 'Isabelino Gradin', 'Martín Lázaro',
             ],
             'goles_detalle' => [
                 ['lado' => 'argentina', 'autor' => 'Alberto Marcovecchio', 'minuto' => 17, 'tipo' => 'gol'],
@@ -1492,23 +1496,24 @@ return [
             'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
             'arbitro' => ['nombre' => 'Héctor', 'apellido' => 'Alfano', 'pais' => 'AR'], // «Árbitro: Héctor Alfano (ARG)»
             'publico' => null, // la copia no lo da
+            // Orden en cancha: AUF (✔ Nico, 2026-12-29; la copia de trabajo los lista por apellido).
             'argentina' => [
-                ['Gerónimo Badaracco', 'San Isidro'],
-                ['Juan Domingo Brown', 'Quilmes'],
-                ['Arturo Chiappe', 'River Plate'],
-                ['Cándido García', 'River Plate'],
-                ['Harry Hayes', 'Rosario Central'],
-                ['Alberto Marcovecchio', 'Racing Club'],
-                ['Alberto Ohaco', 'Racing Club'],
-                ['Alberto Olivari', 'San Isidro'],
-                ['Rodolfo Fraga Petrao', 'River Plate'],
                 ['Juan José Rithner', 'Porteño'],
+                ['Arturo Chiappe', 'River Plate'],
+                ['Juan Domingo Brown', 'Quilmes'],
+                ['Alberto Olivari', 'San Isidro'],
+                ['Cándido García', 'River Plate'],
+                ['Gerónimo Badaracco', 'San Isidro'],
+                ['Rodolfo Fraga Petrao', 'River Plate'],
+                ['Alberto Ohaco', 'Racing Club'],
+                ['Alberto Marcovecchio', 'Racing Club'],
+                ['Harry Hayes', 'Rosario Central'],
                 ['José Viale', 'Newell\'s'],
             ],
-            'rival_formacion' => [
-                'Cayetano Saporiti', 'José Pérez', 'José Piendibene', 'Ángel Romano',
-                'José Benincasa', 'Pablo Dacal', 'Martín Lázaro', 'Jorge Pacheco',
-                'Savio', 'José Vanzzino', 'Manuel Varela',
+            'rival_formacion' => [ // orden en cancha: AUF
+                'Cayetano Saporiti', 'José Benincasa', 'Manuel Varela', 'Jorge Pacheco',
+                'Savio', 'José Vanzzino', 'José Pérez', 'Pablo Dacal',
+                'José Piendibene', 'Ángel Romano', 'Martín Lázaro',
             ],
             'goles_detalle' => [
                 ['lado' => 'rival', 'autor' => 'José Piendibene', 'minuto' => 25, 'tipo' => 'gol'],
@@ -1531,23 +1536,24 @@ return [
             'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
             'arbitro' => ['nombre' => 'Charles', 'apellido' => 'Williams', 'pais' => 'AR', 'como_la_fuente' => 'Carlos Williams', 'nota_de_alias' => 'Como lo escribe la AUF (12/09/1915).'], // la guía (✔ Nico, 2026-12-29); AUF: «Carlos Williams (ARG)»; RSSSF: «C.Williams (URU)»
             'publico' => null, // la copia no lo da
+            // Orden en cancha: AUF (✔ Nico, 2026-12-29; la copia de trabajo los lista por apellido).
             'argentina' => [
-                ['Gerónimo Badaracco', 'San Isidro'],
-                ['Ángel Betular', 'Racing Club'],
-                ['Juan Domingo Brown', 'Quilmes'],
+                ['Juan José Rithner', 'Porteño'],
                 ['Arturo Chiappe', 'River Plate'],
+                ['Juan Domingo Brown', 'Quilmes'],
+                ['Ángel Betular', 'Racing Club'],
                 ['Cándido García', 'River Plate'],
-                ['Harry Hayes', 'Rosario Central'],
-                ['Juan Hospital', 'Racing Club'],
+                ['Gerónimo Badaracco', 'San Isidro'],
                 ['Juan José Lamas', 'Estudiantes LP'],
                 ['Alberto Ohaco', 'Racing Club'],
+                ['Harry Hayes', 'Rosario Central'],
+                ['Juan Hospital', 'Racing Club'],
                 ['Pascual Polimeni', 'Argentino de Quilmes'],
-                ['Juan José Rithner', 'Porteño'],
             ],
-            'rival_formacion' => [
-                'Alfredo Foglino', 'Alfredo Zibechi', 'José Pérez', 'José Piendibene',
-                'José Benincasa', 'José Brachi', 'Pablo Dacal', 'Dionisio Eguía',
-                'John Harley', 'Carlos Scarone', 'José Vanzzino',
+            'rival_formacion' => [ // orden en cancha: AUF
+                'Dionisio Eguía', 'José Benincasa', 'Alfredo Foglino', 'Alfredo Zibechi',
+                'John Harley', 'José Vanzzino', 'José Pérez', 'Pablo Dacal',
+                'José Piendibene', 'Carlos Scarone', 'José Brachi',
             ],
             'goles_detalle' => [
                 ['lado' => 'rival', 'autor' => 'José Piendibene', 'minuto' => 2, 'tipo' => 'gol'],
@@ -1571,23 +1577,24 @@ return [
             'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
             'arbitro' => ['nombre' => 'Sidney', 'apellido' => 'Pullen', 'pais' => 'BR'], // «ver la fuente»
             'publico' => 18000, // rsssf-16safull
+            // Orden en cancha: Partidos de la Roja (✔ Nico, 2026-12-29; la copia de trabajo los lista por apellido).
             'argentina' => [
                 ['Carlos Tomás Wilson', 'San Isidro'],
-                ['Gerónimo Badaracco', 'San Isidro'],
-                ['Juan Domingo Brown', 'Quilmes'],
-                ['Carlos Guidi', 'Tiro Federal'],
-                ['Adolfo Heisinger', 'Tigre'],
-                ['Alberto Marcovecchio', 'Racing Club'],
-                ['Pedro Martínez', 'Huracán'],
-                ['Alberto Ohaco', 'Racing Club'],
-                ['Francisco Olázar', 'Racing Club'],
-                ['Juan Perinetti', 'Racing Club'],
                 ['Armando Reyes', 'Racing Club'],
+                ['Juan Domingo Brown', 'Quilmes'],
+                ['Pedro Martínez', 'Huracán'],
+                ['Francisco Olázar', 'Racing Club'],
+                ['Gerónimo Badaracco', 'San Isidro'],
+                ['Adolfo Heisinger', 'Tigre'],
+                ['Alberto Ohaco', 'Racing Club'],
+                ['Alberto Marcovecchio', 'Racing Club'],
+                ['Carlos Guidi', 'Tiro Federal'],
+                ['Juan Perinetti', 'Racing Club'],
             ],
-            'rival_formacion' => [
-                'Enrique Abello', 'Ángel Báez', 'Luis Enrique Cardenas', 'Alfredo France',
-                'Eufemio Fuentes', 'Manuel Jeldes', 'Manuel Guerrero', 'Enrique Gutierrez',
-                'Enrique Teutsch', 'Ramon Unzaga', 'Marcos Wittke',
+            'rival_formacion' => [ // orden en cancha: Partidos de la Roja
+                'Manuel Guerrero', 'Luis Enrique Cardenas', 'Marcos Wittke', 'Enrique Abello',
+                'Enrique Teutsch', 'Ramon Unzaga', 'Manuel Jeldes', 'Alfredo France',
+                'Enrique Gutierrez', 'Eufemio Fuentes', 'Ángel Báez',
             ],
             'goles_detalle' => [
                 ['lado' => 'argentina', 'autor' => 'Alberto Ohaco', 'minuto' => 2, 'tipo' => 'gol'],
@@ -1615,23 +1622,24 @@ return [
             'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
             'arbitro' => ['nombre' => 'Carlos', 'apellido' => 'Fanta', 'pais' => 'CL'], // «ver la fuente»
             'publico' => 16000, // rsssf-16safull
+            // Orden en cancha: RSSSF 1916 (✔ Nico, 2026-12-29; la copia de trabajo los lista por apellido).
             'argentina' => [
-                ['Gerónimo Badaracco', 'San Isidro'],
-                ['Claudio Bincaz', 'San Isidro'],
-                ['Juan Domingo Brown', 'Quilmes'],
+                ['Juan José Rithner', 'Porteño'],
                 ['Arturo Chiappe', 'River Plate'],
-                ['Carlos Guidi', 'Tiro Federal'],
+                ['Juan Domingo Brown', 'Quilmes'],
+                ['Pedro Martínez', 'Huracán'],
+                ['Francisco Olázar', 'Racing Club'],
+                ['Gerónimo Badaracco', 'San Isidro'],
                 ['Adolfo Heisinger', 'Tigre'],
                 ['José Laguna', 'Huracán'],
                 ['Alberto Marcovecchio', 'Racing Club'],
-                ['Pedro Martínez', 'Huracán'],
-                ['Francisco Olázar', 'Racing Club'],
-                ['Juan José Rithner', 'Porteño'],
+                ['Carlos Guidi', 'Tiro Federal'],
+                ['Claudio Bincaz', 'San Isidro'],
             ],
-            'rival_formacion' => [
-                'Arthur Friedenreich', 'Alencar', 'Amilcar', 'Silveyra Arnaldo',
-                'Casemiro', 'Galo', 'Silvio Lagreca', 'Luiz Menezes',
-                'Gustavo Nery', 'Orlando', 'Sidney',
+            'rival_formacion' => [ // orden en cancha: RSSSF 1916
+                'Casemiro', 'Orlando', 'Gustavo Nery', 'Silvio Lagreca',
+                'Sidney', 'Galo', 'Luiz Menezes', 'Amilcar',
+                'Arthur Friedenreich', 'Alencar', 'Silveyra Arnaldo',
             ],
             'goles_detalle' => [
                 ['lado' => 'argentina', 'autor' => 'José Laguna', 'minuto' => 10, 'tipo' => 'gol'],
@@ -1653,23 +1661,24 @@ return [
             'local' => 'argentina', // ✔ Nico: por la ciudad (Buenos Aires)
             'arbitro' => ['nombre' => 'Patrick', 'apellido' => 'McCarthy'], // «ver la fuente» (sin país: las fuentes no coinciden o no lo dan)
             'publico' => null, // la copia no lo da
+            // Orden en cancha: Partidos de la Roja (✔ Nico, 2026-12-29; la copia de trabajo los lista por apellido).
             'argentina' => [
-                ['Gerónimo Badaracco', 'San Isidro'],
                 ['Marcos Croce', 'Racing Club'],
-                ['Adolfo Heisinger', 'Tigre'],
-                ['Juan Hospital', 'Racing Club'],
-                ['Oscar Ivanesevich', 'Estudiantes'],
-                ['Alberto Marcovecchio', 'Racing Club'],
-                ['Pedro Martínez', 'Huracán'],
-                ['Alberto Ohaco', 'Racing Club'],
-                ['Francisco Olázar', 'Racing Club'],
-                ['Juan Perinetti', 'Racing Club'],
                 ['Armando Reyes', 'Racing Club'],
+                ['Oscar Ivanesevich', 'Estudiantes'],
+                ['Pedro Martínez', 'Huracán'],
+                ['Francisco Olázar', 'Racing Club'],
+                ['Gerónimo Badaracco', 'San Isidro'],
+                ['Adolfo Heisinger', 'Tigre'],
+                ['Alberto Ohaco', 'Racing Club'],
+                ['Alberto Marcovecchio', 'Racing Club'],
+                ['Juan Hospital', 'Racing Club'],
+                ['Juan Perinetti', 'Racing Club'],
             ],
-            'rival_formacion' => [
-                'Enrique Abello', 'Ángel Báez', 'Luis Enrique Cardenas', 'Alfredo France',
-                'Eufemio Fuentes', 'Enrique González', 'Jorge Paredes', 'Enrique Teutsch',
-                'Ramon Unzaga', 'Erasmo Vásquez', 'Marcos Wittke',
+            'rival_formacion' => [ // orden en cancha: Partidos de la Roja
+                'Jorge Paredes', 'Luis Enrique Cardenas', 'Marcos Wittke', 'Enrique Abello',
+                'Enrique González', 'Ramon Unzaga', 'Eufemio Fuentes', 'Enrique Teutsch',
+                'Erasmo Vásquez', 'Alfredo France', 'Ángel Báez',
             ],
             'goles_detalle' => [
                 ['lado' => 'argentina', 'autor' => 'Adolfo Heisinger', 'minuto' => 44, 'tipo' => 'gol'],
@@ -1690,23 +1699,24 @@ return [
             'local' => 'argentina', // ✔ Nico: por la ciudad (Avellaneda)
             'arbitro' => ['nombre' => 'Carlos', 'apellido' => 'Fanta', 'pais' => 'CL'], // «Árbitro: Carlos Fanta (CHI)»
             'publico' => 17000, // rsssf-16safull
+            // Orden en cancha: RSSSF 1916 (✔ Nico, 2026-12-29; la copia de trabajo los lista por apellido).
             'argentina' => [
-                ['Gerónimo Badaracco', 'San Isidro'],
-                ['Zenón Díaz', 'Rosario Central'],
-                ['Ennis Hayes', 'Rosario Central'],
-                ['Harry Hayes', 'Rosario Central'],
-                ['Adolfo Heisinger', 'Tigre'],
                 ['Carlos Isola', 'River Plate'],
-                ['Pedro Martínez', 'Huracán'],
-                ['Alberto Ohaco', 'Racing Club'],
-                ['Francisco Olázar', 'Racing Club'],
-                ['Juan Perinetti', 'Racing Club'],
+                ['Zenón Díaz', 'Rosario Central'],
                 ['Armando Reyes', 'Racing Club'],
+                ['Pedro Martínez', 'Huracán'],
+                ['Francisco Olázar', 'Racing Club'],
+                ['Gerónimo Badaracco', 'San Isidro'],
+                ['Adolfo Heisinger', 'Tigre'],
+                ['Alberto Ohaco', 'Racing Club'],
+                ['Harry Hayes', 'Rosario Central'],
+                ['Ennis Hayes', 'Rosario Central'],
+                ['Juan Perinetti', 'Racing Club'],
             ],
-            'rival_formacion' => [
-                'Cayetano Saporiti', 'Alfredo Foglino', 'Alfredo Zibechi', 'Pascual Somma',
-                'José Piendibene', 'Miguel Benincasa', 'Juan Delgado', 'Isabelino Gradin',
-                'Rodolfo Maran', 'José Tognola', 'Manuel Varela',
+            'rival_formacion' => [ // orden en cancha: RSSSF 1916
+                'Cayetano Saporiti', 'Miguel Benincasa', 'Alfredo Foglino', 'Alfredo Zibechi',
+                'Juan Delgado', 'Manuel Varela', 'Pascual Somma', 'José Tognola',
+                'José Piendibene', 'Isabelino Gradin', 'Rodolfo Maran',
             ],
             'goles_detalle' => [
             ],
@@ -1727,23 +1737,24 @@ return [
             'local' => 'argentina', // ✔ Nico: por la ciudad (Avellaneda)
             'arbitro' => ['nombre' => 'Luis', 'apellido' => 'Gil', 'pais' => 'AR'], // «Árbitro: Luis Gil (ARG)»
             'publico' => null, // la copia no lo da
+            // Orden en cancha: AUF (✔ Nico, 2026-12-29; la copia de trabajo los lista por apellido).
             'argentina' => [
-                ['Zoilo Canavery', 'Racing Club'],
-                ['Zenón Díaz', 'Rosario Central'],
                 ['Emilio Fernández', 'Gimnasia y Esgrima LP'],
-                ['Carlos Guidi', 'Tiro Federal'],
-                ['Marius Hiller', 'Gimnasia y Esgrima BA'],
-                ['Pedro Martínez', 'Huracán'],
-                ['Alberto Ohaco', 'Racing Club'],
-                ['Pascual Polimeni', 'Porteño'],
+                ['Zenón Díaz', 'Rosario Central'],
                 ['Armando Reyes', 'Racing Club'],
-                ['Ernesto Sande', 'Independiente'],
                 ['Santiago Sayanes', 'Ferro Carril Oeste'],
+                ['Ernesto Sande', 'Independiente'],
+                ['Pedro Martínez', 'Huracán'],
+                ['Zoilo Canavery', 'Racing Club'],
+                ['Alberto Ohaco', 'Racing Club'],
+                ['Marius Hiller', 'Gimnasia y Esgrima BA'],
+                ['Carlos Guidi', 'Tiro Federal'],
+                ['Pascual Polimeni', 'Porteño'],
             ],
-            'rival_formacion' => [
-                'Antonio Urdinaran', 'José Pérez', 'Miguel Benincasa', 'Antonio Brienza',
-                'Fausto Broncini', 'Antonio Marques Castro', 'Pablo Dacal', 'Antonio Farinasso',
-                'John Harley', 'Domingo Melogno', 'Carlos Scarone',
+            'rival_formacion' => [ // orden en cancha: AUF
+                'Antonio Marques Castro', 'Antonio Urdinaran', 'Miguel Benincasa', 'Fausto Broncini',
+                'John Harley', 'Domingo Melogno', 'José Pérez', 'Pablo Dacal',
+                'Antonio Brienza', 'Carlos Scarone', 'Antonio Farinasso',
             ],
             'goles_detalle' => [
                 ['lado' => 'rival', 'autor' => 'Antonio Farinasso', 'minuto' => 23, 'tipo' => 'gol'],
@@ -1768,23 +1779,24 @@ return [
             'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
             'arbitro' => ['nombre' => 'José', 'apellido' => 'Di Lucca', 'pais' => 'UY'], // «Árbitro: José Di Lucca (URU)»
             'publico' => null, // la copia no lo da
+            // Orden en cancha: AUF (✔ Nico, 2026-12-29; la copia de trabajo los lista por apellido).
             'argentina' => [
-                ['Antonio Blanco', 'Rosario Central'],
-                ['Juan Domingo Brown', 'Quilmes'],
-                ['Arturo Chiappe', 'River Plate'],
-                ['Alberto Felisari', 'Platense'],
-                ['Ennis Hayes', 'Rosario Central'],
-                ['Harry Hayes', 'Rosario Central'],
                 ['Carlos Isola', 'River Plate'],
-                ['José Laiolo', 'Rosario Central'],
+                ['Arturo Chiappe', 'River Plate'],
+                ['Juan Domingo Brown', 'Quilmes'],
                 ['Ernesto Matozzi', 'Estudiantil Porteño'],
                 ['Francisco Olázar', 'Racing Club'],
+                ['Alberto Felisari', 'Platense'],
+                ['Antonio Blanco', 'Rosario Central'],
+                ['José Laiolo', 'Rosario Central'],
+                ['Harry Hayes', 'Rosario Central'],
+                ['Ennis Hayes', 'Rosario Central'],
                 ['Juan Perinetti', 'Racing Club'],
             ],
-            'rival_formacion' => [
-                'Cayetano Saporiti', 'Alfredo Foglino', 'Alfredo Zibechi', 'Pascual Somma',
-                'José Piendibene', 'Ángel Romano', 'Juan Delgado', 'Isabelino Gradin',
-                'Rodolfo Maran', 'Manuel Marenco', 'Pascual Pascuarielio',
+            'rival_formacion' => [ // orden en cancha: AUF
+                'Cayetano Saporiti', 'Manuel Marenco', 'Alfredo Foglino', 'Alfredo Zibechi',
+                'Juan Delgado', 'Pascual Pascuarielio', 'Pascual Somma', 'Ángel Romano',
+                'José Piendibene', 'Isabelino Gradin', 'Rodolfo Maran',
             ],
             'goles_detalle' => [
                 ['lado' => 'rival', 'autor' => 'Isabelino Gradin', 'minuto' => 28, 'tipo' => 'gol'],
@@ -1820,10 +1832,10 @@ return [
                 ['Heriberto Simmons', 'River Plate'],
                 ['Francisco Taggino', 'River Plate'],
             ],
-            'rival_formacion' => [
-                'Antonio Urdinaran', 'José Pérez', 'José Benincasa', 'Felipe Buffoni',
-                'Santiago Demarchi', 'Antonio Farinasso', 'John Harley', 'Rodolfo Maran',
-                'Carlos Mongelar', 'Pascual Pascuarielio', 'Gregorio Rodriguez',
+            'rival_formacion' => [ // orden en cancha: AUF
+                'Santiago Demarchi', 'José Benincasa', 'Antonio Urdinaran', 'Gregorio Rodriguez',
+                'John Harley', 'Pascual Pascuarielio', 'José Pérez', 'Felipe Buffoni',
+                'Carlos Mongelar', 'Antonio Farinasso', 'Rodolfo Maran',
             ],
             'goles_detalle' => [
                 ['lado' => 'argentina', 'autor' => 'Heriberto Simmons', 'minuto' => 7, 'tipo' => 'gol'],
@@ -1854,23 +1866,24 @@ return [
             'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
             'arbitro' => ['nombre' => 'Ángel', 'apellido' => 'Minoli', 'pais' => 'UY'], // «Árbitro: Ángel Minoli (URU)»
             'publico' => null, // la copia no lo da
+            // Orden en cancha: AUF (✔ Nico, 2026-12-29; la copia de trabajo los lista por apellido).
             'argentina' => [
-                ['Atilio Badalini', 'Gimnasia y Esgrima Rosario'],
-                ['Pascual Garré', 'Independiente'],
-                ['Zenón Díaz', 'Rosario Central'],
-                ['Alberto Felisari', 'Platense'],
-                ['Carlos Guidi', 'Tiro Federal'],
                 ['Carlos Isola', 'River Plate'],
-                ['Alberto Marcovecchio', 'Racing Club'],
+                ['Zenón Díaz', 'Rosario Central'],
+                ['Armando Reyes', 'Racing Club'],
                 ['Ernesto Matozzi', 'Estudiantil Porteño'],
                 ['Francisco Olázar', 'Racing Club'],
+                ['Alberto Felisari', 'Platense'],
+                ['Pascual Garré', 'Independiente'],
+                ['Atilio Badalini', 'Gimnasia y Esgrima Rosario'],
+                ['Alberto Marcovecchio', 'Racing Club'],
+                ['Carlos Guidi', 'Tiro Federal'],
                 ['Juan Perinetti', 'Racing Club'],
-                ['Armando Reyes', 'Racing Club'],
             ],
-            'rival_formacion' => [
-                'Cayetano Saporiti', 'Alfredo Foglino', 'Pascual Somma', 'José Piendibene',
-                'Ángel Romano', 'Juan Delgado', 'Isabelino Gradin', 'Alfredo Granja',
-                'Pedro Oliveri', 'Savio', 'Carlos Scarone',
+            'rival_formacion' => [ // orden en cancha: AUF
+                'Cayetano Saporiti', 'Alfredo Granja', 'Alfredo Foglino', 'Pedro Oliveri',
+                'Juan Delgado', 'Savio', 'Pascual Somma', 'Isabelino Gradin',
+                'José Piendibene', 'Carlos Scarone', 'Ángel Romano',
             ],
             'goles_detalle' => [
                 ['lado' => 'argentina', 'autor' => 'Atilio Badalini', 'minuto' => 3, 'tipo' => 'gol'],
@@ -1894,23 +1907,24 @@ return [
             'local' => 'rival', // ✔ Nico: por la ciudad (Montevideo)
             'arbitro' => ['nombre' => 'Ricardo', 'apellido' => 'Vallarino', 'pais' => 'UY'], // «Árbitro: Ricardo Vallarino (URU)»
             'publico' => null, // la copia no lo da
+            // Orden en cancha: AUF (✔ Nico, 2026-12-29; la copia de trabajo los lista por apellido).
             'argentina' => [
+                ['Carlos Isola', 'River Plate'],
                 ['Zenón Díaz', 'Rosario Central'],
+                ['Armando Reyes', 'Racing Club'],
+                ['Ernesto Matozzi', 'Estudiantil Porteño'],
+                ['Ernesto Sande', 'Independiente'],
                 ['Alberto Felisari', 'Platense'],
                 ['Elías Fernández', 'San Isidro'],
                 ['Carlos Guidi', 'Tiro Federal'],
-                ['Ennis Hayes', 'Rosario Central'],
                 ['Harry Hayes', 'Rosario Central'],
-                ['Carlos Isola', 'River Plate'],
-                ['Ernesto Matozzi', 'Estudiantil Porteño'],
+                ['Ennis Hayes', 'Rosario Central'],
                 ['Juan Perinetti', 'Racing Club'],
-                ['Armando Reyes', 'Racing Club'],
-                ['Ernesto Sande', 'Independiente'],
             ],
-            'rival_formacion' => [
-                'Cayetano Saporiti', 'Alfredo Foglino', 'Pascual Somma', 'José Piendibene',
-                'Ángel Romano', 'José Benincasa', 'Isabelino Gradin', 'Carlos Mongelar',
-                'Pedro Oliveri', 'Savio', 'José Vanzzino',
+            'rival_formacion' => [ // orden en cancha: AUF
+                'Cayetano Saporiti', 'José Benincasa', 'Alfredo Foglino', 'Pedro Oliveri',
+                'Savio', 'José Vanzzino', 'Pascual Somma', 'Carlos Mongelar',
+                'José Piendibene', 'Isabelino Gradin', 'Ángel Romano',
             ],
             'goles_detalle' => [
                 ['lado' => 'rival', 'autor' => 'Isabelino Gradin', 'minuto' => 30, 'tipo' => 'gol'],

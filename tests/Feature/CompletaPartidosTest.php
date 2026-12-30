@@ -331,6 +331,63 @@ class CompletaPartidosTest extends TestCase
         $this->assertTrue(Person::where('slug', 'cirilo-russ')->exists());
     }
 
+    public function test_completa_los_oficiales_de_1917_y_la_copa_america(): void
+    {
+        if (! is_file($this->copias.'/albicelestes/1917/1917_argentina-brazil.html')) {
+            $this->markTestSkipped('No están las copias de Albicelestes de 1917.');
+        }
+        $this->detalle()->escribir();
+        (new CargaDeMapa(require base_path('database/data/partidos-1905-1910.php'), $this->copias))->escribir();
+        (new CompletaPartidos(require base_path('database/data/detalle-1905-1910.php'), $this->copias))->escribir();
+        (new CompletaPartidos(require base_path('database/data/detalle-no-oficiales-1905-1910.php'), $this->copias))->escribir();
+        (new CargaDeMapa(require base_path('database/data/partidos-1911-1916.php'), $this->copias))->escribir();
+        (new CompletaPartidos(require base_path('database/data/detalle-1911-1916.php'), $this->copias))->escribir();
+        (new CargaDeMapa(require base_path('database/data/partidos-1917.php'), $this->copias))->escribir();
+        $carga = new CompletaPartidos(require base_path('database/data/detalle-1917.php'), $this->copias);
+        $this->assertSame([], $carga->problemas());
+        $carga->escribir();
+
+        $anio = Game::whereYear('played_on', 1917);
+        $this->assertSame(7, (clone $anio)->whereHas('lineupEntries')->count());
+        $this->assertSame(7, (clone $anio)->whereNotNull('referee_person_id')->count());
+        // Los mismos de antes (✔ Nico); los nombres largos de Partidos de la Roja quedan como alias.
+        $chile = Game::where('slug', '1917-10-21-chile')->first();
+        $this->assertSame('pedro-calomino', $chile->lineupEntries()->where('raw_name', 'Bleo Pedro Fournol')->first()->person->slug);
+        $this->assertTrue(Person::where('slug', 'juan-perinetti')->first()->aliases()->where('name', 'Juan Nelusco Perinetti')->exists());
+        $this->assertGreaterThan(1, Person::where('slug', 'alfredo-martin')->first()->lineupEntries()->count());
+        $this->assertTrue(Person::where('slug', 'juan-madero')->exists());
+        $this->assertSame('german-guassone', $chile->referee->slug);
+        $this->assertStringContainsString('Olazar', $chile->notes);
+        // Brasil, con los minutos de RSSSF (✔ Nico) y un penal; Chile, gol en contra; sin local en Montevideo.
+        $brasil = Game::where('slug', '1917-10-03-brasil')->first();
+        $this->assertSame(6, $brasil->events()->whereNotNull('minute')->count());
+        $this->assertSame(1, $brasil->events()->where('type', 'penal_convertido')->count());
+        $this->assertNull($brasil->home_team_id);
+        $this->assertSame('parque-pereira', $brasil->venue->slug);
+        $this->assertSame(1, Game::where('slug', '1917-10-06-chile')->first()->events()->where('type', 'gol_en_contra')->count());
+        $this->assertSame(40000, (int) Game::where('slug', '1917-10-14-uruguay')->first()->attendance);
+        $this->assertStringContainsString('Isola', Game::where('slug', '1917-09-02-uruguay')->first()->notes);
+
+        // Copa América 1917: los convocados que nunca jugaron van por nombre, sin ficha.
+        $torneo = new \App\Support\CargaDeTorneo(require base_path('database/data/torneo-copa-america-1917.php'), $this->copias);
+        $this->assertSame([], $torneo->problemas());
+        $torneo->escribir();
+        $edicion = \App\Models\CompetitionEdition::where('slug', 'copa-america-1917')->first();
+        $this->assertSame('uruguay', $edicion->champion->slug);
+        $this->assertSame(['UY'], $edicion->hosts()->pluck('country')->all());
+        $argentina = $edicion->squadEntries()->whereHas('team', fn ($q) => $q->where('slug', 'argentina'));
+        $this->assertSame(21, (clone $argentina)->count());
+        $this->assertSame(17, (clone $argentina)->whereNotNull('person_id')->count());
+        $this->assertSame('huracan', $edicion->squadEntries()->where('raw_name', 'Jaime Chavín')->first()->sourceClub?->slug);
+        $this->assertSame(49, $edicion->squadEntries()->count());
+
+        \App\Support\CargaDeTorneo::deshacer($torneo->registro);
+        CompletaPartidos::deshacer($carga->registro);
+        $this->assertSame(0, (clone $anio)->whereHas('lineupEntries')->count());
+        $this->assertFalse(Person::where('slug', 'juan-madero')->exists());
+        $this->assertFalse(Person::where('slug', 'juan-perinetti')->first()->aliases()->where('name', 'Juan Nelusco Perinetti')->exists());
+    }
+
     public function test_correrlo_otra_vez_no_duplica(): void
     {
         $this->detalle()->escribir();

@@ -71,8 +71,9 @@ class CargaDeTorneo
             }
         }
 
+        // Un convocado que nunca jugó no tiene ficha: va por nombre, con `null` en el lugar de la ficha.
         foreach ($t['planteles']['argentina'] ?? [] as [$nombre, $club, $persona]) {
-            if (! Person::where('slug', $persona)->exists()) {
+            if ($persona !== null && ! Person::where('slug', $persona)->exists()) {
                 $problemas[] = "Plantel de Argentina: «{$nombre}» apunta a «{$persona}», que no está en la base.";
             }
             if ($club !== null && ! isset($t['clubes'][$club])) {
@@ -134,12 +135,12 @@ class CargaDeTorneo
                 $team = $equipo($slugEquipo);
                 foreach ($jugadores as $jugador) {
                     [$nombre, $club] = $jugador;
-                    $persona = $jugador[2] ?? null; // sólo los de Argentina tienen ficha
+                    $persona = $jugador[2] ?? null; // sólo los de Argentina que jugaron tienen ficha
                     $this->anotar('squad_entries', SquadEntry::create([
                         'competition_edition_id' => $edicion->id, 'team_id' => $team->id,
                         'person_id' => $persona ? Person::where('slug', $persona)->value('id') : null,
                         'raw_name' => $nombre, 'source_club' => $club,
-                        'source_club_team_id' => $persona && $club ? Team::where('slug', $t['clubes'][$club])->value('id') : null,
+                        'source_club_team_id' => $slugEquipo === 'argentina' && $club ? Team::where('slug', $t['clubes'][$club])->value('id') : null,
                         'source_id' => $fuente->id,
                     ]));
                 }
