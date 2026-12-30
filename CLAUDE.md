@@ -235,10 +235,36 @@ En `storage/app/imports/`, en orden de carga: `partidos-1901-1904-20261209_20204
 `partidos-1911-1916-20261229_193442.json`, `partidos-1917-20261229_211649.json` y, recargados el
 2026-12-29 por el orden de las formaciones (backup previo `seleccion_20261229_220405_antes-de-deshacer.sql.gz`),
 `detalle-1911-1916-20261229_220414.json`, `torneo-copa-america-1916-20261229_220415.json`,
-`detalle-no-oficiales-1911-1916-20261229_220417.json`, `detalle-1917-20261229_220602.json` y
-`torneo-copa-america-1917-20261229_220603.json` (recargados por los capitanes).
+`detalle-no-oficiales-1911-1916-20261229_220417.json`, `detalle-1917-20261229_220602.json` (recargado por los capitanes), y después
+`partidos-1918-20261229_221936.json`, `detalle-1918-20261229_222900.json` y
+`torneo-copa-america-1917-20261229_222926.json` (recargado después del detalle de 1918, para enlazar a
+los convocados que debutaron ese año: va último).
 Los registros que nombran las secciones de abajo y no están en esta lista ya no sirven.
-Base: 96 partidos (86 con formación), 203 personas, 56 fuentes, 82 partidos con árbitro, 17 canchas.
+Base: 102 partidos (92 con formación), 215 personas, 62 fuentes, 88 partidos con árbitro, 17 canchas.
+
+### 1918 (partidos y detalle) · ✅ cargado (2026-12-29)
+
+✔ Nico (2026-12-29): «seguí con 1918». Dos mapas: `partidos-1918.php` (los 6 oficiales de Pelayes,
+n.º 60 a 65, todos con Uruguay; las notas [8] y [3] de Pelayes, traducidas: el 18/07 se jugaron dos
+alargues más y se suspendió a los 139' por falta de luz; el 15/08 se definió en tiempo suplementario) y
+`detalle-1918.php`. Backups `seleccion_20261229_221936_antes-de-cargar.sql.gz` y
+`seleccion_20261229_222859_antes-de-completar.sql.gz`. Las fechas y los resultados coinciden con
+Albicelestes.
+- **Trajo**: los 6 con las dos formaciones (132 renglones, **en orden en cancha**: la AUF, y el 25/08
+  la guía, foto de Nico, porque la AUF repite ahí la formación argentina del 15/08), 13 goles con
+  minuto, los 6 árbitros (Saralegui, Ángel Minoli, **Calixto Gardi** ×2, **Emilio Scoteguazza** y
+  Guassone), los 6 capitanes (de la guía: Olázar el 18/07, Ohaco el 28/07, Matozzi los otros cuatro) y
+  el público del 25/08 (12.000, la guía). 12 personas nuevas (10 jugadores y 2 árbitros) y 3 clubes
+  (Defensores de Belgrano, Sportivo Barracas, Atlanta). 6 copias nuevas de la AUF en `snapshots/auf/`
+  (mismo sha256 que el índice del agente).
+- **Decisiones de Nico**: los que ya estaban con el mismo nombre son los mismos; «Arcadio López» de la
+  AUF es **José Alfredo López**; el árbitro es **Calixto Gardi** («C.Garde» de RSSSF, alias); el gol de
+  los 5' del 18/07 es de **Laiolo** (la guía; RSSSF se lo da a Rofrano); **Sadi Couture**, como la AUF
+  (Albicelestes: «Sad»).
+- **No trajo**: el público de los otros cinco (ni la AUF ni RSSSF lo dan), el descanso y los DT.
+- **Copa América 1917**: Eduardo Blanco, Edwin Clarcke y Jaime Chavín, convocados que no jugaron la
+  Copa, debutan en 1918: el plantel ahora los enlaza a su ficha (queda sin ficha sólo Marcos Crocce), y
+  por eso `torneo-copa-america-1917` se carga **después** de `detalle-1918`.
 
 ### Orden en cancha de las formaciones de 1914-1917 · ✅ recargado (2026-12-29)
 
@@ -863,6 +889,8 @@ Copa América 1916-1923 pasó a la etapa 2.
   países con resultados sólo cuando se busca). `ListadosTest`.
 - ✅ **Orden en cancha de 1914-1917** (2026-12-29): las formaciones copiadas por apellido de Albicelestes,
   reordenadas con la AUF, RSSSF, Partidos de la Roja y la guía. Ver «Cargas».
-- Sigue: 1918 (y de ahí hasta 1923, con las Copas América de esos años: etapa 2.4 del plan); el árbitro
+- ✅ **1918** (2026-12-29): los 6 oficiales con Uruguay, con detalle, orden en cancha y capitanes. Ver
+  «Cargas».
+- Sigue: 1919 (y de ahí hasta 1923, con las Copas América de esos años: etapa 2.4 del plan); el árbitro
   del 31/08/1913 y los capitanes de 1911-1917 (esperan la guía de Nico). Pendiente de Nico: renombrar la
   carpeta.

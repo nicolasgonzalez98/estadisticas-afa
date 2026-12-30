@@ -302,16 +302,19 @@ re-descubren: se traen cuando se carguen esos partidos.
     Dall Orto» al «J. Dall'Orto» de 1909. ¿Se cambia algo?
 - **Orden de las formaciones** (2026-12-29): esperan la foto de la guía Argentina del 01/10/1916 en
   Avellaneda (la AUF: Ernesto Sande; la guía según Albicelestes: Cándido García, ¿cuál jugó?) y el orden
-  de Brasil del 20/09/1914. También esperan los capitanes de 1917 que faltan (Nico los pasa).
+  de Brasil del 20/09/1914. (Los capitanes de 1917 ya están: Olázar en los seis de la guía.)
 - **1917** (2026-12-29): ✅ identidades (los 16 que ya estaban son los mismos), minutos de Brasil del
   03/10 desde RSSSF, atajada de Isola del 02/09 en la guía, el 21/10 con Chile entero desde Partidos de
   la Roja (no está en la guía) con «Juan Madero» y el penal que erró Olazar (✔ Nico). Quedan:
   - **21/10/1917**: Albicelestes escribe «Miguel Madero» y pone el gol de Ohaco a los 49'; la fuente
     citada, «Juan Madero» y sin minutos. Si la guía u otra fuente lo trae, se completa.
-  - **Convocados sin partido** de la Copa América 1917 (Eduardo Blanco, Edwin Clarcke, Marcos Crocce,
-    Jaime Chavín): van por nombre, sin ficha, hasta que jueguen.
+  - **Convocados sin partido** de la Copa América 1917: Eduardo Blanco, Edwin Clarcke y Jaime Chavín
+    debutaron en 1918 y ya tienen ficha; queda **Marcos Crocce**, por nombre, hasta que juegue.
   - **DTs de los rivales** (Ramón Platero, Uruguay; Sylvio Lagreca, Brasil; Julián Bártola, Chile, según
     RSSSF): no hay dónde guardarlos todavía.
+- **1918** (2026-12-29): ✅ identidades, José Alfredo López (la AUF: «Arcadio»), Calixto Gardi (RSSSF:
+  «C.Garde»), el gol de Laiolo del 18/07 (RSSSF: Rofrano), Sadi Couture, el orden del 25/08 y los
+  capitanes, de la guía (✔ Nico). Queda: el público de cinco de los seis (sólo la guía da el del 25/08).
 - **Partidos que la AUF tiene y la base no** (aparecieron en la búsqueda del agente): Argentina-Uruguay
   del 30/04/1911, 25/02/1912, 13/07/1913, 15/11/1914, 22/11/1914 y 28/03/1915. ¿Están en la guía?
   ¿Oficiales?

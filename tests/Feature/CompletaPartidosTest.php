@@ -331,10 +331,10 @@ class CompletaPartidosTest extends TestCase
         $this->assertTrue(Person::where('slug', 'cirilo-russ')->exists());
     }
 
-    public function test_completa_los_oficiales_de_1917_y_la_copa_america(): void
+    public function test_completa_los_oficiales_de_1917_y_1918_y_la_copa_america(): void
     {
-        if (! is_file($this->copias.'/albicelestes/1917/1917_argentina-brazil.html')) {
-            $this->markTestSkipped('No están las copias de Albicelestes de 1917.');
+        if (! is_file($this->copias.'/albicelestes/1917/1917_argentina-brazil.html') || ! is_file($this->copias.'/albicelestes/1918/1918_argentina-uruguay.html')) {
+            $this->markTestSkipped('No están las copias de Albicelestes de 1917 y 1918.');
         }
         $this->detalle()->escribir();
         (new CargaDeMapa(require base_path('database/data/partidos-1905-1910.php'), $this->copias))->escribir();
@@ -368,7 +368,26 @@ class CompletaPartidosTest extends TestCase
         $this->assertSame(40000, (int) Game::where('slug', '1917-10-14-uruguay')->first()->attendance);
         $this->assertStringContainsString('Isola', Game::where('slug', '1917-09-02-uruguay')->first()->notes);
 
-        // Copa América 1917: los convocados que nunca jugaron van por nombre, sin ficha.
+        // 1918: orden en cancha de la AUF y, el 25/08, de la guía; capitanes de la guía (✔ Nico).
+        (new CargaDeMapa(require base_path('database/data/partidos-1918.php'), $this->copias))->escribir();
+        $carga18 = new CompletaPartidos(require base_path('database/data/detalle-1918.php'), $this->copias);
+        $this->assertSame([], $carga18->problemas());
+        $carga18->escribir();
+        $anio18 = Game::whereYear('played_on', 1918);
+        $this->assertSame(6, (clone $anio18)->whereHas('lineupEntries')->count());
+        $this->assertSame(6, (clone $anio18)->whereNotNull('referee_person_id')->count());
+        $p2508 = Game::where('slug', '1918-08-25-uruguay')->first();
+        $argentina2508 = $p2508->lineupEntries()->where('team_id', $p2508->argentina_team_id)->orderBy('source_order');
+        $this->assertSame('antonio-cortella', (clone $argentina2508)->skip(1)->first()->person->slug);
+        $this->assertSame('ernesto-matozzi', (clone $argentina2508)->where('captain', true)->first()->person->slug);
+        $this->assertSame(12000, (int) $p2508->attendance);
+        $this->assertSame('calixto-gardi', $p2508->referee->slug);
+        $this->assertTrue(Person::where('slug', 'calixto-gardi')->first()->aliases()->where('name', 'C.Garde')->exists());
+        $this->assertSame('jose-laiolo', Game::where('slug', '1918-07-18-uruguay')->first()->events()->where('minute', 5)->first()->person->slug);
+        $this->assertSame('gimnasia-y-esgrima', $p2508->venue->slug);
+
+        // Copa América 1917: el único convocado que nunca jugó (Crocce) va por nombre, sin ficha;
+        // Eduardo Blanco, Clarcke y Chavín debutan en 1918.
         $torneo = new \App\Support\CargaDeTorneo(require base_path('database/data/torneo-copa-america-1917.php'), $this->copias);
         $this->assertSame([], $torneo->problemas());
         $torneo->escribir();
@@ -377,11 +396,13 @@ class CompletaPartidosTest extends TestCase
         $this->assertSame(['UY'], $edicion->hosts()->pluck('country')->all());
         $argentina = $edicion->squadEntries()->whereHas('team', fn ($q) => $q->where('slug', 'argentina'));
         $this->assertSame(21, (clone $argentina)->count());
-        $this->assertSame(17, (clone $argentina)->whereNotNull('person_id')->count());
+        $this->assertSame(20, (clone $argentina)->whereNotNull('person_id')->count());
         $this->assertSame('huracan', $edicion->squadEntries()->where('raw_name', 'Jaime Chavín')->first()->sourceClub?->slug);
         $this->assertSame(49, $edicion->squadEntries()->count());
 
         \App\Support\CargaDeTorneo::deshacer($torneo->registro);
+        CompletaPartidos::deshacer($carga18->registro);
+        $this->assertFalse(Person::where('slug', 'calixto-gardi')->exists());
         CompletaPartidos::deshacer($carga->registro);
         $this->assertSame(0, (clone $anio)->whereHas('lineupEntries')->count());
         $this->assertFalse(Person::where('slug', 'juan-madero')->exists());

@@ -62,13 +62,14 @@ return [
         ],
         'planteles' => [
             // [nombre como lo escribe la fuente, club como lo escribe la fuente, ficha (null: nunca jugó)]
+            // Eduardo Blanco, Clarcke y Chavín debutan en 1918: este mapa se carga después de detalle-1918.
             'argentina' => [
                 ['Antonio Blanco', 'Rosario Central', 'antonio-blanco'],
-                ['Eduardo Blanco', 'Rosario Central', null],
+                ['Eduardo Blanco', 'Rosario Central', 'eduardo-blanco'],
                 ['Calomino - Bleo Pedro Fournol', 'Boca Juniors', 'pedro-calomino'],
-                ['Edwin Clarcke', 'Porteño', null],
+                ['Edwin Clarcke', 'Porteño', 'edwin-clarcke'],
                 ['Marcos Crocce', 'Racing Club', null],
-                ['Jaime Chavín', 'Huracán (Buenos Aires)', null],
+                ['Jaime Chavín', 'Huracán (Buenos Aires)', 'jaime-chavin'],
                 ['A. Elordi', 'Ferro Carril Oeste', 'alejandro-elordi'],
                 ['Antonio Ferro', 'Independiente', 'antonio-ferro'],
                 ['Pascual Garré', 'Independiente', 'pascual-garre'],
