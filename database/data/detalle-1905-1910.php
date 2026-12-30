@@ -10,6 +10,9 @@
  * partido (no se cita; su sha256 queda acá). Las fichas de estos años no traen árbitro, público ni capitán;
  * los capitanes los pasó Nico de la guía (2026-12-09), por número de oficial. Del de
  * Río de 1908, la formación de Brasil, sus goles y el árbitro salen de la ficha de Ciullini (RSSSF).
+ * El 27/05/1910 con Chile no está en la guía: todo sale de Partidos de la Roja (✔ Nico, 2026-12-29:
+ * «priorizamos la guía del Gráfico y después esta fuente»), y va al final para que los jugadores que ya
+ * estaban existan cuando se carga.
  *
  * Nombres de los jugadores como los escribe la copia; club como lo escribe su tabla «Player Details»
  * («Belgrano» ya es alias de Belgrano Athletic). Goles: «[ P penalty ]» es penal convertido y
@@ -123,6 +126,21 @@ return [
             'sha256' => '9aadaeaa9fd1dd7a7764f00daaab8282e0378e61647f3ca6c3dbbed133259a53',
             'copiada_el' => '2026-12-09',
             'copia_nota' => 'La guardó el agente de árbitros de Nico desde el navegador; se cotejó el renglón del árbitro en esta copia.',
+            'nota' => null,
+        ],
+        'partidosdelaroja-1910-05-27' => [
+            'tipo' => 'sitio',
+            'title' => 'Partidos de la Roja — [27/05/1910] Argentina-Chile | 3:1',
+            'url' => 'https://www.partidosdelaroja.com/1970/01/27051910-argentina-chile-31.html',
+            'author' => null,
+            'attribution' => 'Partidos de la Roja',
+            'tier' => 'secundaria',
+            'license_text' => 'Creative Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA 4.0). Según el pie de la página.',
+            'license_checked_on' => '2026-12-09',
+            'snapshot' => 'partidosdelaroja/27051910-argentina-chile-31.html',
+            'sha256' => 'be6e4127931a224fade40fcc7187db5edb34fc8321714344451989769f0c3933',
+            'copiada_el' => '2026-12-09',
+            'copia_nota' => 'Bajada con curl; mismo sha256 que la copia del agente de árbitros.',
             'nota' => null,
         ],
         'partidosdelaroja-1910-09-11' => [
@@ -242,6 +260,14 @@ return [
     'nombres' => [
         'JB Sheridan' => ['nombre' => 'J.B.', 'apellido' => 'Sheridan'],
         'Harry Hayes' => ['nombre' => 'Juan Enrique', 'apellido' => 'Hayes', 'apodo' => 'Harry'],
+        // Partidos de la Roja, 27/05/1910: el nombre largo queda como alias (✔ Nico, 2026-12-29).
+        'John Henry Hayes' => ['nombre' => 'Juan Enrique', 'apellido' => 'Hayes', 'apodo' => 'Harry'],
+        'Alejandro Aníbal Arturo Chiappe' => ['nombre' => 'Arturo', 'apellido' => 'Chiappe'],
+        'Maximiliano Antonio Susán' => ['nombre' => 'Maximiliano', 'apellido' => 'Susán'],
+        'José N. Viale' => ['nombre' => 'José', 'apellido' => 'Viale'],
+        'Santiago Pío Gallino' => ['nombre' => 'Santiago', 'apellido' => 'Gallino'],
+        'Haroldo M. Grant' => ['nombre' => 'Haroldo', 'apellido' => 'Grant'],
+        'Armando G. Ginocchio' => ['nombre' => 'Armando', 'apellido' => 'Ginocchio'],
     ],
 
     // ✔ Nico: «Jorge Brown es Jorge Gibson Brown».
@@ -258,6 +284,8 @@ return [
     'mismas_personas' => [
         'jose-buruca-laforia', 'carlos-brown', 'jorge-gibson-brown', 'carlos-edgard-dickinson',
         'gottlob-weiss', 'juan-jose-moore', 'carlos-buchanan', 'ernesto-brown', 'arturo-forrester',
+        // Los del 27/05/1910 (Partidos de la Roja) son los que ya estaban (✔ Nico, 2026-12-29): los crea
+        // este mismo mapa en los partidos de antes, así que no van acá.
     ],
 
     // ✔ Nico, 2026-12-08: la cancha de 1904 es la misma y lleva el nombre de la copia.
@@ -277,6 +305,8 @@ return [
     'clubes' => [
         'Estudiantes' => 'estudiantes-ba',
         "Newell's" => 'newells-old-boys',
+        'Estudiantes de Buenos Aires' => 'estudiantes-ba', // Partidos de la Roja
+        'Belgrano Athletic Club' => 'belgrano-athletic', // Partidos de la Roja
     ],
 
     'completar' => [
@@ -1039,6 +1069,53 @@ return [
                 'sa-lineups' => ['lineup_rival'],
             ],
             'dudas' => [],
+        ],
+        // ---------------------------------------------------------------- 27/05/1910, desde Partidos de la Roja
+        [
+            'clave' => '1910-05-27-chile',
+            'fecha' => '1910-05-27',
+            'goles' => [3, 1],
+            'copia' => ['partidosdelaroja/27051910-argentina-chile-31.html', 'be6e4127931a224fade40fcc7187db5edb34fc8321714344451989769f0c3933'],
+            'cancha' => 'Belgrano Athletic', // «Lugar: Cancha de Belgrano Athletic Club» (la misma que Ciullini llama «Belgrano Athletic»)
+            'local' => 'argentina', // ✔ Nico: por la ciudad
+            'arbitro' => ['nombre' => 'Armando', 'apellido' => 'Bergalli', 'pais' => 'CL'], // «Árbitro: Armando Héctor Bergalli» (✔ Nico, 2026-12-29: es ese árbitro, chileno)
+            'publico' => null,
+            // La fuente pone a Gallino y a Vernet Amadeo en «Gimnasia y Esgrima La Plata»; va el club de la
+            // guía en los otros partidos de 1910 (✔ Nico, 2026-12-29: «Buenos Aires, como la guía»).
+            'argentina' => [
+                ['Enrique Rojo', 'Estudiantes de Buenos Aires'],
+                ['Santiago Pío Gallino', 'Gimnasia y Esgrima BA'],
+                ['Alejandro Aníbal Arturo Chiappe', 'River Plate'],
+                ['Luis Vernet Amadeo', 'Gimnasia y Esgrima BA'],
+                ['Haroldo M. Grant', 'Belgrano Athletic Club'],
+                ['Armando G. Ginocchio', "Newell's Old Boys"],
+                ['Elías Fernández', 'River Plate'],
+                ['Maximiliano Antonio Susán', 'Estudiantes de Buenos Aires'],
+                ['John Henry Hayes', 'Rosario Central'],
+                ['Manuel Paulino González', "Newell's Old Boys"],
+                ['José N. Viale', "Newell's Old Boys"],
+            ],
+            'rival_formacion' => [
+                'Leonard Claude Gibson Yelli', 'Carlos Hormazábal Jiménez', 'Luis Alberto Barriga Aranis',
+                'William John Hoy McCann', 'Henry Allen Harrison', 'Próspero Segundo González Flores',
+                'Arturo Acuña Quezada', 'George Francis Simmons Henshaw', 'Colin Campbell Lazonby',
+                'John Philip Davidson Galloway', 'John Hamilton Smith',
+            ],
+            // «0-1, 11' George Francis Simmons Henshaw · 1-1, 38' José N. Viale · 2-1, 43' Maximiliano Antonio Susán · 3-1, 68' John Henry Hayes»
+            'goles_detalle' => [
+                ['lado' => 'rival', 'autor' => 'George Francis Simmons Henshaw', 'minuto' => 11, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'José N. Viale', 'minuto' => 38, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'Maximiliano Antonio Susán', 'minuto' => 43, 'tipo' => 'gol'],
+                ['lado' => 'argentina', 'autor' => 'John Henry Hayes', 'minuto' => 68, 'tipo' => 'gol'],
+            ],
+            'citas' => [
+                'partidosdelaroja-1910-05-27' => ['venue', 'lineup_argentina', 'lineup_rival', 'events', 'referee', 'notes'],
+            ],
+            'nota' => 'A los 30\' Armando Ginocchio erró un penal (Partidos de la Roja). La misma fuente pone a Gallino y a Vernet Amadeo en Gimnasia y Esgrima La Plata; van con el club que les da la guía en los otros partidos de 1910.',
+            'dudas' => [
+                'Capitán: Nico pasó a Maximiliano Susán (oficial n.º 15 de su lista de la guía), pero la guía no tiene este partido y no hay campo para citar al capitán: queda sin cargar.',
+                'Descanso 2-1 (la fuente): el importador no lo carga.',
+            ],
         ],
     ],
 ];

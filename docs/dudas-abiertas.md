@@ -242,7 +242,7 @@ re-descubren: se traen cuando se carguen esos partidos.
 - ✅ **Traducciones y banderas** de los combinados (2026-12-09): Nico no objetó los nombres en
   castellano; sin bandera el Combinado de Sudáfrica y el de Británicos Residentes (✔ Nico). Los clubes,
   sin bandera: Nico va a buscar los escudos (§6).
-- **27/05/1910 con Chile** (2026-12-09): Partidos de la Roja (CC BY-SA, copia guardada) trae árbitro
+- ✅ (2026-12-29, cargado entero desde Partidos de la Roja) **27/05/1910 con Chile** (2026-12-09): Partidos de la Roja (CC BY-SA, copia guardada) trae árbitro
   (Armando Héctor Bergalli), formaciones con nombres completos y clubes, y goles. ¿Se usa para
   completar ese partido? Hay que decidir identidades («John Henry Hayes», «Santiago Pío Gallino»…) y
   clubes («Gimnasia y Esgrima La Plata»).
@@ -262,19 +262,33 @@ re-descubren: se traen cuando se carguen esos partidos.
   que faltan» con dos opciones por pantalla, hechas con datos reales: ficha de jugador (A: cifras y
   todos los partidos; B: resumen por competencia, rival y año) y edición de copa (Copa América 1916; A:
   una página larga; B: resumen al costado y planteles en pestañas). Nico elige ahí.
-- **No oficiales 1912-1914** (Ciullini leído el 2026-12-10, sin mapa todavía). Para Nico:
-  - **01/03/1914, Argentina 1-1 Uruguay**: Ciullini lo tiene (formaciones, goles de Dannaher y Romano,
-    árbitro Guillermo Jordán); Pelayes no lo lista en ninguna de las dos listas. ¿Está en la guía? ¿Es
-    oficial?
-  - **Liga de Valparaíso 1913**: Pelayes, 18/09/1913; Ciullini, 21/09/1913 (2-1 en los dos).
-  - **Ciudad**: el 10/08/1913 (Liga de São Paulo) y el 30/08/1914 (Torino) Pelayes dice Buenos Aires y
-    Ciullini «Racing Club, Avellaneda».
-  - **Identidades**: «Cecil Russ» (y una vez «Cirilo Russ») ↔ Cirilo Russ; Mario Negri ↔ Mario Luis Negri;
-    John Luis Povey ↔ Luis Povey; «A.Ameal Pereyra» ↔ Antonio Ameal; Zoilo Canaveri ↔ Zoilo Canavery;
-    «Roland Lennie» (14/09/1912) ↔ Rolando Lennie. Nuevo: William Millward. Más 26 con el mismo nombre
-    que alguien que ya está.
-  - **Canchas nuevas**: Campo da Rua Guanabara (Río) y Ferro Carril Oeste (Buenos Aires).
-- **Árbitros que no coinciden entre fuentes** (tablas del agente de Nico, 2026-12-10):
+- ✅ **No oficiales 1912-1914** (cargado el 2026-12-29 con las decisiones de Nico del mismo día):
+  - ✅ **01/03/1914, Argentina 1-1 Uruguay**: Ciullini lo tiene (formaciones, goles de Dannaher y Romano,
+    árbitro Guillermo Jordán) y Pelayes no lo lista en ninguna de las dos listas. ✔ Nico: «dejarlo
+    afuera».
+  - ✅ **Liga de Valparaíso 1913**: queda el 18/09/1913 de Pelayes (✔ Nico); el 21/09 de Ciullini, en la
+    nota pública.
+  - ✅ **Ciudad**: el 10/08/1913 (Liga de São Paulo) y el 30/08/1914 (Torino) van en Avellaneda, como
+    Ciullini (✔ Nico); el «Buenos Aires» de Pelayes, en la nota pública.
+  - ✅ **Identidades** (✔ Nico): Cecil/Cirilo Russ, Mario Luis Negri, Antonio Ameal, Luis Povey, Rolando
+    Lennie y los que se llaman igual son los que ya estaban. Nuevo: William Millward. (Zoilo Canaveri
+    sólo juega el 1-1 con Uruguay, que quedó afuera.)
+  - ✅ **Canchas**: Campo da Rua Guanabara es otra cancha (✔ Nico); Ferro Carril Oeste, nueva.
+  - Quedan: el DT de Torino del 30/08/1914 («Coach: V.Pozzo») no tiene dónde guardarse; el 30/06/1912
+    (Peñarol/Nacional), el 19/09/1913 (Santiago) y el de Valparaíso no tienen detalle en ninguna fuente.
+- ✅ **Árbitros** (✔ Nico, 2026-12-29, con la guía): Saralegui (25/08/1912), José Susán (15/08/1913),
+  Hugo Gondra (05/10/1913, = Gronda), León Peyrou (20/09/1914) y Charles Williams, argentino (1915, alias
+  «Carlos»); el 27/05/1910, Bergalli desde Partidos de la Roja con todo el partido. Quedan:
+  - **31/08/1913**: RSSSF «C.Aerst (ARG)»; AUF «D. A. Duchini (ARG)». Sin árbitro hasta que Nico decida.
+  - **José Susán, árbitro del 15/08/1913**: ¿es el que jugó en 1907-1908 y en la gira de 1912? Mientras,
+    ficha aparte (`jose-susan-arbitro`).
+  - **Nacionalidad**: Hugo Gondra (RSSSF URU, AUF ARG) y Ángel Landoni (RSSSF ARG, AUF URU) no coinciden;
+    A. Boghert (RSSSF), Patrick McCarthy y John Hamilton Smith (Partidos de la Roja) y D. Wanken
+    (Ciullini) no tienen país en ninguna fuente.
+  - **Capitán del 27/05/1910**: Maximiliano Susán según la lista de Nico, pero la guía no tiene el
+    partido; no hay campo para citar al capitán.
+- **Árbitros que no coinciden entre fuentes** (tablas del agente de Nico, 2026-12-10; resueltos arriba
+  salvo el 31/08/1913):
   - 25/08/1912 (Honor Uruguayo): RSSSF «A.Saralegui (URU)»; AUF «León Peyrou (URU)».
   - 31/08/1913 (Honor Argentino): RSSSF «C.Aerst (ARG)»; AUF «D. A. Duchini (ARG)».
   - 05/10/1913 (Honor Uruguayo): RSSSF «H.Gronda (URU)»; AUF «Hugo Gondra (ARG)». ¿Gronda y Gondra son el

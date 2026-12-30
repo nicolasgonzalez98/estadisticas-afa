@@ -225,14 +225,72 @@ resultado o la fecha no coinciden con la base. Las personas que ya existen se en
 las nombra en `mismas_personas`; `renombrar` y `alias_de_clubes` aplican decisiones de Nico y se
 deshacen. `App\Support\CompletaPartidos`, probado en `CompletaPartidosTest`.
 
-### Registros vigentes (2026-12-09, 23:29) · para `--deshacer`, en orden inverso
+### Registros vigentes (2026-12-29) · para `--deshacer`, en orden inverso
 
-Última recarga (nombres de las copas): backup `storage/app/backups/seleccion_20261209_232914_manual.sql.gz`.
+Última recarga completa (nombres de las copas): backup `storage/app/backups/seleccion_20261209_232914_manual.sql.gz`.
 En `storage/app/imports/`, en orden de carga: `partidos-1901-1904-20261209_202041.json`,
-`detalle-1902-1903-20261209_202042.json`, `partidos-1905-1910-20261209_232920.json`,
-`detalle-1905-1910-20261209_232923.json`, `detalle-no-oficiales-1905-1910-20261209_232925.json` y
-`partidos-1911-1916-20261209_232927.json`. Los registros de las secciones de abajo ya no sirven.
-Base: 89 partidos (33 con formación), 94 personas, 18 fuentes, 30 partidos con árbitro.
+`detalle-1902-1903-20261209_202042.json`, `partidos-1905-1910-20261209_232920.json` y, recargados el
+2026-12-29 por los árbitros (backup previo `seleccion_20261229_193422_antes-de-deshacer.sql.gz`),
+`detalle-1905-1910-20261229_193438.json`, `detalle-no-oficiales-1905-1910-20261229_193440.json`,
+`partidos-1911-1916-20261229_193442.json`, `detalle-1911-1916-20261229_193448.json`,
+`torneo-copa-america-1916-20261229_193449.json` y `detalle-no-oficiales-1911-1916-20261229_193451.json`.
+Los registros que nombran las secciones de abajo y no están en esta lista ya no sirven.
+Base: 89 partidos (79 con formación), 193 personas, 50 fuentes, 75 partidos con árbitro, 16 canchas.
+
+### Árbitros que faltaban y el 27/05/1910 · ✅ recargado (2026-12-29)
+
+✔ Nico (2026-12-29), con la guía de El Gráfico. Se tocaron `detalle-1905-1910.php` y
+`detalle-1911-1916.php` y se recargaron los seis tramos desde el detalle de 1905-1910 (registros arriba).
+- **Árbitros** (32 de los 33 oficiales de 1911-1916; los 21 de 1905-1910): 25/08/1912 **Álvaro
+  Saralegui** (RSSSF y la guía; la AUF da a León Peyrou); 15/08/1913 **José Susán** (AUF, argentino), en
+  una ficha **aparte** del jugador (`jose-susan-arbitro`) hasta que Nico diga si es el mismo; 05/10/1913
+  **Hugo Gondra** (AUF; RSSSF escribe «H.Gronda»: es el mismo del 26/10/1913); 20/09/1914 **León Peyrou**,
+  uruguayo (la guía); 18/07 y 12/09/1915 **Charles Williams**, argentino (la guía y la AUF), con
+  «Carlos Williams» (AUF, 12/09) como alias: ninguna fuente dice que «Charles» sea apodo, así que no se
+  carga como tal. Copias nuevas de la AUF en `snapshots/auf/` (4, mismo sha256 que el índice del agente).
+- **27/05/1910 con Chile**, todo de Partidos de la Roja (la guía no lo tiene; ✔ Nico: «priorizamos la
+  guía y después esta fuente»): las dos formaciones, 4 goles con minuto, la cancha (Belgrano Athletic) y
+  el árbitro **Armando Bergalli**, chileno. Los nombres largos (John Henry Hayes, Alejandro Aníbal Arturo
+  Chiappe, Maximiliano Antonio Susán…) van a las fichas que ya estaban y quedan como alias (✔ Nico);
+  Gallino y Vernet Amadeo con Gimnasia y Esgrima de Buenos Aires, como la guía en 1910 (la fuente dice La
+  Plata: nota pública); el penal errado de Ginocchio (30'), en la nota. Arturo Chiappe y Enrique Rojo
+  pasan a existir desde este partido.
+- **No trajo**: el árbitro del 31/08/1913 (RSSSF «C.Aerst», AUF «D. A. Duchini»: sin decidir); el capitán
+  del 27/05/1910 (Maximiliano Susán según la lista de Nico, pero la guía no tiene el partido y no hay
+  campo para citar al capitán); el descanso 2-1.
+- **Importador**: `CompletaPartidos` acepta en el árbitro `slug` (ficha aparte de un homónimo) y
+  `como_la_fuente` (alias), y **frena la carga** si un árbitro se llama como alguien que jugó para
+  Argentina y el mapa no lo decidió. El nombre de la fuente queda como alias también en fichas que ya
+  estaban.
+
+### No oficiales 1911-1916 (detalle) · ✅ cargado (2026-12-29)
+
+Sigue del «Sigue» (no oficiales 1912-1914 desde Ciullini), con las decisiones de Nico del mismo día.
+Mapa `database/data/detalle-no-oficiales-1911-1916.php`, armado a mano desde la ficha de Ciullini
+(`rsssf/arg-unoff-intres-det.html`, la misma copia y fuente de 1905-1910). Backup
+`seleccion_20261229_190447_antes-de-completar.sql.gz`, registro
+`detalle-no-oficiales-1911-1916-20261229_190448.json` (la primera carga, `…_190046`, se deshizo para
+sumar la ciudad).
+- **Trajo**: 13 de los 16 no oficiales de 1912-1914. 12 con las dos formaciones (264 renglones, todos
+  con club), 58 goles (29 con minuto, 2 penales: Juan Domingo Brown y Décio) y árbitro en 12
+  (Héctor Alfano ×4, Mariano Reyna ×4, V. Etchegaray, A. Hutchinson, O. Bicudo y D. Wanken); el de la
+  Liga de Antofagasta, sólo goles por nombre y árbitro. Personas nuevas: William Millward y 4 árbitros;
+  canchas nuevas: **Campo da Rua Guanabara** (Río) y **Ferro Carril Oeste** (Buenos Aires).
+- **Decisiones de Nico** (2026-12-29): «Cecil Russ» (×5; una vez «Cirilo») es **Cirilo Russ**; Mario
+  Negri, «A.Ameal Pereyra» y John Luis Povey son **Mario Luis Negri**, **Antonio Ameal** y **Luis
+  Povey**; los que se llaman igual son los mismos (Eliseo Brown, con Quilmes en 1914, es el de Alumni);
+  Rua Guanabara es **otra cancha**, no la de Laranjeiras; la **Liga de Valparaíso** queda el **18/09/1913**
+  de Pelayes (Ciullini: 21/09, en la nota pública); el 10/08/1913 y el 30/08/1914 van en **Avellaneda**
+  como dice Ciullini (Pelayes: Buenos Aires, en la nota); el **Argentina 1-1 Uruguay del 01/03/1914**
+  que trae Ciullini y Pelayes no lista **queda afuera**.
+- **No trajo**: el 30/06/1912 (combinado Peñarol/Nacional) y el 19/09/1913 (Liga de Santiago), de los
+  que la fuente no da nada; de Valparaíso, sólo la nota; el DT de Torino («Coach: V.Pozzo»: no hay dónde
+  guardarlo); capitanes y público.
+- **Sorprendió**: dos goles a los 20' el 16/09/1912 (Hayes y Susán); Ciullini escribe «Rolando» y
+  «Roland» Lennie en la misma gira; en el 6-3 del 08/09/1912 falta el rótulo «ARGENTINA:».
+- **Importador**: `CompletaPartidos` acepta `ciudad` (la del detalle, cuando Nico la elige; se
+  deshace) y saltea un partido del que el mapa sólo trae una nota si la nota ya está (así correrlo dos
+  veces no la repite).
 
 ### Árbitros y público de los oficiales 1911-1916 · ✅ cargado (2026-12-10)
 
@@ -734,7 +792,11 @@ Copa América 1916-1923 pasó a la etapa 2.
   `BuscadorController`, `buscar.index` y `buscar._sugerencias`. Ícono `search.svg` de Tabler. Para que
   la barra fija no se parta en dos renglones, el nombre del sitio en la barra al bajar (`is-pegada`)
   ya no aparece por debajo de 1100 px. Clases nuevas `.sa-buscador*` en `/estilo`. `BuscadorTest`.
-- Sigue: árbitros y capitanes de 1911-1916 (espera la guía de Nico), no oficiales 1912-1914 (Ciullini) y
-  las páginas (artifact). Antes decía: la Copa América 1916 con tabla y planteles (regla de abajo); después, las páginas. Antes: el próximo tramo de partidos (1905 en adelante: hace falta que Nico confirme hasta qué año y
-  pasar las fuentes de cada partido a un mapa) o seguir con las páginas (1.2 portada, 1.4 copas,
-  /fuentes). Pendiente de Nico: renombrar la carpeta.
+- ✅ **No oficiales 1911-1916** (2026-12-29): detalle de Ciullini de 13 de los 16, con las decisiones de
+  Nico (identidades, fecha de Valparaíso, Avellaneda, Rua Guanabara, el 1-1 con Uruguay de 1914 afuera).
+  Ver «Cargas».
+- ✅ **Árbitros que faltaban y el 27/05/1910** (2026-12-29, ✔ Nico con la guía): todos los oficiales con
+  árbitro menos el 31/08/1913; el 27/05/1910 entero desde Partidos de la Roja. Ver «Cargas».
+- Sigue: el árbitro del 31/08/1913, capitanes de 1911-1916 (espera la guía de Nico) y el próximo tramo de partidos
+  (1917-1923, con las Copas América de esos años: etapa 2.4 del plan). Pendiente de Nico: renombrar la
+  carpeta.

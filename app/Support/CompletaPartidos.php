@@ -154,8 +154,18 @@ class CompletaPartidos
                 $problemas[] = "{$p['clave']}: los goles del detalle ({$porLado['argentina']}-{$porLado['rival']}) no suman el resultado.";
             }
 
-            if ($this->yaCompleto($partido)) {
+            if ($this->yaCompleto($partido, $p)) {
                 continue;
+            }
+
+            // Un árbitro con el nombre de alguien que jugó para Argentina no se enlaza solo: o el mapa
+            // dice que es la misma persona, o le fija otra ficha con `slug`.
+            if ($p['arbitro'] ?? null) {
+                $slug = $this->slugDe($p['arbitro']);
+                $jugador = Person::where('slug', $slug)->whereHas('lineupEntries')->exists();
+                if ($jugador && ! in_array($slug, $this->mapa['mismas_personas'] ?? [], true)) {
+                    $problemas[] = "{$p['clave']}: el árbitro «{$slug}» se llama como un jugador que ya está. Puede ser la misma persona o un homónimo: hay que decidirlo en el mapa.";
+                }
             }
 
             foreach ($p['argentina'] as [$nombre]) {
@@ -214,7 +224,7 @@ class CompletaPartidos
 
         foreach ($this->mapa['completar'] as $p) {
             $partido = Game::where('slug', $p['clave'])->first();
-            $yaEsta = $partido && $this->yaCompleto($partido);
+            $yaEsta = $partido && $this->yaCompleto($partido, $p);
             foreach ($p['argentina'] as [$nombre]) {
                 if (($c = $this->mapa['nombres'][$nombre] ?? null) && ! $yaEsta) {
                     $nuevos['renombres'][] = "{$nombre} → ".trim("{$c['nombre']} ".(isset($c['apodo']) ? "«{$c['apodo']}» " : '').$c['apellido']);
@@ -266,7 +276,7 @@ class CompletaPartidos
 
             foreach ($this->mapa['completar'] as $p) {
                 $partido = Game::where('slug', $p['clave'])->firstOrFail();
-                if (! $this->yaCompleto($partido)) {
+                if (! $this->yaCompleto($partido, $p)) {
                     $this->completar($partido, $p, $fuentes);
                 }
             }
@@ -321,10 +331,14 @@ class CompletaPartidos
         return ['borrados' => $borrados + $resto['borrados'], 'quedan' => $resto['quedan']];
     }
 
-    /** Un partido con formación cargada ya está completo: no se vuelve a tocar. */
-    private function yaCompleto(Game $partido): bool
+    /**
+     * Un partido con formación o goles cargados ya está completo: no se vuelve a tocar. Uno del que el
+     * mapa sólo trae una nota (la fuente no da nada más), también, si la nota ya está.
+     */
+    private function yaCompleto(Game $partido, array $p): bool
     {
-        return $partido->lineupEntries()->exists() || $partido->events()->exists();
+        return $partido->lineupEntries()->exists() || $partido->events()->exists()
+            || (($p['nota'] ?? null) && str_contains((string) $partido->notes, $p['nota']));
     }
 
     /** La ficha de un jugador: la que el mapa indica para ese nombre, o la que sale del nombre. */
@@ -475,17 +489,28 @@ class CompletaPartidos
         $this->registro['campos'][$partido->id] = [
             'venue_id' => $partido->venue_id, 'referee_person_id' => $partido->referee_person_id,
             'attendance' => $partido->attendance, 'home_team_id' => $partido->home_team_id, 'kickoff_at' => $partido->kickoff_at,
-            'notes' => $partido->notes,
+            'notes' => $partido->notes, 'city' => $partido->city,
         ];
 
         $cambios = [];
+        // `ciudad`: la de la fuente del detalle, cuando Nico la elige sobre la de la carga del resultado.
+        if ($p['ciudad'] ?? null) {
+            $cambios['city'] = $p['ciudad'];
+        }
         if ($p['cancha']) {
-            $venue = Venue::firstOrCreate(['slug' => $this->mapa['canchas'][$p['cancha']] ?? Str::slug($p['cancha'])], ['name' => $p['cancha'], 'city' => $partido->city, 'country' => $partido->country]);
+            $venue = Venue::firstOrCreate(['slug' => $this->mapa['canchas'][$p['cancha']] ?? Str::slug($p['cancha'])], ['name' => $p['cancha'], 'city' => $cambios['city'] ?? $partido->city, 'country' => $partido->country]);
             $this->anotar('venues', $venue);
             $cambios['venue_id'] = $venue->id;
         }
         if ($p['arbitro']) {
             $arbitro = $this->persona($this->slugDe($p['arbitro']), $p['arbitro']['nombre'], $p['arbitro']['apellido']);
+            // `como_la_fuente`: otro nombre con el que una fuente escribe al árbitro; queda como alias.
+            $como = $p['arbitro']['como_la_fuente'] ?? null;
+            if ($como && $como !== $arbitro->fullName() && ! $arbitro->aliases()->where('name', $como)->exists()) {
+                $this->anotar('person_aliases', $arbitro->aliases()->create([
+                    'name' => $como, 'kind' => 'variante', 'notes' => $p['arbitro']['nota_de_alias'] ?? ($this->mapa['nota_de_alias'] ?? 'Como lo escribe la fuente.'),
+                ]));
+            }
             if ($p['arbitro']['pais'] ?? null) {
                 $this->anotar('person_nationalities', PersonNationality::firstOrCreate(['person_id' => $arbitro->id, 'country' => $p['arbitro']['pais']]));
             }
@@ -565,7 +590,8 @@ class CompletaPartidos
     {
         $persona = Person::firstOrCreate(['slug' => $slug], ['first_name' => $nombre ?: null, 'last_name' => $apellido, 'nickname' => $apodo]);
         $this->anotar('people', $persona);
-        if ($persona->wasRecentlyCreated && $comoLaCopia && $comoLaCopia !== $persona->fullName()) {
+        // El nombre como lo escribe la fuente queda como alias, también en una ficha que ya estaba.
+        if ($comoLaCopia && $comoLaCopia !== $persona->fullName() && ! $persona->aliases()->where('name', $comoLaCopia)->exists()) {
             $this->anotar('person_aliases', $persona->aliases()->create([
                 'name' => $comoLaCopia, 'kind' => 'variante', 'notes' => $this->mapa['nota_de_alias'] ?? 'Como lo escribe la copia de trabajo.',
             ]));
@@ -574,9 +600,10 @@ class CompletaPartidos
         return $persona;
     }
 
+    /** La ficha que sale del nombre, o la que el mapa fija con `slug` (un árbitro homónimo de un jugador). */
     private function slugDe(array $p): string
     {
-        return Str::slug("{$p['nombre']} {$p['apellido']}");
+        return $p['slug'] ?? Str::slug("{$p['nombre']} {$p['apellido']}");
     }
 
     private function equipo(string $nombre): Team

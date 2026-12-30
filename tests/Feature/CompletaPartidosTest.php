@@ -119,7 +119,7 @@ class CompletaPartidosTest extends TestCase
         $this->assertTrue($hayes->aliases()->where('name', 'Harry Hayes')->exists());
         $this->assertTrue(Person::where('slug', 'jb-sheridan')->where('first_name', 'J.B.')->exists());
 
-        // Local por la ciudad, nota que se suma a la de la carga, goles del rival sin autor y el 27/05 sin detalle.
+        // Local por la ciudad, nota que se suma a la de la carga y goles del rival sin autor.
         $this->assertSame('Argentina', $p1908->home->name);
         $this->assertStringContainsString('Alfredo Brown', Game::where('slug', '1907-08-15-uruguay')->first()->notes);
         $rio = Game::where('slug', '1908-07-09-brasil')->first();
@@ -129,7 +129,18 @@ class CompletaPartidosTest extends TestCase
         $this->assertSame(11, $rio->lineupEntries()->where('team_id', $rio->rival_team_id)->count());
         $this->assertSame(34, $rio->events()->where('type', 'penal_convertido')->where('team_id', $rio->rival_team_id)->value('minute'));
         $this->assertSame('Mariano Reyna', $rio->referee->fullName());
-        $this->assertSame(0, Game::where('slug', '1910-05-27-chile')->first()->lineupEntries()->count());
+        // 27/05/1910, todo de Partidos de la Roja (✔ Nico, 2026-12-29): los nombres largos van a las fichas
+        // que ya estaban y quedan como alias; Gallino con el club de la guía; Bergalli, chileno.
+        $chile = Game::where('slug', '1910-05-27-chile')->first();
+        $this->assertSame(22, $chile->lineupEntries()->count());
+        $this->assertSame([11, 38, 43, 68], $chile->events()->orderBy('minute')->pluck('minute')->all());
+        $this->assertSame('juan-enrique-hayes', $chile->lineupEntries()->where('raw_name', 'John Henry Hayes')->first()->person->slug);
+        $this->assertTrue(Person::where('slug', 'maximiliano-susan')->first()->aliases()->where('name', 'Maximiliano Antonio Susán')->exists());
+        $this->assertSame('Arturo Chiappe', Person::where('slug', 'arturo-chiappe')->first()->fullName());
+        $this->assertSame('gimnasia-y-esgrima-ba', $chile->lineupEntries()->where('raw_name', 'Santiago Pío Gallino')->first()->sourceClub->slug);
+        $this->assertSame('Armando Bergalli', $chile->referee->fullName());
+        $this->assertSame('Belgrano Athletic', $chile->venue->name);
+        $this->assertStringContainsString('Ginocchio erró un penal', $chile->notes);
         $this->assertSame('Gran Premio de Honor Argentino 1908', Game::where('slug', '1908-10-04-uruguay')->first()->edition->label);
 
         // Capitanes de la guía (✔ Nico): uno por partido con formación; Gibson Brown, por su nombre de la copia.
@@ -139,8 +150,8 @@ class CompletaPartidosTest extends TestCase
         $this->assertSame('jorge-gibson-brown', Game::where('slug', '1908-07-09-brasil')->first()->lineupEntries()->where('captain', true)->first()->person->slug); // n.º 8
         $this->assertSame('Juan José Rithner', Game::where('slug', '1910-11-27-uruguay')->first()->lineupEntries()->where('captain', true)->value('raw_name'));
 
-        // Árbitros: todos los oficiales menos el 27/05/1910; nombres completos y país que decidió Nico.
-        $this->assertSame(20, Game::where('official', true)->whereNotNull('referee_person_id')->count());
+        // Árbitros: todos los oficiales (el 27/05/1910, de Partidos de la Roja); nombres completos y país que decidió Nico.
+        $this->assertSame(21, Game::where('official', true)->whereNotNull('referee_person_id')->count());
         $this->assertSame('Cecil B. Poole', Game::where('slug', '1907-10-06-uruguay')->first()->referee->fullName());
         $this->assertSame(3, Game::whereHas('referee', fn ($q) => $q->where('slug', 'guillermo-a-jordan'))->count());
         $this->assertTrue(Person::where('slug', 'armando-bergalli')->first()->nationalities()->where('country', 'CL')->exists());
@@ -233,8 +244,18 @@ class CompletaPartidosTest extends TestCase
         $this->assertSame('Gimnasia y Esgrima (R)', Team::where('slug', 'gimnasia-y-esgrima-r')->value('name'));
         $this->assertSame('Gran Premio de Honor Uruguayo 1916', $montevideo->edition->label);
         $this->assertSame(1, Game::where('slug', '1914-09-27-brasil')->first()->events()->count());
-        // Árbitros y público con su fuente (AUF, RSSSF, Partidos de la Roja): 26 de los 33.
-        $this->assertSame(26, Game::whereYear('played_on', '>=', 1911)->where('official', true)->whereNotNull('referee_person_id')->count());
+        // Árbitros y público con su fuente (AUF, RSSSF, Partidos de la Roja, la guía): 32 de los 33.
+        $this->assertSame(32, Game::whereYear('played_on', '>=', 1911)->where('official', true)->whereNotNull('referee_person_id')->count());
+        // ✔ Nico, 2026-12-29: Saralegui es Álvaro; Charles Williams con «Carlos» de alias; José Susán,
+        // árbitro, en una ficha aparte del jugador hasta saber si es el mismo.
+        $this->assertSame('alvaro-saralegui', Game::where('slug', '1912-08-25-uruguay')->first()->referee->slug);
+        $williams = Game::where('slug', '1915-09-12-uruguay')->first()->referee;
+        $this->assertSame('Charles Williams', $williams->fullName());
+        $this->assertSame(['AR'], $williams->nationalities()->pluck('country')->all());
+        $this->assertTrue($williams->aliases()->where('name', 'Carlos Williams')->exists());
+        $this->assertSame('jose-susan-arbitro', Game::where('slug', '1913-08-15-uruguay')->first()->referee->slug);
+        $this->assertSame(0, Person::where('slug', 'jose-susan-arbitro')->first()->lineupEntries()->count());
+        $this->assertSame('hugo-gondra', Game::where('slug', '1913-10-05-uruguay')->first()->referee->slug);
         $this->assertSame('Álvaro Saralegui', Game::where('slug', '1911-09-17-uruguay')->first()->referee->fullName());
         $this->assertSame(18000, (int) Game::where('slug', '1916-07-06-chile')->first()->attendance);
 
@@ -256,6 +277,58 @@ class CompletaPartidosTest extends TestCase
         \App\Support\CargaDeTorneo::deshacer($torneo->registro);
         $this->assertSame(0, $edicion->standings()->count());
         $this->assertNull($edicion->fresh()->champion_team_id);
+    }
+
+    public function test_completa_los_no_oficiales_de_1911_a_1916_desde_ciullini(): void
+    {
+        if (! is_file($this->copias.'/albicelestes/1916/1916_argentina-uruguay.html')) {
+            $this->markTestSkipped('No están las copias de Albicelestes de 1911-1916.');
+        }
+        $this->detalle()->escribir();
+        (new CargaDeMapa(require base_path('database/data/partidos-1905-1910.php'), $this->copias))->escribir();
+        (new CompletaPartidos(require base_path('database/data/detalle-1905-1910.php'), $this->copias))->escribir();
+        (new CompletaPartidos(require base_path('database/data/detalle-no-oficiales-1905-1910.php'), $this->copias))->escribir();
+        (new CargaDeMapa(require base_path('database/data/partidos-1911-1916.php'), $this->copias))->escribir();
+        (new CompletaPartidos(require base_path('database/data/detalle-1911-1916.php'), $this->copias))->escribir();
+        $mapa = fn () => new CompletaPartidos(require base_path('database/data/detalle-no-oficiales-1911-1916.php'), $this->copias);
+        $carga = $mapa();
+        $this->assertSame([], $carga->problemas());
+        $carga->escribir();
+
+        $noOficiales = Game::whereYear('played_on', '>=', 1911)->where('official', false);
+        $this->assertSame(12, (clone $noOficiales)->whereHas('lineupEntries')->count());
+
+        // Identidades (✔ Nico, 2026-12-29): los nombres de Ciullini son los que ya estaban.
+        $paulistano = Game::where('slug', '1912-09-04-paulistano')->first();
+        $this->assertSame('cirilo-russ', $paulistano->lineupEntries()->where('raw_name', 'Cecil Russ')->first()->person->slug);
+        $this->assertSame('juan-enrique-hayes', $paulistano->events()->where('team_id', $paulistano->argentina_team_id)->first()->person->slug);
+        $this->assertSame('antonio-ameal', Game::where('slug', '1913-08-10-liga-de-sao-paulo')->first()
+            ->lineupEntries()->where('raw_name', 'A. Ameal Pereyra')->first()->person->slug);
+        // «Décio (3-1p)»: tres goles, uno de penal.
+        $this->assertSame(1, $paulistano->events()->where('type', 'penal_convertido')->count());
+
+        // Cancha nueva como la escribe la fuente (✔ Nico) y árbitro con país.
+        $ingleses = Game::where('slug', '1912-09-14-ingleses-de-rio-de-janeiro')->first();
+        $this->assertSame('campo-da-rua-guanabara', $ingleses->venue->slug);
+        $this->assertSame(['US'], Game::where('slug', '1913-08-10-liga-de-sao-paulo')->first()->referee->nationalities()->pluck('country')->all());
+        // La ciudad de Ciullini sobre la de Pelayes (✔ Nico: «Avellaneda»), con la de Pelayes en la nota.
+        $torino = Game::where('slug', '1914-08-30-torino')->first();
+        $this->assertSame('Avellaneda', $torino->city);
+        $this->assertStringContainsString('Buenos Aires', $torino->notes);
+
+        // Valparaíso: sólo la nota con la fecha de Ciullini (✔ Nico: queda la de Pelayes), y no se repite.
+        $valparaiso = Game::where('slug', '1913-09-18-liga-de-valparaiso')->first();
+        $this->assertStringContainsString('21/09/1913', $valparaiso->notes);
+        $mapa()->escribir();
+        $this->assertSame(1, substr_count((string) $valparaiso->fresh()->notes, '21/09/1913'));
+        $this->assertSame(10, $ingleses->events()->count());
+
+        CompletaPartidos::deshacer($carga->registro);
+        $this->assertSame(0, (clone $noOficiales)->whereHas('lineupEntries')->count());
+        $this->assertStringNotContainsString('21/09/1913', (string) $valparaiso->fresh()->notes);
+        $this->assertSame('Buenos Aires', $torino->fresh()->city);
+        $this->assertFalse(Person::where('slug', 'william-millward')->exists());
+        $this->assertTrue(Person::where('slug', 'cirilo-russ')->exists());
     }
 
     public function test_correrlo_otra_vez_no_duplica(): void
