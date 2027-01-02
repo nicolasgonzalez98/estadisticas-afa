@@ -171,6 +171,9 @@ y sólo dan la ciudad. El orden no dice quién fue local.
 
 ## 11. ⚪ La API
 
+- Desde el 2027-01-02 responden `/api/v1/games` y `/api/v1/editions`, sin clave y **sin tope**: hay que
+  decidir esto antes de publicarla.
+
 - ¿Abierta sin clave, sólo con tope por IP (propuesta), o con clave gratuita para saber quién la usa?
 - ¿Qué tope? Propuesta para arrancar: 60 pedidos por minuto por IP. Se mide en la etapa 3.
 

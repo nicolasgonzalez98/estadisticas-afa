@@ -19,6 +19,7 @@
 >   el schema.**
 > - **[`docs/mapa-del-sitio.md`](docs/mapa-del-sitio.md)**: las páginas, sus URLs, qué muestra cada
 >   una y de qué tablas sale. La categoría es un **filtro** (`?categoria=`), no una sección.
+> - **[`docs/api.md`](docs/api.md)**: la API v1, campo por campo, y qué falta en los datos.
 > - **[`docs/dudas-abiertas.md`](docs/dudas-abiertas.md)**: las decisiones que esperan a Nico y lo
 >   que no se pudo afirmar.
 >
@@ -967,6 +968,14 @@ Copa América 1916-1923 pasó a la etapa 2.
   «Cargas».
 - ✅ **1919** (2026-12-29): los 13 oficiales con detalle y la Copa América (campeón Brasil). Ver «Cargas».
 - ✅ **1920** (2027-01-02): los 6 oficiales con detalle y la Copa América (campeón Uruguay). Ver «Cargas».
+- ✅ **API v1, adelanto de la etapa 3** (2027-01-02, ✔ Nico: «hacé el commit y el push»): `GET /api/v1/games` y
+  `GET /api/v1/editions`, sólo lectura y sin clave, de a 50 con el formato de Laravel, para `/seleccion` de
+  Archivo Quemero. Cómo se usa y qué falta en los datos: [`docs/api.md`](docs/api.md) (**se actualiza con
+  cada carga**); el pedido original, `../archivo-quemero/docs/api-seleccion.md`. `routes/api.php`,
+  `Api\V1\GameController` y `EditionController`, `App\Http\Resources\V1`. `author` es sólo el autor que
+  firma (null si no se conoce), no el crédito del sitio; los renglones sin ficha van con `person: null`.
+  69 de las 73 ediciones salen con `sources: []`: sólo las 4 Copas América tienen citas propias. Faltan el
+  `openapi.yaml`, la página de documentación, el tope de pedidos y el caché. `ApiV1Test`.
 - Sigue: 1921 (y de ahí hasta 1923, con las Copas América de esos años: etapa 2.4 del plan); el árbitro
   del 31/08/1913 y los capitanes de 1911-1917 (esperan la guía de Nico). Pendiente de Nico: renombrar la
   carpeta.

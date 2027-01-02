@@ -56,6 +56,7 @@ entra nada hasta la etapa 2. Así no se inventa un dato para «ver cómo queda»
 
 | # | Chunk | Desbloquea | Cómo se verifica |
 |---|---|---|---|
+| ⏳ | **Adelanto para Archivo Quemero** (2027-01-02): `/api/v1/games` y `/api/v1/editions` ya responden, con los campos de `../archivo-quemero/docs/api-seleccion.md`. El 3.1 tiene que describir lo que ya existe; de 3.2 faltan `/competitions`, los filtros y la licencia de cada fuente | La etapa 4 | `ApiV1Test` y la lista del final de ese documento |
 | 3.1 | **Contrato**: `openapi.yaml` escrito antes que el código (recursos, filtros, paginación, formato de error, **bloque `sources` en cada respuesta**). Revisado con Nico | Implementar sin ida y vuelta | El archivo valida con un linter de OpenAPI |
 | 3.2 | **Partidos y competencias** `/api/v1/games`, `/api/v1/competitions` (+ ediciones), sólo lectura, paginados, con sus fuentes | Archivo Quemero | Tests de contrato contra el `openapi.yaml`; cada partido trae autor y licencia de su fuente |
 | 3.3 | **Jugadores, rivales y clubes** (`/api/v1/clubs/{slug}/players` = «jugadores que estaban en Huracán») | La etapa 4 | Tests de contrato; el ejemplo de Huracán devuelve los mismos jugadores que `/club/huracan` |
