@@ -435,7 +435,9 @@ class CompletaPartidosTest extends TestCase
         $this->assertSame('estadio-del-c-sportivo-barracas', $p2507->venue->slug);
         $p2509 = Game::where('slug', '1920-09-25-brasil')->first();
         $this->assertSame('atilio-badalini', $p2509->lineupEntries()->where('team_id', $p2509->argentina_team_id)->where('captain', true)->first()->person->slug);
-        $this->assertSame('Instituto (Córdoba)', \App\Models\Team::where('slug', 'instituto-cordoba')->value('name'));
+        $this->assertSame('Belgrano (Córdoba)', Game::where('slug', '1920-09-20-chile')->first()->lineupEntries()->whereHas('person', fn ($q) => $q->where('slug', 'manuel-dellavalle'))->first()->sourceClub->name);
+        $this->assertStringContainsString('Instituto (Córdoba)', Game::where('slug', '1920-08-08-uruguay')->first()->notes);
+        $this->assertFalse(\App\Models\Team::where('slug', 'instituto-cordoba')->exists());
         $this->assertStringContainsString('Belgrano', Person::where('slug', 'manuel-dellavalle')->value('notes'));
         $this->assertSame('Miguel', Person::where('slug', 'manuel-dellavalle')->value('nickname'));
         $dellavalle = Person::where('slug', 'manuel-dellavalle')->first();
@@ -459,14 +461,14 @@ class CompletaPartidosTest extends TestCase
         $this->assertSame('uruguay', $edicion20->champion->slug);
         $this->assertSame(['CL'], $edicion20->hosts()->pluck('country')->all());
         $this->assertSame(14, $edicion20->squadEntries()->whereNotNull('person_id')->count());
-        $this->assertSame('instituto-cordoba', $edicion20->squadEntries()->where('raw_name', 'Miguel Dellavalle')->first()->sourceClub?->slug);
+        $this->assertSame('belgrano-cordoba', $edicion20->squadEntries()->where('raw_name', 'Miguel Dellavalle')->first()->sourceClub?->slug);
         $this->assertSame(31, $edicion20->squadEntries()->count());
 
         \App\Support\CargaDeTorneo::deshacer($torneo20->registro);
         \App\Support\CargaDeTorneo::deshacer($torneo19->registro);
         CompletaPartidos::deshacer($carga20->registro);
         $this->assertSame(0, (clone $anio20)->whereHas('lineupEntries')->count());
-        $this->assertFalse(\App\Models\Team::where('slug', 'instituto-cordoba')->exists());
+        $this->assertFalse(\App\Models\Team::where('slug', 'belgrano-cordoba')->exists());
         CompletaPartidos::deshacer($carga19->registro);
         $this->assertSame(0, (clone $anio19)->whereHas('lineupEntries')->count());
         \App\Support\CargaDeTorneo::deshacer($torneo->registro);

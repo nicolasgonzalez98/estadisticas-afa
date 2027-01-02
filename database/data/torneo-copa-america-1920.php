@@ -51,7 +51,7 @@ return [
             'Belgrano (Rosario)' => 'belgrano-de-rosario',
             'Sportivo Palermo' => 'sportivo-palermo',
             'Boca Juniors' => 'boca-juniors',
-            'Belgrano (Córdoba)' => 'instituto-cordoba', // ✔ Nico, 2027-01-02: Instituto, como la guía (nota en la ficha de Dellavalle)
+            'Belgrano (Córdoba)' => 'belgrano-cordoba', // ✔ Nico, 2027-01-02: Belgrano, como RSSSF y Wikipedia (la guía: Instituto)
             'Estudiantes (La Plata)' => 'estudiantes-lp',
             'Banfield' => 'banfield',
             'Porteño' => 'porteno',

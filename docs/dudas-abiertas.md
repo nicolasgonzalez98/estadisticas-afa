@@ -326,8 +326,8 @@ re-descubren: se traen cuando se carguen esos partidos.
 - **1920** (2027-01-02): ✅ identidades (Scoffano es el de 1919), De Miguel, Rodolfo Bruzzone, Sacarella, el
   gol de Clarcke a los 46' (la guía; la AUF: 1'), Bolados 30', la cancha de Barracas y capitanes (✔ Nico).
   Quedan:
-  - **Dellavalle**: va en Instituto (Córdoba), como la guía (✔ Nico); RSSSF y Wikipedia lo dan en Belgrano
-    (nota en su ficha). ✅ Manuel, apodo «Miguel» (✔ Nico, 2027-01-02, con livefutbol). ✅ Nacimiento y
+  - **Dellavalle**: va en Belgrano (Córdoba), como RSSSF y Wikipedia (✔ Nico); la guía lo pone en Instituto
+    (nota en sus tres partidos y en su ficha). ✅ Manuel, apodo «Miguel» (✔ Nico, 2027-01-02, con livefutbol). ✅ Nacimiento y
     fallecimiento, de Wikipedia (✔ Nico). livefutbol agrega «Pueblo Alberdi» (no se cargó: sin copia).
   - El público de los tres con Uruguay (ni la AUF ni RSSSF lo dan).
 - **Partidos que la AUF tiene y la base no** (aparecieron en la búsqueda del agente): Argentina-Uruguay

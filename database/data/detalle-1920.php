@@ -12,7 +12,7 @@
  * (✔ Nico, 2027-01-02: Calomino en cinco y Badalini el 25/09).
  *
  * Nombres como los escribe la copia, salvo los que Nico corrigió con la guía (Antonio De Miguel, Rodolfo
- * Bruzzone: el de la copia queda como alias; Manuel Dellavalle, de Instituto (Córdoba), y Antonio
+ * Bruzzone: el de la copia queda como alias; Manuel Dellavalle, de Belgrano (Córdoba), y Antonio
  * Sacarella quedan como la copia). Local por la ciudad (✔ Nico); los de la Copa con Uruguay y Brasil, en
  * Viña del Mar, sin local. Uruguay, con «Andrés Ravera» como la AUF (la copia: «Andras»), como Sadi Couture.
  */
@@ -123,7 +123,7 @@ return [
         ],
         // Nacimiento y fallecimiento de Dellavalle (✔ Nico, 2027-01-02: «cargalos desde wikipedia»):
         // «Miguel Delavalle (Córdoba, Argentina; 1 de diciembre de 1898 – Córdoba, Argentina; 22 de noviembre
-        // de 1932)». El club (Belgrano) va sólo en la nota de su ficha.
+        // de 1932)». El club, Belgrano (Córdoba), también de acá.
         'wikipedia-es-miguel-delavalle' => [
             'tipo' => 'sitio',
             'title' => 'Wikipedia (español) — Miguel Delavalle',
@@ -236,18 +236,17 @@ return [
         'americo-tesoriere', 'adolfo-celli', 'edwin-clarcke', 'jorge-calandra',
     ],
 
-    // ✔ Nico, 2027-01-02: «es Instituto (Córdoba)», como la guía. La copia escribe «Instituto Córdoba».
+    // ✔ Nico, 2027-01-02: «pone que es de Belgrano. Aclara que la guía dice Instituto de Córdoba». Belgrano
+    // (Córdoba) como RSSSF («Miguel DELLAVALLE  Belgrano (Córdoba)», 20safull) y Wikipedia («Jugó toda su
+    // carrera con el CA Belgrano de 1915 a 1922», copia wikipedia/es-miguel-delavalle.html); la guía (y la
+    // copia de trabajo: «Instituto Córdoba») lo ponen en Instituto: va en la nota de los tres partidos.
     'clubes_nuevos' => [
-        'Instituto (Córdoba)' => [],
+        'Belgrano (Córdoba)' => [],
     ],
     'clubes' => [
         'Tiro Federal' => 'tiro-federal-r', // como en 1911-1916 (✔ Nico)
-        'Instituto Córdoba' => 'instituto-cordoba',
     ],
 
-    // ✔ Nico, 2027-01-02: se enlaza con Instituto como la guía, aclarando que otras fuentes lo dan en
-    // Belgrano: RSSSF («Miguel DELLAVALLE  Belgrano (Córdoba)», 20safull) y Wikipedia («Jugó toda su
-    // carrera con el CA Belgrano de 1915 a 1922», copia wikipedia/es-miguel-delavalle.html).
     // ✔ Nico, 2027-01-02: «cargalos desde wikipedia».
     'datos_de_personas' => [
         'manuel-dellavalle' => [
@@ -258,7 +257,7 @@ return [
     ],
 
     'notas_de_personas' => [
-        'manuel-dellavalle' => 'Conocido como Miguel Dellavalle (RSSSF) o Miguel Delavalle (Wikipedia). La guía de El Gráfico (1997) lo pone en Instituto (Córdoba); RSSSF y Wikipedia dicen que jugaba en Belgrano de Córdoba.',
+        'manuel-dellavalle' => 'Conocido como Miguel Dellavalle (RSSSF) o Miguel Delavalle (Wikipedia). Jugaba en Belgrano (Córdoba), según RSSSF y Wikipedia; la guía de El Gráfico (1997) lo pone en Instituto (Córdoba).',
     ],
 
     'completar' => [
@@ -364,7 +363,7 @@ return [
                 ['Antonio Cortella', 'Boca Juniors'],
                 ['Florindo Bearzotti', 'Belgrano de Rosario'],
                 ['Angel Frumento', 'Banfield'],
-                ['Manuel Dellavalle', 'Instituto Córdoba'],
+                ['Manuel Dellavalle', 'Belgrano (Córdoba)'],
                 ['Eduardo Uslenghi', 'Porteño'],
                 ['Pedro Calomino', 'Boca Juniors'],
                 ['Julio Libonatti', 'Newell\'s'],
@@ -377,6 +376,7 @@ return [
                 'Juan Delgado', 'Andrés Ravera', 'Pascual Somma', 'Ángel Romano',
                 'José Piendibene', 'Isabelino Gradin', 'Antonio Campolo',
             ],
+            'nota' => 'La guía de El Gráfico (1997) pone a Manuel Dellavalle en Instituto (Córdoba); RSSSF y Wikipedia, en Belgrano (Córdoba).',
             'goles_detalle' => [
                 ['lado' => 'argentina', 'autor' => 'Pedro Calomino', 'minuto' => 86, 'tipo' => 'penal_convertido'],
             ],
@@ -405,7 +405,7 @@ return [
                 ['Antonio Cortella', 'Boca Juniors'],
                 ['Florindo Bearzotti', 'Belgrano de Rosario'],
                 ['Angel Frumento', 'Banfield'],
-                ['Manuel Dellavalle', 'Instituto Córdoba'],
+                ['Manuel Dellavalle', 'Belgrano (Córdoba)'],
                 ['Eduardo Uslenghi', 'Porteño'],
                 ['Pedro Calomino', 'Boca Juniors'],
                 ['Julio Libonatti', 'Newell\'s'],
@@ -419,7 +419,7 @@ return [
                 'José Piendibene', 'Ángel Romano', 'Antonio Campolo',
             ],
             // Nota del penal: ✔ Nico, 2027-01-02 («sí, citando a RSSSF»).
-            'nota' => 'Según RSSSF, Juan Legnazzi le atajó un penal a Pedro Calomino a los 61\'.',
+            'nota' => 'Según RSSSF, Juan Legnazzi le atajó un penal a Pedro Calomino a los 61\'. La guía de El Gráfico (1997) pone a Manuel Dellavalle en Instituto (Córdoba); RSSSF y Wikipedia, en Belgrano (Córdoba).',
             'goles_detalle' => [
                 ['lado' => 'rival', 'autor' => 'José Piendibene', 'minuto' => 10, 'tipo' => 'gol'],
                 ['lado' => 'argentina', 'autor' => 'Raul Echeverria', 'minuto' => 75, 'tipo' => 'gol'],
@@ -448,7 +448,7 @@ return [
                 ['Antonio Cortella', 'Boca Juniors'],
                 ['Florindo Bearzotti', 'Belgrano de Rosario'],
                 ['Angel Frumento', 'Banfield'],
-                ['Manuel Dellavalle', 'Instituto Córdoba'],
+                ['Manuel Dellavalle', 'Belgrano (Córdoba)'],
                 ['Eduardo Uslenghi', 'Porteño'],
                 ['Pedro Calomino', 'Boca Juniors'],
                 ['Julio Libonatti', 'Newell\'s'],
@@ -462,6 +462,7 @@ return [
                 'Hernando Bolados', 'Alfredo France', 'Horacio Munoz',
             ],
             // El gol de Chile: Bolados 30', como RSSSF y Partidos de la Roja (✔ Nico, 2027-01-02); la copia de trabajo se lo da a Aurelio Domínguez, sin minuto.
+            'nota' => 'La guía de El Gráfico (1997) pone a Manuel Dellavalle en Instituto (Córdoba); RSSSF y Wikipedia, en Belgrano (Córdoba).',
             'goles_detalle' => [
                 ['lado' => 'argentina', 'autor' => 'Manuel Dellavalle', 'minuto' => 13, 'tipo' => 'gol'],
                 ['lado' => 'rival', 'autor' => 'Hernando Bolados', 'minuto' => 30, 'tipo' => 'gol'],
