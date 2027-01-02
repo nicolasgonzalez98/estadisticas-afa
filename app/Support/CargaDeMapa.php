@@ -50,6 +50,8 @@ class CargaDeMapa
         'Uruguayan Honour Cup' => ['slug' => 'gran-premio-de-honor-uruguayo', 'name' => 'Gran Premio de Honor Uruguayo', 'type' => 'copa_bilateral'],
         'Pres. R. S. Peña Cup' => ['slug' => 'copa-presidente-roque-saenz-pena', 'name' => 'Copa Presidente Roque Sáenz Peña', 'type' => 'copa_bilateral'],
         'Press Circle Cup' => ['slug' => 'trofeo-circulo-de-la-prensa', 'name' => 'Trofeo Círculo de la Prensa', 'type' => 'copa_bilateral'],
+        // RSSSF «Cherry Cup» (01/06/1919, Río): «Copa Roberto Cherry», como Albicelestes y la guía (✔ Nico, 2026-12-29).
+        'Cherry Cup' => ['slug' => 'copa-roberto-cherry', 'name' => 'Copa Roberto Cherry', 'type' => 'copa_bilateral'],
         // 1911-1916 (2026-12-09), con el nombre de Albicelestes: Nico no los cambió al cotejarlos con la guía.
         'Montevideo Cup' => ['slug' => 'copa-montevideo', 'name' => 'Copa Montevideo', 'type' => 'copa_bilateral'],
         'Roca Cup' => ['slug' => 'copa-julio-roca', 'name' => 'Copa Julio Roca', 'type' => 'copa_bilateral'],

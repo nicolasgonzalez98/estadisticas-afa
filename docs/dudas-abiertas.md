@@ -309,12 +309,20 @@ re-descubren: se traen cuando se carguen esos partidos.
   - **21/10/1917**: Albicelestes escribe «Miguel Madero» y pone el gol de Ohaco a los 49'; la fuente
     citada, «Juan Madero» y sin minutos. Si la guía u otra fuente lo trae, se completa.
   - **Convocados sin partido** de la Copa América 1917: Eduardo Blanco, Edwin Clarcke y Jaime Chavín
-    debutaron en 1918 y ya tienen ficha; queda **Marcos Crocce**, por nombre, hasta que juegue.
+    debutaron en 1918 y Marcos Crocce es Marcos Croce (1916): los cuatro tienen ficha (✔ Nico).
   - **DTs de los rivales** (Ramón Platero, Uruguay; Sylvio Lagreca, Brasil; Julián Bártola, Chile, según
     RSSSF): no hay dónde guardarlos todavía.
 - **1918** (2026-12-29): ✅ identidades, José Alfredo López (la AUF: «Arcadio»), Calixto Gardi (RSSSF:
   «C.Garde»), el gol de Laiolo del 18/07 (RSSSF: Rofrano), Sadi Couture, el orden del 25/08 y los
   capitanes, de la guía (✔ Nico). Queda: el público de cinco de los seis (sólo la guía da el del 25/08).
+- **1919** (2026-12-29): ✅ fecha del n.º 70 (21/05, la guía), Copa Roberto Cherry, identidades, Croce,
+  Rithner, la cancha de Río y Sande (✔ Nico). Quedan:
+  - ✅ Orden, capitanes, árbitros y público de los cuatro de Paraguay y el del 01/06, de la guía; los
+    minutos que la guía no da, afuera (✔ Nico, 2027-01-02).
+  - ✅ Capitanes de los 13, de la guía (✔ Nico, 2027-01-02).
+  - **Libro de Mantz** (opcional): orden de Paraguay y de Brasil (01/06) y la formación de Paraguay y el
+    autor de su gol del 24/05.
+  - ✅ Juan Germán Cilley no es Luis Cilley (✔ Nico, 2027-01-02): va por nombre en el plantel.
 - **Partidos que la AUF tiene y la base no** (aparecieron en la búsqueda del agente): Argentina-Uruguay
   del 30/04/1911, 25/02/1912, 13/07/1913, 15/11/1914, 22/11/1914 y 28/03/1915. ¿Están en la guía?
   ¿Oficiales?

@@ -331,10 +331,10 @@ class CompletaPartidosTest extends TestCase
         $this->assertTrue(Person::where('slug', 'cirilo-russ')->exists());
     }
 
-    public function test_completa_los_oficiales_de_1917_y_1918_y_la_copa_america(): void
+    public function test_completa_los_oficiales_de_1917_a_1919_y_sus_copas_america(): void
     {
-        if (! is_file($this->copias.'/albicelestes/1917/1917_argentina-brazil.html') || ! is_file($this->copias.'/albicelestes/1918/1918_argentina-uruguay.html')) {
-            $this->markTestSkipped('No están las copias de Albicelestes de 1917 y 1918.');
+        if (! is_file($this->copias.'/albicelestes/1917/1917_argentina-brazil.html') || ! is_file($this->copias.'/albicelestes/1918/1918_argentina-uruguay.html') || ! is_file($this->copias.'/albicelestes/1919/1919_argentina-chile.html')) {
+            $this->markTestSkipped('No están las copias de Albicelestes de 1917 a 1919.');
         }
         $this->detalle()->escribir();
         (new CargaDeMapa(require base_path('database/data/partidos-1905-1910.php'), $this->copias))->escribir();
@@ -386,8 +386,8 @@ class CompletaPartidosTest extends TestCase
         $this->assertSame('jose-laiolo', Game::where('slug', '1918-07-18-uruguay')->first()->events()->where('minute', 5)->first()->person->slug);
         $this->assertSame('gimnasia-y-esgrima', $p2508->venue->slug);
 
-        // Copa América 1917: el único convocado que nunca jugó (Crocce) va por nombre, sin ficha;
-        // Eduardo Blanco, Clarcke y Chavín debutan en 1918.
+        // Copa América 1917: los cuatro que no jugaron la Copa tienen ficha (Crocce es Marcos Croce, de
+        // 1916; Eduardo Blanco, Clarcke y Chavín debutan en 1918).
         $torneo = new \App\Support\CargaDeTorneo(require base_path('database/data/torneo-copa-america-1917.php'), $this->copias);
         $this->assertSame([], $torneo->problemas());
         $torneo->escribir();
@@ -396,10 +396,43 @@ class CompletaPartidosTest extends TestCase
         $this->assertSame(['UY'], $edicion->hosts()->pluck('country')->all());
         $argentina = $edicion->squadEntries()->whereHas('team', fn ($q) => $q->where('slug', 'argentina'));
         $this->assertSame(21, (clone $argentina)->count());
-        $this->assertSame(20, (clone $argentina)->whereNotNull('person_id')->count());
+        $this->assertSame(21, (clone $argentina)->whereNotNull('person_id')->count());
         $this->assertSame('huracan', $edicion->squadEntries()->where('raw_name', 'Jaime Chavín')->first()->sourceClub?->slug);
         $this->assertSame(49, $edicion->squadEntries()->count());
 
+        // 1919: dos equipos a la vez en mayo (Río y Asunción); orden de la AUF y de RSSSF.
+        (new CargaDeMapa(require base_path('database/data/partidos-1919.php'), $this->copias))->escribir();
+        $this->assertTrue(Game::where('slug', '1919-05-21-paraguay')->exists()); // la guía; RSSSF: 20/05
+        $carga19 = new CompletaPartidos(require base_path('database/data/detalle-1919.php'), $this->copias);
+        $this->assertSame([], $carga19->problemas());
+        $carga19->escribir();
+        $anio19 = Game::whereYear('played_on', 1919);
+        $this->assertSame(13, (clone $anio19)->whereHas('lineupEntries')->count());
+        $this->assertSame('campo-de-la-liga-metropolitana', Game::where('slug', '1919-05-13-uruguay')->first()->venue->slug);
+        // Paraguay y el 01/06, de la guía: orden, capitán, árbitro y público; sin los minutos que no da.
+        $p1105 = Game::where('slug', '1919-05-11-paraguay')->first();
+        $argentina1105 = $p1105->lineupEntries()->where('team_id', $p1105->argentina_team_id)->orderBy('source_order');
+        $this->assertSame('americo-tesoriere', (clone $argentina1105)->first()->person->slug);
+        $this->assertSame('jose-alfredo-lopez', (clone $argentina1105)->where('captain', true)->first()->person->slug);
+        $this->assertSame(8000, (int) $p1105->attendance);
+        $this->assertSame(0, $p1105->events()->whereNotNull('minute')->count());
+        $this->assertSame(1, Game::where('slug', '1919-06-01-brasil')->first()->events()->whereNotNull('minute')->count());
+        $this->assertSame('juan-jose-rithner', Game::where('slug', '1919-10-19-uruguay')->first()->referee->slug);
+        $p2408 = Game::where('slug', '1919-08-24-uruguay')->first();
+        $this->assertSame(2, $p2408->events()->where('type', 'gol_en_contra')->count());
+        $this->assertSame('marcos-croce', $p2408->lineupEntries()->where('team_id', $p2408->argentina_team_id)->orderBy('source_order')->first()->person->slug);
+        $this->assertSame(3, Game::where('slug', '1919-05-18-brasil')->first()->events()->where('team_id', '!=', $p2408->argentina_team_id)->whereNotNull('minute')->count());
+        $torneo19 = new \App\Support\CargaDeTorneo(require base_path('database/data/torneo-copa-america-1919.php'), $this->copias);
+        $this->assertSame([], $torneo19->problemas());
+        $torneo19->escribir();
+        $edicion19 = \App\Models\CompetitionEdition::where('slug', 'copa-america-1919')->first();
+        $this->assertSame('brasil', $edicion19->champion->slug);
+        $this->assertSame('ernesto-sande', $edicion19->squadEntries()->where('raw_name', 'Emilio Sande')->first()->person->slug);
+        $this->assertNull($edicion19->squadEntries()->where('raw_name', 'Juan Germán Cilley')->first()->person_id);
+
+        \App\Support\CargaDeTorneo::deshacer($torneo19->registro);
+        CompletaPartidos::deshacer($carga19->registro);
+        $this->assertSame(0, (clone $anio19)->whereHas('lineupEntries')->count());
         \App\Support\CargaDeTorneo::deshacer($torneo->registro);
         CompletaPartidos::deshacer($carga18->registro);
         $this->assertFalse(Person::where('slug', 'calixto-gardi')->exists());

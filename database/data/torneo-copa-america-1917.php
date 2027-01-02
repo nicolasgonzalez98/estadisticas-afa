@@ -8,8 +8,8 @@
  * Fuente: «South American Championship 1917» de Martín Tabeira en RSSSF (copia rsssf/17safull.html).
  * Tabla con el renglón literal al lado. Plantel de Argentina enlazado a las fichas que ya están (✔ Nico,
  * 2026-12-29: «son los mismos»; los nombres largos de RSSSF son los de Partidos de la Roja que ya quedaron
- * como alias). Cuatro convocados nunca jugaron (Eduardo Blanco, Edwin Clarcke, Marcos Crocce y Jaime
- * Chavín): van por nombre, sin ficha. El de Uruguay va por nombre y con el club como texto. Nombres
+ * como alias). Cuatro convocados no jugaron la Copa (Eduardo Blanco, Edwin Clarcke, Marcos Crocce y Jaime
+ * Chavín): todos tienen ficha por otros partidos (Croce, de 1916; los otros tres debutan en 1918). El de Uruguay va por nombre y con el club como texto. Nombres
  * «Nombre APELLIDO» pasados a mayúscula inicial.
  */
 
@@ -63,12 +63,13 @@ return [
         'planteles' => [
             // [nombre como lo escribe la fuente, club como lo escribe la fuente, ficha (null: nunca jugó)]
             // Eduardo Blanco, Clarcke y Chavín debutan en 1918: este mapa se carga después de detalle-1918.
+            // «Marcos Crocce» es Marcos Croce, que jugó el 12/07/1916 y el 24/08/1919 (✔ Nico, 2026-12-29).
             'argentina' => [
                 ['Antonio Blanco', 'Rosario Central', 'antonio-blanco'],
                 ['Eduardo Blanco', 'Rosario Central', 'eduardo-blanco'],
                 ['Calomino - Bleo Pedro Fournol', 'Boca Juniors', 'pedro-calomino'],
                 ['Edwin Clarcke', 'Porteño', 'edwin-clarcke'],
-                ['Marcos Crocce', 'Racing Club', null],
+                ['Marcos Crocce', 'Racing Club', 'marcos-croce'],
                 ['Jaime Chavín', 'Huracán (Buenos Aires)', 'jaime-chavin'],
                 ['A. Elordi', 'Ferro Carril Oeste', 'alejandro-elordi'],
                 ['Antonio Ferro', 'Independiente', 'antonio-ferro'],

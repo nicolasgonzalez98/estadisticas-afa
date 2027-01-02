@@ -236,11 +236,51 @@ En `storage/app/imports/`, en orden de carga: `partidos-1901-1904-20261209_20204
 2026-12-29 por el orden de las formaciones (backup previo `seleccion_20261229_220405_antes-de-deshacer.sql.gz`),
 `detalle-1911-1916-20261229_220414.json`, `torneo-copa-america-1916-20261229_220415.json`,
 `detalle-no-oficiales-1911-1916-20261229_220417.json`, `detalle-1917-20261229_220602.json` (recargado por los capitanes), y después
-`partidos-1918-20261229_221936.json`, `detalle-1918-20261229_222900.json` y
-`torneo-copa-america-1917-20261229_222926.json` (recargado después del detalle de 1918, para enlazar a
-los convocados que debutaron ese año: va último).
+`partidos-1918-20261229_221936.json`, `detalle-1918-20261229_222900.json`,
+`partidos-1919-20261229_224103.json`,
+`torneo-copa-america-1917-20261229_225302.json` (recargado después del detalle de 1918 y con Crocce
+enlazado a Marcos Croce) y, recargados el 2027-01-02 con las fotos de la guía, `detalle-1919-20270102_084910.json`
+y `torneo-copa-america-1919-20270102_084911.json`.
 Los registros que nombran las secciones de abajo y no están en esta lista ya no sirven.
-Base: 102 partidos (92 con formación), 215 personas, 62 fuentes, 88 partidos con árbitro, 17 canchas.
+Base: 115 partidos (105 con formación), 244 personas, 69 fuentes, 101 partidos con árbitro, 18 canchas.
+
+### 1919 (partidos, detalle y Copa América) · ✅ cargado (2026-12-29)
+
+✔ Nico (2026-12-29): «seguí con 1919». Tres mapas, en orden: `partidos-1919.php` (los 13 oficiales de
+Pelayes, n.º 66 a 78; no hay no oficiales), `detalle-1919.php` y `torneo-copa-america-1919.php`. Backups
+`seleccion_20261229_224103_antes-de-cargar.sql.gz`, `…_224754_antes-de-completar` y
+`…_225302_antes-del-torneo`. En mayo jugaron **dos equipos a la vez**: uno la Copa América en Río y otro
+cuatro amistosos en Asunción.
+- **Trajo**: los 13 con la formación de Argentina (12 con la del rival: la copia no trae la de Paraguay
+  del 24/05), 58 goles (40 con minuto; dos en contra de Argentina el 24/08 y uno de Varela a favor el
+  13/05), 9 árbitros (Todd ×2, inglés, con «Robert L. Todd» de alias; Leite de Castro; Aphesteguy;
+  Minoli; Ricardo Palma; **Juan José Rithner**, el que jugó; Vallarino; y de la guía Guassone ×2,
+  **Francisco Andreu** y **Plutarco Recalde**, paraguayos, y Minoli el 01/06), el público de los tres de
+  la Copa (RSSSF; el 13/05 también la AUF) y, de la guía, el de Paraguay y el 01/06 (8.000, 5.000, 5.000,
+  8.000 y 30.000), una cancha nueva (**Estadio de Puerto Sajonia**, Asunción), 4
+  clubes (Columbian, Eureka, San Lorenzo, Sportivo Almagro), 23 jugadores y 4 árbitros nuevos, Paraguay
+  como rival. Notas de Pelayes: el 15/05 terminó a los 52' por lluvia; el 07/09 se suspendió a los 86';
+  el 07/12 se definió en tiempo suplementario. Copa América: campeón Brasil (ganó el desempate con
+  Uruguay, que no está en la tabla), organizador Brasil, la tabla de 4 y los planteles de Argentina (21)
+  y Brasil (21). Nueva competencia **Copa Roberto Cherry** (RSSSF «Cherry Cup»).
+- **Orden en cancha**: la AUF (los seis con Uruguay), RSSSF (Copa América) y la guía (los cuatro de
+  Paraguay y el de Brasil del 01/06: fotos de Nico, 2027-01-02, que traen también sus capitanes: José
+  Alfredo López en Asunción, Carlos Isola el 01/06). Capitanes de los otros ocho, de la guía (✔ Nico,
+  2027-01-02): Isola en los tres de la Copa, Harry Hayes el 18/07, Calomino el 24/08 y el 07/12, Olázar
+  el 07/09 y Emilio Araya el 19/10. Las formaciones de Paraguay y Brasil (01/06) siguen
+  como la copia (por apellido). **Minutos**: los que la guía no da no se cargan aunque los traiga la copia
+  (11/05, 21/05 y Clarcke y Matozzi el 01/06; ✔ Nico, 2027-01-02), como el gol de Ohaco de 1917. La
+  cancha de Asunción queda «Estadio de Puerto Sajonia» (la guía: «Liga Paraguaya en Puerto Sajonia»; ✔ Nico).
+- **Decisiones de Nico**: el n.º 70 va el **21/05** (la guía y Albicelestes; RSSSF: 20/05, en la nota);
+  «Copa Roberto Cherry», como la guía; los 29 que ya estaban son los mismos; **Marcos Croce** (1916) es el
+  «Marcos Crocce» de la AUF y del plantel de 1917 (se recargó el torneo de 1917 enlazándolo); Rithner
+  árbitro es el jugador; la cancha de Río («Estadio Laranjeiras», RSSSF «das Laranjeiras») es el **Campo
+  de la Liga Metropolitana**, como en 1908; «Emilio Sande» del plantel es **Ernesto Sande**.
+- **Nombres**: Uruguay del 19/10 con los de la AUF donde la copia los trae rotos («Atilio Minol» →
+  Atilio Minoli, «Desioeno Seijas» → Desiderio Seijas), como Sadi Couture en 1918.
+- **No trajo**: los minutos que la guía no da; la formación y el autor del gol de Paraguay del 24/05; el
+  orden de Paraguay y de Brasil (01/06); el descanso; el DT de Brasil (Haroldo Domingues).
+- «Juan Germán Cilley» del plantel de la Copa **no es Luis Cilley** (✔ Nico, 2027-01-02): no jugó, va por nombre.
 
 ### 1918 (partidos y detalle) · ✅ cargado (2026-12-29)
 
@@ -891,6 +931,7 @@ Copa América 1916-1923 pasó a la etapa 2.
   reordenadas con la AUF, RSSSF, Partidos de la Roja y la guía. Ver «Cargas».
 - ✅ **1918** (2026-12-29): los 6 oficiales con Uruguay, con detalle, orden en cancha y capitanes. Ver
   «Cargas».
-- Sigue: 1919 (y de ahí hasta 1923, con las Copas América de esos años: etapa 2.4 del plan); el árbitro
+- ✅ **1919** (2026-12-29): los 13 oficiales con detalle y la Copa América (campeón Brasil). Ver «Cargas».
+- Sigue: 1920 (y de ahí hasta 1923, con las Copas América de esos años: etapa 2.4 del plan); el árbitro
   del 31/08/1913 y los capitanes de 1911-1917 (esperan la guía de Nico). Pendiente de Nico: renombrar la
   carpeta.
