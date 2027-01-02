@@ -104,6 +104,15 @@ class CompletaPartidos
             }
         }
 
+        foreach ($this->mapa['datos_de_personas'] ?? [] as $slug => $datos) {
+            if (! isset($this->mapa['fuentes'][$datos['fuente'] ?? ''])) {
+                $problemas[] = "Los datos de «{$slug}» citan una fuente que no está en `fuentes`.";
+            }
+            if ($extra = array_diff(array_keys($datos), ['fuente', ...array_keys(self::DATOS_DE_PERSONAS)])) {
+                $problemas[] = "Los datos de «{$slug}» traen claves que no se conocen: ".implode(', ', $extra).'.';
+            }
+        }
+
         foreach ($this->mapa['completar'] as $p) {
             [$copia, $sha] = $p['copia'];
             $ruta = $this->carpetaDeCopias.'/'.$copia;
@@ -282,6 +291,7 @@ class CompletaPartidos
             }
 
             $this->notasDePersonas();
+            $this->datosDePersonas($fuentes);
         });
     }
 
@@ -317,6 +327,9 @@ class CompletaPartidos
             }
             foreach ($registro['notas'] ?? [] as $id => $antes) {
                 DB::table('people')->where('id', $id)->update(['notes' => $antes]);
+            }
+            foreach ($registro['datos'] ?? [] as $id => $antes) {
+                DB::table('people')->where('id', $id)->update($antes);
             }
             foreach ($registro['renombres_de_clubes'] ?? [] as $id => $antes) {
                 DB::table('teams')->where('id', $id)->update($antes);
@@ -481,6 +494,39 @@ class CompletaPartidos
                 $this->registro['notas'][$persona->id] = $persona->notes;
             }
             $persona->update(['notes' => $nota]);
+        }
+    }
+
+    /** Clave del mapa => columna de `people`. */
+    private const DATOS_DE_PERSONAS = [
+        'nacimiento' => 'born_on', 'lugar_de_nacimiento' => 'birth_place',
+        'fallecimiento' => 'died_on', 'lugar_de_fallecimiento' => 'death_place',
+    ];
+
+    /** Nacimiento y fallecimiento de una ficha, cada campo citado a su fuente (se deshace). */
+    private function datosDePersonas(array $fuentes): void
+    {
+        foreach ($this->mapa['datos_de_personas'] ?? [] as $slug => $datos) {
+            $persona = Person::where('slug', $slug)->firstOrFail();
+            $cambios = [];
+            foreach (self::DATOS_DE_PERSONAS as $clave => $columna) {
+                if (isset($datos[$clave])) {
+                    $cambios[$columna] = $datos[$clave];
+                }
+            }
+            if (! in_array($persona->id, $this->registro['people'] ?? [], true)) {
+                $this->registro['datos'][$persona->id] = array_map(
+                    fn ($v) => $v instanceof \DateTimeInterface ? $v->format('Y-m-d') : $v,
+                    $persona->only(array_keys($cambios)),
+                );
+            }
+            $persona->update($cambios);
+            foreach (array_keys($cambios) as $columna) {
+                $this->anotar('fact_sources', $persona->factSources()->create([
+                    'source_id' => $fuentes[$datos['fuente']]->id, 'field' => $columna, 'confidence' => 'confirmado',
+                    'note' => $this->mapa['fuentes'][$datos['fuente']]['nota'] ?? null,
+                ]));
+            }
         }
     }
 

@@ -240,9 +240,43 @@ En `storage/app/imports/`, en orden de carga: `partidos-1901-1904-20261209_20204
 `partidos-1919-20261229_224103.json`,
 `torneo-copa-america-1917-20261229_225302.json` (recargado después del detalle de 1918 y con Crocce
 enlazado a Marcos Croce) y, recargados el 2027-01-02 con las fotos de la guía, `detalle-1919-20270102_084910.json`
-y `torneo-copa-america-1919-20270102_084911.json`.
+y, del 2027-01-02, `partidos-1920-20270102_091358.json`, `detalle-1920-20270102_093738.json`,
+`torneo-copa-america-1919-20270102_093738.json` (recargado después del detalle de 1920 para enlazar a
+Scoffano) y `torneo-copa-america-1920-20270102_093739.json`.
 Los registros que nombran las secciones de abajo y no están en esta lista ya no sirven.
-Base: 115 partidos (105 con formación), 244 personas, 69 fuentes, 101 partidos con árbitro, 18 canchas.
+Base: 121 partidos (111 con formación), 262 personas, 77 fuentes, 107 partidos con árbitro, 19 canchas.
+
+### 1920 (partidos, detalle y Copa América) · ✅ cargado (2027-01-02)
+
+✔ Nico (2027-01-02): «seguí con 1920». Tres mapas, en orden: `partidos-1920.php` (los 6 oficiales de
+Pelayes, n.º 79 a 84; no hay no oficiales), `detalle-1920.php` y `torneo-copa-america-1920.php`. Backups
+`seleccion_20270102_091357_antes-de-cargar.sql.gz` y `…_092618_antes-de-completar` (las cargas del detalle
+`…_092619`, `…_093046` y `…_093526` se deshicieron para sumar Instituto (Córdoba) y la nota, el apodo y
+las fechas de Dellavalle). Las fechas y los
+resultados coinciden con Albicelestes. Tres con Uruguay (Honor Uruguayo, Newton, Honor Argentino) y tres
+de la Copa en Viña del Mar.
+- **Trajo**: los 6 con las dos formaciones (132 renglones, **en orden en cancha**: la AUF en los tres con
+  Uruguay, RSSSF en los de la Copa; el 20/09 coincide con Partidos de la Roja), 13 goles con minuto (un
+  penal de Calomino el 08/08), los 6 árbitros (Aphesteguy ×2, Gardi, y nuevos **Fernando Diez**,
+  **Francisco Jiménez** y **João De María**), capitanes de la guía (Calomino en cinco, Badalini el 25/09)
+  y el público de los tres de la Copa (RSSSF). 15 jugadores nuevos, 4 clubes (**Instituto (Córdoba)**,
+  Lanús, Belgrano de Rosario, Sportivo Palermo) y una cancha, **Estadio del C. Sportivo Barracas** (el
+  25/07 y el 08/08; la AUF y Wikipedia, copia `wikipedia/es-estadio-sportivo-barracas.html`). Copa América:
+  campeón Uruguay, organizador Chile, la tabla de 4 y los planteles de Argentina (14, todos jugaron) y
+  Uruguay (17). Nota del 12/09: Legnazzi le atajó un penal a Calomino a los 61' (RSSSF).
+- **Decisiones de Nico**: los que ya estaban son los mismos (Scoffano es el de 1919: el plantel de la Copa
+  1919 ahora lo enlaza); **Antonio De Miguel** y **Rodolfo Bruzzone** (la copia: «Antonio Miguel», «Roberto
+  Bruzzone», quedan como alias); Sacarella, como la copia; el gol de Clarcke a los **46'** (la guía; la AUF:
+  1'); Bolados 30' (Partidos de la Roja y RSSSF); **Manuel Dellavalle**, de **Instituto (Córdoba)** como la
+  guía, también en el plantel de la Copa, donde RSSSF pone «Belgrano (Córdoba)» (queda como texto de la
+  fuente); la nota de su ficha dice que RSSSF y Wikipedia (copia `wikipedia/es-miguel-delavalle.html`) lo
+  dan en Belgrano. Apodo **«Miguel»**: «conocido principalmente como Miguel Dellavalle o Miguel Delavalle»
+  (livefutbol, que Nico leyó; devuelve 403 a los programas, sin copia) y así lo escriben RSSSF y Wikipedia.
+  Nacimiento (01/12/1898) y fallecimiento (22/11/1932), los dos en Córdoba, de Wikipedia (✔ Nico: «cargalos
+  desde wikipedia»): **primera ficha con fechas**. Importador: `CompletaPartidos` acepta `datos_de_personas`
+  (nacimiento, fallecimiento y sus lugares, cada campo citado a su fuente; se deshace).
+- **No trajo**: el público de los tres con Uruguay, el descanso, los DT (Uruguay: Ernesto Fígoli) y los
+  partidos entre terceros (sólo en la tabla).
 
 ### 1919 (partidos, detalle y Copa América) · ✅ cargado (2026-12-29)
 
@@ -932,6 +966,7 @@ Copa América 1916-1923 pasó a la etapa 2.
 - ✅ **1918** (2026-12-29): los 6 oficiales con Uruguay, con detalle, orden en cancha y capitanes. Ver
   «Cargas».
 - ✅ **1919** (2026-12-29): los 13 oficiales con detalle y la Copa América (campeón Brasil). Ver «Cargas».
-- Sigue: 1920 (y de ahí hasta 1923, con las Copas América de esos años: etapa 2.4 del plan); el árbitro
+- ✅ **1920** (2027-01-02): los 6 oficiales con detalle y la Copa América (campeón Uruguay). Ver «Cargas».
+- Sigue: 1921 (y de ahí hasta 1923, con las Copas América de esos años: etapa 2.4 del plan); el árbitro
   del 31/08/1913 y los capitanes de 1911-1917 (esperan la guía de Nico). Pendiente de Nico: renombrar la
   carpeta.

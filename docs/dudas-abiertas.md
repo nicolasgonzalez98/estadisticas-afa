@@ -323,6 +323,13 @@ re-descubren: se traen cuando se carguen esos partidos.
   - **Libro de Mantz** (opcional): orden de Paraguay y de Brasil (01/06) y la formación de Paraguay y el
     autor de su gol del 24/05.
   - ✅ Juan Germán Cilley no es Luis Cilley (✔ Nico, 2027-01-02): va por nombre en el plantel.
+- **1920** (2027-01-02): ✅ identidades (Scoffano es el de 1919), De Miguel, Rodolfo Bruzzone, Sacarella, el
+  gol de Clarcke a los 46' (la guía; la AUF: 1'), Bolados 30', la cancha de Barracas y capitanes (✔ Nico).
+  Quedan:
+  - **Dellavalle**: va en Instituto (Córdoba), como la guía (✔ Nico); RSSSF y Wikipedia lo dan en Belgrano
+    (nota en su ficha). ✅ Manuel, apodo «Miguel» (✔ Nico, 2027-01-02, con livefutbol). ✅ Nacimiento y
+    fallecimiento, de Wikipedia (✔ Nico). livefutbol agrega «Pueblo Alberdi» (no se cargó: sin copia).
+  - El público de los tres con Uruguay (ni la AUF ni RSSSF lo dan).
 - **Partidos que la AUF tiene y la base no** (aparecieron en la búsqueda del agente): Argentina-Uruguay
   del 30/04/1911, 25/02/1912, 13/07/1913, 15/11/1914, 22/11/1914 y 28/03/1915. ¿Están en la guía?
   ¿Oficiales?

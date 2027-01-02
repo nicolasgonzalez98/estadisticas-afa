@@ -37,6 +37,7 @@
  * - `clubes_nuevos`: clubes que se crean con un nombre distinto del de la copia.
  * - `clubes`: club como lo escribe la copia => equipo (si el nombre difiere, queda como alias).
  * - `notas_de_personas`: nota pública de una ficha.
+ * - `datos_de_personas`: nacimiento, fallecimiento y sus lugares de una ficha, citados a `fuente`.
  * - En cada partido, `citas`: fuente => campos que respalda; `nota`, nota pública que se suma a la que
  *   tenga; `ciudad`, la ciudad de la fuente del detalle cuando Nico la elige sobre la de la carga.
  */

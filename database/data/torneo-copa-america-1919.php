@@ -9,7 +9,7 @@
  * Brasil y Uruguay terminaron igualados en 5 puntos («NOTE: Playoff needed between BRA and URU to decide
  * the champion.») y Brasil ganó el desempate 1-0 (29/05, después de cuatro alargues): la tabla es la de
  * la fuente, sin la final. Plantel de Argentina enlazado a las fichas (✔ Nico, 2026-12-29: los mismos;
- * «Emilio Sande» es Ernesto Sande). Sin ficha: A. Barcos, Miguel Faivre y Ernesto Scoffano (no jugaron)
+ * «Emilio Sande» es Ernesto Sande). Sin ficha: A. Barcos y Miguel Faivre (no jugaron)
  * y Juan Germán Cilley (no jugó; no es Luis Cilley, ✔ Nico 2027-01-02). El de Brasil, por nombre y con el
  * club como texto. Nombres «APELLIDO» pasados a mayúscula inicial.
  */
@@ -83,7 +83,7 @@ return [
                 ['Armando Reyes', 'Racing Club', 'armando-reyes'],
                 ['Nicolás Rofrano', 'River Plate', 'nicolas-rofrano'],
                 ['Emilio Sande', 'Porteño', 'ernesto-sande'],
-                ['Ernesto Scoffano', 'Eureka', null],
+                ['Ernesto Scoffano', 'Eureka', 'ernesto-scoffano'],
                 ['Eduardo Uslenghi', 'Porteño', 'eduardo-uslenghi'],
             ],
             // Campeón: [nombre, club], sin ficha. DT según la fuente: Haroldo Domingues (no se carga).

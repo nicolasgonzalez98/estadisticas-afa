@@ -1,0 +1,136 @@
+<?php
+
+/*
+ * ⭐ PARTIDOS DE LA SELECCIÓN MAYOR, 1920 (✔ Nico, 2027-01-02: «seguí con 1920»). Sólo el renglón de
+ * cada partido: fecha, ciudad, rival, competencia y resultado. El detalle va en mapas aparte.
+ *
+ * Fuente: la lista numerada de oficiales de Pelayes en RSSSF (la misma copia). Generado desde los
+ * renglones literales; RSSSF no dice quién fue local. 6 oficiales (n.º 79 a 84): tres con Uruguay por las
+ * copas bilaterales y los tres de la Copa América en Viña del Mar. La lista de no oficiales de Pelayes no
+ * tiene partidos de 1920.
+ */
+
+return [
+
+    'fuentes' => [
+        'rsssf-arg-intres' => [
+            'title' => 'RSSSF — Argentina National Team Archive',
+            'url' => 'https://www.rsssf.org/tablesa/arg-intres.html',
+            'author' => 'Héctor Darío Pelayes',
+            'updated' => '2021-09-30',
+            'snapshot' => 'rsssf/arg-intres.html',
+            'sha256' => 'c7e57b0db6419db7769897b99a5989bc0e7ec75183cbf81cb2bc5c6c8bf5079d',
+            'license_text' => '© Copyright Héctor Darío Pelayes and RSSSF 1998/2021. You are free to copy this document in whole or part provided that proper acknowledgement is given to the author. All rights reserved.',
+            'license_checked_on' => '2026-11-14',
+            'charset' => 'ISO-8859-1',
+            'copiada_el' => '2026-11-14',
+            'copia_nota' => 'Guardada por Nico desde el navegador; fecha de captura desconocida.',
+        ],
+        'rsssf-arg-unoff-intres' => [
+            'title' => 'RSSSF — Argentina National Team - List of Other Matches 1901-2008',
+            'url' => 'https://www.rsssf.org/tablesa/arg-unoff-intres.html',
+            'author' => 'Héctor Darío Pelayes',
+            'updated' => '2019-05-02',
+            'snapshot' => 'rsssf/arg-unoff-intres.html',
+            'sha256' => '4e3cea5ac657cd49219a6e5218200ef891c29381ef54a38c33d9ada5b34c3456',
+            'license_text' => '© Copyright Héctor Darío Pelayes and RSSSF 1998/2019. You are free to copy this document in whole or part provided that proper acknowledgement is given to the authors. All rights reserved.',
+            'license_checked_on' => '2026-11-14',
+            'charset' => 'ISO-8859-1',
+            'copiada_el' => '2026-11-14',
+            'copia_nota' => 'Guardada por Nico desde el navegador; fecha de captura desconocida.',
+        ],
+    ],
+
+    'partidos' => [
+        [
+            'clave' => '1920-07-18-uruguay',
+            'fecha' => '1920-07-18', 'precision' => 'dia',
+            'ciudad' => 'Montevideo', 'pais' => 'UY', 'cancha' => null,
+            'rival' => ['nombre' => 'Uruguay', 'tipo' => 'seleccion', 'pais' => 'UY'],
+            'competencia' => 'Uruguayan Honour Cup',
+            'goles' => [0, 2],
+            'oficial' => true,
+            'base_oficial' => 'Partido n° 79 de la lista numerada de oficiales de Pelayes (RSSSF).',
+            'dt' => null,
+            'fuente' => 'rsssf-arg-intres',
+            'ref_externa' => ['proveedor' => 'rsssf-oficiales', 'id' => '79'],
+            'crudo' => ' 79  18-07-1920  Montevideo      Uruguay           Uruguayan Honour Cup        0-2  -',
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1920-07-25-uruguay',
+            'fecha' => '1920-07-25', 'precision' => 'dia',
+            'ciudad' => 'Buenos Aires', 'pais' => 'AR', 'cancha' => null,
+            'rival' => ['nombre' => 'Uruguay', 'tipo' => 'seleccion', 'pais' => 'UY'],
+            'competencia' => 'Newton Cup',
+            'goles' => [1, 3],
+            'oficial' => true,
+            'base_oficial' => 'Partido n° 80 de la lista numerada de oficiales de Pelayes (RSSSF).',
+            'dt' => null,
+            'fuente' => 'rsssf-arg-intres',
+            'ref_externa' => ['proveedor' => 'rsssf-oficiales', 'id' => '80'],
+            'crudo' => ' 80  25-07-1920  Buenos Aires    Uruguay           Newton Cup                  1-3  -',
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1920-08-08-uruguay',
+            'fecha' => '1920-08-08', 'precision' => 'dia',
+            'ciudad' => 'Buenos Aires', 'pais' => 'AR', 'cancha' => null,
+            'rival' => ['nombre' => 'Uruguay', 'tipo' => 'seleccion', 'pais' => 'UY'],
+            'competencia' => 'Argentine Honour Cup',
+            'goles' => [1, 0],
+            'oficial' => true,
+            'base_oficial' => 'Partido n° 81 de la lista numerada de oficiales de Pelayes (RSSSF).',
+            'dt' => null,
+            'fuente' => 'rsssf-arg-intres',
+            'ref_externa' => ['proveedor' => 'rsssf-oficiales', 'id' => '81'],
+            'crudo' => ' 81  08-08-1920  Buenos Aires    Uruguay           Argentine Honour Cup        1-0  -',
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1920-09-12-uruguay',
+            'fecha' => '1920-09-12', 'precision' => 'dia',
+            'ciudad' => 'Viña del Mar', 'pais' => 'CL', 'cancha' => null,
+            'rival' => ['nombre' => 'Uruguay', 'tipo' => 'seleccion', 'pais' => 'UY'],
+            'competencia' => 'Copa América',
+            'goles' => [1, 1],
+            'oficial' => true,
+            'base_oficial' => 'Partido n° 82 de la lista numerada de oficiales de Pelayes (RSSSF).',
+            'dt' => null,
+            'fuente' => 'rsssf-arg-intres',
+            'ref_externa' => ['proveedor' => 'rsssf-oficiales', 'id' => '82'],
+            'crudo' => ' 82  12-09-1920  Viña del Mar    Uruguay           America Cup                 1-1  -',
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1920-09-20-chile',
+            'fecha' => '1920-09-20', 'precision' => 'dia',
+            'ciudad' => 'Viña del Mar', 'pais' => 'CL', 'cancha' => null,
+            'rival' => ['nombre' => 'Chile', 'tipo' => 'seleccion', 'pais' => 'CL'],
+            'competencia' => 'Copa América',
+            'goles' => [1, 1],
+            'oficial' => true,
+            'base_oficial' => 'Partido n° 83 de la lista numerada de oficiales de Pelayes (RSSSF).',
+            'dt' => null,
+            'fuente' => 'rsssf-arg-intres',
+            'ref_externa' => ['proveedor' => 'rsssf-oficiales', 'id' => '83'],
+            'crudo' => ' 83  20-09-1920  Viña del Mar    Chile             America Cup                 1-1  -',
+            'dudas' => [],
+        ],
+        [
+            'clave' => '1920-09-25-brasil',
+            'fecha' => '1920-09-25', 'precision' => 'dia',
+            'ciudad' => 'Viña del Mar', 'pais' => 'CL', 'cancha' => null,
+            'rival' => ['nombre' => 'Brasil', 'tipo' => 'seleccion', 'pais' => 'BR'],
+            'competencia' => 'Copa América',
+            'goles' => [2, 0],
+            'oficial' => true,
+            'base_oficial' => 'Partido n° 84 de la lista numerada de oficiales de Pelayes (RSSSF).',
+            'dt' => null,
+            'fuente' => 'rsssf-arg-intres',
+            'ref_externa' => ['proveedor' => 'rsssf-oficiales', 'id' => '84'],
+            'crudo' => ' 84  25-09-1920  Viña del Mar    Brazil            America Cup                 2-0  -',
+            'dudas' => [],
+        ],
+    ],
+];
