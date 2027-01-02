@@ -446,6 +446,23 @@ class CompletaPartidosTest extends TestCase
         $this->assertSame(4, $dellavalle->factSources()->count());
         $this->assertTrue(Person::where('slug', 'antonio-de-miguel')->first()->aliases()->where('name', 'Antonio Miguel')->exists());
 
+        // Dos no oficiales de Ciullini que Pelayes no lista (antes del torneo de 1919, que enlaza a Faivre).
+        $noOficiales = new CargaDeMapa(require base_path('database/data/partidos-no-oficiales-1919-1920.php'), $this->copias);
+        $noOficiales->escribir();
+        $bangu = new CompletaPartidos(require base_path('database/data/detalle-no-oficiales-1919-1920.php'), $this->copias);
+        $this->assertSame([], $bangu->problemas());
+        $bangu->escribir();
+        $pBangu = Game::where('slug', '1919-05-24-bangu-ac')->first();
+        $this->assertFalse($pBangu->official);
+        $this->assertSame(22, $pBangu->lineupEntries()->count());
+        $this->assertSame('juan-perinetti', $pBangu->lineupEntries()->where('team_id', $pBangu->argentina_team_id)->get()->last()->person->slug);
+        $pLiga = Game::where('slug', '1920-07-18-liga-cordobesa')->first();
+        $this->assertSame(6, $pLiga->events()->count());
+        $this->assertSame('José Clarke', $pLiga->events()->whereHas('person', fn ($q) => $q->where('slug', 'edwin-clarcke'))->first()->raw_name);
+        $this->assertSame(1, $pLiga->events()->whereHas('person', fn ($q) => $q->where('slug', 'miguel-faivre'))->count());
+        $this->assertSame('americo-tesoriere', $pLiga->lineupEntries()->first()->person->slug);
+
+
         $torneo19 = new \App\Support\CargaDeTorneo(require base_path('database/data/torneo-copa-america-1919.php'), $this->copias);
         $this->assertSame([], $torneo19->problemas());
         $torneo19->escribir();
@@ -453,6 +470,7 @@ class CompletaPartidosTest extends TestCase
         $this->assertSame('brasil', $edicion19->champion->slug);
         $this->assertSame('ernesto-sande', $edicion19->squadEntries()->where('raw_name', 'Emilio Sande')->first()->person->slug);
         $this->assertNull($edicion19->squadEntries()->where('raw_name', 'Juan Germán Cilley')->first()->person_id);
+        $this->assertSame('miguel-faivre', $edicion19->squadEntries()->where('raw_name', 'Miguel Faivre')->first()->person->slug);
         $this->assertSame('ernesto-scoffano', $edicion19->squadEntries()->where('raw_name', 'Ernesto Scoffano')->first()->person->slug);
         $torneo20 = new \App\Support\CargaDeTorneo(require base_path('database/data/torneo-copa-america-1920.php'), $this->copias);
         $this->assertSame([], $torneo20->problemas());
@@ -464,8 +482,39 @@ class CompletaPartidosTest extends TestCase
         $this->assertSame('belgrano-cordoba', $edicion20->squadEntries()->where('raw_name', 'Miguel Dellavalle')->first()->sourceClub?->slug);
         $this->assertSame(31, $edicion20->squadEntries()->count());
 
+        // 1921: los tres amistosos con las fotos de la guía (Chile, el n.º 87, no está en RSSSF) y la Copa
+        // América (campeón Argentina).
+        (new CargaDeMapa(require base_path('database/data/partidos-1921.php'), $this->copias))->escribir();
+        $carga21 = new CompletaPartidos(require base_path('database/data/detalle-1921.php'), $this->copias);
+        $this->assertSame([], $carga21->problemas());
+        $carga21->escribir();
+        $p1404 = Game::where('slug', '1921-04-14-paraguay')->first();
+        $this->assertSame('pascual-polimeni', $p1404->lineupEntries()->where('team_id', $p1404->argentina_team_id)->where('captain', true)->first()->person->slug);
+        $this->assertSame('victor-cabanas-saguier', $p1404->referee->slug);
+        $this->assertSame(2, $p1404->events()->where('raw_name', 'Geronimo Uriarte')->count()); // los dos de Paraguay, del libro de Mantz
+        $this->assertStringContainsString('Talleres (Córdoba)', Game::where('slug', '1921-10-30-uruguay')->first()->notes);
+        $this->assertSame('sportivo-barracas', Game::where('slug', '1921-10-16-paraguay')->first()->lineupEntries()->whereHas('person', fn ($q) => $q->where('slug', 'blas-saruppo'))->first()->sourceClub->slug);
+        $anio21 = Game::whereYear('played_on', 1921)->where('official', true);
+        $this->assertSame(6, (clone $anio21)->whereHas('lineupEntries')->count());
+        $pChile = Game::where('slug', '1921-09-25-chile')->first();
+        $this->assertSame('ernesto-matozzi', $pChile->lineupEntries()->where('captain', true)->first()->person->slug);
+        $this->assertSame('francisco-jimenez', $pChile->referee->slug);
+        $this->assertSame(3, $pChile->events()->whereHas('person', fn ($q) => $q->where('slug', 'manuel-seoane'))->count());
+        $torneo21 = new \App\Support\CargaDeTorneo(require base_path('database/data/torneo-copa-america-1921.php'), $this->copias);
+        $this->assertSame([], $torneo21->problemas());
+        $torneo21->escribir();
+        $edicion21 = \App\Models\CompetitionEdition::where('slug', 'copa-america-1921')->first();
+        $this->assertSame('argentina', $edicion21->champion->slug);
+        $this->assertSame(16, $edicion21->squadEntries()->count());
+        $this->assertSame('alfredo-elli', $edicion21->squadEntries()->where('raw_name', 'Alfredo Elli')->first()->person->slug);
+        \App\Support\CargaDeTorneo::deshacer($torneo21->registro);
+        CompletaPartidos::deshacer($carga21->registro);
+        $this->assertFalse(Person::where('slug', 'blas-saruppo')->exists());
         \App\Support\CargaDeTorneo::deshacer($torneo20->registro);
         \App\Support\CargaDeTorneo::deshacer($torneo19->registro);
+        CompletaPartidos::deshacer($bangu->registro);
+        $this->assertSame(0, $pBangu->lineupEntries()->count());
+        $this->assertFalse(Person::where('slug', 'miguel-faivre')->exists());
         CompletaPartidos::deshacer($carga20->registro);
         $this->assertSame(0, (clone $anio20)->whereHas('lineupEntries')->count());
         $this->assertFalse(\App\Models\Team::where('slug', 'belgrano-cordoba')->exists());

@@ -11,8 +11,8 @@ Quemero). Describe lo que la API **responde hoy** (2027-01-02), comprobado contr
 
 | Dirección | Qué trae | Hoy |
 |---|---|---|
-| `GET /games` | Todos los partidos, oficiales y no oficiales, del más viejo al más nuevo | 121, en 3 páginas |
-| `GET /editions` | Los torneos y los grupos de amistosos por año, del más viejo al más nuevo | 73, en 2 páginas |
+| `GET /games` | Todos los partidos, oficiales y no oficiales, del más viejo al más nuevo | 132, en 3 páginas |
+| `GET /editions` | Los torneos y los grupos de amistosos por año, del más viejo al más nuevo | 76, en 2 páginas |
 
 ## Reglas que valen para todo
 
@@ -136,25 +136,27 @@ Respuesta real de `copa-america-1916`, recortada (trae 4 equipos en la tabla y 2
 
 ## Qué falta en los datos hoy
 
-- **Campeón, tabla, plantel y fuentes de la edición**: sólo en las Copas América de 1916, 1917, 1919 y
-  1920. Las otras 69 ediciones van sin eso; las fuentes de sus partidos están en `/games`.
-- **Sin ninguna formación** (10): `1901-05-16-albion`, `1902-albion`, `1910-09-13-britanicos-de-chile`,
+- **Campeón, tabla, plantel y fuentes de la edición**: sólo en las Copas América de 1916, 1917, 1919,
+  1920 y 1921. Las otras 71 ediciones van sin eso; las fuentes de sus partidos están en `/games`.
+- **Sin ninguna formación** (13): `1901-05-16-albion`, `1902-albion`, `1910-09-13-britanicos-de-chile`,
   `1910-09-22-liga-de-valparaiso`, `1910-09-25-liga-de-valparaiso`, `1910-11-20-combinado-de-rosario`,
   `1912-06-30-combinado-penarol-nacional`, `1913-09-16-liga-de-antofagasta`,
-  `1913-09-18-liga-de-valparaiso` y `1913-09-19-liga-de-santiago`. Sin la del rival, además:
+  `1913-09-18-liga-de-valparaiso`, `1913-09-19-liga-de-santiago`, `1921-04-04-olimpia`,
+  `1921-04-10-guarani` y `1921-04-15-libertad`. Sin la del rival, además:
   `1910-09-18-liga-de-valparaiso` y `1919-05-24-paraguay`.
 - **Con 10 argentinos**: `1908-07-02-extranjeros-de-sao-paulo` (la fuente repite uno; lo dice `notes`).
-- **Goles que no suman el marcador** (9): `1901-05-16-albion`, `1902-albion`,
+- **Goles que no suman el marcador** (13): `1901-05-16-albion`, `1902-albion`,
   `1910-09-13-britanicos-de-chile`, `1910-09-25-liga-de-valparaiso`, `1910-11-20-combinado-de-rosario`,
   `1912-06-30-combinado-penarol-nacional`, `1913-09-18-liga-de-valparaiso`,
-  `1913-09-19-liga-de-santiago` y `1919-05-24-paraguay`. El resultado sale de `argentina_goals` y
+  `1913-09-19-liga-de-santiago`, `1919-05-24-paraguay`, `1919-05-24-bangu-ac`,
+  `1921-04-04-olimpia`, `1921-04-10-guarani` y `1921-04-15-libertad`. El resultado sale de `argentina_goals` y
   `rival_goals`, nunca de contar `events`.
-- **Sin local** 13 partidos, **sin cancha** 10 y **sin árbitro** 14.
-- **Sin ficha** (`person: null`) tres convocados de 1919: A. Barcos, Juan Germán Cilley y Miguel Faivre.
+- **Sin local** 16 partidos, **sin cancha** 13 y **sin árbitro** 18.
+- **Sin ficha** (`person: null`) dos convocados de 1919: A. Barcos y Juan Germán Cilley.
 - **Sin club** cinco jugadores de `1910-10-09-montevideo-wanderers`.
 - **Fuentes sin autor** (13, `author: null`): la guía de El Gráfico, las de Wikipedia, las de Partidos de
   la Roja y dos de RSSSF. Ahí se nombra el `title`.
-- **Copa América 1921, 1922 y 1923**: todavía no están cargadas acá.
+- **Copa América 1922 y 1923**: todavía no están cargadas acá.
 
 ## Lo que todavía no hay
 

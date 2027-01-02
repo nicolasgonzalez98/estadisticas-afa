@@ -333,6 +333,14 @@ re-descubren: se traen cuando se carguen esos partidos.
     (nota en sus tres partidos y en su ficha). ✅ Manuel, apodo «Miguel» (✔ Nico, 2027-01-02, con livefutbol). ✅ Nacimiento y
     fallecimiento, de Wikipedia (✔ Nico). livefutbol agrega «Pueblo Alberdi» (no se cargó: sin copia).
   - El público de los tres con Uruguay (ni la AUF ni RSSSF lo dan).
+- **1921** (2027-01-02). ✅ Cargado con las fotos de la guía y las decisiones de Nico (Dellavalle en Belgrano,
+  Paraguay del 16/10 como Mantz, capitanes, el Chile del 25/09 oficial por la guía, la Liga Cordobesa).
+  Quedan:
+  - ✅ Los **goles del rival que la guía no da** (Paraguay 07/04 y 14/04, Chile 25/09), del libro de Mantz
+    (✔ Nico), sin minuto. ¿Mantz le da el minuto 60' al gol de Saavedra, como la copia de trabajo?
+  - **Saruppo**: va en Sportivo Barracas como la guía; RSSSF lo pone en Newell's (nota pública).
+  - **Francisco Jiménez**: la guía escribe «Francisco J.Jiménez (Chile)» el 25/09/1921; se lo enlazó al
+    árbitro chileno de 1920 (mismo nombre y país) con el de la guía como alias.
 - **Partidos que la AUF tiene y la base no** (aparecieron en la búsqueda del agente): Argentina-Uruguay
   del 30/04/1911, 25/02/1912, 13/07/1913, 15/11/1914, 22/11/1914 y 28/03/1915. ¿Están en la guía?
   ¿Oficiales?

@@ -244,8 +244,57 @@ enlazado a Marcos Croce) y, recargados el 2027-01-02 con las fotos de la guía, 
 y, del 2027-01-02, `partidos-1920-20270102_091358.json`, `detalle-1920-20270102_094431.json`,
 `torneo-copa-america-1919-20270102_094432.json` (recargado después del detalle de 1920 para enlazar a
 Scoffano) y `torneo-copa-america-1920-20270102_094433.json`.
+Después, `partidos-1921-20270102_110614.json`,
+`partidos-no-oficiales-1919-1920-20270102_124144.json`, `detalle-no-oficiales-1919-1920-20270102_124211.json`,
+`partidos-1921-20270102_125402.json` (el Chile del 25/09), `detalle-no-oficiales-1919-1920-20270102_125508.json`
+(la Liga Cordobesa), `torneo-copa-america-1919-20270102_125521.json` (recargado para enlazar a Faivre; el del
+2027-01-02 09:44 ya no sirve) y, recargados con los goles del rival de Mantz, `detalle-1921-20270102_130817.json`
+y `torneo-copa-america-1921-20270102_130818.json`.
 Los registros que nombran las secciones de abajo y no están en esta lista ya no sirven.
-Base: 121 partidos (111 con formación), 262 personas, 77 fuentes, 107 partidos con árbitro, 19 canchas.
+Base: 132 partidos (119 con formación), 286 personas, 79 fuentes, 114 partidos con árbitro, 22 canchas.
+
+### 1921 (partidos, detalle y Copa América) y dos no oficiales de 1919-1920 · ✅ cargado (2027-01-02)
+
+✔ Nico (2027-01-02): «seguí con 1921». Mapas, en orden: `partidos-1921.php` (las dos listas de Pelayes: 5
+oficiales, n.º 85 a 89, y 3 no oficiales con clubes de Asunción, Olimpia, Guaraní y Libertad, de los que
+Ciullini no da formaciones ni goles; más el **25/09 con Chile**, n.º 87 de la guía, que no está en RSSSF:
+oficial por la guía, como el 27/04/1913), `detalle-1921.php` y `torneo-copa-america-1921.php`. Backups
+`seleccion_20270102_110614_antes-de-cargar.sql.gz`, `…_124036_antes-de-completar` y los de cada carga
+siguiente. El 14/04 lleva la nota [12] de Pelayes («según algunas fuentes, el rival fue un combinado de
+Asunción»).
+- **Trajo**: los 6 oficiales con las dos formaciones (132 renglones, **en orden en cancha**: la guía en los
+  tres amistosos, fotos de Nico; RSSSF en los de la Copa, y el 30/10 Argentina coincide con la AUF), 18 goles:
+  los 12 de Argentina con minuto (un penal de Calomino el 14/04) y los 6 del rival en los tres amistosos,
+  que la guía no da, del libro de Mantz (✔ Nico: «el libro de Mantz los trae»), sin minuto, los 6 árbitros (de la guía: **Mario Barba** y **Víctor Cabañas
+  Saguier**, paraguayos, y Francisco Jiménez, el de 1920, «Francisco J.Jiménez» en la guía; de RSSSF:
+  Vallarino ×2 y **Pedro Santos**, brasileño; el 30/10 también la AUF, copia nueva en `snapshots/auf/`), el
+  público de los seis (6.000, 8.000 y 3.000 de la guía; 20.000, 25.000 y 35.000 de RSSSF), los capitanes de
+  la guía (Polimeni el 07/04 y el 14/04, Matozzi el 25/09, José Alfredo López el 02/10 y Calomino el 16/10 y
+  el 30/10), una cancha nueva (**Parque Caballero**, Asunción; la guía: «Club Olimpia en Parque Caballero»),
+  5 clubes (Del Plata, Nueva Chicago, Central Córdoba (Rosario), Gimnasia y Esgrima (Mendoza), Vélez
+  Sarsfield) y 15 jugadores nuevos. Copa América: campeón y organizador Argentina, la tabla de 4 y el plantel
+  de Argentina (16, todos con ficha; Elli y Kiessel no jugaron). Copias de Albicelestes en
+  `snapshots/albicelestes/1921/`.
+- **Decisiones de Nico**: Dellavalle en **Belgrano (Córdoba)** («la guía dice Talleres, se equivoca»: va en
+  la nota de los tres de la Copa); Paraguay del 16/10 **como el libro de Mantz** (la copia de trabajo; RSSSF
+  da otra), por apellido; capitanes de la guía. Saruppo va en Sportivo Barracas como la guía (RSSSF:
+  Newell's, en la nota y en el plantel). Nombres como la copia («Caldás», «Heissinger», «Mattozzi», «Tassin
+  A.» en la guía).
+- **No trajo**: los minutos de los goles del rival (la copia le pone 60' a Saavedra, sin cargar hasta que
+  Nico lo vea en el libro); el orden de Paraguay y
+  de Chile (como la copia); el descanso; los DT (Argentina: Calomino según RSSSF; Paraguay: José Durand
+  Laguna) y los partidos entre terceros.
+- **No oficiales de 1919-1920** (✔ Nico: «si tenés las formaciones, cargalos»): `partidos-no-oficiales-1919-1920.php`
+  y `detalle-no-oficiales-1919-1920.php`, de Ciullini (Pelayes no los lista). **Bangu AC** 1-1, 24/05/1919
+  en Río (cancha **Rua Ferrer**, árbitro **J.P. Barbera**, las dos formaciones, el gol de Pastor; el de
+  Argentina, sin autor). **Liga Cordobesa** 4-2, 18/07/1920 en la cancha de **Boca Juniors** (nueva): las
+  dos formaciones y los 6 goles con minuto; ✔ Nico: «José Clarke» es Edwin Clarcke, «Américo Tesorieri» es
+  Tesoriere, el gol de «N.Faivre» es de **Miguel Faivre** (nota pública) y «Antonio Miguel» es De Miguel. 5
+  jugadores nuevos; Miguel Faivre (convocado a la Copa 1919) y Alfredo Elli (a la de 1921) ya tienen ficha y
+  los planteles los enlazan: por eso los torneos de 1919 y 1921 se cargan **después** de este detalle. En
+  la Liga juega «M.Delavalle» (por nombre).
+- **Importador**: el nombre de la fuente en `personas` no queda como alias (queda en el renglón), como con
+  Cirilo Russ.
 
 ### 1920 (partidos, detalle y Copa América) · ✅ cargado (2027-01-02)
 
@@ -968,6 +1017,8 @@ Copa América 1916-1923 pasó a la etapa 2.
   «Cargas».
 - ✅ **1919** (2026-12-29): los 13 oficiales con detalle y la Copa América (campeón Brasil). Ver «Cargas».
 - ✅ **1920** (2027-01-02): los 6 oficiales con detalle y la Copa América (campeón Uruguay). Ver «Cargas».
+- ✅ **1921** (2027-01-02): los 6 oficiales con detalle (el Chile del 25/09, sólo en la guía) y la Copa América
+  (campeón Argentina); Bangú 1919 y la Liga Cordobesa 1920, no oficiales de Ciullini. Ver «Cargas».
 - ✅ **API v1, adelanto de la etapa 3** (2027-01-02, ✔ Nico: «hacé el commit y el push»): `GET /api/v1/games` y
   `GET /api/v1/editions`, sólo lectura y sin clave, de a 50 con el formato de Laravel, para `/seleccion` de
   Archivo Quemero. Cómo se usa y qué falta en los datos: [`docs/api.md`](docs/api.md) (**se actualiza con
@@ -976,6 +1027,6 @@ Copa América 1916-1923 pasó a la etapa 2.
   firma (null si no se conoce), no el crédito del sitio; los renglones sin ficha van con `person: null`.
   69 de las 73 ediciones salen con `sources: []`: sólo las 4 Copas América tienen citas propias. Faltan el
   `openapi.yaml`, la página de documentación, el tope de pedidos y el caché. `ApiV1Test`.
-- Sigue: 1921 (y de ahí hasta 1923, con las Copas América de esos años: etapa 2.4 del plan); el árbitro
+- Sigue: 1922 (y de ahí hasta 1923, con las Copas América de esos años: etapa 2.4 del plan); el árbitro
   del 31/08/1913 y los capitanes de 1911-1917 (esperan la guía de Nico). Pendiente de Nico: renombrar la
   carpeta.

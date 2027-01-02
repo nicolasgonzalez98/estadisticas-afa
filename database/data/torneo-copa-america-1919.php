@@ -9,7 +9,8 @@
  * Brasil y Uruguay terminaron igualados en 5 puntos («NOTE: Playoff needed between BRA and URU to decide
  * the champion.») y Brasil ganó el desempate 1-0 (29/05, después de cuatro alargues): la tabla es la de
  * la fuente, sin la final. Plantel de Argentina enlazado a las fichas (✔ Nico, 2026-12-29: los mismos;
- * «Emilio Sande» es Ernesto Sande). Sin ficha: A. Barcos y Miguel Faivre (no jugaron)
+ * «Emilio Sande» es Ernesto Sande). Sin ficha: A. Barcos (no jugó). Miguel Faivre
+ * tampoco jugó la Copa, pero tiene ficha desde el no oficial con la Liga Cordobesa de 1920 (✔ Nico, 2027-01-02: es el mismo)
  * y Juan Germán Cilley (no jugó; no es Luis Cilley, ✔ Nico 2027-01-02). El de Brasil, por nombre y con el
  * club como texto. Nombres «APELLIDO» pasados a mayúscula inicial.
  */
@@ -71,7 +72,7 @@ return [
                 ['Juan Germán Cilley', 'San Isidro', null],
                 ['Edwin Clarcke', 'Porteño', 'edwin-clarcke'],
                 ['Antonio Roque Cortella', 'Boca Juniors', 'antonio-cortella'],
-                ['Miguel Faivre', 'Gimnasia y Esgrima (Rosario)', null],
+                ['Miguel Faivre', 'Gimnasia y Esgrima (Rosario)', 'miguel-faivre'], // no jugó la Copa
                 ['Roberto Felices', 'Gimnasia y Esgrima (La Plata)', 'roberto-felices'],
                 ['Carlos Isola', 'River Plate', 'carlos-isola'],
                 ['Carlos Izaguirre', 'Porteño', 'carlos-izaguirre'],
